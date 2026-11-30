@@ -9,32 +9,32 @@
             <div class="card shadow-lg">
                 <div class="card-header text-center">
                     <h3 class="mb-0">
-                        <i class="fas fa-sign-in-alt"></i> Connexion
+                        <i class="fas fa-sign-in-alt"></i> {{ _("Connexion") }}
                     </h3>
                     <p class="text-white-50 small mt-1">
-                        Connectez-vous à votre compte DataEcon.Ci
+                        {{ _("Connectez-vous à votre compte DataEcon.Ci") }}
                     </p>
                 </div>
                 <div class="card-body p-4">
                     <form method="POST" class="needs-validation" novalidate>
                         <div class="mb-3">
                             <label for="username" class="form-label">
-                                <i class="fas fa-user"></i> Nom d'utilisateur
+                                <i class="fas fa-user"></i> {{ _("Nom d'utilisateur") }}
                             </label>
                             <input type="text" 
                                    class="form-control" 
                                    id="username" 
                                    name="username" 
-                                   placeholder="Entrez votre nom d'utilisateur"
+                                   placeholder="{{ _("Entrez votre nom d'utilisateur") }}"
                                    required>
                             <div class="invalid-feedback">
-                                Veuillez entrer votre nom d'utilisateur.
+                                {{ _("Veuillez entrer votre nom d'utilisateur.") }}
                             </div>
                         </div>
 
                         <div class="mb-3">
                             <label for="password" class="form-label">
-                                <i class="fas fa-lock"></i> Mot de passe
+                                <i class="fas fa-lock"></i> {{ _("Mot de passe") }}
                             </label>
                             <div class="input-group">
                                 <input type="password" 
@@ -50,7 +50,7 @@
                                 </button>
                             </div>
                             <div class="invalid-feedback">
-                                Veuillez entrer votre mot de passe.
+                                {{ _("Veuillez entrer votre mot de passe.") }}
                             </div>
                         </div>
 
@@ -60,25 +60,25 @@
                                    id="remember" 
                                    name="remember">
                             <label class="form-check-label" for="remember">
-                                <i class="fas fa-check-circle"></i> Se souvenir de moi
+                                <i class="fas fa-check-circle"></i> {{ _("Se souvenir de moi") }}
                             </label>
                         </div>
 
                         <div class="mb-3 text-end">
                             <a href="{{ url_for('reset_password_request') }}" class="text-decoration-none small">
-                                <i class="fas fa-key"></i> Mot de passe oublié ?
+                                <i class="fas fa-key"></i> {{ _("Mot de passe oublié ?") }}
                             </a>
                         </div>
 
                         <button type="submit" class="btn btn-primary w-100">
-                            <i class="fas fa-sign-in-alt"></i> Se connecter
+                            <i class="fas fa-sign-in-alt"></i> {{ _("Se connecter") }}
                         </button>
 
                         <div class="text-center mt-3">
                             <p class="text-muted small">
-                                Pas encore de compte ? 
+                                {{ _("Pas encore de compte ?") }} 
                                 <a href="{{ url_for('register') }}" class="text-decoration-none fw-bold">
-                                    S'inscrire gratuitement
+                                    {{ _("S'inscrire gratuitement") }}
                                 </a>
                             </p>
                         </div>
@@ -87,17 +87,17 @@
                     <hr class="my-4">
                     <div class="text-center">
                         <p class="text-muted small">
-                            <i class="fas fa-shield-alt"></i> Connexion sécurisée
+                            <i class="fas fa-shield-alt"></i> {{ _("Connexion sécurisée") }}
                         </p>
                         <div class="d-flex justify-content-center gap-3">
                             <span class="badge bg-secondary">
                                 <i class="fas fa-lock"></i> SSL
                             </span>
                             <span class="badge bg-secondary">
-                                <i class="fas fa-user-check"></i> Authentification
+                                <i class="fas fa-user-check"></i> {{ _("Authentification") }}
                             </span>
                             <span class="badge bg-secondary">
-                                <i class="fas fa-clock"></i> Session sécurisée
+                                <i class="fas fa-clock"></i> {{ _("Session sécurisée") }}
                             </span>
                         </div>
                     </div>
@@ -107,7 +107,7 @@
             <div class="text-center mt-4">
                 <p class="text-muted small">
                     <i class="fas fa-graduation-cap"></i> 
-                    DataEcon.Ci - Votre plateforme de formation en économétrie
+                    {{ _("DataEcon.Ci - Votre plateforme de formation en économétrie") }}
                 </p>
             </div>
         </div>

@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block title %}Tableau de bord - Administration{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_dash.css') }}">{% endblock %}
+{% block content %}
+<div class="ad-wrap">
+  <div class="ad-head">
+    <div><h1>Tableau de bord administrateur</h1><p id="ad-upd">Chargement des données...</p></div>
+    <div class="ad-tools">
+      <div class="ad-seg" id="ad-period" role="group" aria-label="Période">
+        <button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">90 jours</button><button data-d="365">12 mois</button><button data-d="0">Tout</button>
+      </div>
+      <label class="ad-auto"><input type="checkbox" id="ad-auto"> Actualiser toutes les 60 s</label>
+      <button class="ad-btn" id="ad-refresh">Actualiser</button>
+    </div>
+  </div>
+
+  <div class="ad-kpis" id="ad-kpis"></div>
+
+  <nav class="ad-tabs" id="ad-tabs" aria-label="Sections">
+    <button data-t="over" class="on">Vue d'ensemble</button><button data-t="users">Utilisateurs</button><button data-t="orgs">Entreprises</button>
+    <button data-t="abos">Abonnements et revenus</button><button data-t="certs">Certificats</button><button data-t="demandes">Demandes de services</button>
+  </nav>
+
+  <section id="ad-over" class="ad-pane">
+    <div class="ad-grid">
+      <div class="ad-card w2"><h3>Inscriptions</h3><div id="c-inscr"></div></div>
+      <div class="ad-card"><h3>Types de comptes</h3><div id="c-types"></div></div>
+      <div class="ad-card w2"><h3>Revenus (FCFA)</h3><div id="c-rev"></div></div>
+      <div class="ad-card"><h3>Abonnements</h3><div id="c-abo"></div></div>
+      <div class="ad-card"><h3>Domaines d'activité des entreprises</h3><div id="c-sect"></div></div>
+      <div class="ad-card"><h3>Services demandés</h3><div id="c-serv"></div></div>
+      <div class="ad-card"><h3>Tailles des entreprises</h3><div id="c-taille"></div></div>
+    </div>
+  </section>
+
+  <section id="ad-list" class="ad-pane" hidden>
+    <div class="ad-card">
+      <div class="ad-listhead"><h3 id="ad-ltitle"></h3>
+        <div><input type="search" id="ad-q" placeholder="Rechercher..." aria-label="Rechercher"> <a class="ad-btn ghost" id="ad-export" href="#">Exporter en CSV</a></div></div>
+      <p class="ad-count" id="ad-count"></p>
+      <div class="ad-scroll"><table class="ad-table" id="ad-table"></table></div>
+    </div>
+  </section>
+</div>
+<div class="ad-tip" id="ad-tip" hidden></div>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/admin_dash.js') }}"></script>{% endblock %}

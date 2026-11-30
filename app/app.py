@@ -2601,6 +2601,12 @@ from enterprise import init_enterprise, SECTEURS as ENT_SECTEURS, TAILLES as ENT
 from pro import init_pro
 ENT_MODELS = init_enterprise(app, db, User, Course=Course, notify=brevo_send_email)
 init_pro(app, notify=brevo_send_email)
+from i18n import init_i18n
+init_i18n(app)
+from contract import init_contract
+init_contract(app, ENT_MODELS['Organization'])
+from admin_dash import init_admin_dash
+init_admin_dash(app, db, User, DemandePaiement, Candidature, Certificate, ENT_MODELS)
 
 
 def init_db():

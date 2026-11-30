@@ -9,7 +9,7 @@
  {% else %}
  <h1 style="font-size:1.4rem;color:#0b2a4a">{{ form.title }}</h1>{% if form.description %}<p style="color:#52606d">{{ form.description }}</p>{% endif %}
  <form method="post" class="ent-form" novalidate>
-  {% if public %}<div class="fill-q"><label>Votre nom (facultatif)</label><input type="text" name="__nom" value="{{ values.get('__nom','') }}"></div><div style="position:absolute;left:-9999px"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>{% endif %}
+  {% if public %}<div class="fill-q"><label>Votre nom (facultatif)</label><input type="text" name="__nom" value="{{ values.get('__nom','') }}"></div><div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>{% endif %}
   {% for c in form.champs() %}<div class="fill-q"><label for="{{ c.id }}">{{ c.label }}{% if c.required %} <span class="req">*</span>{% endif %}</label>
    {% if c.type == 'text' %}<input type="text" id="{{ c.id }}" name="{{ c.id }}" value="{{ values.get(c.id,'') }}">
    {% elif c.type == 'textarea' %}<textarea id="{{ c.id }}" name="{{ c.id }}">{{ values.get(c.id,'') }}</textarea>

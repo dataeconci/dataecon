@@ -1122,4 +1122,5 @@ def init_enterprise(app, db, User, Course=None, notify=None):
                 db.session.rollback()
 
     app.config['migrer_entreprise'] = migrate
-    return {'Organization': Organization, 'Form': Form, 'FormResponse': FormResponse, 'Task': Task}
+    return {'Organization': Organization, 'Form': Form, 'FormResponse': FormResponse, 'Task': Task,
+            'ServiceRequest': ServiceRequest, 'Message': Message, 'Training': Training, 'LiveSession': LiveSession}
