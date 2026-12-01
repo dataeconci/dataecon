@@ -1,3 +1,4 @@
+import time
 from flask import abort, Flask, render_template, redirect, url_for, flash, request, session, send_file, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
@@ -142,6 +143,8 @@ def read_dataset_file(dataset):
 # ==================== CONFIGURATION ====================
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
+from security import harden_config, init_security, password_problem, client_ip
+harden_config(app)
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['REMEMBER_COOKIE_SAMESITE'] = 'Lax'
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'postgresql://dataecon:dataecon123@db:5432/dataecon')
@@ -650,9 +653,9 @@ def send_reset_email(user):
         return False
 
 def generate_reset_code():
-    """Générer un code aléatoire à 5 chiffres"""
-    import random
-    return str(random.randint(10000, 99999))
+    """Générer un code aléatoire à 5 chiffres (générateur cryptographique)"""
+    import secrets
+    return str(10000 + secrets.randbelow(90000))
 
 def send_reset_code_email(user, code):
     """Envoyer un email avec le code de réinitialisation via Brevo"""
@@ -815,7 +818,21 @@ def register():
         phone = request.form.get('phone')
         account_type = 'entreprise' if request.form.get('account_type') == 'entreprise' else 'particulier'
 
-        print(f"NOUVEL UTILISATEUR: {username} - {email} ({account_type})", flush=True)
+        if app.config['sec_limited']('register', client_ip(), 10, 60):
+            flash("Trop d'inscriptions depuis votre connexion. Réessayez dans une heure.", 'danger')
+            return _register_page()
+        app.config['sec_hit']('register', client_ip())
+        username = (username or '').strip()
+        email = (email or '').strip().lower()
+        if not re.fullmatch(r'[A-Za-z0-9_.-]{3,40}', username):
+            flash("Nom d'utilisateur invalide : 3 à 40 caractères (lettres, chiffres, point, tiret, souligné).", 'danger')
+            return _register_page()
+        pw_msg = password_problem(password, username)
+        if pw_msg:
+            flash(pw_msg, 'danger')
+            return _register_page()
+
+        print(f"Inscription reçue ({account_type})", flush=True)
 
         if not is_valid_email(email):
             flash('Veuillez entrer un email valide.', 'danger')
@@ -872,7 +889,7 @@ def register():
                 app.config['ent_create_org'](user, company, request.form.get('sector'), request.form.get('size') or 'tpe',
                                              purposes, (request.form.get('country') or '').strip()[:80], (request.form.get('city') or '').strip()[:80])
         db.session.commit()
-        print(f"Utilisateur {username} créé en base de données", flush=True)
+        print("Utilisateur créé en base de données", flush=True)
 
         email_sent = send_confirmation_email(user)
         if email_sent:
@@ -917,26 +934,24 @@ def confirm_email(token):
 def reset_password_request():
     """Demander un code de réinitialisation par email"""
     if request.method == 'POST':
-        email = request.form.get('email')
-        user = User.query.filter_by(email=email).first()
-
+        email = (request.form.get('email') or '').strip().lower()[:160]
+        ip = client_ip()
+        lim, hit = app.config['sec_limited'], app.config['sec_hit']
+        if lim('reset_req', 'ip:' + ip, 6, 60) or lim('reset_req', 'e:' + email, 3, 60):
+            flash('Trop de demandes. Réessayez dans une heure.', 'danger')
+            return render_template('reset_password_request.html'), 429
+        hit('reset_req', 'ip:' + ip)
+        hit('reset_req', 'e:' + email)
+        user = User.query.filter(db.func.lower(User.email) == email).first() if email else None
         if user:
-            # Générer un code à 5 chiffres
             code = generate_reset_code()
             user.reset_code = code
             user.reset_code_expires = datetime.utcnow() + timedelta(minutes=15)
             db.session.commit()
-
-            # Envoyer le code par email
-            if send_reset_code_email(user, code):
-                flash('Un code de vérification à 5 chiffres vous a été envoyé par email.', 'success')
-                return redirect(url_for('verify_code', email=email))
-            else:
-                flash('Erreur lors de l\'envoi du code. Veuillez réessayer.', 'danger')
-        else:
-            flash('Si votre email est enregistré, vous recevrez un code de vérification.', 'info')
-
-        return redirect(url_for('login'))
+            send_reset_code_email(user, code)
+        # Même réponse que le compte existe ou non (pas d'énumération des comptes)
+        flash('Si cette adresse est enregistrée, un code de vérification à 5 chiffres vient de lui être envoyé.', 'info')
+        return redirect(url_for('verify_code', email=email))
 
     return render_template('reset_password_request.html')
 
@@ -944,28 +959,30 @@ def reset_password_request():
 @app.route('/verify_code/<email>', methods=['GET', 'POST'])
 def verify_code(email):
     """Vérifier le code à 5 chiffres"""
-    user = User.query.filter_by(email=email).first()
-    if not user:
-        flash('Utilisateur non trouvé.', 'danger')
-        return redirect(url_for('reset_password_request'))
-
+    email = (email or '').strip().lower()[:160]
     if request.method == 'POST':
-        code_saisi = request.form.get('code', '').strip()
-
-        # Vérifier le code et sa validité
-        if not user.reset_code:
-            flash('Aucun code actif. Veuillez refaire une demande.', 'danger')
+        ip = client_ip()
+        lim, hit = app.config['sec_limited'], app.config['sec_hit']
+        if lim('code_fail', 'e:' + email, 5, 15) or lim('code_fail', 'ip:' + ip, 20, 15):
+            user = User.query.filter(db.func.lower(User.email) == email).first()
+            if user and user.reset_code:
+                user.reset_code = None
+                user.reset_code_expires = None
+                db.session.commit()
+            flash('Trop de tentatives. Le code a été annulé : veuillez refaire une demande.', 'danger')
             return redirect(url_for('reset_password_request'))
-
-        if user.reset_code_expires and user.reset_code_expires < datetime.utcnow():
-            flash('Le code a expiré. Veuillez refaire une demande.', 'danger')
-            return redirect(url_for('reset_password_request'))
-
-        if code_saisi != user.reset_code:
-            flash('Code incorrect. Veuillez réessayer.', 'danger')
+        code_saisi = (request.form.get('code') or '').strip()
+        user = User.query.filter(db.func.lower(User.email) == email).first()
+        valid = bool(user and user.reset_code and app.config['sec_compare'](code_saisi, user.reset_code)
+                     and not (user.reset_code_expires and user.reset_code_expires < datetime.utcnow()))
+        if not valid:
+            hit('code_fail', 'e:' + email)
+            hit('code_fail', 'ip:' + ip)
+            flash('Code incorrect ou expiré.', 'danger')
             return render_template('verify_code.html', email=email)
-
-        # Code correct → rediriger vers la page du nouveau mot de passe
+        # Code correct : on mémorise la vérification dans la session (valable 15 minutes)
+        session['reset_ok'] = {'email': email, 'code': user.reset_code, 'ts': time.time()}
+        app.config['sec_clear']('code_fail', 'e:' + email)
         return redirect(url_for('set_new_password', email=email))
 
     return render_template('verify_code.html', email=email)
@@ -973,30 +990,36 @@ def verify_code(email):
 
 @app.route('/set_new_password/<email>', methods=['GET', 'POST'])
 def set_new_password(email):
-    """Définir un nouveau mot de passe après validation du code"""
-    user = User.query.filter_by(email=email).first()
-    if not user or not user.reset_code:
-        flash('Session invalide. Veuillez recommencer.', 'danger')
+    """Définir un nouveau mot de passe, uniquement après validation du code dans cette session"""
+    email = (email or '').strip().lower()[:160]
+    ok = session.get('reset_ok') or {}
+    user = User.query.filter(db.func.lower(User.email) == email).first()
+    if (not user or ok.get('email') != email or time.time() - float(ok.get('ts', 0)) > 900
+            or not user.reset_code or not app.config['sec_compare'](ok.get('code'), user.reset_code)
+            or (user.reset_code_expires and user.reset_code_expires < datetime.utcnow())):
+        session.pop('reset_ok', None)
+        flash('Session invalide ou expirée. Veuillez recommencer la procédure.', 'danger')
         return redirect(url_for('reset_password_request'))
 
     if request.method == 'POST':
-        password = request.form.get('password')
-        password_confirm = request.form.get('password_confirm')
+        password = request.form.get('password') or ''
+        password_confirm = request.form.get('password_confirm') or ''
 
         if password != password_confirm:
             flash('Les mots de passe ne correspondent pas.', 'danger')
             return render_template('set_new_password.html', email=email)
 
-        if len(password) < 6:
-            flash('Le mot de passe doit faire au moins 6 caractères.', 'danger')
+        pw_msg = password_problem(password, user.username)
+        if pw_msg:
+            flash(pw_msg, 'danger')
             return render_template('set_new_password.html', email=email)
 
-        # Mettre à jour le mot de passe
         user.set_password(password)
         user.last_password_reset = datetime.utcnow()
         user.reset_code = None
         user.reset_code_expires = None
         db.session.commit()
+        session.pop('reset_ok', None)
 
         flash('Votre mot de passe a été réinitialisé avec succès ! Connectez-vous.', 'success')
         return redirect(url_for('login'))
@@ -1006,20 +1029,29 @@ def set_new_password(email):
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
+        username = (request.form.get('username') or '').strip()[:80]
+        password = request.form.get('password') or ''
+        ip = client_ip()
+        k_pair, k_user, k_ip = 'up:%s:%s' % (ip, username.lower()), 'u:%s' % username.lower(), 'ip:%s' % ip
+        lim = app.config['sec_limited']
+        if lim('login_fail', k_pair, 5, 15) or lim('login_fail', k_user, 25, 15) or lim('login_fail', k_ip, 40, 15):
+            flash('Trop de tentatives de connexion. Réessayez dans 15 minutes.', 'danger')
+            return render_template('login.html'), 429
         user = User.query.filter_by(username=username).first()
 
         if user and user.check_password(password):
             if not user.email_confirmed:
                 flash('Veuillez confirmer votre email avant de vous connecter.', 'warning')
                 return render_template('login.html')
+            app.config['sec_clear']('login_fail', k_pair)
             login_user(user)
             flash(f'Bienvenue {user.first_name} !', 'success')
             if getattr(user, 'account_type', None) == 'entreprise' and user.org_id and not user.is_admin:
                 return redirect(url_for('ent.home'))
             return redirect(url_for('dashboard'))
 
+        for k in (k_pair, k_user, k_ip):
+            app.config['sec_hit']('login_fail', k)
         flash('Identifiants incorrects.', 'danger')
 
     return render_template('login.html')
@@ -2601,6 +2633,7 @@ from enterprise import init_enterprise, SECTEURS as ENT_SECTEURS, TAILLES as ENT
 from pro import init_pro
 ENT_MODELS = init_enterprise(app, db, User, Course=Course, notify=brevo_send_email)
 init_pro(app, notify=brevo_send_email)
+SecurityEvent = init_security(app, db)
 from i18n import init_i18n
 init_i18n(app)
 from contract import init_contract

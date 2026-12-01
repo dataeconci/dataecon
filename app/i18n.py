@@ -122,7 +122,7 @@ _ROWS = [
  ("Nom", "Last name", "اسم العائلة", "Apellidos", "Apelido"),
  ("Téléphone", "Phone", "الهاتف", "Teléfono", "Telefone"),
  ("Format recommandé : +225 01 XX XX XX XX", "Recommended format: +225 01 XX XX XX XX", "الصيغة الموصى بها: +225 01 XX XX XX XX", "Formato recomendado: +225 01 XX XX XX XX", "Formato recomendado: +225 01 XX XX XX XX"),
- ("Minimum 6 caractères avec des lettres et des chiffres.", "At least 6 characters with letters and digits.", "6 أحرف على الأقل تتضمن حروفاً وأرقاماً.", "Mínimo 6 caracteres con letras y números.", "Mínimo 6 caracteres com letras e números."),
+ ("Minimum 8 caractères avec des lettres et des chiffres.", "At least 8 characters with letters and digits.", "8 أحرف على الأقل تتضمن حروفاً وأرقاماً.", "Mínimo 8 caracteres con letras y números.", "Mínimo 8 caracteres com letras e números."),
  ("Confirmer le mot de passe", "Confirm password", "تأكيد كلمة المرور", "Confirmar contraseña", "Confirmar palavra-passe"),
  ("J'accepte les", "I accept the", "أوافق على", "Acepto las", "Aceito as"),
  ("conditions d'utilisation", "terms of use", "شروط الاستخدام", "condiciones de uso", "condições de utilização"),

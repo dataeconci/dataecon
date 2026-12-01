@@ -7,4 +7,9 @@ app/data/pdfs/
 app/data/*.csv
 app/data/*.xlsx
 app/data/*.dta
-*.pdfbackups/
+backups/
+
+app/data/.secret_key
+app/data/candidatures/
+app/data/profiles/
+app/data/org_files/

@@ -14,14 +14,6 @@ CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'dataeconci@gmail.com')
 
 
 def init_pro(app, notify=None):
-    @app.after_request
-    def _security_headers(resp):
-        resp.headers.setdefault('X-Content-Type-Options', 'nosniff')
-        resp.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
-        resp.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
-        resp.headers.setdefault('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()')
-        return resp
-
     @app.context_processor
     def _pro_ctx():
         return {'contact_email': CONTACT_EMAIL, 'annee': date.today().year,
