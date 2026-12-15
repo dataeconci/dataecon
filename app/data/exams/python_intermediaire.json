@@ -491,6 +491,648 @@
    ],
    "correct": 1,
    "explication": "clip ramène toute valeur inférieure à 0 à 0 et toute valeur supérieure à 100 à 100."
+  },
+  {
+   "id": "q36",
+   "theme": "Imputation avec un dictionnaire",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ndf = pd.DataFrame({'a': [1, None], 'b': [None, 'x']})\nprint(df.fillna({'a': 0}).isna().sum().sum())",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "3"
+   ],
+   "correct": 2,
+   "explication": "fillna avec un dictionnaire ne remplit que la colonne a ; la colonne b conserve sa valeur manquante, d'où un total de 1."
+  },
+  {
+   "id": "q37",
+   "theme": "dropna avec subset",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ndf = pd.DataFrame({'a': [1, None, 3], 'b': [None, None, 6]})\nprint(len(df.dropna(subset=['a'])))",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "correct": 0,
+   "explication": "subset=['a'] ne considère que la colonne a : seule la ligne 1 est supprimée, il en reste 2."
+  },
+  {
+   "id": "q38",
+   "theme": "Tri sur plusieurs colonnes",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ndf = pd.DataFrame({'g': ['b', 'a', 'a'], 'v': [1, 5, 2]})\nprint(df.sort_values(['g', 'v'], ascending=[True, False])['v'].tolist())",
+   "options": [
+    "[1, 2, 5]",
+    "[2, 5, 1]",
+    "[1, 5, 2]",
+    "[5, 2, 1]"
+   ],
+   "correct": 3,
+   "explication": "Le tri porte d'abord sur g croissant puis sur v décroissant : les deux lignes a donnent 5 puis 2, suivies de la ligne b (1)."
+  },
+  {
+   "id": "q39",
+   "theme": "Part de valeurs manquantes",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ns = pd.Series([1, None, 3, None])\nprint(s.isna().mean())",
+   "options": [
+    "2",
+    "0.5",
+    "0.25",
+    "0.75"
+   ],
+   "correct": 1,
+   "explication": "isna() donne des booléens (True = 1) dont la moyenne est la proportion de manquantes : 2 sur 4, soit 0.5."
+  },
+  {
+   "id": "q40",
+   "theme": "Conversion avec astype",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\nprint(pd.Series([1.9, 2.5, -0.7]).astype(int).tolist())",
+   "options": [
+    "[2, 2, -1]",
+    "[1, 2, 0]",
+    "[2, 3, -1]",
+    "[1, 3, 0]"
+   ],
+   "correct": 1,
+   "explication": "astype(int) tronque vers zéro sans arrondir : 1.9 devient 1, 2.5 devient 2 et -0.7 devient 0."
+  },
+  {
+   "id": "q41",
+   "theme": "Méthode query",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ndf = pd.DataFrame({'x': [1, 2, 3, 4], 'y': ['a', 'b', 'a', 'a']})\nprint(df.query('x > 1 and y == \"a\"').shape[0])",
+   "options": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ],
+   "correct": 3,
+   "explication": "Les lignes vérifiant x > 1 et y == 'a' sont celles d'indice 2 et 3 : on en compte 2."
+  },
+  {
+   "id": "q42",
+   "theme": "apply avec lambda",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ns = pd.Series([1, 2, 3])\nprint(s.apply(lambda v: v * 10 if v > 1 else 0).tolist())",
+   "options": [
+    "[0, 20, 30]",
+    "[10, 20, 30]",
+    "[0, 2, 3]",
+    "[0, 10, 10]"
+   ],
+   "correct": 0,
+   "explication": "La fonction est appliquée à chaque valeur : 1 donne 0, 2 donne 20 et 3 donne 30."
+  },
+  {
+   "id": "q43",
+   "theme": "map avec un dictionnaire",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\nprint(pd.Series(['a', 'b', 'c']).map({'a': 1, 'b': 2}).tolist())",
+   "options": [
+    "[1, 2, 'c']",
+    "[1, 2, 0]",
+    "[1.0, 2.0, nan]",
+    "[1, 2]"
+   ],
+   "correct": 2,
+   "explication": "map() renvoie NaN pour les valeurs absentes du dictionnaire ; la série devient donc flottante."
+  },
+  {
+   "id": "q44",
+   "theme": "Quantile",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\nprint(pd.Series([1, 2, 3, 4, 5]).quantile(0.25))",
+   "options": [
+    "1.0",
+    "1.25",
+    "2.5",
+    "2.0"
+   ],
+   "correct": 3,
+   "explication": "Le premier quartile de [1, 2, 3, 4, 5] vaut 2.0 par interpolation linéaire (position 0,25 x 4 = 1)."
+  },
+  {
+   "id": "q45",
+   "theme": "count versus size",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ndf = pd.DataFrame({'g': ['a', 'a', 'b'], 'v': [1, None, 3]})\nprint(df.groupby('g')['v'].count().tolist(), df.groupby('g').size().tolist())",
+   "options": [
+    "[2, 1] [2, 1]",
+    "[1, 1] [2, 1]",
+    "[1, 1] [1, 1]",
+    "[2, 1] [1, 1]"
+   ],
+   "correct": 1,
+   "explication": "count() ignore les valeurs manquantes alors que size() compte toutes les lignes du groupe : [1, 1] puis [2, 1]."
+  },
+  {
+   "id": "q46",
+   "theme": "Jointure plusieurs-à-plusieurs",
+   "question": "Combien de lignes contient le résultat de cette fusion ?",
+   "code": "import pandas as pd\na = pd.DataFrame({'id': [1, 1], 'x': [1, 2]})\nb = pd.DataFrame({'id': [1, 1], 'y': [3, 4]})\nprint(len(pd.merge(a, b, on='id')))",
+   "options": [
+    "2",
+    "1",
+    "4",
+    "8"
+   ],
+   "correct": 2,
+   "explication": "Chaque ligne de a est associée à chaque ligne de b ayant la même clé : 2 x 2 = 4 lignes."
+  },
+  {
+   "id": "q47",
+   "theme": "Jointure externe",
+   "question": "Combien de lignes contient le résultat de cette fusion ?",
+   "code": "import pandas as pd\na = pd.DataFrame({'id': [1, 2, 3]})\nb = pd.DataFrame({'id': [3, 4]})\nprint(len(pd.merge(a, b, on='id', how='outer')))",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "1"
+   ],
+   "correct": 0,
+   "explication": "how='outer' conserve l'union des clés : 1, 2, 3 et 4, soit 4 lignes."
+  },
+  {
+   "id": "q48",
+   "theme": "reset_index après groupby",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ndf = pd.DataFrame({'g': ['a', 'a', 'b'], 'v': [1, 2, 3]})\nprint(df.groupby('g').sum().reset_index().columns.tolist())",
+   "options": [
+    "['g', 'v']",
+    "['v']",
+    "['g']",
+    "['index', 'v']"
+   ],
+   "correct": 0,
+   "explication": "groupby place g dans l'index ; reset_index() le remet en colonne, d'où ['g', 'v']."
+  },
+  {
+   "id": "q49",
+   "theme": "Décalage d'une date",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\nprint(pd.to_datetime('2024-01-31') + pd.Timedelta(days=30))",
+   "options": [
+    "2024-03-02 00:00:00",
+    "2024-02-30 00:00:00",
+    "2024-03-01 00:00:00",
+    "2024-02-29 00:00:00"
+   ],
+   "correct": 2,
+   "explication": "Le 31 janvier 2024 plus 30 jours donne le 1er mars (2024 est bissextile, février a 29 jours) ; l'heure est minuit."
+  },
+  {
+   "id": "q50",
+   "theme": "Rééchantillonnage mensuel",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ns = pd.Series([1, 2, 3, 4], index=pd.to_datetime(['2024-01-05', '2024-01-20', '2024-02-10', '2024-03-01']))\nprint(s.resample('ME').sum().tolist())",
+   "options": [
+    "[1, 2, 3, 4]",
+    "[3, 3, 4]",
+    "[3, 7]",
+    "[2, 3, 4]"
+   ],
+   "correct": 1,
+   "explication": "resample('ME') regroupe par fin de mois : janvier 1 + 2 = 3, février 3 et mars 4."
+  },
+  {
+   "id": "q51",
+   "theme": "Décalage avec shift",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\nprint(pd.Series([1, 2, 3]).shift(1).tolist())",
+   "options": [
+    "[1, 2, 3]",
+    "[2, 3, nan]",
+    "[0, 1, 2]",
+    "[nan, 1.0, 2.0]"
+   ],
+   "correct": 3,
+   "explication": "shift(1) décale les valeurs d'une ligne vers le bas et laisse un NaN en première position."
+  },
+  {
+   "id": "q52",
+   "theme": "Somme cumulée",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\nprint(pd.Series([3, 1, 4]).cumsum().tolist())",
+   "options": [
+    "[3, 1, 4]",
+    "[3, 4, 8]",
+    "[8, 5, 4]",
+    "[4, 5, 8]"
+   ],
+   "correct": 1,
+   "explication": "cumsum() renvoie la somme courante : 3, 3 + 1 = 4 puis 4 + 4 = 8 ; la première valeur est 3."
+  },
+  {
+   "id": "q53",
+   "theme": "Suite régulière avec linspace",
+   "question": "Qu'affiche ce code ?",
+   "code": "import numpy as np\nprint(np.linspace(0, 1, 5).tolist())",
+   "options": [
+    "[0.0, 0.25, 0.5, 0.75, 1.0]",
+    "[0.0, 0.2, 0.4, 0.6, 0.8]",
+    "[0.0, 0.25, 0.5, 0.75]",
+    "[0.25, 0.5, 0.75, 1.0]"
+   ],
+   "correct": 0,
+   "explication": "linspace(0, 1, 5) fournit 5 points équidistants bornes incluses, d'où un pas de 0.25."
+  },
+  {
+   "id": "q54",
+   "theme": "Copie d'un DataFrame",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ndf = pd.DataFrame({'x': [1, 2]})\ndf2 = df.copy()\ndf2.loc[0, 'x'] = 99\nprint(df.loc[0, 'x'])",
+   "options": [
+    "99",
+    "0",
+    "Erreur",
+    "1"
+   ],
+   "correct": 3,
+   "explication": "copy() crée un objet indépendant : modifier df2 laisse df inchangé et la valeur reste 1."
+  },
+  {
+   "id": "q55",
+   "theme": "Comparaison avec NaN",
+   "question": "Qu'affiche ce code ?",
+   "code": "import numpy as np\nprint(np.nan == np.nan)",
+   "options": [
+    "True",
+    "nan",
+    "False",
+    "Erreur"
+   ],
+   "correct": 2,
+   "explication": "NaN n'est égal à rien, pas même à lui-même ; pour le détecter il faut utiliser isna() ou np.isnan()."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "NumPy",
+   "question": "Expliquez pourquoi on utilise des tableaux NumPy plutôt que des listes pour des calculs numériques.",
+   "modele": "Un tableau NumPy stocke des valeurs de même type dans un bloc mémoire compact et permet des opérations vectorisées sur tous les éléments sans boucle. Le calcul est donc beaucoup plus rapide et le code plus concis qu'avec des listes, par exemple prix * 1.18.",
+   "mots_cles": [
+    "homogene|meme type|bloc",
+    "vectoris|sans boucle|element par element",
+    "rapide|performance|vitesse",
+    "concis|simple|lisib"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "NumPy",
+   "question": "Expliquez le principe du masque booléen NumPy et donnez un exemple.",
+   "modele": "Une comparaison comme prix > 1000 produit un tableau de booléens de même taille. Utilisé entre crochets, ce masque sélectionne uniquement les éléments pour lesquels la condition est vraie, par exemple prix[prix > 1000].",
+   "mots_cles": [
+    "comparaison|condition",
+    "booleen|true|false",
+    "selection|filtre|crochet",
+    "taille|element"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "NumPy",
+   "question": "Qu'est-ce que le broadcasting et dans quel cas l'utilise-t-on ?",
+   "modele": "Le broadcasting étend automatiquement un tableau ou un scalaire de plus petite forme pour l'aligner avec un tableau plus grand lors d'une opération. On l'utilise par exemple pour soustraire la moyenne de chaque colonne ou multiplier une matrice par un nombre.",
+   "mots_cles": [
+    "etend|aligne|compatible|forme",
+    "scalaire|petit|vecteur",
+    "operation|calcul",
+    "moyenne|colonne|matrice"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Explorer un DataFrame",
+   "question": "Décrivez la démarche pour explorer rapidement un nouveau jeu de données avec pandas.",
+   "modele": "On commence par head() et shape pour voir un échantillon et les dimensions, puis info() pour les types et les valeurs non nulles, et describe() pour les statistiques. On complète avec value_counts() pour les variables qualitatives et isna().sum() pour les manquantes.",
+   "mots_cles": [
+    "head|shape|dimension",
+    "info|type",
+    "describe|statistique",
+    "manquant|isna|value_counts"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Explorer un DataFrame",
+   "question": "Que révèle la comparaison entre la moyenne et la médiane d'une variable comme le revenu ?",
+   "modele": "Si la moyenne dépasse nettement la médiane, la distribution est asymétrique à droite : quelques valeurs très élevées tirent la moyenne vers le haut. La médiane, robuste aux valeurs extrêmes, représente mieux le revenu typique.",
+   "mots_cles": [
+    "moyenne",
+    "mediane",
+    "asymetr|extreme|aberrant|eleve",
+    "robuste|typique|resistant"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Explorer un DataFrame",
+   "question": "Quelle différence faites-vous entre nunique(), unique() et value_counts() ?",
+   "modele": "unique() renvoie les modalités distinctes, nunique() leur nombre et value_counts() la fréquence de chaque modalité. Ces méthodes servent à contrôler une variable qualitative et à repérer des modalités mal codées.",
+   "mots_cles": [
+    "distinct|different|valeurs uniques",
+    "nombre|compte",
+    "frequence|effectif|chaque",
+    "modalite|qualitative|code"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Sélectionner et filtrer",
+   "question": "Expliquez la différence entre loc et iloc.",
+   "modele": "loc sélectionne par étiquettes d'index et de colonnes, avec la borne de fin incluse, alors que iloc sélectionne par positions entières, avec la borne de fin exclue. Quand l'index n'est pas 0, 1, 2..., les deux peuvent donner des résultats différents.",
+   "mots_cles": [
+    "etiquette|label|nom",
+    "position|entier|numero",
+    "inclus|exclu|borne",
+    "index"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Sélectionner et filtrer",
+   "question": "Pourquoi faut-il des parenthèses et les opérateurs & et | pour combiner plusieurs conditions dans pandas ?",
+   "modele": "Les mots and et or ne fonctionnent pas sur des séries entières car ils attendent un booléen unique. On utilise donc & et | qui opèrent élément par élément, et chaque condition est entourée de parenthèses en raison de la priorité des opérateurs.",
+   "mots_cles": [
+    "serie|vecteur|element",
+    "parenthese",
+    "priorite|ordre",
+    "erreur|ambigu|booleen"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Sélectionner et filtrer",
+   "question": "Comment filtre-t-on un DataFrame pour garder les ménages d'une liste de régions, et quelle méthode simplifie l'écriture ?",
+   "modele": "On utilise la méthode isin avec la liste des régions, par exemple df[df['region'].isin(['Abidjan', 'Savanes'])]. Elle évite d'enchaîner plusieurs conditions avec |.",
+   "mots_cles": [
+    "isin",
+    "liste",
+    "region|modalite",
+    "evite|plusieurs conditions|simplifi"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Sélectionner et filtrer",
+   "question": "À quoi sert query() et quel avantage présente-t-elle ?",
+   "modele": "query() filtre un DataFrame avec une expression écrite sous forme de texte, par exemple df.query('age > 30 and milieu == \"Rural\"'). Elle est plus lisible que les masques booléens et évite de répéter le nom du DataFrame.",
+   "mots_cles": [
+    "filtre|selection",
+    "texte|chaine|expression",
+    "lisib|clair|concis",
+    "repet|nom du dataframe"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Valeurs manquantes",
+   "question": "Comment repère-t-on les valeurs manquantes et quels risques font-elles courir à une analyse ?",
+   "modele": "isna().sum() compte les manquantes par colonne et isna().mean() donne leur proportion. Ignorées, elles peuvent biaiser les moyennes, réduire la taille de l'échantillon ou provoquer des erreurs dans certains modèles.",
+   "mots_cles": [
+    "isna|isnull",
+    "compte|proportion|sum|mean",
+    "biais|fausse",
+    "echantillon|erreur|modele"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Valeurs manquantes",
+   "question": "Comparez la suppression et l'imputation des valeurs manquantes.",
+   "modele": "dropna() supprime les lignes incomplètes, ce qui est simple mais fait perdre de l'information et peut biaiser l'échantillon si les manquantes ne sont pas aléatoires. fillna() remplace par une valeur comme la médiane, conserve la taille de l'échantillon mais peut réduire la variance.",
+   "mots_cles": [
+    "dropna|supprim",
+    "fillna|imput|remplac",
+    "information|perte|taille",
+    "biais|variance|aleatoire"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Valeurs manquantes",
+   "question": "Pourquoi préfère-t-on souvent la médiane à la moyenne pour imputer un revenu ?",
+   "modele": "La médiane n'est pas influencée par les valeurs extrêmes alors que la moyenne est tirée par les revenus très élevés. L'imputation par la médiane donne donc une valeur plus représentative d'un ménage typique.",
+   "mots_cles": [
+    "mediane",
+    "moyenne",
+    "extreme|aberrant|asymetr|eleve",
+    "robuste|typique|representatif"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Valeurs manquantes",
+   "question": "Quelle précaution prendre avant d'imputer et comment contrôler le résultat ?",
+   "modele": "Il faut d'abord comprendre pourquoi les données manquent, par exemple de façon aléatoire ou non, et ne jamais imputer la variable à expliquer sans réflexion. Après imputation, on vérifie avec isna().sum() qu'il ne reste plus de manquantes et on compare les distributions avant et après.",
+   "mots_cles": [
+    "pourquoi|cause|aleatoire|mecanisme",
+    "verifi|control|isna",
+    "distribution|compar|avant",
+    "manquant"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Nouvelles colonnes",
+   "question": "Expliquez comment créer une colonne calculée et pourquoi l'opération est vectorisée.",
+   "modele": "On affecte une expression à une nouvelle colonne, par exemple df['taux_epargne'] = df['epargne'] / df['revenu']. L'opération s'applique à toutes les lignes à la fois, sans boucle, ce qui est rapide et lisible.",
+   "mots_cles": [
+    "affect|nouvelle colonne|creer",
+    "expression|calcul|division|operation",
+    "toutes les lignes|ligne par ligne|vectoris",
+    "boucle|rapide|lisib"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Nouvelles colonnes",
+   "question": "Quand utilise-t-on pd.cut et que produit-il ?",
+   "modele": "pd.cut découpe une variable numérique en classes selon des bornes choisies et produit une variable catégorielle, par exemple des tranches de revenu. On définit les bornes avec bins et les noms des tranches avec labels.",
+   "mots_cles": [
+    "classe|tranche|intervalle",
+    "borne|bins",
+    "labels|etiquette|nom",
+    "categor|numerique|decoup"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Nouvelles colonnes",
+   "question": "Comment créer une colonne conditionnelle avec np.where ? Donnez un exemple.",
+   "modele": "np.where(condition, valeur_si_vrai, valeur_si_faux) évalue la condition sur chaque ligne et choisit la valeur correspondante. Par exemple np.where(df['revenu'] > 100000, 'Haut', 'Bas') crée une colonne de catégories.",
+   "mots_cles": [
+    "condition|test",
+    "vrai|faux|valeur_si",
+    "ligne|chaque|element",
+    "exemple|haut|categorie|colonne"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "groupby",
+   "question": "Expliquez la logique split, apply, combine de groupby.",
+   "modele": "groupby découpe d'abord le tableau en groupes selon une variable (split), applique une fonction comme la moyenne à chaque groupe (apply), puis rassemble les résultats dans un nouveau tableau (combine). On obtient ainsi un indicateur par modalité.",
+   "mots_cles": [
+    "decoupe|split|groupe",
+    "applique|fonction|agreg|moyenne",
+    "rassemble|combine|resultat",
+    "modalite|variable|indicateur"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "groupby",
+   "question": "Quelle différence entre agg() et transform() après un groupby ?",
+   "modele": "agg() réduit chaque groupe à une valeur et renvoie un tableau plus court, une ligne par groupe. transform() renvoie un résultat de même longueur que le tableau d'origine, utile pour ajouter à chaque ligne la moyenne de son groupe.",
+   "mots_cles": [
+    "reduit|une valeur|une ligne par groupe|plus court",
+    "meme longueur|meme taille|chaque ligne",
+    "moyenne|groupe",
+    "colonne|ajout|ecart"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "groupby",
+   "question": "Comment calculer plusieurs statistiques par groupe en une seule instruction ?",
+   "modele": "On utilise agg avec une liste ou un dictionnaire de fonctions, par exemple df.groupby('region')['revenu'].agg(['mean', 'median', 'count']). On obtient une colonne par statistique et une ligne par région.",
+   "mots_cles": [
+    "agg",
+    "liste|dictionnaire|plusieurs",
+    "mean|moyenne|median|count",
+    "colonne|ligne|region"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "groupby",
+   "question": "Pourquoi count() et size() peuvent-elles donner des résultats différents ?",
+   "modele": "count() ne compte que les valeurs non manquantes de la colonne alors que size() compte toutes les lignes du groupe. Elles diffèrent donc dès qu'il y a des NaN dans la colonne.",
+   "mots_cles": [
+    "non manquant|non nul|ignore",
+    "toutes les lignes|ligne",
+    "difference|different|diffe",
+    "nan|manquant"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Trier et compter",
+   "question": "Comment obtenir les cinq régions au revenu moyen le plus élevé ?",
+   "modele": "On calcule la moyenne par région avec groupby, puis on trie par ordre décroissant avec sort_values(ascending=False) et on garde les cinq premières avec head(5) ou nlargest(5).",
+   "mots_cles": [
+    "groupby|moyenne",
+    "region",
+    "sort_values|trie|decroissant",
+    "head|nlargest|cinq"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Trier et compter",
+   "question": "Comment obtenir la répartition en pourcentage d'une variable qualitative ?",
+   "modele": "On utilise value_counts(normalize=True) qui renvoie des proportions, que l'on multiplie par 100 pour obtenir des pourcentages. Le résultat est trié par fréquence décroissante.",
+   "mots_cles": [
+    "value_counts",
+    "normalize|proportion|frequence relative",
+    "pourcentage|100",
+    "decroissant|trie"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Fusionner des tables",
+   "question": "Expliquez la différence entre une jointure interne et une jointure à gauche.",
+   "modele": "how='inner' ne garde que les clés présentes dans les deux tables, tandis que how='left' conserve toutes les lignes de la table de gauche et met NaN quand il n'y a pas de correspondance à droite. Le choix dépend de la table que l'on veut préserver.",
+   "mots_cles": [
+    "inner|interne|presentes dans les deux",
+    "left|gauche",
+    "nan|manquant|correspondance",
+    "conserve|garde|preserv"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Fusionner des tables",
+   "question": "Quelles vérifications faire après une fusion de deux tables ?",
+   "modele": "On compare le nombre de lignes avant et après, car une clé dupliquée multiplie les lignes. On contrôle aussi les NaN introduits par une jointure à gauche, et l'on peut utiliser validate ou indicator dans merge.",
+   "mots_cles": [
+    "nombre de lignes|taille|avant",
+    "duplique|doublon|multipli",
+    "nan|manquant|correspondance",
+    "validate|indicator|controle"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Fusionner des tables",
+   "question": "Quelle est la différence entre merge et concat ?",
+   "modele": "merge associe des lignes de deux tables à partir de valeurs de clés communes, comme une jointure SQL. concat empile des tables les unes sous les autres ou les juxtapose, sans chercher de correspondance de clés.",
+   "mots_cles": [
+    "cle|colonne commune|correspondance",
+    "jointure|sql|associe",
+    "empile|colle|juxtapos|sous",
+    "sans"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Fusionner des tables",
+   "question": "Pourquoi le type des clés de jointure doit-il être identique dans les deux tables ?",
+   "modele": "Si une clé est un entier d'un côté et une chaîne de l'autre, les valeurs ne sont pas reconnues comme égales ou pandas lève une erreur. Il faut harmoniser les types avec astype avant la fusion pour obtenir les correspondances attendues.",
+   "mots_cles": [
+    "type|entier|chaine",
+    "egal|correspond|reconnu",
+    "erreur|aucune ligne|echoue",
+    "astype|harmonis|converti"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Dates et séries temporelles",
+   "question": "Pourquoi convertir une colonne de dates en datetime avec pd.to_datetime ?",
+   "modele": "Une colonne lue comme texte ne permet ni calcul de durées ni extraction du mois ou de l'année. Après conversion en datetime, on accède à dt.year ou dt.month, on trie chronologiquement et l'on peut rééchantillonner.",
+   "mots_cles": [
+    "texte|chaine|objet",
+    "calcul|duree|difference",
+    "dt.year|annee|mois|extrai",
+    "chronolog|trie|reechantillon|resample"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Dates et séries temporelles",
+   "question": "Comment calculer le chiffre d'affaires mensuel à partir de ventes datées ?",
+   "modele": "On convertit la date en datetime puis on regroupe par mois, soit avec resample('ME') sur un index de dates, soit avec groupby sur dt.to_period('M'). On applique ensuite la somme du montant.",
+   "mots_cles": [
+    "datetime|to_datetime|date",
+    "resample|groupby|regroup",
+    "mois|mensuel|period",
+    "somme|sum|montant"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Dates et séries temporelles",
+   "question": "À quoi servent shift() et pct_change() dans l'étude d'une série temporelle ?",
+   "modele": "shift() décale la série d'un ou plusieurs pas pour comparer chaque valeur à la précédente. pct_change() calcule directement le taux de variation entre deux périodes successives, par exemple la croissance mensuelle des ventes.",
+   "mots_cles": [
+    "decale|precedent|retard",
+    "taux|variation|croissance",
+    "periode|successi|mois",
+    "compar|serie"
+   ]
   }
  ]
 }

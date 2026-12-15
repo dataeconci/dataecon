@@ -1,0 +1,209 @@
+{
+ "code": "actuaire_assurance",
+ "regle": "Sauf indication contraire : supprimez d'abord les lignes entièrement identiques (doublons exacts), ignorez les valeurs manquantes dans chaque calcul, utilisez l'écart-type d'échantillon (n-1) et les quantiles par interpolation linéaire.",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier tel que fourni (en-tête exclu) ?",
+   "reponse": 6500,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes sont des doublons exacts d'une ligne précédente ?",
+   "reponse": 0,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient la colonne « age_conducteur » (après suppression des doublons exacts) ?",
+   "reponse": 197,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « prime_fcfa » ? (2 décimales)",
+   "reponse": 47427.46,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la médiane de « prime_fcfa » ? (2 décimales)",
+   "reponse": 42000.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la modalité la plus fréquente de « zone » ?",
+   "reponse": "Urbaine",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est l'écart-type de « prime_fcfa » ? (2 décimales)",
+   "reponse": 26962.86,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « prime_fcfa » pour les lignes où « zone » vaut « Périurbaine » ? (2 décimales)",
+   "reponse": 37810.23,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « usage » a la moyenne de « prime_fcfa » la plus élevée ?",
+   "reponse": "Taxi",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est cette moyenne la plus élevée de « prime_fcfa » par « usage » ? (2 décimales)",
+   "reponse": 69471.68,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la corrélation de Pearson entre « prime_fcfa » et « age_vehicule » (lignes complètes) ? (3 décimales)",
+   "reponse": -0.013,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "On estime par MCO « prime_fcfa » = a + b × « exposition_annees ». Quelle est la valeur de la pente b ? (3 décimales)",
+   "reponse": 78937.296,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de valeurs de « prime_fcfa » sont aberrantes selon la règle de l'écart interquartile (hors de [Q1 - 1,5 IQR ; Q3 + 1,5 IQR]) ?",
+   "reponse": 169,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Après imputation des valeurs manquantes de « age_conducteur » par la médiane de la colonne, quel est l'écart-type de « age_conducteur » ? (3 décimales)",
+   "reponse": 10.522,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle part (en %) du total de « prime_fcfa » représente la modalité « Urbaine » de « zone » ? (2 décimales)",
+   "reponse": 64.64,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « zone » a le coefficient de variation (écart-type / moyenne) de « prime_fcfa » le plus élevé ?",
+   "reponse": "Périurbaine",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le R² de la régression MCO de « prime_fcfa » sur « exposition_annees » et « age_vehicule » (avec constante) ? (3 décimales)",
+   "reponse": 0.463,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans la régression simple de « prime_fcfa » sur « exposition_annees », quelle est la statistique t de la pente ? (2 décimales)",
+   "reponse": 74.79,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le 95e percentile de « prime_fcfa » ? (2 décimales)",
+   "reponse": 98000.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Test t de Welch (variances inégales) de l'égalité des moyennes de « prime_fcfa » entre « Privé » et « Professionnel » de « usage » : quelle est la statistique t (« Privé » moins « Professionnel ») ? (2 décimales)",
+   "reponse": -1.02,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la statistique du khi-deux d'indépendance de Pearson (sans correction) entre « zone » et « usage » ? (1 décimale)",
+   "reponse": 3.3,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle part (en %) du total de « prime_fcfa » représentent les 3 modalités les plus importantes de « zone » ? (2 décimales)",
+   "reponse": 100.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Combien de lignes ont un score centré-réduit de « prime_fcfa » supérieur à 2 en valeur absolue ?",
+   "reponse": 291,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le coefficient d'asymétrie (skewness, estimateur d'échantillon ajusté) de « prime_fcfa » ? (2 décimales)",
+   "reponse": 1.14,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est le nombre total de sinistres du portefeuille ?",
+   "reponse": 699,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la fréquence annuelle des sinistres (somme des sinistres / somme des expositions) ? (4 décimales)",
+   "reponse": 0.1795,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la sévérité moyenne (coût total / nombre total de sinistres) en FCFA ? (0 décimale)",
+   "reponse": 317821.0,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le ratio sinistres sur primes (loss ratio, en %) du portefeuille ? (2 décimales)",
+   "reponse": 72.06,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel usage de véhicule présente la fréquence de sinistres la plus élevée (sinistres / exposition) ?",
+   "reponse": "Taxi",
+   "tol": 0.005,
+   "type": "txt"
+  }
+ ]
+}

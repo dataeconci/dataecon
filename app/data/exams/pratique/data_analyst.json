@@ -1,0 +1,188 @@
+{
+ "code": "data_analyst",
+ "regle": "Sauf indication contraire : supprimez d'abord les lignes entièrement identiques (doublons exacts), ignorez les valeurs manquantes dans chaque calcul, utilisez l'écart-type d'échantillon (n-1) et les quantiles par interpolation linéaire.",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier tel que fourni (en-tête exclu) ?",
+   "reponse": 8240,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes sont des doublons exacts d'une ligne précédente ?",
+   "reponse": 240,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient la colonne « note_client » (après suppression des doublons exacts) ?",
+   "reponse": 493,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « montant » ? (2 décimales)",
+   "reponse": 27351.52,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la médiane de « montant » ? (2 décimales)",
+   "reponse": 6551.5,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la modalité la plus fréquente de « categorie » ?",
+   "reponse": "Alimentaire",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est l'écart-type de « montant » ? (2 décimales)",
+   "reponse": 75072.14,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « montant » pour les lignes où « categorie » vaut « Boissons » ? (2 décimales)",
+   "reponse": 2893.42,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « magasin » a la moyenne de « montant » la plus élevée ?",
+   "reponse": "Korhogo",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est cette moyenne la plus élevée de « montant » par « magasin » ? (2 décimales)",
+   "reponse": 32658.46,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la corrélation de Pearson entre « montant » et « quantite » (lignes complètes) ? (3 décimales)",
+   "reponse": 0.186,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "On estime par MCO « montant » = a + b × « quantite ». Quelle est la valeur de la pente b ? (3 décimales)",
+   "reponse": 9523.736,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de valeurs de « montant » sont aberrantes selon la règle de l'écart interquartile (hors de [Q1 - 1,5 IQR ; Q3 + 1,5 IQR]) ?",
+   "reponse": 891,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Après imputation des valeurs manquantes de « note_client » par la médiane de la colonne, quel est l'écart-type de « note_client » ? (3 décimales)",
+   "reponse": 0.903,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle part (en %) du total de « montant » représente la modalité « Alimentaire » de « categorie » ? (2 décimales)",
+   "reponse": 6.84,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel mois (AAAA-MM) présente le total de « montant » le plus élevé ?",
+   "reponse": "2024-08",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le R² de la régression MCO de « montant » sur « quantite » (avec constante) ? (3 décimales)",
+   "reponse": 0.035,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans la régression simple de « montant » sur « quantite », quelle est la statistique t de la pente ? (2 décimales)",
+   "reponse": 16.98,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le 95e percentile de « montant » ? (2 décimales)",
+   "reponse": 125005.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Test t de Welch (variances inégales) de l'égalité des moyennes de « montant » entre « Abengourou » et « Yamoussoukro » de « magasin » : quelle est la statistique t (« Abengourou » moins « Yamoussoukro ») ? (2 décimales)",
+   "reponse": -0.29,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la statistique du khi-deux d'indépendance de Pearson (sans correction) entre « categorie » et « magasin » ? (1 décimale)",
+   "reponse": 34.5,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle part (en %) du total de « montant » représentent les 3 modalités les plus importantes de « categorie » ? (2 décimales)",
+   "reponse": 88.71,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Combien de lignes ont un score centré-réduit de « montant » supérieur à 2 en valeur absolue ?",
+   "reponse": 166,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le coefficient d'asymétrie (skewness, estimateur d'échantillon ajusté) de « montant » ? (2 décimales)",
+   "reponse": 23.06,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel canal génère le plus grand chiffre d'affaires total ?",
+   "reponse": "Boutique",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le chiffre d'affaires total de l'année 2023 en millions de FCFA ? (2 décimales)",
+   "reponse": 72.9,
+   "tol": 0.005,
+   "type": "num"
+  }
+ ]
+}

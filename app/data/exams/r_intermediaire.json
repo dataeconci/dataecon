@@ -491,6 +491,648 @@
    ],
    "correct": 2,
    "explication": "duplicated signale chaque occurrence répétée après la première : 2 une fois et 3 deux fois, soit 3."
+  },
+  {
+   "id": "q36",
+   "theme": "Dimensions",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "df <- data.frame(a = 1:3, b = 4:6)\nprint(dim(df))",
+   "options": [
+    "[1] 2 3",
+    "[1] 6",
+    "[1] 3 2",
+    "[1] 3"
+   ],
+   "correct": 2,
+   "explication": "dim() renvoie d'abord le nombre de lignes puis le nombre de colonnes : 3 lignes et 2 colonnes."
+  },
+  {
+   "id": "q37",
+   "theme": "Extraction d'une colonne",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "df <- data.frame(a = c(1, 2, 3), b = c('x', 'y', 'z'))\nprint(df[df$a > 1, 'b'])",
+   "options": [
+    "[1] \"y\" \"z\"",
+    "[1] \"x\" \"y\" \"z\"",
+    "[1] 2 3",
+    "   a b\n2 2 y\n3 3 z"
+   ],
+   "correct": 0,
+   "explication": "Les lignes où a > 1 sont les lignes 2 et 3 ; en ne demandant qu'une colonne, R renvoie un vecteur et non un data.frame."
+  },
+  {
+   "id": "q38",
+   "theme": "Valeurs manquantes",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "x <- c(1, NA, 3)\nprint(length(na.omit(x)))",
+   "options": [
+    "[1] 3",
+    "[1] 1",
+    "[1] NA",
+    "[1] 2"
+   ],
+   "correct": 3,
+   "explication": "na.omit() retire les valeurs manquantes : il reste 1 et 3, donc une longueur de 2."
+  },
+  {
+   "id": "q39",
+   "theme": "Moyenne sans NA",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "x <- c(10, 20, NA, 40)\nprint(round(mean(x, na.rm = TRUE), 2))",
+   "options": [
+    "[1] 17.5",
+    "[1] 23.33",
+    "[1] NA",
+    "[1] 30"
+   ],
+   "correct": 1,
+   "explication": "Avec na.rm = TRUE, la moyenne porte sur 10, 20 et 40 : 70 / 3 = 23,33."
+  },
+  {
+   "id": "q40",
+   "theme": "Comptage de NA par colonne",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "df <- data.frame(a = c(1, NA, 3), b = c(NA, NA, 3))\nprint(unname(colSums(is.na(df))))",
+   "options": [
+    "[1] 2 1",
+    "[1] 1 2",
+    "[1] 3",
+    "[1] 0 0"
+   ],
+   "correct": 1,
+   "explication": "is.na(df) renvoie une matrice logique ; colSums additionne les TRUE par colonne : 1 NA dans a, 2 dans b."
+  },
+  {
+   "id": "q41",
+   "theme": "ifelse et NA",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "x <- c(1, NA, 3)\nr <- ifelse(x > 2, 'grand', 'petit')\nprint(sum(is.na(r)))",
+   "options": [
+    "[1] 0",
+    "[1] 2",
+    "[1] 3",
+    "[1] 1"
+   ],
+   "correct": 3,
+   "explication": "Le test NA > 2 vaut NA ; ifelse propage donc NA dans le résultat : un seul NA est conservé."
+  },
+  {
+   "id": "q42",
+   "theme": "Tableau croisé",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(dim(table(c('a', 'b', 'a'), c('x', 'x', 'y'))))",
+   "options": [
+    "[1] 2 2",
+    "[1] 3 2",
+    "[1] 2",
+    "[1] 3 3"
+   ],
+   "correct": 0,
+   "explication": "La première variable a 2 modalités (a, b) et la seconde 2 modalités (x, y) : le tableau croisé est de dimension 2 x 2."
+  },
+  {
+   "id": "q43",
+   "theme": "Concaténation de textes",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(paste('ID', 1:2, sep = '-'))",
+   "options": [
+    "[1] \"ID 1\" \"ID 2\"",
+    "[1] \"ID-1-2\"",
+    "[1] \"ID-1\" \"ID-2\"",
+    "[1] \"ID1\" \"ID2\""
+   ],
+   "correct": 2,
+   "explication": "paste() est vectorisée : elle associe 'ID' à chaque élément de 1:2 avec le séparateur '-'."
+  },
+  {
+   "id": "q44",
+   "theme": "Tri décroissant",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "v <- c(30, 10, 20)\nprint(order(v, decreasing = TRUE))",
+   "options": [
+    "[1] 30 20 10",
+    "[1] 2 3 1",
+    "[1] 1 2 3",
+    "[1] 1 3 2"
+   ],
+   "correct": 3,
+   "explication": "order() renvoie les positions : le plus grand (30) est en position 1, puis 20 en position 3, puis 10 en position 2."
+  },
+  {
+   "id": "q45",
+   "theme": "Jointure complète",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "a <- data.frame(id = 1:3, v = 5:7)\nb <- data.frame(id = 2:4, w = 8:10)\nprint(nrow(merge(a, b, all = TRUE)))",
+   "options": [
+    "[1] 2",
+    "[1] 4",
+    "[1] 3",
+    "[1] 6"
+   ],
+   "correct": 1,
+   "explication": "all = TRUE conserve les identifiants des deux tables : 1, 2, 3 et 4, soit 4 lignes (2 seulement avec la jointure interne par défaut)."
+  },
+  {
+   "id": "q46",
+   "theme": "Différence de dates",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "d <- as.Date('2024-03-01') - as.Date('2024-02-01')\nprint(as.numeric(d))",
+   "options": [
+    "[1] 28",
+    "[1] 31",
+    "[1] 29",
+    "[1] 1"
+   ],
+   "correct": 2,
+   "explication": "Février 2024 compte 29 jours (année bissextile) ; la soustraction de deux dates donne le nombre de jours."
+  },
+  {
+   "id": "q47",
+   "theme": "Format de date",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "d <- as.Date('15/03/2024', format = '%d/%m/%Y')\nprint(as.character(d))",
+   "options": [
+    "[1] \"2024-03-15\"",
+    "[1] \"2024-15-03\"",
+    "[1] \"15/03/2024\"",
+    "[1] NA"
+   ],
+   "correct": 0,
+   "explication": "Le format décrit la chaîne d'entrée (jour/mois/année) ; R stocke ensuite la date au format ISO année-mois-jour."
+  },
+  {
+   "id": "q48",
+   "theme": "apply sur matrice",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "m <- matrix(1:6, nrow = 2)\nprint(apply(m, 1, sum))",
+   "options": [
+    "[1] 9 12",
+    "[1] 3 7 11",
+    "[1] 3 12",
+    "[1] 21"
+   ],
+   "correct": 0,
+   "explication": "R remplit la matrice par colonnes (1,2 ; 3,4 ; 5,6) ; MARGIN = 1 somme chaque ligne : 1+3+5 = 9 et 2+4+6 = 12."
+  },
+  {
+   "id": "q49",
+   "theme": "lapply et sapply",
+   "question": "Quelle différence principale existe entre lapply et sapply ?",
+   "code": "",
+   "options": [
+    "sapply renvoie toujours une liste et lapply un vecteur",
+    "lapply ne s'applique qu'aux data.frame",
+    "lapply renvoie toujours une liste ; sapply simplifie le résultat en vecteur ou en matrice quand c'est possible",
+    "sapply ne fonctionne que sur des vecteurs numériques"
+   ],
+   "correct": 2,
+   "explication": "lapply conserve la structure de liste ; sapply (s pour simplify) tente de ramener le résultat à un vecteur ou une matrice."
+  },
+  {
+   "id": "q50",
+   "theme": "Positions logiques",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(which(c(5, 8, 2, 9) > 4))",
+   "options": [
+    "[1] 5 8 9",
+    "[1] 1 2 4",
+    "[1] TRUE TRUE FALSE TRUE",
+    "[1] 3"
+   ],
+   "correct": 1,
+   "explication": "which() renvoie les positions des éléments pour lesquels la condition est vraie : 5, 8 et 9 sont aux positions 1, 2 et 4."
+  },
+  {
+   "id": "q51",
+   "theme": "Opérateur %in%",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(c('a', 'z') %in% c('a', 'b', 'c'))",
+   "options": [
+    "[1] TRUE TRUE",
+    "[1] FALSE FALSE",
+    "[1] TRUE",
+    "[1] TRUE FALSE"
+   ],
+   "correct": 3,
+   "explication": "%in% teste, pour chaque élément de gauche, son appartenance au vecteur de droite : 'a' y est, 'z' non."
+  },
+  {
+   "id": "q52",
+   "theme": "Arrondi",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(round(2.5))",
+   "options": [
+    "[1] 3",
+    "[1] 2.5",
+    "[1] 2",
+    "[1] 2.0"
+   ],
+   "correct": 2,
+   "explication": "R suit la norme IEEE : un arrondi à .5 va vers l'entier pair le plus proche, donc 2.5 devient 2."
+  },
+  {
+   "id": "q53",
+   "theme": "Comparaison avec NA",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(NA == NA)",
+   "options": [
+    "[1] NA",
+    "[1] TRUE",
+    "[1] FALSE",
+    "Erreur"
+   ],
+   "correct": 0,
+   "explication": "Comparer deux valeurs inconnues donne une valeur inconnue : on teste un NA avec is.na(), jamais avec ==."
+  },
+  {
+   "id": "q54",
+   "theme": "Fichiers CSV français",
+   "question": "Un fichier CSV est séparé par des points-virgules et utilise la virgule comme séparateur décimal. Quelle fonction le lit directement avec les bons réglages ?",
+   "code": "",
+   "options": [
+    "read.csv()",
+    "read.table(header = FALSE)",
+    "readLines()",
+    "read.csv2()"
+   ],
+   "correct": 3,
+   "explication": "read.csv2 a pour valeurs par défaut sep = ';' et dec = ',', le format produit par Excel en version française."
+  },
+  {
+   "id": "q55",
+   "theme": "Crochets simples",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "df <- data.frame(a = 1:3, b = 4:6)\nprint(class(df['a']))",
+   "options": [
+    "[1] \"integer\"",
+    "[1] \"data.frame\"",
+    "[1] \"numeric\"",
+    "[1] \"list\""
+   ],
+   "correct": 1,
+   "explication": "df['a'] (un seul crochet sans virgule) garde la structure de data.frame, alors que df[, 'a'] ou df$a renvoie un vecteur d'entiers."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Explorer",
+   "question": "Quelles fonctions utilisez-vous pour découvrir un data.frame que vous venez d'importer, et qu'apporte chacune ?",
+   "modele": "On utilise dim() pour le nombre de lignes et de colonnes, head() pour voir les premières lignes, str() pour le type de chaque colonne et summary() pour un résumé statistique. Ensemble, elles permettent de vérifier la structure et la qualité des données avant toute analyse.",
+   "mots_cles": [
+    "dim|nrow|ncol",
+    "head",
+    "str|structure|type",
+    "summary|resume"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Sélection",
+   "question": "Expliquez la différence entre df$revenu, df[, 'revenu'] et df['revenu'].",
+   "modele": "Les deux premières expressions renvoient la colonne sous forme de vecteur. La troisième, avec un seul crochet et sans virgule, renvoie un data.frame à une colonne. Le choix dépend de ce que l'on veut faire ensuite : un calcul sur un vecteur ou conserver une table.",
+   "mots_cles": [
+    "vecteur",
+    "data.frame|table",
+    "crochet",
+    "colonne"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Filtrage",
+   "question": "Comment filtre-t-on les ménages ruraux dont le revenu dépasse 100000 dans un data.frame ? Justifiez l'usage de l'opérateur de combinaison.",
+   "modele": "On écrit df[df$milieu == 'Rural' & df$revenu > 100000, ]. L'opérateur & exige que les deux conditions soient vraies simultanément, alors que | ne demande qu'une des deux. La virgule finale indique qu'on garde toutes les colonnes.",
+   "mots_cles": [
+    "==|egal",
+    "&|operateur et|et logique|both|simultane",
+    "condition|logique",
+    "virgule|colonnes|lignes"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Valeurs manquantes",
+   "question": "Pourquoi mean(x) renvoie-t-il NA quand x contient des valeurs manquantes et comment y remédier ?",
+   "modele": "Une valeur manquante est inconnue, donc toute opération qui l'utilise est elle-même inconnue et renvoie NA. On ajoute l'argument na.rm = TRUE pour ignorer les NA dans le calcul, ou on traite les manquants au préalable par suppression ou imputation.",
+   "mots_cles": [
+    "manquant|des na|un na|valeur na",
+    "inconnu|propag|contamin",
+    "na.rm",
+    "imput|supprim|omit"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Imputation",
+   "question": "Expliquez comment imputer les valeurs manquantes d'une variable de revenu par la médiane et pourquoi la médiane est souvent préférée à la moyenne.",
+   "modele": "On calcule la médiane avec na.rm = TRUE puis on remplace les NA : x[is.na(x)] <- median(x, na.rm = TRUE). La médiane est robuste aux valeurs extrêmes, ce qui est important pour un revenu dont la distribution est très asymétrique.",
+   "mots_cles": [
+    "mediane",
+    "is.na",
+    "robuste|extreme|aberrant|asymetri",
+    "remplac|impute"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Diagnostic des NA",
+   "question": "Comment mesurer l'ampleur des valeurs manquantes dans un data.frame avant de décider de les traiter ?",
+   "modele": "On compte les manquants par colonne avec colSums(is.na(df)) et on calcule leur proportion avec colMeans(is.na(df)). Cela permet de repérer les variables trop incomplètes et de choisir entre suppression, imputation ou exclusion de la variable.",
+   "mots_cles": [
+    "colsums|colmeans|is.na",
+    "colonne|variable",
+    "proportion|pourcentage|part",
+    "supprim|imput|decid"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Nouvelles colonnes",
+   "question": "Comment crée-t-on une variable indiquant si un ménage est pauvre selon un seuil de revenu, et que renvoie ifelse ?",
+   "modele": "On écrit df$pauvre <- ifelse(df$revenu < seuil, 'Oui', 'Non'). ifelse teste la condition pour chaque ligne et renvoie la première valeur si elle est vraie, la seconde sinon. Le résultat est un vecteur de même longueur que la colonne.",
+   "mots_cles": [
+    "ifelse",
+    "condition|test",
+    "vrai|faux|sinon",
+    "colonne|vecteur|nouvelle"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Discrétisation",
+   "question": "À quoi sert la fonction cut et comment l'utilise-t-on pour créer des classes d'âge ?",
+   "modele": "cut découpe une variable numérique en intervalles et renvoie un facteur. On fournit les bornes avec breaks et éventuellement les étiquettes avec labels, par exemple cut(age, breaks = c(0, 18, 60, Inf), labels = c('Jeune', 'Adulte', 'Senior')).",
+   "mots_cles": [
+    "intervalle|classe|tranche",
+    "breaks|bornes",
+    "labels|etiquette",
+    "facteur|categor"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Tableaux de fréquences",
+   "question": "Quelle est la différence entre table(x) et prop.table(table(x)) et quand préférer la seconde ?",
+   "modele": "table(x) renvoie les effectifs de chaque modalité, tandis que prop.table les convertit en proportions dont la somme vaut 1. Les proportions sont préférables pour comparer des groupes d'effectifs différents ou présenter des parts en pourcentage.",
+   "mots_cles": [
+    "effectif",
+    "proportion|frequence|part|pourcent",
+    "somme|total",
+    "compar"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Tableau croisé",
+   "question": "Comment construit-on un tableau croisé entre le milieu de résidence et la pauvreté et comment lire les pourcentages en ligne ?",
+   "modele": "On utilise table(df$milieu, df$pauvre) puis prop.table(tab, 1) pour obtenir les pourcentages par ligne. Chaque ligne somme à 1 et indique la répartition de la pauvreté au sein d'un milieu, ce qui permet de comparer rural et urbain.",
+   "mots_cles": [
+    "table",
+    "prop.table|proportion|pourcent",
+    "ligne",
+    "compar|repartition"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "aggregate",
+   "question": "Expliquez la syntaxe aggregate(revenu ~ milieu, data = df, FUN = mean) et ce qu'elle retourne.",
+   "modele": "La formule indique que l'on résume revenu selon les modalités de milieu. aggregate calcule la fonction FUN (ici la moyenne) pour chaque groupe et renvoie un data.frame avec une ligne par milieu et la valeur calculée.",
+   "mots_cles": [
+    "formule|~",
+    "groupe|modalite|milieu",
+    "moyenne|fun|fonction",
+    "data.frame|ligne|tableau"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "tapply",
+   "question": "Dans quel cas utiliser tapply plutôt qu'aggregate et que renvoie-t-il ?",
+   "modele": "tapply applique une fonction à un vecteur découpé selon un facteur et renvoie un vecteur nommé, pratique pour un calcul rapide sur une variable. aggregate est préférable pour obtenir un data.frame ou pour traiter plusieurs variables ou plusieurs facteurs.",
+   "mots_cles": [
+    "facteur|groupe",
+    "vecteur",
+    "nomme|nom",
+    "aggregate|data.frame"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Tri",
+   "question": "Pourquoi écrit-on df[order(df$revenu, decreasing = TRUE), ] et non sort(df$revenu) pour classer les ménages ?",
+   "modele": "order renvoie les positions triées, que l'on utilise pour réordonner toutes les lignes du data.frame, alors que sort ne trie que le vecteur seul et perd le lien avec les autres colonnes. La virgule finale conserve toutes les colonnes.",
+   "mots_cles": [
+    "order|position|indice",
+    "ligne",
+    "sort|vecteur",
+    "colonne|lien|correspondance"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Fusion",
+   "question": "Expliquez ce que fait merge(a, b, by = 'id', all.x = TRUE) et ce qui apparaît pour les lignes sans correspondance.",
+   "modele": "merge joint les deux tables sur la clé id et all.x = TRUE conserve toutes les lignes de la première table, comme un LEFT JOIN. Pour celles qui n'ont pas de correspondance dans b, les colonnes de b contiennent des NA.",
+   "mots_cles": [
+    "cle|id|by",
+    "all.x|gauche|left|toutes les lignes",
+    "manquant|des na",
+    "correspondance"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Doublons de clé",
+   "question": "Quel risque présente une fusion sur une clé non unique et comment le détecter avant de fusionner ?",
+   "modele": "Si la clé est dupliquée, chaque ligne correspond à plusieurs lignes de l'autre table et le nombre de lignes explose, ce qui fausse les totaux. On vérifie avec anyDuplicated ou sum(duplicated(df$id)) et on compare nrow avant et après la fusion.",
+   "mots_cles": [
+    "dupli",
+    "ligne|multipl|explos|gonfl",
+    "duplicated|anyduplicated|unique",
+    "nrow|compar|verifi"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Dates",
+   "question": "Pourquoi convertir une colonne de dates en type Date avec as.Date, et comment extraire l'année ?",
+   "modele": "Une date lue comme texte ne permet ni calcul ni tri chronologique fiable. as.Date la convertit en objet Date ; on peut alors soustraire des dates, les comparer et extraire l'année avec format(d, '%Y').",
+   "mots_cles": [
+    "texte|character|chaine",
+    "calcul|soustrai|compar|tri|chrono",
+    "as.date",
+    "format|%y|annee"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Famille apply",
+   "question": "Comparez apply, sapply et lapply : à quelles structures et pour quels résultats ?",
+   "modele": "apply s'applique aux lignes ou colonnes d'une matrice, lapply à chaque élément d'une liste ou d'un vecteur en renvoyant une liste, et sapply fait comme lapply en simplifiant en vecteur ou matrice. On choisit selon la structure d'entrée et le format de sortie souhaité.",
+   "mots_cles": [
+    "matrice|ligne|colonne",
+    "liste",
+    "simplifi|vecteur",
+    "apply"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Fonctions personnalisées",
+   "question": "Comment écrire une fonction R qui calcule le coefficient de variation et pourquoi la vectoriser ?",
+   "modele": "On définit cv <- function(x) sd(x, na.rm = TRUE) / mean(x, na.rm = TRUE). Une fonction réutilisable évite de copier le même code et peut s'appliquer à toutes les colonnes avec sapply, ce qui réduit les erreurs et facilite la maintenance.",
+   "mots_cles": [
+    "function",
+    "sd|ecart",
+    "mean|moyenne",
+    "reutilis|sapply|copier|evite|maintenance"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "dplyr",
+   "question": "Décrivez la démarche dplyr pour calculer le revenu moyen par milieu et trier le résultat par ordre décroissant.",
+   "modele": "On enchaîne avec le pipe : df |> group_by(milieu) |> summarise(moy = mean(revenu, na.rm = TRUE)) |> arrange(desc(moy)). group_by définit les groupes, summarise les agrège et arrange trie le résultat.",
+   "mots_cles": [
+    "group_by",
+    "summarise|summarize",
+    "arrange|desc",
+    "pipe|%>%"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "mutate",
+   "question": "Que fait mutate de dplyr et en quoi diffère-t-il de summarise ?",
+   "modele": "mutate ajoute ou modifie des colonnes en gardant toutes les lignes, alors que summarise réduit chaque groupe à une seule ligne de résumé. On utilise mutate pour calculer une variable dérivée et summarise pour obtenir des statistiques agrégées.",
+   "mots_cles": [
+    "colonne|variable",
+    "ligne",
+    "resume|agrege|reduit",
+    "mutate"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "ggplot2",
+   "question": "Expliquez la logique par couches de ggplot2 en prenant l'exemple d'un nuage de points.",
+   "modele": "On initialise avec ggplot(df, aes(x, y)) qui fixe les données et les correspondances esthétiques, puis on ajoute une couche géométrique avec + geom_point(). On peut empiler d'autres couches comme les titres ou les thèmes.",
+   "mots_cles": [
+    "aes|esthetique",
+    "geom",
+    "couche|+",
+    "donnees|data"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Choix de graphique",
+   "question": "Quel graphique choisir pour comparer la distribution du revenu selon le milieu de résidence et pourquoi ?",
+   "modele": "Un boxplot par milieu convient car il résume médiane, quartiles et valeurs extrêmes de chaque groupe côte à côte. On peut aussi utiliser des histogrammes ou des densités superposés, mais le boxplot facilite la comparaison directe.",
+   "mots_cles": [
+    "boxplot|boite|moustache",
+    "mediane|quartile",
+    "groupe|milieu|compar",
+    "distribution|dispersion|resume"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Normalité",
+   "question": "Comment vérifier visuellement et par un test que le revenu suit une loi normale, et comment interpréter le résultat ?",
+   "modele": "On trace un histogramme et un qqnorm accompagné de qqline, puis on applique shapiro.test. Une p-value inférieure à 0,05 conduit à rejeter l'hypothèse de normalité ; des points qui s'écartent de la droite du qqplot confirment cet écart.",
+   "mots_cles": [
+    "histogramme|qqnorm|qqplot|graphique",
+    "shapiro",
+    "p-value|p value|0,05|0.05|seuil",
+    "rejet|normalite"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Corrélation",
+   "question": "Comment calcule-t-on et interprète-t-on la corrélation entre revenu et dépenses, et pourquoi ne prouve-t-elle pas une causalité ?",
+   "modele": "cor(x, y) donne un coefficient entre -1 et 1 : proche de 1 pour une forte liaison positive, de 0 pour aucune liaison linéaire. Une corrélation mesure une association, pas une causalité, car une troisième variable ou un effet inverse peut l'expliquer.",
+   "mots_cles": [
+    "cor(|correl",
+    "-1|force|intensite|coefficient",
+    "lineaire|association|liaison",
+    "causal"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Régression simple",
+   "question": "Comment interpréter la pente et le R² d'un modèle lm(depenses ~ revenu) ?",
+   "modele": "La pente indique de combien varient en moyenne les dépenses quand le revenu augmente d'une unité. Le R² mesure la part de la variance des dépenses expliquée par le revenu, entre 0 et 1.",
+   "mots_cles": [
+    "pente|coefficient",
+    "unite|augmente|variation",
+    "r2|r²|r carre|determination",
+    "variance|part|expliqu"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Prédiction",
+   "question": "Comment utilise-t-on un modèle lm pour prévoir de nouvelles observations ?",
+   "modele": "On construit un data.frame de nouvelles valeurs avec les mêmes noms de variables, puis on appelle predict(modele, newdata = nouveau). Les noms de colonnes doivent correspondre à ceux du modèle, sinon predict renvoie une erreur ou des valeurs incorrectes.",
+   "mots_cles": [
+    "predict",
+    "newdata|nouvelle",
+    "nom|variable|colonne",
+    "modele"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Doublons",
+   "question": "Comment détecter et supprimer les doublons dans un data.frame ?",
+   "modele": "duplicated(df) renvoie TRUE pour les lignes déjà rencontrées ; sum(duplicated(df)) les compte et df[!duplicated(df), ] ou unique(df) les supprime. Il faut aussi vérifier si les doublons portent sur toutes les colonnes ou seulement sur une clé.",
+   "mots_cles": [
+    "duplicated",
+    "compte|sum|nombre",
+    "unique|supprim|!duplicated",
+    "cle|colonne|ligne"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Facteurs",
+   "question": "Qu'est-ce qu'un facteur en R et pourquoi l'utiliser pour une variable catégorielle ?",
+   "modele": "Un facteur est un vecteur qui stocke des modalités (levels) sous forme de codes entiers associés à des libellés. Il permet de contrôler l'ordre des modalités, d'utiliser la variable dans les modèles et les graphiques comme une catégorie et d'économiser de la mémoire.",
+   "mots_cles": [
+    "modalite|level|categor",
+    "code|entier|libelle",
+    "ordre|modele|graphique",
+    "facteur|factor"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Tri de groupes",
+   "question": "Comment obtenir les trois milieux ou régions au revenu moyen le plus élevé avec R de base ?",
+   "modele": "On calcule les moyennes par groupe avec aggregate ou tapply, on ordonne le résultat avec order(..., decreasing = TRUE) puis on conserve les trois premières lignes avec head(, 3). Cette démarche combine agrégation, tri et sélection du haut du classement.",
+   "mots_cles": [
+    "aggregate|tapply|moyenne",
+    "order|tri|decroissant",
+    "head|trois|premieres",
+    "groupe|region|milieu"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Bonnes pratiques",
+   "question": "Quelles étapes de contrôle appliquez-vous après une fusion ou un nettoyage de données, et pourquoi ?",
+   "modele": "On vérifie les dimensions avec nrow et ncol, on recompte les valeurs manquantes et les doublons, et on compare quelques statistiques avant et après. Ces contrôles détectent les pertes ou les doublons de lignes introduits par erreur avant de poursuivre l'analyse.",
+   "mots_cles": [
+    "nrow|dim|dimension",
+    "manquant|valeur na",
+    "doublon|dupli",
+    "avant|apres|compar|erreur|controle"
+   ]
   }
  ]
 }

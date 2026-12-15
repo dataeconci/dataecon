@@ -491,6 +491,648 @@
    ],
    "correct": 2,
    "explication": "Un test unilatéral à 5 % équivaut à un test bilatéral à 10 %, soit un t critique d'environ 1,65 ; il n'est justifié que si le sens de l'effet est fondé théoriquement."
+  },
+  {
+   "id": "q36",
+   "theme": "Fiabilité",
+   "question": "Où se situe généralement rho_a par rapport à l'alpha de Cronbach et à rho_c ?",
+   "code": "",
+   "options": [
+    "Au-dessus de rho_c systématiquement",
+    "Entre l'alpha de Cronbach (borne basse) et rho_c (borne haute)",
+    "En dessous de l'alpha de Cronbach systématiquement",
+    "Il n'a aucun lien avec ces deux mesures"
+   ],
+   "correct": 1,
+   "explication": "Rho_a (Dijkstra-Henseler) est en général une valeur intermédiaire entre l'alpha, conservateur, et rho_c, plus permissive."
+  },
+  {
+   "id": "q37",
+   "theme": "Fiabilité",
+   "question": "Quelle hypothèse de l'alpha de Cronbach explique qu'il sous-estime souvent la fiabilité en PLS-SEM ?",
+   "code": "",
+   "options": [
+    "Il suppose que les indicateurs sont formatifs",
+    "Il suppose un échantillon supérieur à 1 000",
+    "Il suppose que les variables sont normales",
+    "Il suppose que tous les indicateurs ont le même loading (tau-équivalence)"
+   ],
+   "correct": 3,
+   "explication": "L'alpha pondère tous les indicateurs de façon égale ; rho_c tient compte des loadings réels."
+  },
+  {
+   "id": "q38",
+   "theme": "Validité convergente",
+   "question": "Des loadings de 0,90, 0,80 et 0,70 donnent une AVE d'environ :",
+   "code": "",
+   "options": [
+    "0,65",
+    "0,80",
+    "0,50",
+    "0,90"
+   ],
+   "correct": 0,
+   "explication": "AVE = (0,81 + 0,64 + 0,49) / 3 = 0,647, soit environ 0,65, supérieure au seuil de 0,50."
+  },
+  {
+   "id": "q39",
+   "theme": "Fiabilité",
+   "question": "Des loadings de 0,70, 0,80 et 0,90 donnent une fiabilité composite rho_c d'environ :",
+   "code": "",
+   "options": [
+    "0,65",
+    "0,95",
+    "0,84",
+    "0,70"
+   ],
+   "correct": 2,
+   "explication": "rho_c = 2,4² / (2,4² + 1,06) = 5,76 / 6,82, soit 0,84."
+  },
+  {
+   "id": "q40",
+   "theme": "Validité discriminante",
+   "question": "Comment le HTMT est-il défini ?",
+   "code": "",
+   "options": [
+    "Rapport entre l'AVE et le R² du construit",
+    "Différence entre deux alphas de Cronbach",
+    "Rapport entre la moyenne des corrélations entre indicateurs de construits différents et la moyenne géométrique des corrélations au sein des construits",
+    "Moyenne des cross-loadings d'un construit"
+   ],
+   "correct": 2,
+   "explication": "Le HTMT compare corrélations hétérotrait-hétérométhode et monotrait-hétérométhode."
+  },
+  {
+   "id": "q41",
+   "theme": "Validité discriminante",
+   "question": "Quelle critique majeure fait-on au critère de Fornell-Larcker ?",
+   "code": "",
+   "options": [
+    "Il détecte mal le manque de validité discriminante dans les situations courantes",
+    "Il exige des données normales",
+    "Il ne s'applique qu'aux construits formatifs",
+    "Il est trop sévère et rejette tous les modèles"
+   ],
+   "correct": 0,
+   "explication": "Henseler et al. (2015) montrent que Fornell-Larcker a une faible sensibilité ; le HTMT est préféré."
+  },
+  {
+   "id": "q42",
+   "theme": "Colinéarité",
+   "question": "Un prédicteur est expliqué à 80 % par les autres prédicteurs (R² = 0,80). Quel est son VIF ?",
+   "code": "",
+   "options": [
+    "1,25",
+    "0,20",
+    "8",
+    "5"
+   ],
+   "correct": 3,
+   "explication": "VIF = 1 / (1 - R²) = 1 / 0,20 = 5, valeur à la limite de ce qui est jugé problématique."
+  },
+  {
+   "id": "q43",
+   "theme": "Bootstrapping",
+   "question": "Quel type d'intervalle de confiance bootstrap est généralement recommandé pour les distributions asymétriques ?",
+   "code": "",
+   "options": [
+    "L'intervalle de Wald uniquement",
+    "L'intervalle corrigé du biais et accéléré (BCa)",
+    "L'intervalle fondé sur la loi normale du R²",
+    "L'intervalle de prédiction de PLSpredict"
+   ],
+   "correct": 1,
+   "explication": "Le BCa corrige le biais et l'asymétrie de la distribution bootstrap."
+  },
+  {
+   "id": "q44",
+   "theme": "Bootstrapping",
+   "question": "Quelle est la taille de chaque sous-échantillon en bootstrapping ?",
+   "code": "",
+   "options": [
+    "La même que celle de l'échantillon original, avec tirage avec remise",
+    "La moitié de l'échantillon, sans remise",
+    "Dix observations",
+    "Une taille aléatoire inférieure à 30"
+   ],
+   "correct": 0,
+   "explication": "Chaque sous-échantillon est tiré avec remise et compte autant d'observations que l'échantillon d'origine."
+  },
+  {
+   "id": "q45",
+   "theme": "Bootstrapping",
+   "question": "Un coefficient de chemin a une p-value de 0,03. Que conclut-on ?",
+   "code": "",
+   "options": [
+    "Il est significatif à 1 %",
+    "Il est non significatif à 5 %",
+    "Il est significatif à 5 % mais pas à 1 %",
+    "Il vaut exactement 0,03"
+   ],
+   "correct": 2,
+   "explication": "p = 0,03 est inférieure à 0,05 mais supérieure à 0,01."
+  },
+  {
+   "id": "q46",
+   "theme": "Qualité du modèle",
+   "question": "Un f² de 0,01 correspond à un effet :",
+   "code": "",
+   "options": [
+    "Moyen",
+    "Inférieur à petit, pratiquement négligeable",
+    "Grand",
+    "Substantiel"
+   ],
+   "correct": 1,
+   "explication": "Les repères sont 0,02 (petit), 0,15 (moyen) et 0,35 (grand) ; 0,01 est en dessous du seuil petit."
+  },
+  {
+   "id": "q47",
+   "theme": "Qualité du modèle",
+   "question": "Que signifie Q² > 0 pour un construit endogène ?",
+   "code": "",
+   "options": [
+    "Le construit est formatif",
+    "Le R² est nul",
+    "Le bootstrap est invalide",
+    "Le modèle a une pertinence prédictive pour ce construit"
+   ],
+   "correct": 3,
+   "explication": "Un Q² de Stone-Geisser supérieur à 0 indique une pertinence prédictive ; 0,02, 0,15 et 0,35 sont des repères."
+  },
+  {
+   "id": "q48",
+   "theme": "Qualité du modèle",
+   "question": "Quelle distance d'omission est typiquement recommandée pour le blindfolding ?",
+   "code": "",
+   "options": [
+    "D = 1",
+    "D égal à la taille de l'échantillon",
+    "D = 100 quelle que soit la taille",
+    "Entre 5 et 10, par exemple 7, sans que n/D soit un entier"
+   ],
+   "correct": 3,
+   "explication": "La distance d'omission D doit être comprise entre 5 et 10 et n/D ne doit pas être un nombre entier."
+  },
+  {
+   "id": "q49",
+   "theme": "Qualité du modèle",
+   "question": "Pourquoi utiliser le R² ajusté ?",
+   "code": "",
+   "options": [
+    "Parce que le R² est toujours biaisé vers zéro",
+    "Pour comparer des modèles dont le nombre de prédicteurs diffère",
+    "Pour remplacer le bootstrap",
+    "Pour tester la fiabilité composite"
+   ],
+   "correct": 1,
+   "explication": "Le R² ajusté pénalise l'ajout de prédicteurs ; il évite de favoriser les modèles plus complexes."
+  },
+  {
+   "id": "q50",
+   "theme": "Qualité du modèle",
+   "question": "Comment interprète-t-on un coefficient de chemin de 0,40 ?",
+   "code": "",
+   "options": [
+    "Le prédicteur explique 40 % de la variance totale",
+    "Il y a 40 % de chances que l'effet existe",
+    "Une hausse d'un écart-type du prédicteur accroît le construit endogène de 0,40 écart-type",
+    "Le prédicteur est corrélé à 0,40 avec l'erreur"
+   ],
+   "correct": 2,
+   "explication": "Les coefficients standardisés s'interprètent en unités d'écart-type, toutes choses égales par ailleurs."
+  },
+  {
+   "id": "q51",
+   "theme": "Qualité du modèle",
+   "question": "Un R² de 0,95 pour un construit endogène suggère :",
+   "code": "",
+   "options": [
+    "Un possible surajustement ou un problème de colinéarité à examiner",
+    "Un modèle parfait à valider sans autre test",
+    "Une fiabilité insuffisante",
+    "L'absence de relation"
+   ],
+   "correct": 0,
+   "explication": "Un R² extrêmement élevé est suspect : surajustement, colinéarité ou redondance conceptuelle."
+  },
+  {
+   "id": "q52",
+   "theme": "Fiabilité",
+   "question": "Pour un loading compris entre 0,40 et 0,70, quelle est la règle ?",
+   "code": "",
+   "options": [
+    "On le supprime toujours",
+    "On le supprime seulement si cela fait passer la fiabilité composite ou l'AVE au-dessus des seuils",
+    "On le conserve toujours sans examen",
+    "On le multiplie par deux"
+   ],
+   "correct": 1,
+   "explication": "Hair et al. recommandent de peser l'effet de la suppression sur la fiabilité, la validité convergente et le contenu."
+  },
+  {
+   "id": "q53",
+   "theme": "Fiabilité",
+   "question": "Que fait-on d'un indicateur réflexif dont le loading est inférieur à 0,40 ?",
+   "code": "",
+   "options": [
+    "On le supprime en général",
+    "On l'impose comme référence",
+    "On double sa pondération",
+    "On le transforme en indicateur formatif"
+   ],
+   "correct": 0,
+   "explication": "Un loading inférieur à 0,40 est trop faible pour représenter le construit."
+  },
+  {
+   "id": "q54",
+   "theme": "Validité convergente",
+   "question": "À quel loading moyen correspond une AVE de 0,50 ?",
+   "code": "",
+   "options": [
+    "Environ 0,50",
+    "Environ 0,25",
+    "Environ 0,708",
+    "Environ 0,90"
+   ],
+   "correct": 2,
+   "explication": "L'AVE est la moyenne des loadings au carré : 0,708² ≈ 0,50."
+  },
+  {
+   "id": "q55",
+   "theme": "Fiabilité",
+   "question": "Un indicateur a un loading de 0,75. Quelle est sa fiabilité d'indicateur ?",
+   "code": "",
+   "options": [
+    "0,75",
+    "0,25",
+    "1,33",
+    "Environ 0,56"
+   ],
+   "correct": 3,
+   "explication": "La fiabilité de l'indicateur est le loading au carré : 0,75² = 0,5625."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Fiabilité",
+   "question": "Pourquoi préfère-t-on rho_c à l'alpha de Cronbach en PLS-SEM ?",
+   "modele": "L'alpha suppose des loadings identiques et est sensible au nombre d'items, donc il sous-estime la fiabilité. Rho_c pondère chaque indicateur selon son loading réel. Il est donc plus adapté, et on rapporte aussi rho_a comme valeur intermédiaire.",
+   "mots_cles": [
+    "loading|poids|pondere",
+    "alpha",
+    "nombre d'items|egal|tau",
+    "rho_a|intermediaire|borne"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Fiabilité",
+   "question": "Expliquez comment interpréter un rho_c de 0,97.",
+   "modele": "Une valeur supérieure à 0,95 signale que les indicateurs sont probablement redondants, ce qui peut indiquer des items trop similaires et nuire à la validité de contenu. On examine l'opportunité de retirer certains items.",
+   "mots_cles": [
+    "0,95|trop eleve",
+    "redondan|similaire",
+    "item|indicateur",
+    "contenu|valid"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Fiabilité",
+   "question": "Quels seuils de fiabilité composite jugez-vous satisfaisants et pourquoi ?",
+   "modele": "Une valeur entre 0,70 et 0,90 est satisfaisante, 0,60 à 0,70 acceptable en recherche exploratoire. Au-delà de 0,95 les items sont redondants. La fiabilité mesure la cohérence interne des indicateurs.",
+   "mots_cles": [
+    "0,70|0,7",
+    "0,90|0,9|0,95",
+    "coherence|interne",
+    "exploratoire|acceptable"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Validité convergente",
+   "question": "Définissez l'AVE et expliquez son seuil.",
+   "modele": "L'AVE est la moyenne des loadings au carré, soit la part de variance des indicateurs captée par le construit. On exige au moins 0,50 : le construit explique plus de la moitié de la variance de ses indicateurs.",
+   "mots_cles": [
+    "variance",
+    "moyenne|loading",
+    "0,50|0,5|50",
+    "carre"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Validité convergente",
+   "question": "Un construit a une AVE de 0,42 et une fiabilité composite de 0,88. Que décidez-vous ?",
+   "modele": "La fiabilité est bonne mais la validité convergente est insuffisante, car l'AVE est inférieure à 0,50. On examine les loadings faibles et on supprime les indicateurs les plus faibles si cela relève l'AVE sans nuire au contenu.",
+   "mots_cles": [
+    "ave",
+    "0,50|0,5",
+    "loading",
+    "supprim|retir"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Validité convergente",
+   "question": "Comment améliorer une AVE insuffisante sans dégrader le contenu du construit ?",
+   "modele": "On repère les indicateurs aux loadings les plus faibles, puis on teste leur suppression un par un en vérifiant l'effet sur l'AVE, la fiabilité et la couverture du concept. On revoit aussi la formulation des items.",
+   "mots_cles": [
+    "loading",
+    "supprim|retir",
+    "ave",
+    "contenu|concept"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Validité discriminante",
+   "question": "Expliquez le critère HTMT et son interprétation.",
+   "modele": "Le HTMT est un rapport de corrélations hétérotrait sur monotrait. Une valeur inférieure à 0,85 (construits distincts) ou 0,90 (construits proches) indique la validité discriminante. On vérifie aussi par bootstrap que l'intervalle ne contient pas 1.",
+   "mots_cles": [
+    "rapport|correlation|correlation",
+    "0,85|0,90|0,9",
+    "bootstrap|intervalle",
+    "contient 1|inclut 1|exclut 1|borne"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Validité discriminante",
+   "question": "Un HTMT est de 0,93 entre deux construits proches. Quelle conclusion et quelle action ?",
+   "modele": "La validité discriminante n'est pas établie, car la valeur dépasse le seuil de 0,90. On examine le chevauchement conceptuel, on supprime des indicateurs problématiques ou on fusionne les construits.",
+   "mots_cles": [
+    "0,90|0,9|seuil",
+    "discriminant",
+    "conceptuel|chevauch",
+    "supprim|fusion"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Validité discriminante",
+   "question": "Pourquoi le critère de Fornell-Larcker est-il moins recommandé que le HTMT ?",
+   "modele": "Il détecte mal l'absence de validité discriminante dans les situations courantes, notamment quand les loadings sont proches. Henseler et al. (2015) proposent le HTMT, plus sensible.",
+   "mots_cles": [
+    "fornell|larcker",
+    "sensib|detecte",
+    "htmt",
+    "henseler"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Validité discriminante",
+   "question": "Comment appliquer le critère de Fornell-Larcker ?",
+   "modele": "On compare la racine carrée de l'AVE de chaque construit à ses corrélations avec les autres construits. La racine de l'AVE doit être supérieure à toutes ces corrélations.",
+   "mots_cles": [
+    "racine",
+    "ave",
+    "correlation",
+    "superieur"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Validité discriminante",
+   "question": "Que sont les cross-loadings et comment les lit-on ?",
+   "modele": "Ce sont les corrélations de chaque indicateur avec tous les construits. Un indicateur doit avoir son loading le plus élevé sur son propre construit ; sinon la validité discriminante est suspecte.",
+   "mots_cles": [
+    "correlation",
+    "indicateur",
+    "propre construit|plus eleve",
+    "discriminant"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Colinéarité",
+   "question": "Pourquoi vérifier le VIF dans le modèle structurel ?",
+   "modele": "Une forte colinéarité entre prédicteurs rend les coefficients instables et mal estimés. On vise un VIF inférieur à 3, idéalement, et on s'inquiète au-delà de 5.",
+   "mots_cles": [
+    "colinearite",
+    "vif",
+    "3|5",
+    "instable|biais|coefficient"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Colinéarité",
+   "question": "Comment traiter un indicateur formatif ayant un VIF de 6,2 ?",
+   "modele": "Le VIF dépasse le seuil de 5, donc il y a un problème de colinéarité. On envisage de supprimer ou fusionner l'indicateur, ou de former des construits d'ordre supérieur.",
+   "mots_cles": [
+    "vif",
+    "colineaire|colinearite",
+    "supprim|fusion|retir",
+    "5"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Mesure formative",
+   "question": "Comment évalue-t-on les poids d'un construit formatif ?",
+   "modele": "On examine la significativité des poids externes par bootstrap. Si le poids n'est pas significatif mais le loading est élevé (au moins 0,50) et significatif, on conserve l'indicateur.",
+   "mots_cles": [
+    "poids",
+    "bootstrap",
+    "loading",
+    "signific"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Mesure formative",
+   "question": "Un indicateur formatif a un poids non significatif et un loading de 0,30 non significatif. Que faire ?",
+   "modele": "L'indicateur n'apporte ni poids ni contribution absolue ; on envisage de le supprimer, en considérant la validité de contenu car cela altère la définition du construit.",
+   "mots_cles": [
+    "poids",
+    "loading",
+    "supprim|retir",
+    "contenu"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Bootstrapping",
+   "question": "Décrivez le bootstrapping et ses réglages recommandés dans SmartPLS.",
+   "modele": "On tire avec remise des sous-échantillons de même taille que l'échantillon d'origine, puis on réestime le modèle à chaque fois. On utilise 10 000 sous-échantillons, des intervalles BCa et un test bilatéral à 5 %.",
+   "mots_cles": [
+    "remise",
+    "10 000|10000|5000",
+    "bca|intervalle",
+    "bilateral|5 %|0,05"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Bootstrapping",
+   "question": "Comment décidez-vous de la significativité d'un coefficient de chemin ?",
+   "modele": "On calcule t = coefficient / erreur-type bootstrap et on le compare à 1,96 pour un test bilatéral à 5 %. On vérifie aussi que la p-value est inférieure à 0,05 et que l'intervalle de confiance exclut zéro.",
+   "mots_cles": [
+    "valeur t|t-value|t =",
+    "1,96",
+    "p-value|p inferieur|p <",
+    "zero|intervalle"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Bootstrapping",
+   "question": "Un coefficient est estimé à 0,11, avec un intervalle à 95 % de [-0,05 ; 0,27]. Que concluez-vous ?",
+   "modele": "L'intervalle contient zéro, donc l'effet n'est pas significatif à 5 %. On ne peut pas rejeter l'hypothèse nulle, et l'hypothèse n'est pas supportée.",
+   "mots_cles": [
+    "zero",
+    "intervalle",
+    "non significatif|pas significatif",
+    "hypothese"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Bootstrapping",
+   "question": "Quand utilise-t-on un test unilatéral et quelle valeur critique correspond ?",
+   "modele": "Quand l'hypothèse est directionnelle (effet positif attendu). La valeur t critique à 5 % est alors 1,645 au lieu de 1,96, ce qui doit être justifié par la théorie.",
+   "mots_cles": [
+    "directionnel|signe|unilateral",
+    "1,645",
+    "1,96",
+    "theorie|justif"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Qualité du modèle",
+   "question": "Comment interprétez-vous R² et selon quels repères ?",
+   "modele": "Le R² mesure la variance expliquée d'un construit endogène. Les repères sont 0,25 (faible), 0,50 (modéré) et 0,75 (substantiel), à nuancer selon la discipline, où 0,10 peut suffire en sciences sociales.",
+   "mots_cles": [
+    "variance",
+    "0,25",
+    "0,50|0,5",
+    "0,75"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Qualité du modèle",
+   "question": "Définissez f² et calculez-le pour R² inclus = 0,60 et exclu = 0,52.",
+   "modele": "f² = (R² inclus - R² exclu) / (1 - R² inclus) = 0,08 / 0,40 = 0,20. C'est un effet moyen à grand (repères 0,02, 0,15, 0,35) : l'ajout du prédicteur améliore sensiblement le R².",
+   "mots_cles": [
+    "r2",
+    "0,20|0,2",
+    "0,15|0,35|repere",
+    "moyen|effet"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Qualité du modèle",
+   "question": "Expliquez le principe du Q² de Stone-Geisser et son interprétation.",
+   "modele": "Le blindfolding omet systématiquement des données puis les prédit à partir du modèle. Q² > 0 indique une pertinence prédictive ; 0,02, 0,15, 0,35 signalent un pouvoir faible, moyen, fort.",
+   "mots_cles": [
+    "blindfolding",
+    "omet|omission|predit",
+    "superieur a 0|q2 > 0|q2>0|positif",
+    "0,15|0,35|0,02"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Qualité du modèle",
+   "question": "Que montre PLSpredict et comment juge-t-on le pouvoir prédictif ?",
+   "modele": "PLSpredict évalue la prédiction hors échantillon par validation croisée. On compare le RMSE (ou MAE) du PLS à celui d'un modèle linéaire naïf : le pouvoir est bon si le PLS a une erreur plus faible pour tous ou la majorité des indicateurs.",
+   "mots_cles": [
+    "hors echantillon|validation croisee",
+    "rmse|mae",
+    "lineaire|lm|naif",
+    "indicateur"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Qualité du modèle",
+   "question": "Quand le SRMR est-il jugé acceptable et quelle est sa portée en PLS-SEM ?",
+   "modele": "On le juge acceptable en dessous de 0,08. En PLS-SEM, il donne une indication approximative d'ajustement et doit être interprété prudemment, car le PLS vise la prédiction plutôt que la reproduction de la covariance.",
+   "mots_cles": [
+    "0,08",
+    "approximat|indication",
+    "predict",
+    "covarianc"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Qualité du modèle",
+   "question": "Un coefficient de 0,18 a une p-value de 0,09. Comment rédigez-vous la conclusion ?",
+   "modele": "L'effet n'est pas significatif à 5 % (p supérieure à 0,05), seulement à 10 %. On conclut que l'hypothèse n'est pas supportée au seuil conventionnel, tout en nuançant l'effet marginal.",
+   "mots_cles": [
+    "0,05|5",
+    "0,10|10|marginal",
+    "non significatif|pas significatif|rejet",
+    "hypothese"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Qualité du modèle",
+   "question": "Décrivez la démarche d'évaluation d'un modèle réflexif en PLS-SEM.",
+   "modele": "On évalue d'abord le modèle de mesure : loadings, fiabilité (alpha, rho_a, rho_c), AVE, HTMT. Ensuite, le modèle structurel : VIF, coefficients et leur significativité par bootstrap, R², f², Q² et PLSpredict.",
+   "mots_cles": [
+    "mesure",
+    "loading|fiabilite|ave|htmt",
+    "structurel",
+    "vif|r2|bootstrap|q2"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Qualité du modèle",
+   "question": "Pourquoi un R² élevé ne suffit-il pas à valider un modèle ?",
+   "modele": "Le R² mesure l'ajustement dans l'échantillon et peut résulter de surajustement ou de colinéarité. Il faut aussi vérifier le pouvoir prédictif hors échantillon, la significativité et la pertinence théorique des relations.",
+   "mots_cles": [
+    "echantillon|dans l'echantillon",
+    "surajust|surapprent",
+    "predict",
+    "colinearite|theori"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Validité discriminante",
+   "question": "Distinguez validité convergente et validité discriminante.",
+   "modele": "La convergente vérifie que les indicateurs d'un même construit sont fortement liés (loadings, AVE). La discriminante vérifie que deux construits sont distincts (HTMT, Fornell-Larcker, cross-loadings).",
+   "mots_cles": [
+    "convergent",
+    "discriminant",
+    "ave|loading",
+    "htmt|fornell|cross"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Validité convergente",
+   "question": "Pourquoi retient-on 0,708 comme seuil de loading et 0,50 comme seuil d'AVE ?",
+   "modele": "Le carré de 0,708 vaut environ 0,50 : l'indicateur partage alors plus de la moitié de sa variance avec le construit. L'AVE de 0,50 correspond au même principe appliqué à la moyenne des indicateurs.",
+   "mots_cles": [
+    "0,708",
+    "carre",
+    "50|moitie",
+    "variance"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Qualité du modèle",
+   "question": "Pourquoi rapporter le R² ajusté en plus du R² ?",
+   "modele": "Le R² augmente mécaniquement avec le nombre de prédicteurs. Le R² ajusté tient compte du nombre de prédicteurs et de la taille d'échantillon, et permet de comparer des modèles de complexité différente.",
+   "mots_cles": [
+    "predicteur",
+    "ajuste",
+    "comparer|complex",
+    "echantillon|mecanique"
+   ]
   }
  ]
 }

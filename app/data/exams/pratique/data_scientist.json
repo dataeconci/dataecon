@@ -1,0 +1,181 @@
+{
+ "code": "data_scientist",
+ "regle": "Sauf indication contraire : supprimez d'abord les lignes entièrement identiques (doublons exacts), ignorez les valeurs manquantes dans chaque calcul, utilisez l'écart-type d'échantillon (n-1) et les quantiles par interpolation linéaire.",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier tel que fourni (en-tête exclu) ?",
+   "reponse": 7000,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes sont des doublons exacts d'une ligne précédente ?",
+   "reponse": 0,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient la colonne « age » (après suppression des doublons exacts) ?",
+   "reponse": 279,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « facture_mensuelle » ? (2 décimales)",
+   "reponse": 7796.24,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la médiane de « facture_mensuelle » ? (2 décimales)",
+   "reponse": 5949.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la modalité la plus fréquente de « forfait » ?",
+   "reponse": "Basic",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est l'écart-type de « facture_mensuelle » ? (2 décimales)",
+   "reponse": 4867.67,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « facture_mensuelle » pour les lignes où « forfait » vaut « Standard » ? (2 décimales)",
+   "reponse": 8986.81,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « region » a la moyenne de « facture_mensuelle » la plus élevée ?",
+   "reponse": "Man",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est cette moyenne la plus élevée de « facture_mensuelle » par « region » ? (2 décimales)",
+   "reponse": 8114.73,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la corrélation de Pearson entre « facture_mensuelle » et « data_go » (lignes complètes) ? (3 décimales)",
+   "reponse": 0.337,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "On estime par MCO « facture_mensuelle » = a + b × « anciennete_mois ». Quelle est la valeur de la pente b ? (3 décimales)",
+   "reponse": 2.132,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de valeurs de « facture_mensuelle » sont aberrantes selon la règle de l'écart interquartile (hors de [Q1 - 1,5 IQR ; Q3 + 1,5 IQR]) ?",
+   "reponse": 748,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Après imputation des valeurs manquantes de « age » par la médiane de la colonne, quel est l'écart-type de « age » ? (3 décimales)",
+   "reponse": 10.18,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le taux (en %) de « resiliation » égal à 1 parmi les lignes où « forfait » vaut « Basic » ? (2 décimales)",
+   "reponse": 13.33,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « forfait » a le coefficient de variation (écart-type / moyenne) de « facture_mensuelle » le plus élevé ?",
+   "reponse": "Basic",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le R² de la régression MCO de « facture_mensuelle » sur « anciennete_mois » et « data_go » (avec constante) ? (3 décimales)",
+   "reponse": 0.114,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans la régression simple de « facture_mensuelle » sur « anciennete_mois », quelle est la statistique t de la pente ? (2 décimales)",
+   "reponse": 1.02,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le 95e percentile de « facture_mensuelle » ? (2 décimales)",
+   "reponse": 18341.05,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Test t de Welch (variances inégales) de l'égalité des moyennes de « facture_mensuelle » entre « Odienné » et « Abengourou » de « region » : quelle est la statistique t (« Odienné » moins « Abengourou ») ? (2 décimales)",
+   "reponse": -0.05,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la statistique du khi-deux d'indépendance de Pearson (sans correction) entre « forfait » et « resiliation » ? (1 décimale)",
+   "reponse": 3.8,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle part (en %) du total de « facture_mensuelle » représentent les 3 modalités les plus importantes de « forfait » ? (2 décimales)",
+   "reponse": 100.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "On estime une régression logistique de « resiliation » sur « anciennete_mois » seule (avec constante). Quel est le coefficient de « anciennete_mois » ? (4 décimales)",
+   "reponse": -0.0253,
+   "tol": 0.03,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans ce même modèle logistique, quel est l'odds ratio associé à une hausse d'une unité de « anciennete_mois » ? (4 décimales)",
+   "reponse": 0.9751,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le taux de résiliation (en %) des abonnés ayant au moins 2 plaintes ? (2 décimales)",
+   "reponse": 22.52,
+   "tol": 0.005,
+   "type": "num"
+  }
+ ]
+}

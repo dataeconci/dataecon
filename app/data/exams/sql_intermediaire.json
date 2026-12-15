@@ -491,6 +491,642 @@
    "correct": 0,
    "explication": "Les colonnes sont appariées par position : leur nombre doit être identique et leurs types compatibles.",
    "id": "q35"
+  },
+  {
+   "id": "q36",
+   "theme": "GROUP_CONCAT",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT GROUP_CONCAT(ville, ',')\nFROM (SELECT ville FROM villes ORDER BY ville LIMIT 3);",
+   "options": [
+    "Abidjan;Bouaké;Daloa",
+    "Abidjan,Bouaké,Daloa",
+    "Abidjan,Bouaké",
+    "Abidjan, Bouaké, Daloa"
+   ],
+   "correct": 1,
+   "explication": "GROUP_CONCAT assemble les valeurs d'un groupe en une seule chaîne avec le séparateur choisi, ici la virgule sans espace."
+  },
+  {
+   "id": "q37",
+   "theme": "UNION ALL",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM (\n  SELECT produit FROM ventes\n  UNION ALL\n  SELECT produit FROM produits\n);",
+   "options": [
+    "25",
+    "4",
+    "20",
+    "5"
+   ],
+   "correct": 0,
+   "explication": "UNION ALL conserve les doublons : 20 lignes de ventes plus 5 lignes de produits donnent 25. UNION seul aurait supprimé les doublons et renvoyé 4 produits distincts plus Hévéa."
+  },
+  {
+   "id": "q38",
+   "theme": "Auto-jointure",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*)\nFROM ventes a JOIN ventes b\n  ON a.produit = b.produit AND a.id < b.id;",
+   "options": [
+    "20",
+    "190",
+    "45",
+    "43"
+   ],
+   "correct": 3,
+   "explication": "L'auto-jointure associe la table à elle-même ; la condition a.id < b.id ne garde qu'une fois chaque paire de ventes d'un même produit (7 ventes de cacao, 5 de café, 4 d'anacarde et 4 de coton : 21 + 10 + 6 + 6 paires)."
+  },
+  {
+   "id": "q39",
+   "theme": "Agrégation conditionnelle",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT SUM(CASE WHEN ville = 'Abidjan' THEN quantite ELSE 0 END)\nFROM ventes;",
+   "options": [
+    "5",
+    "1000",
+    "965",
+    "390"
+   ],
+   "correct": 2,
+   "explication": "Le CASE renvoie la quantité pour Abidjan et 0 ailleurs ; SUM additionne donc uniquement les quantités d'Abidjan (120 + 85 + 180 + 300 + 280 = 965)."
+  },
+  {
+   "id": "q40",
+   "theme": "Filtre dans ON ou dans WHERE",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*)\nFROM produits p LEFT JOIN ventes v\n  ON p.produit = v.produit AND v.ville = 'Daloa';",
+   "options": [
+    "2",
+    "6",
+    "5",
+    "20"
+   ],
+   "correct": 1,
+   "explication": "Placée dans ON, la condition sur Daloa limite les correspondances sans supprimer les produits : cinq produits donnent six lignes (Café en a deux, les autres une ligne à valeurs NULL). En WHERE, les lignes NULL disparaîtraient et il n'en resterait que deux."
+  },
+  {
+   "id": "q41",
+   "theme": "COUNT sur la table de droite",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT p.produit, COUNT(v.id)\nFROM produits p LEFT JOIN ventes v ON p.produit = v.produit\nWHERE p.produit = 'Hévéa'\nGROUP BY p.produit;",
+   "options": [
+    "Hévéa | 0",
+    "Hévéa | 1",
+    "Hévéa | NULL",
+    "Aucune ligne"
+   ],
+   "correct": 0,
+   "explication": "Hévéa n'a aucune vente : la jointure crée une ligne dont v.id vaut NULL, et COUNT(v.id) ignore NULL et renvoie 0 (COUNT(*) aurait renvoyé 1)."
+  },
+  {
+   "id": "q42",
+   "theme": "WHERE puis HAVING",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ville, SUM(quantite) AS s\nFROM ventes\nWHERE produit = 'Cacao'\nGROUP BY ville\nHAVING s > 250\nORDER BY ville;",
+   "options": [
+    "Abidjan | 880",
+    "Abidjan | 880; Bouaké | 300",
+    "San-Pédro | 660",
+    "Abidjan | 880; San-Pédro | 660"
+   ],
+   "correct": 3,
+   "explication": "WHERE garde d'abord les ventes de cacao, GROUP BY les regroupe par ville, puis HAVING ne retient que les villes dont le total dépasse 250 : Abidjan et San-Pédro."
+  },
+  {
+   "id": "q43",
+   "theme": "IN avec sous-requête",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM ventes\nWHERE produit IN (\n  SELECT produit FROM produits\n  WHERE categorie = 'Culture de rente'\n);",
+   "options": [
+    "4",
+    "11",
+    "12",
+    "20"
+   ],
+   "correct": 2,
+   "explication": "La sous-requête renvoie Cacao et Café ; IN garde les ventes de ces deux produits (7 de cacao et 5 de café)."
+  },
+  {
+   "id": "q44",
+   "theme": "NOT IN avec sous-requête",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ville FROM villes\nWHERE ville NOT IN (SELECT ville FROM ventes);",
+   "options": [
+    "Man",
+    "Yamoussoukro",
+    "Aucune ligne",
+    "Daloa"
+   ],
+   "correct": 1,
+   "explication": "NOT IN écarte les villes qui apparaissent dans les ventes ; seule Yamoussoukro n'a aucune vente. Attention : si la sous-requête contenait un NULL, NOT IN ne renverrait rien."
+  },
+  {
+   "id": "q45",
+   "theme": "Calcul de dates",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT date('2024-01-31', '+1 month');",
+   "options": [
+    "2024-03-02",
+    "2024-02-29",
+    "2024-02-31",
+    "2024-03-01"
+   ],
+   "correct": 0,
+   "explication": "SQLite ajoute un mois à la date, obtient le 31 février 2024 qui n'existe pas, puis normalise vers le 2 mars : attention aux fins de mois."
+  },
+  {
+   "id": "q46",
+   "theme": "Différence de dates",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT CAST(julianday('2024-03-01') - julianday('2024-02-01') AS INTEGER);",
+   "options": [
+    "28",
+    "30",
+    "31",
+    "29"
+   ],
+   "correct": 3,
+   "explication": "julianday convertit une date en nombre de jours ; la différence donne la durée en jours. Février 2024 est bissextile et compte 29 jours."
+  },
+  {
+   "id": "q47",
+   "theme": "CAST et division",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT CAST(7 AS REAL) / 2;",
+   "options": [
+    "3",
+    "4",
+    "3.5",
+    "3.0"
+   ],
+   "correct": 2,
+   "explication": "Convertir un opérande en réel déclenche une division décimale : 7.0 / 2 = 3.5, alors que 7 / 2 entre entiers donnerait 3."
+  },
+  {
+   "id": "q48",
+   "theme": "GROUP BY sur plusieurs colonnes",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT produit, ville, SUM(quantite)\nFROM ventes\nWHERE produit = 'Café'\nGROUP BY produit, ville\nORDER BY 3 DESC\nLIMIT 1;",
+   "options": [
+    "Café | Abidjan | 85",
+    "Café | Man | 185",
+    "Café | Daloa | 150",
+    "Café | Man | 110"
+   ],
+   "correct": 1,
+   "explication": "Le café se vend à Abidjan (85), Daloa (60 + 90 = 150) et Man (110 + 75 = 185). Le tri décroissant sur le total place Man en tête."
+  },
+  {
+   "id": "q49",
+   "theme": "Comparaison à la moyenne",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM ventes\nWHERE quantite > (SELECT AVG(quantite) FROM ventes);",
+   "options": [
+    "9",
+    "10",
+    "12",
+    "20"
+   ],
+   "correct": 0,
+   "explication": "La sous-requête scalaire calcule la quantité moyenne (161 environ) ; on compte les ventes qui la dépassent."
+  },
+  {
+   "id": "q50",
+   "theme": "Jointure et agrégation par catégorie",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT p.categorie, SUM(v.quantite)\nFROM ventes v JOIN produits p ON v.produit = p.produit\nGROUP BY p.categorie\nORDER BY 2 DESC\nLIMIT 1;",
+   "options": [
+    "Noix | 735",
+    "Fibre | 525",
+    "Culture de rente | 1000",
+    "Culture de rente | 1960"
+   ],
+   "correct": 3,
+   "explication": "La jointure rattache chaque vente à la catégorie de son produit ; la catégorie Culture de rente, qui regroupe cacao et café, domine en quantités."
+  },
+  {
+   "id": "q51",
+   "theme": "Jointure sur trois critères",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT SUM(v.quantite)\nFROM ventes v JOIN villes vi ON v.ville = vi.ville\nWHERE vi.region = 'Savanes';",
+   "options": [
+    "130",
+    "220",
+    "490",
+    "3"
+   ],
+   "correct": 2,
+   "explication": "La jointure rattache chaque vente à sa région ; la région des Savanes correspond à Korhogo (220 + 130 + 140)."
+  },
+  {
+   "id": "q52",
+   "theme": "Tri sur un agrégat non affiché",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ville\nFROM ventes\nGROUP BY ville\nORDER BY COUNT(*) DESC, ville\nLIMIT 2;",
+   "options": [
+    "Abidjan; Daloa",
+    "Abidjan; Bouaké",
+    "Bouaké; Abidjan",
+    "Abidjan; San-Pédro"
+   ],
+   "correct": 1,
+   "explication": "ORDER BY peut utiliser un agrégat absent du SELECT. Abidjan et Bouaké ont chacune 5 ventes ; la seconde clé de tri les départage par ordre alphabétique."
+  },
+  {
+   "id": "q53",
+   "theme": "UPDATE sans WHERE",
+   "question": "Quel est l'effet de cette commande ?",
+   "code": "UPDATE produits SET cout_unitaire = 0;",
+   "options": [
+    "Elle met à 0 le coût de tous les produits",
+    "Elle ne modifie que le premier produit",
+    "Elle renvoie une erreur car WHERE est obligatoire",
+    "Elle ne modifie que les produits déjà à 0"
+   ],
+   "correct": 0,
+   "explication": "Sans clause WHERE, UPDATE s'applique à toutes les lignes de la table. Il faut toujours vérifier le filtre, idéalement avec un SELECT préalable."
+  },
+  {
+   "id": "q54",
+   "theme": "LIKE et casse",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM ventes WHERE produit LIKE 'cacao';",
+   "options": [
+    "0",
+    "1",
+    "Erreur",
+    "7"
+   ],
+   "correct": 3,
+   "explication": "Contrairement à =, LIKE ignore la casse pour les lettres ASCII en SQLite : 'cacao' correspond à 'Cacao', soit 7 ventes."
+  },
+  {
+   "id": "q55",
+   "theme": "Sous-requête dans FROM",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ROUND(AVG(t), 1)\nFROM (SELECT SUM(quantite) AS t FROM ventes GROUP BY ville);",
+   "options": [
+    "161.0",
+    "1000.0",
+    "536.7",
+    "486.7"
+   ],
+   "correct": 2,
+   "explication": "La sous-requête calcule le total par ville (6 valeurs), puis la requête externe en fait la moyenne : 3 220 unités vendues réparties sur 6 villes."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "WHERE et HAVING",
+   "question": "Quelle est la différence entre WHERE et HAVING ? Donnez un cas où seul HAVING convient.",
+   "modele": "WHERE filtre les lignes avant le regroupement, HAVING filtre les groupes après le calcul des agrégats. Pour garder les villes dont le total des quantités dépasse 500, il faut HAVING SUM(quantite) > 500, car WHERE ne peut pas utiliser un agrégat.",
+   "mots_cles": [
+    "where",
+    "having",
+    "avant|apres|ligne|groupe",
+    "agreg|sum|count|total"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "INNER JOIN",
+   "question": "Expliquez ce que fait un INNER JOIN et ce qu'il advient des lignes sans correspondance.",
+   "modele": "INNER JOIN associe les lignes de deux tables qui vérifient la condition de jointure, par exemple ventes.produit = produits.produit. Les lignes sans correspondance dans l'une des deux tables sont absentes du résultat.",
+   "mots_cles": [
+    "correspondance|condition|cle|on",
+    "deux tables|tables",
+    "absent|exclu|disparai|supprim|ignor"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "LEFT JOIN",
+   "question": "Dans quel cas utiliser un LEFT JOIN plutôt qu'un INNER JOIN ? Que contiennent les colonnes de droite sans correspondance ?",
+   "modele": "On utilise LEFT JOIN pour conserver toutes les lignes de la table de gauche, même sans correspondance, par exemple tous les produits y compris ceux sans vente. Les colonnes de la table de droite valent alors NULL.",
+   "mots_cles": [
+    "gauche",
+    "toutes|conserv|garde",
+    "null",
+    "sans correspondance|sans vente|aucune"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Anti-jointure",
+   "question": "Comment lister les produits qui n'ont jamais été vendus ? Proposez deux méthodes.",
+   "modele": "Première méthode : LEFT JOIN de produits vers ventes puis filtre WHERE ventes.id IS NULL. Seconde méthode : NOT EXISTS ou NOT IN avec une sous-requête sur ventes. Les deux renvoient les produits absents des ventes, ici Hévéa.",
+   "mots_cles": [
+    "left join|jointure",
+    "is null",
+    "not exists|not in|sous-requete"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "ON ou WHERE dans un LEFT JOIN",
+   "question": "Pourquoi placer un filtre sur la table de droite dans ON et non dans WHERE lors d'un LEFT JOIN ?",
+   "modele": "Un filtre WHERE sur la table de droite élimine les lignes NULL créées par la jointure, ce qui transforme de fait le LEFT JOIN en INNER JOIN. Dans ON, le filtre restreint seulement les correspondances et conserve toutes les lignes de gauche.",
+   "mots_cles": [
+    "where",
+    "null",
+    "inner|elimin|perd|supprim",
+    "on",
+    "gauche|conserv"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "CASE WHEN",
+   "question": "À quoi sert CASE WHEN ? Donnez un exemple de catégorisation des ventes.",
+   "modele": "CASE WHEN crée une colonne conditionnelle : il teste des conditions dans l'ordre et renvoie la valeur du premier cas vrai, sinon la valeur ELSE. Par exemple, CASE WHEN quantite >= 200 THEN 'grosse' ELSE 'petite' END classe chaque vente.",
+   "mots_cles": [
+    "condition|test",
+    "then|valeur|renvoie",
+    "else|sinon",
+    "categor|classe|colonne"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Agrégation conditionnelle",
+   "question": "Comment obtenir en une seule requête les quantités de cacao et de café dans deux colonnes distinctes ?",
+   "modele": "On combine SUM et CASE : SUM(CASE WHEN produit = 'Cacao' THEN quantite ELSE 0 END) pour la première colonne, et la même écriture avec 'Café' pour la seconde. C'est une agrégation conditionnelle, aussi appelée pivot.",
+   "mots_cles": [
+    "sum",
+    "case",
+    "else 0|0|zero",
+    "colonne|pivot|conditionnel"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Sous-requête scalaire",
+   "question": "Qu'est-ce qu'une sous-requête scalaire ? Illustrez avec une comparaison à la moyenne.",
+   "modele": "Une sous-requête scalaire renvoie une seule valeur, utilisable comme un nombre dans une condition. Par exemple, WHERE quantite > (SELECT AVG(quantite) FROM ventes) garde les ventes supérieures à la moyenne.",
+   "mots_cles": [
+    "une seule valeur|une valeur|un seul|scalaire",
+    "select|requete",
+    "moyenne|avg",
+    "where|condition|compar"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Sous-requête ou jointure",
+   "question": "Comparez l'usage d'une sous-requête et d'une jointure. Comment choisir ?",
+   "modele": "Une jointure combine des colonnes de plusieurs tables et convient quand on a besoin de leurs données dans le résultat. Une sous-requête sert plutôt à filtrer ou calculer une valeur intermédiaire. On choisit selon la lisibilité et le besoin ; les deux donnent souvent le même résultat.",
+   "mots_cles": [
+    "jointure",
+    "sous-requete",
+    "colonne|donnee|afficher",
+    "filtr|intermediaire|lisib"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "NULL et jointure",
+   "question": "Pourquoi NOT IN avec une sous-requête contenant des NULL peut-il donner un résultat vide inattendu ?",
+   "modele": "Une comparaison avec NULL est inconnue, jamais vraie. Si la sous-requête renvoie au moins un NULL, la condition NOT IN ne peut jamais être vraie pour aucune ligne. NOT EXISTS ou un filtre IS NOT NULL évite ce piège.",
+   "mots_cles": [
+    "null",
+    "inconnu|jamais vrai|faux|vide",
+    "not exists|is not null|eviter|filtre"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "COALESCE",
+   "question": "Expliquez le rôle de COALESCE et donnez un cas d'usage.",
+   "modele": "COALESCE renvoie la première valeur non NULL de sa liste d'arguments. On s'en sert pour remplacer les valeurs manquantes, par exemple COALESCE(SUM(quantite), 0) pour afficher 0 au lieu de NULL pour un produit sans vente.",
+   "mots_cles": [
+    "premiere|premier",
+    "non null|pas null|non nul",
+    "remplac|defaut|manquant",
+    "0|zero|exemple"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "strftime",
+   "question": "Comment calculer le total des quantités par mois ? Détaillez la démarche.",
+   "modele": "On extrait le mois avec strftime('%Y-%m', date), puis on regroupe sur cette expression avec GROUP BY et on additionne avec SUM(quantite). On ajoute ORDER BY pour obtenir l'ordre chronologique.",
+   "mots_cles": [
+    "strftime|extrait|mois",
+    "group by|regroup",
+    "sum|somme|total",
+    "order by|tri|chronolog"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "UNION et UNION ALL",
+   "question": "Quelle différence entre UNION et UNION ALL ? Lequel est le plus rapide et pourquoi ?",
+   "modele": "UNION supprime les doublons du résultat combiné, alors que UNION ALL les conserve. UNION ALL est plus rapide car il évite l'étape de dédoublonnage, qui demande un tri ou un hachage. Les deux requêtes doivent avoir le même nombre de colonnes.",
+   "mots_cles": [
+    "doublon",
+    "conserv|garde",
+    "rapide|plus vite|couteux|tri",
+    "colonne"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "INTERSECT et EXCEPT",
+   "question": "Expliquez ce que renvoient INTERSECT et EXCEPT avec un exemple.",
+   "modele": "INTERSECT renvoie les lignes présentes dans les deux requêtes, EXCEPT celles de la première absentes de la seconde. Par exemple, les produits de produits EXCEPT les produits de ventes donnent les produits jamais vendus.",
+   "mots_cles": [
+    "intersect",
+    "except",
+    "commun|presente|deux requetes",
+    "absent|premiere|jamais"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "EXISTS",
+   "question": "Quand EXISTS est-il préférable à IN, et que renvoie-t-il ?",
+   "modele": "EXISTS renvoie vrai dès que la sous-requête trouve au moins une ligne. Il est corrélé à la ligne externe, s'arrête à la première correspondance et gère correctement les NULL, ce qui le rend souvent plus sûr et efficace que IN pour de gros volumes.",
+   "mots_cles": [
+    "vrai|au moins une|existe",
+    "correl|ligne externe",
+    "null",
+    "premiere|efficace|performant|volume"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Clé étrangère",
+   "question": "Qu'est-ce qu'une clé étrangère et comment sert-elle dans une jointure ?",
+   "modele": "Une clé étrangère est une colonne qui référence la clé primaire d'une autre table, par exemple ventes.produit qui référence produits.produit. Elle garantit la cohérence entre tables et sert de condition de jointure ON.",
+   "mots_cles": [
+    "reference",
+    "cle primaire|primaire",
+    "coherence|integrite|lien",
+    "jointure|on"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Doublons après jointure",
+   "question": "Pourquoi une jointure peut-elle multiplier les lignes et fausser une somme ? Comment l'éviter ?",
+   "modele": "Si la clé de jointure n'est pas unique dans l'une des tables, chaque ligne de l'autre table est répétée autant de fois qu'il y a de correspondances. Les sommes sont alors gonflées. On vérifie l'unicité des clés, on agrège avant de joindre ou on utilise COUNT(DISTINCT).",
+   "mots_cles": [
+    "unique|cle",
+    "repet|multipli|dupliqu|gonfl",
+    "agreg|avant|distinct|verifi"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Ordre logique d'exécution",
+   "question": "Dans quel ordre logique SQL évalue-t-il FROM, WHERE, GROUP BY, HAVING, SELECT et ORDER BY ?",
+   "modele": "L'ordre logique est FROM (et jointures), WHERE, GROUP BY, HAVING, SELECT puis ORDER BY et LIMIT. C'est pourquoi WHERE ne peut pas utiliser un alias ou un agrégat, alors que ORDER BY peut employer un alias défini dans SELECT.",
+   "mots_cles": [
+    "from",
+    "where",
+    "group by",
+    "having",
+    "select",
+    "order by"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Index",
+   "question": "À quoi sert un index et quel inconvénient présente-t-il ?",
+   "modele": "Un index est une structure annexe qui accélère les recherches, jointures et tris sur une colonne, comme l'index d'un livre. En contrepartie, il occupe de l'espace et ralentit les insertions et mises à jour car il faut le maintenir.",
+   "mots_cles": [
+    "accel|rapide|vitesse|recherche",
+    "colonne|structure",
+    "espace|stockage|memoire",
+    "ralenti|insertion|mise a jour|ecriture"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Auto-jointure",
+   "question": "Qu'est-ce qu'une auto-jointure et dans quelle situation est-elle utile ?",
+   "modele": "Une auto-jointure joint une table avec elle-même à l'aide de deux alias. Elle sert à comparer des lignes d'une même table, par exemple pour trouver des paires de ventes d'un même produit ou relier un employé à son responsable.",
+   "mots_cles": [
+    "meme table|elle-meme|soi-meme",
+    "alias",
+    "compar|paire|hierarchi|responsable"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Agréger puis joindre",
+   "question": "Pourquoi calcule-t-on parfois les agrégats dans une sous-requête avant de joindre ?",
+   "modele": "Agréger avant la jointure réduit chaque table à une ligne par clé, ce qui évite de multiplier les lignes et de fausser les totaux. La jointure porte alors sur des tables plus petites, ce qui est aussi plus efficace.",
+   "mots_cles": [
+    "agreg|sum|total",
+    "avant",
+    "multipli|doublon|fauss|repet",
+    "petit|efficace|une ligne par"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Interpréter une jointure externe",
+   "question": "Un LEFT JOIN renvoie plus de lignes que la table de gauche. Quelle en est la cause ?",
+   "modele": "Une ligne de gauche qui a plusieurs correspondances à droite apparaît autant de fois que de correspondances. La clé de la table de droite n'est donc pas unique, ce qui crée des lignes supplémentaires.",
+   "mots_cles": [
+    "plusieurs correspondances|plusieurs lignes|plusieurs",
+    "droite",
+    "cle|unique|repet|duplique"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "HAVING avec COUNT",
+   "question": "Comment lister les villes ayant au moins trois ventes ?",
+   "modele": "On regroupe par ville avec GROUP BY ville puis on filtre les groupes avec HAVING COUNT(*) >= 3. WHERE ne convient pas car la condition porte sur un agrégat calculé après le regroupement.",
+   "mots_cles": [
+    "group by|regroup",
+    "having",
+    "count",
+    "where|apres|agreg"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Dates en SQL",
+   "question": "Pourquoi le format AAAA-MM-JJ est-il recommandé pour stocker des dates en texte ?",
+   "modele": "Ce format place l'année avant le mois puis le jour, donc l'ordre alphabétique coïncide avec l'ordre chronologique. Les comparaisons, tris et fonctions de date comme strftime ou date() fonctionnent alors correctement.",
+   "mots_cles": [
+    "annee|ordre",
+    "alphabet|chronolog|tri",
+    "compar|strftime|fonction"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Ratio et pourcentage",
+   "question": "Comment calculer la part de chaque produit dans les quantités totales ?",
+   "modele": "On calcule la somme par produit avec GROUP BY, puis on la divise par le total général obtenu par une sous-requête SELECT SUM(quantite) FROM ventes. On multiplie par 100.0 pour obtenir un pourcentage décimal et éviter la division entière.",
+   "mots_cles": [
+    "sum|somme",
+    "group by|produit",
+    "sous-requete|total",
+    "100|decimal|division entiere|pourcent"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Intégrité des données",
+   "question": "Citez deux contraintes d'intégrité et expliquez leur intérêt.",
+   "modele": "La contrainte PRIMARY KEY garantit l'unicité et l'absence de NULL d'une clé, UNIQUE interdit les doublons sur une colonne et NOT NULL impose une valeur. FOREIGN KEY et CHECK existent aussi. Elles protègent la qualité des données dès l'insertion.",
+   "mots_cles": [
+    "primary|unique|not null|foreign|check",
+    "doublon|unicite|coherence|valeur|regle",
+    "qualite|protege|integrite|insertion"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Lecture d'un résultat de jointure",
+   "question": "Une jointure entre ventes et villes ne renvoie aucune ligne pour la ville 'Man ' (avec une espace). Quel est le problème et comment le corriger ?",
+   "modele": "Les valeurs ne sont pas identiques à cause d'un espace en trop, donc la condition d'égalité échoue. On nettoie les données avec TRIM, ou mieux à la source, avant de joindre sur la colonne.",
+   "mots_cles": [
+    "espace|different|identique|faute",
+    "egalite|condition|jointure",
+    "trim|nettoy|corrig"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Plan de requête",
+   "question": "Comment vérifier qu'une requête utilise bien un index ?",
+   "modele": "On préfixe la requête par EXPLAIN QUERY PLAN et on lit le plan : il indique si la table est parcourue en entier (SCAN) ou si l'index est utilisé (SEARCH ... USING INDEX). Cela permet d'ajuster les index.",
+   "mots_cles": [
+    "explain|plan",
+    "scan",
+    "search|index",
+    "utilis|lire|parcour"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Choix de requête",
+   "question": "Un responsable demande les villes où le chiffre d'affaires dépasse la moyenne des villes. Décrivez votre démarche.",
+   "modele": "On calcule d'abord le chiffre d'affaires par ville avec SUM(quantite * prix_unitaire) et GROUP BY ville, dans une sous-requête ou une CTE. On calcule ensuite la moyenne de ces totaux et on garde les villes qui la dépassent avec WHERE ou HAVING.",
+   "mots_cles": [
+    "sum|chiffre",
+    "group by|par ville",
+    "moyenne|avg",
+    "sous-requete|cte|with|having"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Vues",
+   "question": "À quoi sert une vue (CREATE VIEW) et stocke-t-elle des données ?",
+   "modele": "Une vue est une requête enregistrée sous un nom, que l'on interroge comme une table. Elle ne stocke pas les données, elle les recalcule à chaque utilisation. Elle simplifie les requêtes complexes et peut restreindre l'accès à certaines colonnes.",
+   "mots_cles": [
+    "requete",
+    "nom|table",
+    "ne stocke pas|recalcul|pas de donnees",
+    "simplifi|acces|reutilis"
+   ]
   }
  ]
 }

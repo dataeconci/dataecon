@@ -1,0 +1,202 @@
+{
+ "code": "analyste_risque_credit",
+ "regle": "Sauf indication contraire : supprimez d'abord les lignes entièrement identiques (doublons exacts), ignorez les valeurs manquantes dans chaque calcul, utilisez l'écart-type d'échantillon (n-1) et les quantiles par interpolation linéaire.",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier tel que fourni (en-tête exclu) ?",
+   "reponse": 6000,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes sont des doublons exacts d'une ligne précédente ?",
+   "reponse": 0,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient la colonne « revenu_mensuel » (après suppression des doublons exacts) ?",
+   "reponse": 186,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « montant_fcfa » ? (2 décimales)",
+   "reponse": 2663899.17,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la médiane de « montant_fcfa » ? (2 décimales)",
+   "reponse": 2200000.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la modalité la plus fréquente de « secteur » ?",
+   "reponse": "Commerce",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est l'écart-type de « montant_fcfa » ? (2 décimales)",
+   "reponse": 1913469.98,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « montant_fcfa » pour les lignes où « secteur » vaut « Agriculture » ? (2 décimales)",
+   "reponse": 2576750.63,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « agence » a la moyenne de « montant_fcfa » la plus élevée ?",
+   "reponse": "Man",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est cette moyenne la plus élevée de « montant_fcfa » par « agence » ? (2 décimales)",
+   "reponse": 2756392.76,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la corrélation de Pearson entre « montant_fcfa » et « revenu_mensuel » (lignes complètes) ? (3 décimales)",
+   "reponse": 0.741,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "On estime par MCO « montant_fcfa » = a + b × « ratio_endettement ». Quelle est la valeur de la pente b ? (3 décimales)",
+   "reponse": 1556278.741,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de valeurs de « montant_fcfa » sont aberrantes selon la règle de l'écart interquartile (hors de [Q1 - 1,5 IQR ; Q3 + 1,5 IQR]) ?",
+   "reponse": 235,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Après imputation des valeurs manquantes de « revenu_mensuel » par la médiane de la colonne, quel est l'écart-type de « revenu_mensuel » ? (3 décimales)",
+   "reponse": 178210.848,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le taux (en %) de « defaut » égal à 1 parmi les lignes où « secteur » vaut « Commerce » ? (2 décimales)",
+   "reponse": 14.65,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel mois (AAAA-MM) présente le total de « montant_fcfa » le plus élevé ?",
+   "reponse": "2023-12",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le R² de la régression MCO de « montant_fcfa » sur « ratio_endettement » et « revenu_mensuel » (avec constante) ? (3 décimales)",
+   "reponse": 0.664,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans la régression simple de « montant_fcfa » sur « ratio_endettement », quelle est la statistique t de la pente ? (2 décimales)",
+   "reponse": 28.43,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le 95e percentile de « montant_fcfa » ? (2 décimales)",
+   "reponse": 6240000.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Test t de Welch (variances inégales) de l'égalité des moyennes de « montant_fcfa » entre « Korhogo » et « Yamoussoukro » de « agence » : quelle est la statistique t (« Korhogo » moins « Yamoussoukro ») ? (2 décimales)",
+   "reponse": 0.48,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la statistique du khi-deux d'indépendance de Pearson (sans correction) entre « secteur » et « defaut » ? (1 décimale)",
+   "reponse": 30.5,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle part (en %) du total de « montant_fcfa » représentent les 3 modalités les plus importantes de « secteur » ? (2 décimales)",
+   "reponse": 66.91,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "On estime une régression logistique de « defaut » sur « ratio_endettement » seule (avec constante). Quel est le coefficient de « ratio_endettement » ? (4 décimales)",
+   "reponse": 3.0302,
+   "tol": 0.03,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans ce même modèle logistique, quel est l'odds ratio associé à une hausse d'une unité de « ratio_endettement » ? (4 décimales)",
+   "reponse": 20.7021,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est le taux de défaut global du portefeuille (en %) ? (2 décimales)",
+   "reponse": 14.92,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel secteur présente le taux de défaut le plus élevé ?",
+   "reponse": "Agriculture",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est ce taux de défaut maximal par secteur (en %) ? (2 décimales)",
+   "reponse": 19.23,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "La perte attendue se calcule par montant × défaut × LGD avec LGD = 45 %. Quelle est la perte attendue totale du portefeuille en millions de FCFA ? (2 décimales)",
+   "reponse": 1338.36,
+   "tol": 0.005,
+   "type": "num"
+  }
+ ]
+}

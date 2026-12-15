@@ -491,6 +491,629 @@
    "correct": 0,
    "explication": "Cacao et Café comptent chacun 3 ventes ; à égalité, l'ordre alphabétique place Cacao en premier : Cacao | 3.",
    "id": "q35"
+  },
+  {
+   "id": "q36",
+   "theme": "COUNT(*) avec filtre",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM ventes WHERE ville = 'Daloa';",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "20"
+   ],
+   "correct": 1,
+   "explication": "COUNT(*) compte les lignes qui passent le filtre WHERE ; deux ventes ont été réalisées à Daloa."
+  },
+  {
+   "id": "q37",
+   "theme": "Division entière",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT 7 / 2;",
+   "options": [
+    "3",
+    "3.5",
+    "4",
+    "2"
+   ],
+   "correct": 0,
+   "explication": "En SQLite, la division de deux entiers est entière : 7 / 2 donne 3. Pour obtenir 3.5, il faut qu'un des opérandes soit décimal (7 / 2.0)."
+  },
+  {
+   "id": "q38",
+   "theme": "Opérateur modulo",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT 17 % 5;",
+   "options": [
+    "3",
+    "2.4",
+    "12",
+    "2"
+   ],
+   "correct": 3,
+   "explication": "L'opérateur % renvoie le reste de la division entière : 17 = 3 x 5 + 2."
+  },
+  {
+   "id": "q39",
+   "theme": "Fonction UPPER",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT UPPER(ville) FROM villes WHERE ville = 'Man';",
+   "options": [
+    "Man",
+    "man",
+    "MAN",
+    "Erreur"
+   ],
+   "correct": 2,
+   "explication": "UPPER() convertit le texte en majuscules ; la valeur stockée n'est pas modifiée, seul le résultat affiché l'est."
+  },
+  {
+   "id": "q40",
+   "theme": "Fonction LENGTH",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT LENGTH('San-Pédro');",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "7"
+   ],
+   "correct": 1,
+   "explication": "LENGTH() compte les caractères, tiret et lettre accentuée compris : S-a-n-tiret-P-é-d-r-o font 9 caractères."
+  },
+  {
+   "id": "q41",
+   "theme": "Concaténation avec ||",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ville || ' (' || region || ')' FROM villes WHERE ville = 'Man';",
+   "options": [
+    "Man (Montagnes)",
+    "Man Montagnes",
+    "Man + Montagnes",
+    "(Man) Montagnes"
+   ],
+   "correct": 0,
+   "explication": "L'opérateur || concatène des textes. Ici on assemble la ville, une parenthèse ouvrante, la région puis la parenthèse fermante."
+  },
+  {
+   "id": "q42",
+   "theme": "ROUND et AVG",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ROUND(AVG(prix_unitaire), 0) FROM ventes WHERE produit = 'Cacao';",
+   "options": [
+    "1500.0",
+    "1650.0",
+    "1585.0",
+    "1600.0"
+   ],
+   "correct": 3,
+   "explication": "AVG calcule le prix moyen du cacao sur ses ventes, puis ROUND(..., 0) l'arrondit à l'unité (SQLite renvoie un décimal, d'où l'affichage avec .0)."
+  },
+  {
+   "id": "q43",
+   "theme": "ORDER BY DESC et LIMIT 1",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT produit FROM produits ORDER BY cout_unitaire DESC LIMIT 1;",
+   "options": [
+    "Hévéa",
+    "Café",
+    "Cacao",
+    "Coton"
+   ],
+   "correct": 2,
+   "explication": "Le tri décroissant place le coût le plus élevé en premier (Cacao, 1100) et LIMIT 1 ne garde que cette ligne."
+  },
+  {
+   "id": "q44",
+   "theme": "NOT",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM ventes WHERE NOT ville = 'Abidjan';",
+   "options": [
+    "5",
+    "15",
+    "6",
+    "20"
+   ],
+   "correct": 1,
+   "explication": "NOT inverse la condition : on compte toutes les ventes dont la ville n'est pas Abidjan, soit 20 moins les 5 ventes d'Abidjan."
+  },
+  {
+   "id": "q45",
+   "theme": "Priorité de AND sur OR",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM ventes\nWHERE produit = 'Café' OR produit = 'Cacao' AND ville = 'Abidjan';",
+   "options": [
+    "9",
+    "2",
+    "3",
+    "5"
+   ],
+   "correct": 0,
+   "explication": "AND est prioritaire sur OR : la condition lit 'Café' OU ('Cacao' ET Abidjan). Il y a 5 ventes de café et 4 ventes de cacao à Abidjan, donc 9 lignes ; des parenthèses éviteraient l'ambiguïté."
+  },
+  {
+   "id": "q46",
+   "theme": "NOT BETWEEN",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM ventes WHERE quantite NOT BETWEEN 100 AND 200;",
+   "options": [
+    "8",
+    "12",
+    "20",
+    "10"
+   ],
+   "correct": 3,
+   "explication": "BETWEEN inclut ses bornes ; NOT BETWEEN garde les quantités strictement inférieures à 100 ou strictement supérieures à 200."
+  },
+  {
+   "id": "q47",
+   "theme": "Joker _ de LIKE",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ville FROM villes WHERE ville LIKE '_a%' ORDER BY ville;",
+   "options": [
+    "Abidjan; Bouaké",
+    "Daloa",
+    "Daloa; Man; San-Pédro; Yamoussoukro",
+    "Daloa; Man"
+   ],
+   "correct": 2,
+   "explication": "Le joker _ remplace exactement un caractère : on cherche les villes dont la deuxième lettre est a, soit Daloa, Man, San-Pédro et Yamoussoukro."
+  },
+  {
+   "id": "q48",
+   "theme": "ORDER BY par position",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT produit, quantite FROM ventes ORDER BY 2 DESC LIMIT 1;",
+   "options": [
+    "Cacao | 120",
+    "Cacao | 300",
+    "Coton | 300",
+    "Cacao | 250"
+   ],
+   "correct": 1,
+   "explication": "ORDER BY 2 trie sur la deuxième colonne du SELECT (quantite). La plus grande quantité vendue est 300, pour du cacao."
+  },
+  {
+   "id": "q49",
+   "theme": "Filtrer un mois avec LIKE",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT SUM(quantite) FROM ventes WHERE date LIKE '2024-02%';",
+   "options": [
+    "410",
+    "200",
+    "460",
+    "5"
+   ],
+   "correct": 0,
+   "explication": "Le motif '2024-02%' retient les dates de février 2024 (ventes 3, 4 et 5 : 200 + 150 + 60)."
+  },
+  {
+   "id": "q50",
+   "theme": "DISTINCT sur deux colonnes",
+   "question": "Que renvoie SELECT DISTINCT produit, ville FROM ventes ?",
+   "code": "SELECT DISTINCT produit, ville FROM ventes;",
+   "options": [
+    "Chaque produit différent, une seule fois",
+    "Chaque ville différente, une seule fois",
+    "Toutes les lignes de la table",
+    "Chaque combinaison produit-ville différente, une seule fois"
+   ],
+   "correct": 3,
+   "explication": "DISTINCT porte sur l'ensemble des colonnes sélectionnées : une ligne n'est supprimée que si la combinaison complète est déjà apparue."
+  },
+  {
+   "id": "q51",
+   "theme": "Commentaire SQL",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT 10 -- + 5;",
+   "options": [
+    "15",
+    "5",
+    "10",
+    "Erreur de syntaxe"
+   ],
+   "correct": 2,
+   "explication": "Les deux tirets ouvrent un commentaire jusqu'à la fin de la ligne : '+ 5' est ignoré et la requête renvoie 10."
+  },
+  {
+   "id": "q52",
+   "theme": "Sensibilité à la casse",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM ventes WHERE produit = 'cacao';",
+   "options": [
+    "7",
+    "0",
+    "1",
+    "Erreur"
+   ],
+   "correct": 1,
+   "explication": "En SQLite, la comparaison = sur du texte est sensible à la casse : 'cacao' est différent de 'Cacao', aucune ligne ne correspond."
+  },
+  {
+   "id": "q53",
+   "theme": "Trier puis limiter",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ville FROM villes\nWHERE habitants > 300000\nORDER BY habitants\nLIMIT 2;",
+   "options": [
+    "Daloa; Yamoussoukro",
+    "Abidjan; Bouaké",
+    "Daloa; Man",
+    "San-Pédro; Yamoussoukro"
+   ],
+   "correct": 0,
+   "explication": "Le filtre garde les villes de plus de 300 000 habitants, le tri croissant place Daloa (320 000) puis Yamoussoukro (360 000), et LIMIT 2 retient ces deux lignes."
+  },
+  {
+   "id": "q54",
+   "theme": "Extraire avec SUBSTR",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT SUBSTR(date, 6, 2) FROM ventes WHERE id = 3;",
+   "options": [
+    "2024",
+    "05",
+    "02-05",
+    "02"
+   ],
+   "correct": 3,
+   "explication": "SUBSTR(texte, début, longueur) extrait 2 caractères à partir de la 6e position de '2024-02-05', c'est-à-dire le mois '02'."
+  },
+  {
+   "id": "q55",
+   "theme": "Remplacer du texte",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT REPLACE('Côte d''Ivoire', ' ', '_');",
+   "options": [
+    "Côte_d_Ivoire",
+    "Côte d'Ivoire",
+    "Côte_d'Ivoire",
+    "Côte_d''Ivoire"
+   ],
+   "correct": 2,
+   "explication": "REPLACE substitue chaque espace par un tiret bas. Dans le littéral, l'apostrophe est doublée pour être échappée mais le résultat n'en contient qu'une."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "SELECT et FROM",
+   "question": "Expliquez le rôle de SELECT et de FROM dans une requête SQL.",
+   "modele": "SELECT indique les colonnes que l'on veut afficher et FROM précise la table dans laquelle on va les lire. La requête ne modifie pas les données : elle renvoie un tableau de résultats.",
+   "mots_cles": [
+    "colonne|champ",
+    "table",
+    "affich|lire|lecture|renvoi|resultat"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "WHERE",
+   "question": "À quoi sert la clause WHERE et à quel moment s'applique-t-elle ?",
+   "modele": "WHERE filtre les lignes de la table : seules celles qui vérifient la condition sont conservées. Elle s'applique avant le regroupement et avant l'affichage du résultat, ligne par ligne.",
+   "mots_cles": [
+    "filtr|condition|selection",
+    "ligne",
+    "avant|group|ensuite"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Ordre des clauses",
+   "question": "Donnez l'ordre d'écriture des clauses SELECT, FROM, WHERE, GROUP BY, ORDER BY et LIMIT, et justifiez-le.",
+   "modele": "On écrit SELECT, FROM, WHERE, GROUP BY, ORDER BY puis LIMIT. Cet ordre est imposé par la syntaxe : on choisit les colonnes, la source, on filtre, on regroupe, on trie et enfin on limite le nombre de lignes affichées.",
+   "mots_cles": [
+    "select",
+    "from",
+    "where",
+    "group by",
+    "order by",
+    "limit"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "GROUP BY",
+   "question": "Expliquez à quoi sert GROUP BY et donnez un exemple d'utilisation avec les ventes.",
+   "modele": "GROUP BY regroupe les lignes qui ont la même valeur dans une colonne afin de calculer un indicateur par groupe. Par exemple, SELECT produit, SUM(quantite) FROM ventes GROUP BY produit donne la quantité totale vendue par produit.",
+   "mots_cles": [
+    "regroup|groupe",
+    "agreg|sum|count|avg|somme|total",
+    "produit|ville|exemple"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Fonctions d'agrégation",
+   "question": "Citez trois fonctions d'agrégation SQL et expliquez ce qu'elles renvoient.",
+   "modele": "COUNT compte des lignes, SUM additionne les valeurs d'une colonne numérique et AVG calcule leur moyenne. Il existe aussi MIN et MAX. Ces fonctions résument plusieurs lignes en une seule valeur.",
+   "mots_cles": [
+    "count|compte",
+    "sum|somme|additionn",
+    "avg|moyenne",
+    "min|max",
+    "une seule|resume|valeur"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "COUNT(*) et COUNT(colonne)",
+   "question": "Quelle différence y a-t-il entre COUNT(*) et COUNT(colonne) ?",
+   "modele": "COUNT(*) compte toutes les lignes, qu'elles contiennent des valeurs manquantes ou non. COUNT(colonne) ignore les lignes où la colonne vaut NULL et ne compte que les valeurs renseignées.",
+   "mots_cles": [
+    "toutes les lignes|toutes|ligne",
+    "null|manquant|vide",
+    "ignor|exclu|renseign"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "NULL",
+   "question": "Pourquoi ne peut-on pas écrire colonne = NULL pour tester une valeur manquante ? Quelle est la bonne écriture ?",
+   "modele": "NULL représente une valeur inconnue, et toute comparaison avec NULL donne un résultat inconnu, jamais vrai. Il faut donc utiliser IS NULL, ou IS NOT NULL pour le contraire.",
+   "mots_cles": [
+    "inconnu|absence|manquant|pas de valeur",
+    "comparaison|=|egal",
+    "is null"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "ORDER BY",
+   "question": "Comment trier un résultat par ordre décroissant, puis départager les ex aequo ?",
+   "modele": "On ajoute ORDER BY colonne DESC pour trier du plus grand au plus petit. Pour départager les égalités, on indique une seconde colonne après une virgule, par exemple ORDER BY quantite DESC, date ASC.",
+   "mots_cles": [
+    "order by",
+    "desc|decroissant",
+    "virgule|seconde|deuxieme|plusieurs|autre colonne"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "LIMIT",
+   "question": "Expliquez comment obtenir les trois ventes les plus importantes en quantité.",
+   "modele": "On trie les ventes par quantité décroissante avec ORDER BY quantite DESC, puis on garde les trois premières lignes avec LIMIT 3. Sans le tri préalable, LIMIT renverrait trois lignes quelconques.",
+   "mots_cles": [
+    "order by|tri",
+    "desc|decroissant",
+    "limit"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Alias AS",
+   "question": "À quoi sert un alias avec AS ? Donnez un exemple.",
+   "modele": "Un alias donne un nom plus lisible à une colonne ou à un calcul dans le résultat, sans modifier la table. Par exemple, SELECT quantite * prix_unitaire AS chiffre_affaires FROM ventes.",
+   "mots_cles": [
+    "nom|renomm|etiquet",
+    "colonne|calcul|resultat",
+    "as"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Colonnes calculées",
+   "question": "Comment calculer le chiffre d'affaires de chaque vente dans une requête ?",
+   "modele": "On multiplie la quantité par le prix unitaire dans le SELECT : SELECT quantite * prix_unitaire AS ca FROM ventes. Le calcul est fait ligne par ligne et n'est pas stocké dans la table.",
+   "mots_cles": [
+    "quantite",
+    "prix",
+    "multipli|produit",
+    "ligne|select|alias|as"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "IN",
+   "question": "Dans quels cas préfère-t-on IN à plusieurs conditions OR ? Illustrez.",
+   "modele": "IN teste l'appartenance à une liste de valeurs et rend la requête plus courte et plus lisible. Ainsi WHERE ville IN ('Abidjan', 'Daloa') remplace WHERE ville = 'Abidjan' OR ville = 'Daloa'.",
+   "mots_cles": [
+    "liste|appartenance|plusieurs valeurs",
+    "or|ou",
+    "lisib|court|simpl"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "BETWEEN",
+   "question": "Que fait l'opérateur BETWEEN et ses bornes sont-elles incluses ?",
+   "modele": "BETWEEN vérifie qu'une valeur est comprise dans un intervalle. Les deux bornes sont incluses : quantite BETWEEN 100 AND 200 retient les valeurs 100 et 200.",
+   "mots_cles": [
+    "intervalle|compris|entre",
+    "born",
+    "inclus|incluse"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "LIKE",
+   "question": "Expliquez le rôle des jokers % et _ dans LIKE.",
+   "modele": "LIKE compare un texte à un motif. Le joker % remplace n'importe quelle suite de caractères, y compris vide, et _ remplace exactement un caractère. Ainsi 'Ba%' retient tous les textes qui commencent par Ba.",
+   "mots_cles": [
+    "motif|modele|recherche",
+    "%",
+    "_",
+    "caractere"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "DISTINCT",
+   "question": "Quel est l'effet de DISTINCT et dans quel cas l'utilise-t-on ?",
+   "modele": "DISTINCT supprime les lignes en double du résultat : chaque valeur ou combinaison n'apparaît qu'une fois. On l'utilise pour lister les valeurs différentes d'une colonne, par exemple les villes présentes dans les ventes.",
+   "mots_cles": [
+    "doublon|double|repet",
+    "unique|different|une fois",
+    "liste|valeurs"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Clé primaire",
+   "question": "Qu'est-ce qu'une clé primaire et pourquoi est-elle utile ?",
+   "modele": "Une clé primaire est une colonne, ou un groupe de colonnes, qui identifie chaque ligne de façon unique. Elle ne peut être ni dupliquée ni NULL, ce qui permet de retrouver une ligne précise et de relier les tables entre elles.",
+   "mots_cles": [
+    "identifi",
+    "unique",
+    "null|vide|doublon",
+    "relier|jointure|lien|retrouver|reference"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Types de données",
+   "question": "Citez les grands types de colonnes utilisés en SQL et donnez un exemple pour chacun dans la table ventes.",
+   "modele": "Une colonne peut être de type entier (quantite), décimal (prix_unitaire) ou texte (produit, ville). Les dates sont souvent stockées en texte au format AAAA-MM-JJ. Le type conditionne les opérations possibles sur la colonne.",
+   "mots_cles": [
+    "entier|integer",
+    "decimal|reel|real|float",
+    "texte|text",
+    "date"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Filtrer par période",
+   "question": "Comment sélectionner les ventes du premier trimestre 2024 ?",
+   "modele": "On filtre la colonne date avec BETWEEN '2024-01-01' AND '2024-03-31'. Le format AAAA-MM-JJ rend la comparaison de texte cohérente avec l'ordre chronologique.",
+   "mots_cles": [
+    "between|>=|compris|entre",
+    "2024",
+    "date|format|chronolog"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "GROUP BY et tri",
+   "question": "Comment obtenir le chiffre d'affaires total par ville, de la plus grande à la plus petite ?",
+   "modele": "On calcule SUM(quantite * prix_unitaire) en regroupant par ville avec GROUP BY ville, puis on trie avec ORDER BY sur ce total en ordre décroissant (DESC). Un alias facilite le tri.",
+   "mots_cles": [
+    "sum|somme|total",
+    "group by|regroup",
+    "order by|tri",
+    "desc|decroissant"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "AVG et NULL",
+   "question": "Comment AVG traite-t-elle les valeurs NULL ? Quelle conséquence sur le résultat ?",
+   "modele": "AVG ignore les valeurs NULL : elle divise la somme des valeurs renseignées par leur nombre. Si beaucoup de valeurs sont manquantes, la moyenne ne porte que sur les lignes renseignées, ce qui peut la biaiser.",
+   "mots_cles": [
+    "ignor|exclu|ne compte pas",
+    "null|manquant",
+    "somme|divis|nombre|renseign|moyenne"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Guillemets",
+   "question": "Quand utilise-t-on des apostrophes en SQL et quelle erreur fréquente faut-il éviter ?",
+   "modele": "Les apostrophes entourent les valeurs textuelles et les dates : WHERE ville = 'Daloa'. Les nombres s'écrivent sans apostrophes. Une erreur fréquente est d'oublier les apostrophes ou d'utiliser des guillemets doubles pour un texte.",
+   "mots_cles": [
+    "apostrophe|quote|guillemet simple",
+    "texte|chaine|date",
+    "nombre|numerique|sans"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Opérateurs de comparaison",
+   "question": "Quels opérateurs permet-on d'utiliser dans WHERE pour comparer des valeurs ? Précisez comment écrire « différent de ».",
+   "modele": "On dispose de =, <, >, <= et >=, ainsi que de <> ou != pour exprimer « différent de ». Par exemple, WHERE produit <> 'Cacao' exclut les ventes de cacao.",
+   "mots_cles": [
+    "=",
+    "<|>|inferieur|superieur",
+    "<>|!=|different"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "AND et OR",
+   "question": "Expliquez la différence entre AND et OR, et le rôle des parenthèses.",
+   "modele": "AND exige que toutes les conditions soient vraies, OR qu'au moins une le soit. AND est prioritaire sur OR ; on utilise donc des parenthèses pour imposer l'ordre voulu et éviter des résultats inattendus.",
+   "mots_cles": [
+    "and|et",
+    "or|ou",
+    "prioritaire|priorite|ordre",
+    "parenth"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Résultat d'une requête",
+   "question": "Une requête s'exécute sans erreur mais ne renvoie aucune ligne. Donnez deux explications possibles.",
+   "modele": "Aucune ligne ne vérifie la condition du WHERE, par exemple à cause d'une faute de casse ou d'une valeur inexistante comme 'cacao' au lieu de 'Cacao'. La table peut aussi être vide, ou une condition trop restrictive peut combiner des filtres incompatibles avec AND.",
+   "mots_cles": [
+    "condition|filtre|where",
+    "casse|faute|orthographe|valeur",
+    "vide|restrictif|incompatible|and"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Fonctions de texte",
+   "question": "Citez deux fonctions de texte SQL et expliquez leur utilité pour nettoyer des données.",
+   "modele": "UPPER met un texte en majuscules et TRIM retire les espaces en début et fin. Elles servent à uniformiser les valeurs avant de les comparer ou de les regrouper. D'autres fonctions comme REPLACE et SUBSTR existent aussi.",
+   "mots_cles": [
+    "upper|lower|majuscule|minuscule",
+    "trim|espace|replace|substr|length",
+    "uniform|nettoy|coherent|comparer"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Base de données relationnelle",
+   "question": "Qu'est-ce qu'une base de données relationnelle et en quoi diffère-t-elle d'un simple tableur ?",
+   "modele": "Une base relationnelle range les données dans plusieurs tables reliées par des clés, ce qui évite de répéter les informations. Contrairement à un tableur, elle impose des types de colonnes et se manipule avec un langage de requête comme SQL, adapté à de gros volumes.",
+   "mots_cles": [
+    "table",
+    "cle|relie|lien|relation",
+    "type|structure|contrainte|volume|requete"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Lecture seule",
+   "question": "Pourquoi une requête SELECT est-elle considérée comme sûre pour les données ?",
+   "modele": "SELECT ne fait que lire les données et les afficher ; il ne crée, ne modifie et ne supprime aucune ligne. Les commandes qui modifient les tables sont INSERT, UPDATE et DELETE.",
+   "mots_cles": [
+    "lire|lecture|consult",
+    "modifi|supprim|ecri|change",
+    "insert|update|delete"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Colonne avec alias dans ORDER BY",
+   "question": "Peut-on utiliser un alias défini dans le SELECT pour trier avec ORDER BY ? Justifiez.",
+   "modele": "Oui, en SQLite et dans la plupart des systèmes, ORDER BY peut s'appuyer sur un alias car le tri est évalué après le SELECT. En revanche, WHERE ne peut pas utiliser un alias, car il s'exécute avant.",
+   "mots_cles": [
+    "oui",
+    "apres|ensuite|evalue",
+    "where|avant"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Interpréter un résultat",
+   "question": "Une requête avec GROUP BY ville et COUNT(*) renvoie Abidjan = 5 et Daloa = 2. Que signifient ces nombres ?",
+   "modele": "Chaque nombre est le nombre de lignes du groupe, donc ici le nombre de ventes enregistrées dans la ville : cinq ventes à Abidjan et deux à Daloa. Il ne s'agit pas de quantités vendues, sauf si l'on additionne la colonne quantite.",
+   "mots_cles": [
+    "nombre de lignes|nombre de ventes|ventes|lignes",
+    "ville|groupe",
+    "pas|quantite|somme"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Valeurs uniques",
+   "question": "Comment compter le nombre de villes différentes présentes dans la table ventes ?",
+   "modele": "On utilise COUNT(DISTINCT ville) : DISTINCT élimine les doublons avant le comptage. Un simple COUNT(ville) compterait toutes les ventes, même celles qui se répètent dans une même ville.",
+   "mots_cles": [
+    "count",
+    "distinct",
+    "doublon|different|unique|repet"
+   ]
   }
  ]
 }

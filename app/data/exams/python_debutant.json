@@ -491,6 +491,638 @@
    ],
    "correct": 0,
    "explication": "Le tri croissant place d'abord x = 1 (indice 1), puis x = 2 (indice 2), puis x = 3 (indice 0), et les indices d'origine sont conservés."
+  },
+  {
+   "id": "q36",
+   "theme": "Affectation multiple",
+   "question": "Qu'affiche ce code ?",
+   "code": "a, b = 1, 2\na, b = b, a\nprint(a, b)",
+   "options": [
+    "1 2",
+    "2 2",
+    "2 1",
+    "1 1"
+   ],
+   "correct": 2,
+   "explication": "L'affectation multiple évalue d'abord le membre de droite (2, 1) puis l'affecte à a et b : les valeurs sont échangées."
+  },
+  {
+   "id": "q37",
+   "theme": "Nombres flottants",
+   "question": "Qu'affiche ce code ?",
+   "code": "print(0.1 + 0.2 == 0.3)",
+   "options": [
+    "False",
+    "True",
+    "0.3",
+    "Erreur"
+   ],
+   "correct": 0,
+   "explication": "Les flottants sont stockés en binaire approché : 0.1 + 0.2 vaut 0.30000000000000004, donc la comparaison d'égalité exacte est fausse."
+  },
+  {
+   "id": "q38",
+   "theme": "Booléens",
+   "question": "Qu'affiche ce code ?",
+   "code": "print(True + True)",
+   "options": [
+    "True",
+    "1",
+    "TrueTrue",
+    "2"
+   ],
+   "correct": 3,
+   "explication": "En Python, True vaut 1 et False vaut 0 : l'addition de deux True donne l'entier 2."
+  },
+  {
+   "id": "q39",
+   "theme": "Ordre des opérations",
+   "question": "Qu'affiche ce code ?",
+   "code": "print(2 ** 3 ** 2)",
+   "options": [
+    "64",
+    "512",
+    "36",
+    "128"
+   ],
+   "correct": 1,
+   "explication": "L'opérateur ** s'évalue de droite à gauche : 3 ** 2 = 9 puis 2 ** 9 = 512."
+  },
+  {
+   "id": "q40",
+   "theme": "Division et reste",
+   "question": "Qu'affiche ce code ?",
+   "code": "print(divmod(17, 5))",
+   "options": [
+    "(2, 3)",
+    "(3, 2)",
+    "3.4",
+    "[3, 2]"
+   ],
+   "correct": 1,
+   "explication": "divmod() renvoie le tuple (quotient entier, reste) : (3, 2)."
+  },
+  {
+   "id": "q41",
+   "theme": "Nettoyer une chaîne",
+   "question": "Qu'affiche ce code ?",
+   "code": "print(len('  Daloa '.strip()))",
+   "options": [
+    "8",
+    "6",
+    "7",
+    "5"
+   ],
+   "correct": 3,
+   "explication": "strip() retire les espaces en début et fin de chaîne : il reste 'Daloa', soit 5 caractères."
+  },
+  {
+   "id": "q42",
+   "theme": "Compter dans une chaîne",
+   "question": "Qu'affiche ce code ?",
+   "code": "print('cacao'.count('a'))",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "5"
+   ],
+   "correct": 0,
+   "explication": "count() renvoie le nombre d'occurrences de la sous-chaîne : 'a' apparaît deux fois dans 'cacao'."
+  },
+  {
+   "id": "q43",
+   "theme": "Assembler avec join",
+   "question": "Qu'affiche ce code ?",
+   "code": "print('-'.join(['a', 'b', 'c']))",
+   "options": [
+    "abc",
+    "a, b, c",
+    "a-b-c",
+    "-a-b-c"
+   ],
+   "correct": 2,
+   "explication": "join() colle les éléments de la liste en les séparant par la chaîne appelante, ici un tiret."
+  },
+  {
+   "id": "q44",
+   "theme": "Retirer un élément avec pop",
+   "question": "Qu'affiche ce code ?",
+   "code": "l = [5, 6, 7]\nx = l.pop(0)\nprint(x, l)",
+   "options": [
+    "7 [5, 6]",
+    "5 [5, 6, 7]",
+    "6 [5, 7]",
+    "5 [6, 7]"
+   ],
+   "correct": 3,
+   "explication": "pop(0) retire et renvoie le premier élément (5) ; la liste est modifiée en place et devient [6, 7]."
+  },
+  {
+   "id": "q45",
+   "theme": "Insérer dans une liste",
+   "question": "Qu'affiche ce code ?",
+   "code": "l = [1, 3]\nl.insert(1, 2)\nprint(l)",
+   "options": [
+    "[1, 3, 2]",
+    "[1, 2, 3]",
+    "[2, 1, 3]",
+    "[1, 2]"
+   ],
+   "correct": 1,
+   "explication": "insert(i, x) place x à la position i et décale les suivants : on obtient [1, 2, 3]."
+  },
+  {
+   "id": "q46",
+   "theme": "Mettre à jour un dictionnaire",
+   "question": "Qu'affiche ce code ?",
+   "code": "d = {'a': 1}\nd.update({'b': 2, 'a': 9})\nprint(d)",
+   "options": [
+    "{'a': 1, 'b': 2}",
+    "{'a': 10, 'b': 2}",
+    "{'a': 9, 'b': 2}",
+    "{'b': 2}"
+   ],
+   "correct": 2,
+   "explication": "update() ajoute les nouvelles clés et écrase la valeur des clés existantes : a passe de 1 à 9."
+  },
+  {
+   "id": "q47",
+   "theme": "Supprimer une clé",
+   "question": "Qu'affiche ce code ?",
+   "code": "d = {'x': 1, 'y': 2}\ndel d['x']\nprint(len(d), 'x' in d)",
+   "options": [
+    "1 False",
+    "2 False",
+    "1 True",
+    "0 False"
+   ],
+   "correct": 0,
+   "explication": "del retire la paire x:1 ; il reste une clé et 'x' in d est donc False."
+  },
+  {
+   "id": "q48",
+   "theme": "Priorité des opérateurs logiques",
+   "question": "Qu'affiche ce code ?",
+   "code": "print(True or False and False)",
+   "options": [
+    "True",
+    "False",
+    "None",
+    "Erreur"
+   ],
+   "correct": 0,
+   "explication": "and a priorité sur or : False and False vaut False, puis True or False vaut True."
+  },
+  {
+   "id": "q49",
+   "theme": "Boucles imbriquées",
+   "question": "Qu'affiche ce code ?",
+   "code": "c = 0\nfor i in range(3):\n    for j in range(2):\n        c += 1\nprint(c)",
+   "options": [
+    "5",
+    "3",
+    "6",
+    "2"
+   ],
+   "correct": 2,
+   "explication": "La boucle interne s'exécute 2 fois pour chacune des 3 itérations externes : 3 x 2 = 6 passages."
+  },
+  {
+   "id": "q50",
+   "theme": "Range décroissant",
+   "question": "Qu'affiche ce code ?",
+   "code": "print(list(range(5, 0, -2)))",
+   "options": [
+    "[5, 4, 3, 2, 1]",
+    "[5, 3, 1]",
+    "[4, 2, 0]",
+    "[5, 3]"
+   ],
+   "correct": 1,
+   "explication": "Avec un pas de -2, range part de 5 et s'arrête avant 0 : 5, 3, 1."
+  },
+  {
+   "id": "q51",
+   "theme": "Retourner plusieurs valeurs",
+   "question": "Qu'affiche ce code ?",
+   "code": "def f(a, b):\n    return a + b, a * b\n\ns, p = f(3, 4)\nprint(s, p)",
+   "options": [
+    "12 7",
+    "(7, 12)",
+    "7",
+    "7 12"
+   ],
+   "correct": 3,
+   "explication": "return a + b, a * b renvoie un tuple (7, 12) que l'on déballe dans s et p ; print affiche alors 7 12."
+  },
+  {
+   "id": "q52",
+   "theme": "Arguments nommés",
+   "question": "Qu'affiche ce code ?",
+   "code": "def pu(prix, remise=0):\n    return prix - remise\n\nprint(pu(remise=50, prix=200))",
+   "options": [
+    "-150",
+    "150",
+    "Erreur",
+    "250"
+   ],
+   "correct": 1,
+   "explication": "Les arguments nommés peuvent être donnés dans n'importe quel ordre : prix = 200 et remise = 50 donnent 150."
+  },
+  {
+   "id": "q53",
+   "theme": "Lire un fichier CSV",
+   "question": "Quelle forme (lignes, colonnes) affiche ce code, sachant que menages.csv compte 3000 ménages et 15 variables ?",
+   "code": "import pandas as pd\ndf = pd.read_csv('menages.csv')\nprint(df.shape)",
+   "options": [
+    "(3000, 15)",
+    "(15, 3000)",
+    "(3001, 15)",
+    "3000"
+   ],
+   "correct": 0,
+   "explication": "shape renvoie le tuple (nombre de lignes, nombre de colonnes) : 3000 observations et 15 variables."
+  },
+  {
+   "id": "q54",
+   "theme": "Valeurs manquantes d'une colonne",
+   "question": "Combien de ménages ont un âge de chef manquant dans menages.csv ?",
+   "code": "import pandas as pd\ndf = pd.read_csv('menages.csv')\nprint(df['age_chef'].isna().sum())",
+   "options": [
+    "0",
+    "3000",
+    "2926",
+    "74"
+   ],
+   "correct": 3,
+   "explication": "isna() produit des booléens et sum() compte les True ; 2926 valeurs sont renseignées sur 3000, donc 74 manquent."
+  },
+  {
+   "id": "q55",
+   "theme": "Filtrer puis calculer une moyenne",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\ndf = pd.DataFrame({'age': [20, 30, 60], 'sexe': ['F', 'M', 'F']})\nprint(df[df['sexe'] == 'F']['age'].mean())",
+   "options": [
+    "30.0",
+    "36.666666666666664",
+    "40.0",
+    "20.0"
+   ],
+   "correct": 2,
+   "explication": "Le filtre garde les lignes F (âges 20 et 60) et leur moyenne vaut 40.0."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Variables",
+   "question": "Expliquez ce qu'est une variable en Python et comment on lui donne une valeur.",
+   "modele": "Une variable est un nom qui référence une valeur stockée en mémoire. On la crée avec l'opérateur d'affectation =, par exemple age = 25, et on peut ensuite réutiliser ou modifier cette valeur par son nom.",
+   "mots_cles": [
+    "nom|etiquet|reference",
+    "valeur|stock|memoire",
+    "affect|=|assign"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Noms de variables",
+   "question": "Quelles règles doit respecter un nom de variable en Python ? Donnez un exemple valide et un exemple invalide en justifiant.",
+   "modele": "Un nom contient des lettres, des chiffres et des underscores, ne commence pas par un chiffre, ne contient ni espace ni tiret et n'est pas un mot réservé. Par exemple revenu_mensuel est valide, alors que 2fois ou revenu-mensuel est invalide.",
+   "mots_cles": [
+    "lettre|underscore|_",
+    "chiffre|commenc",
+    "espace|tiret|caractere",
+    "reserve|mot-cle|mot cle"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Sensibilité à la casse",
+   "question": "Pourquoi Age et age désignent-elles deux variables différentes, et quelle erreur cela peut-il provoquer ?",
+   "modele": "Python distingue les majuscules des minuscules : Age et age sont deux noms distincts. Si l'on définit Age puis que l'on appelle age, Python lève une NameError car ce nom n'existe pas.",
+   "mots_cles": [
+    "casse|majuscule|minuscule",
+    "distinct|different|deux",
+    "nameerror|erreur|n'existe pas|non defini"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Types de données",
+   "question": "Décrivez les quatre types de base int, float, str et bool et donnez un exemple de chacun.",
+   "modele": "int représente les entiers (12), float les nombres décimaux (3.14), str les chaînes de caractères ('Daloa') et bool les valeurs logiques True ou False. Le type détermine les opérations possibles sur la valeur ; on le consulte avec type().",
+   "mots_cles": [
+    "int|entier",
+    "float|decimal|flottant",
+    "str|chaine|texte",
+    "bool|logique|true|false"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Conversion de types",
+   "question": "Pourquoi faut-il convertir le résultat de input() avant de faire un calcul, et comment procéder ?",
+   "modele": "input() renvoie toujours une chaîne de caractères, même si l'utilisateur tape un nombre. Il faut donc la convertir avec int() ou float() avant d'effectuer des opérations arithmétiques, sinon on obtient une erreur ou une concaténation.",
+   "mots_cles": [
+    "chaine|str|texte",
+    "int|float|convert|cast",
+    "erreur|concat|typeerror"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Opérateurs arithmétiques",
+   "question": "Expliquez la différence entre /, // et % en donnant le résultat pour 17 et 5.",
+   "modele": "L'opérateur / réalise la division décimale (3.4), // la division entière (3) et % renvoie le reste de la division (2). On vérifie que 5 x 3 + 2 = 17.",
+   "mots_cles": [
+    "decimal|3.4|reel",
+    "entier|quotient",
+    "reste|modulo"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Comparaisons",
+   "question": "Quelle est la différence entre = et == en Python ? Illustrez par un exemple.",
+   "modele": "Le signe = est l'affectation : il range une valeur dans une variable (x = 5). Le signe == est la comparaison : il teste l'égalité et renvoie un booléen, par exemple x == 5 donne True.",
+   "mots_cles": [
+    "affect|range|stock",
+    "compar|test|egalite",
+    "booleen|true|false"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Opérateurs logiques",
+   "question": "Expliquez le rôle de and, or et not et donnez un exemple de condition combinée.",
+   "modele": "and exige que les deux conditions soient vraies, or qu'au moins une le soit et not inverse un booléen. Par exemple age >= 18 and milieu == 'Rural' ne sélectionne que les ménages vérifiant les deux critères.",
+   "mots_cles": [
+    "les deux|deux conditions|toutes",
+    "au moins|une des|une seule",
+    "not|inverse|negation",
+    "condition|booleen|vrai"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Chaînes de caractères",
+   "question": "Expliquez comment indexer et découper une chaîne avec les crochets, en prenant 'Bouaké' comme exemple.",
+   "modele": "Chaque caractère a un indice qui commence à 0 : texte[0] donne 'B' et texte[-1] donne 'é', le dernier caractère (indice négatif). Le découpage texte[0:3] renvoie 'Bou' car la borne de fin est exclue.",
+   "mots_cles": [
+    "indice|position|index",
+    "zero|commenc",
+    "negatif|dernier|fin",
+    "exclu|slic|decoup"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Méthodes de chaînes",
+   "question": "Citez trois méthodes de chaînes utiles pour nettoyer un texte et expliquez ce qu'elles font.",
+   "modele": "strip() supprime les espaces en début et en fin, lower() met tout en minuscules et replace() substitue une sous-chaîne par une autre. Elles renvoient une nouvelle chaîne sans modifier l'originale.",
+   "mots_cles": [
+    "strip|espace",
+    "lower|upper|minuscule|majuscule",
+    "replace|remplac|substitu",
+    "nouvelle|immuable|copie|original"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "f-strings",
+   "question": "À quoi servent les f-strings et quel avantage ont-elles sur la concaténation ?",
+   "modele": "Une f-string, préfixée par f, permet d'insérer des variables ou des expressions entre accolades dans un texte, par exemple f'{nom} a {age} ans'. Elle est plus lisible que la concaténation et évite de convertir les nombres en chaînes avec str().",
+   "mots_cles": [
+    "accolade|{|insert|interpol",
+    "variable|expression",
+    "lisib|clair|simple|convert"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Listes",
+   "question": "Expliquez ce qu'est une liste et pourquoi on dit qu'elle est modifiable.",
+   "modele": "Une liste est une collection ordonnée d'éléments entre crochets, qui peut mélanger plusieurs types. Elle est modifiable : on peut ajouter, retirer ou remplacer des éléments en place avec append(), remove() ou une affectation par indice.",
+   "mots_cles": [
+    "collection|ordonn|sequence",
+    "crochet|[",
+    "modifi|mutable|en place",
+    "append|ajout|remplac|retir"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Slicing",
+   "question": "Expliquez comment fonctionne liste[1:4] et le rôle de la borne de fin.",
+   "modele": "Le slicing extrait les éléments des indices 1, 2 et 3 : la borne de départ est incluse et la borne de fin exclue. Cela renvoie une nouvelle liste sans modifier l'originale.",
+   "mots_cles": [
+    "depart|debut|inclus",
+    "fin|exclu|borne",
+    "nouvelle|copie|sous-liste|extrait"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Tuples",
+   "question": "Quelle est la différence entre une liste et un tuple, et quand préférer un tuple ?",
+   "modele": "Un tuple s'écrit entre parenthèses et est immuable : on ne peut pas modifier ses éléments après création, contrairement à une liste. On le préfère pour des données fixes comme des coordonnées ou pour renvoyer plusieurs valeurs.",
+   "mots_cles": [
+    "immuable|non modifiable|fixe",
+    "liste|modifiable",
+    "parenthese|(",
+    "coordonn|constant|plusieurs valeurs|fixe"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Dictionnaires",
+   "question": "Expliquez le fonctionnement d'un dictionnaire et ce qui le distingue d'une liste.",
+   "modele": "Un dictionnaire associe des clés à des valeurs sous la forme {clé: valeur} et l'on accède à une valeur par sa clé et non par sa position. Les clés sont uniques et la lecture est rapide, ce qui convient à la description d'un ménage par exemple.",
+   "mots_cles": [
+    "cle",
+    "valeur",
+    "paire|associ|correspond",
+    "position|indice|unique"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Accès sécurisé aux clés",
+   "question": "Pourquoi get() est-il préférable à d['cle'] lorsque la clé peut être absente ?",
+   "modele": "d['cle'] lève une KeyError si la clé n'existe pas, ce qui interrompt le programme. get('cle', valeur_defaut) renvoie None ou la valeur par défaut choisie sans erreur, ce qui rend le code plus robuste.",
+   "mots_cles": [
+    "keyerror|erreur|plante|interromp",
+    "get",
+    "defaut|none|absent|robust"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Conditions",
+   "question": "Décrivez le fonctionnement d'une structure if / elif / else.",
+   "modele": "Python teste les conditions dans l'ordre et exécute le bloc de la première qui est vraie, puis ignore les suivantes. Le bloc else s'exécute si aucune condition n'est vérifiée, et chaque bloc est délimité par l'indentation.",
+   "mots_cles": [
+    "ordre|successi|premiere",
+    "vrai|true|condition",
+    "else|sinon|aucune",
+    "indentation|bloc"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Indentation",
+   "question": "Pourquoi l'indentation est-elle essentielle en Python ?",
+   "modele": "Python utilise l'indentation, et non des accolades, pour délimiter les blocs d'une condition, d'une boucle ou d'une fonction. Une indentation oubliée ou incohérente provoque une IndentationError ou change le comportement du programme.",
+   "mots_cles": [
+    "bloc|delimit",
+    "accolade|syntaxe|structure",
+    "indentationerror|erreur",
+    "espace|decal|comportement"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Boucle for",
+   "question": "Expliquez comment parcourir une liste avec une boucle for et à quoi sert range().",
+   "modele": "La boucle for for x in liste: exécute le bloc une fois pour chaque élément. range(n) génère les entiers de 0 à n-1 et sert à répéter un traitement un nombre donné de fois ou à parcourir des indices.",
+   "mots_cles": [
+    "chaque|element|parcour|iter",
+    "bloc|repet",
+    "range",
+    "n-1|entier|indice"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Boucle while",
+   "question": "Quelle est la différence entre une boucle for et une boucle while, et quel risque présente while ?",
+   "modele": "for parcourt une séquence connue, alors que while répète tant qu'une condition reste vraie. Si la condition ne devient jamais fausse, la boucle est infinie et le programme ne s'arrête pas.",
+   "mots_cles": [
+    "sequence|connu|nombre",
+    "condition|tant que",
+    "infini|ne s'arrete|bloque",
+    "faux|false|devient"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "break et continue",
+   "question": "Expliquez la différence entre break et continue dans une boucle.",
+   "modele": "break interrompt complètement la boucle et passe à l'instruction suivante. continue abandonne seulement l'itération en cours et passe à la suivante.",
+   "mots_cles": [
+    "break|interrompt|arrete|sort",
+    "continue|saute|passe",
+    "iteration|tour|suivant"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Fonctions",
+   "question": "Pourquoi définir une fonction et quels sont les rôles des paramètres et de return ?",
+   "modele": "Une fonction regroupe un traitement réutilisable sous un nom, ce qui évite de répéter le code. Les paramètres reçoivent les valeurs d'entrée et return renvoie le résultat à l'appelant.",
+   "mots_cles": [
+    "reutilis|repet|eviter",
+    "parametre|argument|entree",
+    "return|renvoie|retourne|resultat"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "print versus return",
+   "question": "Expliquez la différence entre print et return dans une fonction.",
+   "modele": "print affiche une valeur à l'écran mais ne la transmet pas au reste du programme. return renvoie la valeur à l'appelant qui peut la stocker ou la réutiliser ; une fonction sans return renvoie None.",
+   "mots_cles": [
+    "afficher|ecran|affiche",
+    "renvoie|retourne|transmet",
+    "reutilis|stock|variable|appelant",
+    "none"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Portée des variables",
+   "question": "Qu'est-ce que la portée d'une variable, et pourquoi une variable créée dans une fonction n'est-elle pas visible à l'extérieur ?",
+   "modele": "Une variable locale n'existe que pendant l'exécution de la fonction où elle est créée. En dehors, son nom est inconnu et provoque une NameError, ce qui évite les interférences entre parties du programme.",
+   "mots_cles": [
+    "locale|portee|scope",
+    "fonction",
+    "nameerror|inconnu|n'existe pas|erreur",
+    "exterieur|dehors|global"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Charger un jeu de données",
+   "question": "Décrivez la démarche pour charger un fichier CSV avec pandas et vérifier qu'il est bien lu.",
+   "modele": "On importe pandas, puis on lit le fichier avec pd.read_csv('fichier.csv') pour obtenir un DataFrame. On vérifie ensuite le chargement avec head() pour voir les premières lignes et shape pour connaître les dimensions.",
+   "mots_cles": [
+    "import|pandas",
+    "read_csv|lire|charg",
+    "head|premieres lignes",
+    "shape|dimension|info"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "DataFrame",
+   "question": "Qu'est-ce qu'un DataFrame et comment se compose-t-il ?",
+   "modele": "Un DataFrame est un tableau de données à deux dimensions, composé de lignes (observations) et de colonnes (variables). Chaque colonne est une Series de type homogène et les lignes sont repérées par un index.",
+   "mots_cles": [
+    "tableau|table",
+    "ligne|observation",
+    "colonne|variable",
+    "series|index|type"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Sélectionner une colonne",
+   "question": "Comment sélectionne-t-on une colonne ou plusieurs colonnes d'un DataFrame, et quelle différence de résultat obtient-on ?",
+   "modele": "df['age'] renvoie une colonne seule sous forme de Series, tandis que df[['age', 'sexe']] avec une liste de noms renvoie un DataFrame. Les doubles crochets servent donc à garder une structure de tableau.",
+   "mots_cles": [
+    "series",
+    "dataframe",
+    "liste|double|crochets",
+    "colonne"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Valeurs manquantes",
+   "question": "Expliquez comment repérer et dénombrer les valeurs manquantes d'un DataFrame, et pourquoi c'est important.",
+   "modele": "isna() marque chaque valeur absente par True et isna().sum() les compte par colonne. C'est important car les manquantes peuvent fausser les moyennes et les analyses, et il faut décider de les supprimer ou de les remplacer.",
+   "mots_cles": [
+    "isna|isnull|manquant|nan",
+    "sum|compte|denombr",
+    "fausse|biais|analyse|calcul",
+    "supprim|remplac|imput|dropna|fillna"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Statistiques descriptives",
+   "question": "Quelles informations obtient-on avec describe() et comment les interpréter pour une variable de revenu ?",
+   "modele": "describe() fournit l'effectif, la moyenne, l'écart-type, le minimum, les quartiles (dont la médiane) et le maximum. Si la moyenne est très supérieure à la médiane, la distribution est asymétrique à droite, signe de revenus élevés extrêmes.",
+   "mots_cles": [
+    "moyenne",
+    "ecart|quartile|mediane",
+    "minimum|maximum|min|max",
+    "asymetr|extreme|dispers|distribution"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Lire une erreur",
+   "question": "Face à un message d'erreur Python, quelle démarche suivre pour trouver et corriger le problème ?",
+   "modele": "On lit le message en partant de la dernière ligne, qui donne le type d'erreur (NameError, TypeError...) et sa cause, puis on repère le numéro de ligne dans la trace. On corrige ensuite la faute, par exemple un nom mal orthographié ou un type incompatible, et on relance le code.",
+   "mots_cles": [
+    "derniere ligne|type d'erreur|nameerror|typeerror",
+    "ligne|trace|traceback",
+    "cause|message|lire",
+    "corrig|relanc|teste"
+   ]
   }
  ]
 }

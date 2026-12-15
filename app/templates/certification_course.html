@@ -1,6 +1,14 @@
 {% extends "layout.html" %}
-{% block title %}Examen {{ outil_nom }} {{ niveau_nom }} - DataEcon.Ci{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/certification.css') }}">{% endblock %}
+{% block title %}Examen {{ outil_nom }} {{ niveau_nom }} - DataEcon.Ci<script>
+(function(){var s=document.getElementById('metier');if(!s)return;var d=document.getElementById('metier-desc');
+s.addEventListener('change',function(){var o=s.options[s.selectedIndex];d.textContent=o&&o.dataset.d?o.dataset.d+' Jeu de données : '+o.dataset.n+' observations.':'';});})();
+</script>
+{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/certification.css') }}"><script>
+(function(){var s=document.getElementById('metier');if(!s)return;var d=document.getElementById('metier-desc');
+s.addEventListener('change',function(){var o=s.options[s.selectedIndex];d.textContent=o&&o.dataset.d?o.dataset.d+' Jeu de données : '+o.dataset.n+' observations.':'';});})();
+</script>
+{% endblock %}
 {% block content %}
 <div class="cert">
   <section class="cert-hero"><div class="container">
@@ -26,9 +34,11 @@
     {% else %}
     <div class="cert-card"><header>Règles de l'examen</header><div class="body">
       <ul class="cert-list">
-        <li>{{ regles.nb }} questions à choix multiple tirées au hasard, options mélangées.</li>
-        <li>Durée : {{ regles.duree }} minutes. Une fois le temps écoulé, l'examen est clôturé et corrigé automatiquement.</li>
-        <li>Note de réussite : {{ regles.seuil }} %.</li>
+        <li><strong>Partie A - théorie, choix multiple :</strong> {{ regles.qcm }} questions tirées au hasard, une seule bonne réponse par question (pondération {{ regles.poids.qcm }} %).</li>
+        <li><strong>Partie B - théorie, réponses rédigées :</strong> {{ regles.ouvertes }} questions auxquelles vous répondez en quelques phrases ; la correction recherche les notions attendues (pondération {{ regles.poids.ouvertes }} %).</li>
+        <li><strong>Partie C - atelier pratique :</strong> un jeu de données de plus de 5 000 observations propre au métier que vous choisissez (data analyst, data scientist, data engineer, analyste risque crédit, modélisateur financier, etc.). Vous le traitez avec l'outil de votre choix et saisissez vos résultats (pondération {{ regles.poids.pratique }} %).</li>
+        <li>Durée totale : {{ regles.duree // 60 }} heures. Vos réponses sont enregistrées automatiquement ; une fois le temps écoulé, l'examen est clôturé et corrigé.</li>
+        <li>Réussite : note globale d'au moins {{ regles.seuil }} % et au moins {{ regles.min_partie }} % dans chacune des trois parties.</li>
         <li>Vous disposez de {{ regles.essais }} tentatives. Après deux échecs, vous devez attendre {{ regles.jours }} jours avant de recommencer.</li>
         <li>Quitter la page ne suspend pas le chronomètre.</li>
       </ul>
@@ -46,6 +56,12 @@
       {% else %}
         <p><span class="cert-badge neutral">{{ etat.restantes }} tentative(s) restante(s)</span></p>
         <form method="post" action="{{ url_for('certification_start', outil=outil, niveau=niveau) }}" onsubmit="return confirm('Le chronomètre démarre immédiatement. Commencer l\'examen ?')">
+          <label for="metier" style="display:block;font-weight:600;margin:10px 0 6px">Métier visé (détermine les données et les tâches de la partie pratique)</label>
+          <select name="metier" id="metier" required style="width:100%;max-width:520px;padding:9px;border:1px solid #c7d2de;border-radius:8px;margin-bottom:8px">
+            <option value="">Choisir un métier</option>
+            {% for m in metiers %}<option value="{{ m.code }}" data-d="{{ m.description }}" data-n="{{ '{:,}'.format(m.lignes).replace(',', ' ') }}">{{ m.nom }}</option>{% endfor %}
+          </select>
+          <p id="metier-desc" class="text-muted" style="min-height:24px"></p>
           <button class="cert-btn" type="submit">Commencer l'examen</button>
           <a class="cert-btn light" href="{{ url_for('formations_player', outil=outil, niveau=niveau) }}">Revoir le cours</a>
         </form>
@@ -63,4 +79,8 @@
     {% endif %}
   </div>
 </div>
+<script>
+(function(){var s=document.getElementById('metier');if(!s)return;var d=document.getElementById('metier-desc');
+s.addEventListener('change',function(){var o=s.options[s.selectedIndex];d.textContent=o&&o.dataset.d?o.dataset.d+' Jeu de données : '+o.dataset.n+' observations.':'';});})();
+</script>
 {% endblock %}

@@ -5,10 +5,11 @@
 <div class="cert">
   <section class="cert-hero"><div class="container">
     <h1>Certifications DataEcon.Ci</h1>
-    <p>Validez vos compétences à la fin de chaque cours en réussissant un examen. En cas de réussite, vous téléchargez votre certificat au format PDF, vérifiable en ligne grâce à un code unique.</p>
+    <p>Validez vos compétences à la fin de chaque cours en réussissant un examen en trois parties : choix multiple, réponses rédigées et atelier pratique sur les données de votre métier. En cas de réussite, vous téléchargez votre certificat au format PDF, vérifiable en ligne grâce à un code unique.</p>
     <div class="cert-rules">
-      <div><strong>{{ regles.nb }}</strong>questions</div>
-      <div><strong>{{ regles.duree }} min</strong>par examen</div>
+      <div><strong>{{ regles.qcm }} + {{ regles.ouvertes }}</strong>questions théoriques</div>
+      <div><strong>Atelier</strong>pratique sur 5 000+ observations</div>
+      <div><strong>{{ regles.duree // 60 }} h</strong>par examen</div>
       <div><strong>{{ regles.seuil }} %</strong>pour réussir</div>
       <div><strong>{{ regles.essais }}</strong>tentatives, puis {{ regles.jours }} jours d'attente</div>
     </div>

@@ -491,6 +491,678 @@
    ],
    "correct": 0,
    "explication": "Le mode personnel ne gère que l'actualisation Import pour un utilisateur ; le mode standard sert plusieurs utilisateurs et DirectQuery."
+  },
+  {
+   "id": "q36",
+   "theme": "Contextes",
+   "question": "Quelle fonction DAX supprime tous les filtres d'une table ou d'une colonne dans CALCULATE, avec une syntaxe explicite de modificateur ?",
+   "code": "Total = CALCULATE([CA], REMOVEFILTERS(Ventes))",
+   "options": [
+    "KEEPFILTERS",
+    "REMOVEFILTERS",
+    "SELECTEDVALUE",
+    "TREATAS"
+   ],
+   "correct": 1,
+   "explication": "REMOVEFILTERS est un modificateur de CALCULATE qui retire les filtres ; il s'utilise uniquement comme argument de filtre."
+  },
+  {
+   "id": "q37",
+   "theme": "Contextes",
+   "question": "Que fait KEEPFILTERS dans un argument de filtre de CALCULATE ?",
+   "code": "",
+   "options": [
+    "Il supprime tous les filtres de la table",
+    "Il désactive la sécurité RLS",
+    "Il force un calcul ligne par ligne",
+    "Il conserve les filtres existants et les intersecte avec le nouveau au lieu de les remplacer"
+   ],
+   "correct": 3,
+   "explication": "Par défaut un filtre de CALCULATE remplace celui de la même colonne ; KEEPFILTERS l'ajoute par intersection."
+  },
+  {
+   "id": "q38",
+   "theme": "Contextes",
+   "question": "Que fait la fonction ISINSCOPE dans une mesure de matrice à hiérarchie ?",
+   "code": "",
+   "options": [
+    "Elle indique si une colonne est le niveau courant de la hiérarchie affiché dans la ligne",
+    "Elle calcule le total général",
+    "Elle active une relation inactive",
+    "Elle teste l'appartenance à un rôle de sécurité"
+   ],
+   "correct": 0,
+   "explication": "ISINSCOPE permet d'adapter le calcul selon le niveau de détail (sous-totaux comparés aux lignes de détail)."
+  },
+  {
+   "id": "q39",
+   "theme": "Contextes",
+   "question": "Quelle fonction applique les valeurs d'une table comme filtre sur des colonnes sans relation physique ?",
+   "code": "CALCULATE([CA], TREATAS(VALUES(Cibles[Pays]), Ventes[Pays]))",
+   "options": [
+    "USERELATIONSHIP",
+    "RELATED",
+    "TREATAS",
+    "LOOKUPVALUE"
+   ],
+   "correct": 2,
+   "explication": "TREATAS transpose les valeurs d'une table sur les colonnes du modèle, ce qui crée une relation virtuelle."
+  },
+  {
+   "id": "q40",
+   "theme": "Contextes",
+   "question": "Que fait USERELATIONSHIP dans CALCULATE ?",
+   "code": "",
+   "options": [
+    "Elle crée une relation permanente",
+    "Elle supprime la relation active",
+    "Elle active une relation inactive pour la durée du calcul",
+    "Elle inverse la cardinalité"
+   ],
+   "correct": 2,
+   "explication": "La relation inactive n'est utilisée que dans l'évaluation de cette expression."
+  },
+  {
+   "id": "q41",
+   "theme": "Contextes",
+   "question": "Quelle expression renvoie une table enrichie de colonnes calculées ligne par ligne ?",
+   "code": "",
+   "options": [
+    "ADDCOLUMNS",
+    "SUMX",
+    "SELECTEDVALUE",
+    "DIVIDE"
+   ],
+   "correct": 0,
+   "explication": "ADDCOLUMNS ajoute à une table des colonnes évaluées en contexte de ligne ; SUMX renvoie un scalaire."
+  },
+  {
+   "id": "q42",
+   "theme": "Temps",
+   "question": "Quelle fonction retourne les dates sur un intervalle glissant de 12 mois jusqu'à la dernière date du contexte ?",
+   "code": "DATESINPERIOD(Calendrier[Date], MAX(Calendrier[Date]), -12, MONTH)",
+   "options": [
+    "EOMONTH",
+    "TOTALMTD",
+    "FIRSTDATE",
+    "DATESINPERIOD"
+   ],
+   "correct": 3,
+   "explication": "DATESINPERIOD renvoie la fenêtre définie par une date de départ, un nombre d'intervalles et une unité."
+  },
+  {
+   "id": "q43",
+   "theme": "Temps",
+   "question": "Quelle fonction décale un ensemble de dates d'un nombre d'intervalles, par exemple de 1 trimestre ?",
+   "code": "DATEADD(Calendrier[Date], -1, QUARTER)",
+   "options": [
+    "TOTALQTD",
+    "DATEADD",
+    "CLOSINGBALANCEYEAR",
+    "RELATEDTABLE"
+   ],
+   "correct": 1,
+   "explication": "DATEADD décale les dates du contexte d'un nombre donné de jours, mois, trimestres ou années."
+  },
+  {
+   "id": "q44",
+   "theme": "Temps",
+   "question": "Quelle fonction renvoie la valeur de solde à la dernière date de la période dans le contexte ?",
+   "code": "",
+   "options": [
+    "CLOSINGBALANCEMONTH",
+    "SAMEPERIODLASTYEAR",
+    "COUNTROWS seule",
+    "ALL seule"
+   ],
+   "correct": 0,
+   "explication": "Pour un stock ou un solde (mesure semi-additive), on prend la valeur à la dernière date de la période plutôt que la somme."
+  },
+  {
+   "id": "q45",
+   "theme": "Performance",
+   "question": "Quel outil externe permet d'exécuter et d'analyser des requêtes DAX et d'examiner les plans d'exécution ?",
+   "code": "",
+   "options": [
+    "Power Query Online",
+    "Excel Solveur",
+    "DAX Studio",
+    "Gestionnaire de tâches"
+   ],
+   "correct": 2,
+   "explication": "DAX Studio permet de tracer les requêtes, mesurer les temps moteur de formules et de stockage et de lire les plans d'exécution."
+  },
+  {
+   "id": "q46",
+   "theme": "Performance",
+   "question": "Quelle bonne pratique réduit la taille d'un modèle importé ?",
+   "code": "",
+   "options": [
+    "Ajouter des colonnes calculées pour chaque mesure",
+    "Supprimer les colonnes inutiles et réduire la cardinalité des colonnes conservées",
+    "Multiplier les relations bidirectionnelles",
+    "Stocker toutes les dimensions dans la table de faits"
+   ],
+   "correct": 1,
+   "explication": "La compression VertiPaq est meilleure sur des colonnes à faible cardinalité ; les colonnes inutiles consomment de la mémoire."
+  },
+  {
+   "id": "q47",
+   "theme": "Performance",
+   "question": "Pourquoi une colonne datetime avec les secondes pèse-t-elle lourd dans le modèle ?",
+   "code": "",
+   "options": [
+    "Parce qu'elle bloque les mesures",
+    "Parce qu'elle empêche les relations",
+    "Parce qu'elle force DirectQuery",
+    "Sa cardinalité très élevée compresse mal ; mieux vaut séparer date et heure"
+   ],
+   "correct": 3,
+   "explication": "Plus il y a de valeurs distinctes, moins le dictionnaire se compresse ; séparer date et heure réduit la cardinalité."
+  },
+  {
+   "id": "q48",
+   "theme": "Performance",
+   "question": "Quel est l'intérêt d'utiliser des variables (VAR) pour une expression utilisée plusieurs fois dans une mesure ?",
+   "code": "",
+   "options": [
+    "Elle est stockée dans le modèle après actualisation",
+    "Elle devient une colonne calculée",
+    "Elle désactive le contexte de filtre",
+    "L'expression n'est évaluée qu'une fois, ce qui améliore lisibilité et performance"
+   ],
+   "correct": 3,
+   "explication": "Une variable est calculée une seule fois puis réutilisée dans le RETURN."
+  },
+  {
+   "id": "q49",
+   "theme": "Modèle avancé",
+   "question": "Que permet un groupe de calcul (calculation group) ?",
+   "code": "",
+   "options": [
+    "Regrouper des colonnes dans un dossier d'affichage",
+    "Fusionner deux tables",
+    "Appliquer un même traitement (YTD, année précédente, devise) à plusieurs mesures via des éléments de calcul",
+    "Sécuriser les lignes par rôle"
+   ],
+   "correct": 2,
+   "explication": "Les groupes de calcul évitent de dupliquer des variantes de mesures ; on les crée avec Tabular Editor ou dans l'interface moderne."
+  },
+  {
+   "id": "q50",
+   "theme": "Modèle avancé",
+   "question": "Quel est l'effet d'une table de rôles multiples (role-playing) pour la dimension Date ?",
+   "code": "",
+   "options": [
+    "La même table de dates sert plusieurs dates de la table de faits via une relation active et des relations inactives",
+    "Elle crée automatiquement plusieurs calendriers",
+    "Elle supprime la dépendance aux relations",
+    "Elle remplace la table de faits"
+   ],
+   "correct": 0,
+   "explication": "Par exemple date de commande (active) et date de livraison (inactive, activée par USERELATIONSHIP)."
+  },
+  {
+   "id": "q51",
+   "theme": "Sécurité",
+   "question": "Quelle fonction renvoie l'adresse e-mail (UPN) de l'utilisateur dans une règle RLS dynamique ?",
+   "code": "[Email] = USERPRINCIPALNAME()",
+   "options": [
+    "SELECTEDVALUE()",
+    "USERPRINCIPALNAME()",
+    "ISFILTERED()",
+    "TODAY()"
+   ],
+   "correct": 1,
+   "explication": "USERPRINCIPALNAME renvoie l'identifiant de connexion, à comparer à une colonne de la table de sécurité."
+  },
+  {
+   "id": "q52",
+   "theme": "Sécurité",
+   "question": "Quelle sécurité masque des colonnes ou tables entières à certains rôles ?",
+   "code": "",
+   "options": [
+    "La RLS seule",
+    "Le thème du rapport",
+    "La sécurité au niveau des objets (OLS)",
+    "Les signets"
+   ],
+   "correct": 2,
+   "explication": "L'OLS, configurée avec Tabular Editor, restreint l'accès à des tables ou colonnes, contrairement à la RLS qui filtre des lignes."
+  },
+  {
+   "id": "q53",
+   "theme": "Déploiement",
+   "question": "À quoi servent les pipelines de déploiement ?",
+   "code": "",
+   "options": [
+    "À promouvoir le contenu entre étapes (développement, test, production)",
+    "À planifier l'actualisation du modèle",
+    "À créer des rôles RLS",
+    "À compresser les rapports"
+   ],
+   "correct": 0,
+   "explication": "Les pipelines gèrent le cycle de vie : comparaison, déploiement et règles de paramètres par étape."
+  },
+  {
+   "id": "q54",
+   "theme": "Déploiement",
+   "question": "Quel point de terminaison permet de gérer un modèle sémantique avec des outils externes comme Tabular Editor ?",
+   "code": "",
+   "options": [
+    "Le point de terminaison ODBC du rapport",
+    "Le flux RSS du Service",
+    "L'API de signets",
+    "Le point de terminaison XMLA"
+   ],
+   "correct": 3,
+   "explication": "Le point de terminaison XMLA, en lecture/écriture sur capacité Premium ou Fabric, expose le modèle."
+  },
+  {
+   "id": "q55",
+   "theme": "Gouvernance",
+   "question": "Que permet l'étiquette de confidentialité (sensitivity label) appliquée à un modèle sémantique ?",
+   "code": "",
+   "options": [
+    "Accélérer les requêtes DAX",
+    "Classer les données et appliquer des protections qui suivent le contenu exporté",
+    "Réduire la cardinalité",
+    "Planifier l'actualisation"
+   ],
+   "correct": 1,
+   "explication": "Les étiquettes Microsoft Purview protègent le contenu y compris lors d'exports vers Excel ou PowerPoint."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Contextes",
+   "question": "Expliquez la transition de contexte déclenchée par CALCULATE dans une colonne calculée ou un itérateur.",
+   "modele": "Dans une colonne calculée ou un itérateur, le contexte de ligne n'a pas d'effet de filtre sur les relations. CALCULATE convertit les valeurs de la ligne courante en filtres équivalents, ce qui permet d'agréger les lignes liées pour chaque ligne.",
+   "mots_cles": [
+    "transition",
+    "contexte de ligne|ligne",
+    "contexte de filtre|filtre",
+    "calculate",
+    "iterateur|colonne calculee"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Contextes",
+   "question": "Comment calculer une part de marché robuste qui respecte les segments mais ignore la ligne courante ?",
+   "modele": "On divise la mesure courante par la mesure évaluée avec ALLSELECTED sur la dimension : le dénominateur conserve les segments choisis, contrairement à ALL qui les supprime. DIVIDE protège de la division par zéro.",
+   "mots_cles": [
+    "divide|rapport|denominateur",
+    "allselected",
+    "all",
+    "segment|selection",
+    "part|pourcent"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Contextes",
+   "question": "Quand utiliser ALLEXCEPT plutôt que ALL ?",
+   "modele": "ALLEXCEPT supprime tous les filtres d'une table sauf ceux des colonnes indiquées. On l'utilise lorsque l'on veut garder un niveau de détail précis, par exemple conserver le filtre sur la catégorie tout en ignorant les autres.",
+   "mots_cles": [
+    "allexcept",
+    "all",
+    "filtre",
+    "sauf|except|conserv|garder",
+    "colonne|table"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Contextes",
+   "question": "Quel est l'effet de l'ordre d'évaluation des filtres dans CALCULATE ?",
+   "modele": "Les arguments de filtre de CALCULATE sont évalués dans le contexte d'origine, puis appliqués ensemble par intersection. Les modificateurs comme ALL, REMOVEFILTERS ou USERELATIONSHIP sont appliqués avant les filtres.",
+   "mots_cles": [
+    "calculate",
+    "filtre",
+    "contexte",
+    "intersection|ensemble|ensemble",
+    "modificateur|all|userelationship"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Contextes",
+   "question": "Expliquez comment une relation inactive est exploitée dans une mesure.",
+   "modele": "Une relation inactive n'est pas utilisée par défaut. USERELATIONSHIP, appelée dans CALCULATE, l'active pour la durée de l'évaluation. Cela permet par exemple d'analyser les ventes par date de livraison avec la même table de dates.",
+   "mots_cles": [
+    "inactive",
+    "userelationship",
+    "calculate",
+    "date",
+    "active|activer"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Contextes",
+   "question": "Quel intérêt présente TREATAS et dans quels cas l'employer ?",
+   "modele": "TREATAS applique les valeurs d'une table à des colonnes du modèle comme si une relation existait. Elle sert pour filtrer sans relation physique, par exemple à partir d'une table de paramètres ou d'objectifs avec une granularité différente.",
+   "mots_cles": [
+    "treatas",
+    "relation",
+    "virtuel|sans relation|physique",
+    "table|valeur",
+    "colonne|filtre"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Contextes",
+   "question": "Expliquez la différence entre FILTER et un argument booléen simple dans CALCULATE.",
+   "modele": "Un argument booléen est transformé en filtre sur une colonne. FILTER parcourt une table et évalue une condition ligne par ligne, ce qui autorise des conditions entre plusieurs colonnes ou sur des mesures, mais coûte plus cher.",
+   "mots_cles": [
+    "filter",
+    "calculate",
+    "colonne",
+    "ligne par ligne|condition|table",
+    "mesure|plusieurs|cout|perform"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Contextes",
+   "question": "Que fait RANKX et pourquoi faut-il surveiller l'argument de table ?",
+   "modele": "RANKX classe chaque élément en évaluant une expression sur une table. Si la table n'est pas ALL de la dimension, le classement se limite aux éléments filtrés ; il faut donc choisir ALL ou ALLSELECTED selon le comportement voulu.",
+   "mots_cles": [
+    "rankx",
+    "rang|classement",
+    "table",
+    "all",
+    "expression|mesure|filtr"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Temps",
+   "question": "Comment calculer un cumul annuel et une comparaison avec l'année précédente ?",
+   "modele": "On crée une mesure TOTALYTD pour le cumul et une mesure avec SAMEPERIODLASTYEAR ou DATEADD pour la période précédente. La variation s'obtient avec DIVIDE sur l'écart. Cela suppose une table de dates continue et marquée.",
+   "mots_cles": [
+    "totalytd|cumul",
+    "sameperiodlastyear|dateadd|annee precedente",
+    "variation|ecart",
+    "divide",
+    "calendrier|table de dates"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Temps",
+   "question": "Pourquoi la table de dates doit-elle couvrir des années complètes pour l'intelligence temporelle ?",
+   "modele": "Les fonctions de temps raisonnent sur des périodes complètes : une année partielle fausse le cumul et la comparaison avec la période précédente. La table doit donc commencer le 1er janvier et finir le 31 décembre, sans date manquante.",
+   "mots_cles": [
+    "annee",
+    "complet",
+    "table de dates|calendrier",
+    "faux|fausse|erreur|incorrect",
+    "continu|trou|manquant|janvier"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Temps",
+   "question": "Expliquez le calcul d'une moyenne mobile sur trois mois.",
+   "modele": "On utilise DATESINPERIOD pour définir la fenêtre des trois derniers mois à partir de la dernière date du contexte. La mesure divise la somme sur cette fenêtre par le nombre de mois, avec CALCULATE et DIVIDE.",
+   "mots_cles": [
+    "moyenne mobile|glissant",
+    "datesinperiod|fenetre|periode",
+    "trois|3",
+    "mois",
+    "calculate|divide|somme"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Temps",
+   "question": "Comment traiter une mesure semi-additive comme un stock de fin de mois ?",
+   "modele": "Un stock ne s'additionne pas dans le temps : on prend sa valeur à la dernière date de la période, par exemple avec LASTDATE ou CLOSINGBALANCEMONTH. Les totaux de trimestre et d'année reflètent alors la dernière valeur.",
+   "mots_cles": [
+    "stock|solde|semi",
+    "additi",
+    "derniere date|lastdate|closingbalance|fin de",
+    "periode|mois",
+    "total"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Performance",
+   "question": "Décrivez une démarche d'optimisation d'un rapport lent.",
+   "modele": "On mesure d'abord avec l'analyseur de performances, puis DAX Studio pour isoler les requêtes coûteuses. On corrige ensuite le modèle (cardinalité, colonnes inutiles, étoile), les mesures (variables, itérateurs) et le nombre de visuels par page.",
+   "mots_cles": [
+    "mesure|analyseur|dax studio",
+    "requete|visuel",
+    "modele|cardinalit|colonne",
+    "etoile|variable|iterateur|dax",
+    "page|nombre"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Performance",
+   "question": "Comparez les modes Import et DirectQuery.",
+   "modele": "Import copie les données dans le moteur VertiPaq : requêtes très rapides mais données figées jusqu'à l'actualisation. DirectQuery interroge la source à chaque interaction : données fraîches et volumes importants, mais performance dépendante de la source et fonctionnalités DAX limitées.",
+   "mots_cles": [
+    "import",
+    "directquery",
+    "vertipaq|memoire|copie",
+    "fraich|temps reel|actuel",
+    "limit|lent|performance|source"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Performance",
+   "question": "À quoi sert le mode de stockage composite ?",
+   "modele": "Le mode composite combine des tables en Import et d'autres en DirectQuery dans le même modèle. On garde par exemple de grandes tables de faits en DirectQuery et des dimensions en Double ou Import pour optimiser les filtres.",
+   "mots_cles": [
+    "composite",
+    "import",
+    "directquery",
+    "double|dimension",
+    "table|modele|combin"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Performance",
+   "question": "Qu'est-ce qu'une table d'agrégations et pourquoi l'utiliser ?",
+   "modele": "Une table d'agrégations contient des données pré-agrégées stockées en Import. Les requêtes de haut niveau sont servies par cette table en mémoire, et seules les requêtes détaillées interrogent la source DirectQuery, ce qui accélère l'ensemble.",
+   "mots_cles": [
+    "agregat|agrege",
+    "pre-agrege|preagreg|resume",
+    "import|memoire",
+    "directquery|detail",
+    "rapid|accel|perform"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Performance",
+   "question": "Comment configurer l'actualisation incrémentielle ?",
+   "modele": "On crée les paramètres RangeStart et RangeEnd de type date/heure, on filtre la table de faits sur ces bornes, puis on définit la stratégie dans le modèle (période archivée et période actualisée). Seules les nouvelles partitions sont rechargées.",
+   "mots_cles": [
+    "rangestart",
+    "rangeend",
+    "parametre",
+    "filtre|partition",
+    "archive|actualis|periode"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Performance",
+   "question": "Qu'est-ce que le repli de requête (query folding) et pourquoi est-il crucial en actualisation incrémentielle ?",
+   "modele": "Le query folding traduit les étapes Power Query en requête native exécutée par la source. Pour l'actualisation incrémentielle, le filtre sur les dates doit être replié pour que la source ne renvoie que la tranche utile, sinon tout est rechargé.",
+   "mots_cles": [
+    "folding|repli",
+    "native|source|sql",
+    "etape|power query",
+    "filtre|date",
+    "incremental|tranche|perform"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Sécurité",
+   "question": "Comment mettre en œuvre une sécurité au niveau des lignes dynamique ?",
+   "modele": "On crée une table de sécurité reliant utilisateurs et périmètres, puis un rôle dont la règle compare USERPRINCIPALNAME() à la colonne d'e-mail. On teste avec Afficher en tant que rôle, puis on attribue les membres dans le Service.",
+   "mots_cles": [
+    "rls|securite",
+    "table",
+    "userprincipalname|username|utilisateur",
+    "role|regle",
+    "tester|afficher en tant que|membre|service"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Sécurité",
+   "question": "Quelles sont les limites de la RLS à connaître ?",
+   "modele": "La RLS ne s'applique pas aux administrateurs, membres et contributeurs de l'espace de travail qui ont des droits d'écriture. Elle filtre des lignes, pas des colonnes, et impose des relations bien définies ; pour masquer des colonnes il faut l'OLS.",
+   "mots_cles": [
+    "rls",
+    "administrateur|membre|contributeur|ecriture|editeur",
+    "ligne",
+    "colonne|ols",
+    "espace de travail|role"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Sécurité",
+   "question": "Pourquoi la RLS doit-elle être définie sur les dimensions plutôt que sur la table de faits ?",
+   "modele": "Les règles sur une dimension se propagent par les relations jusqu'à la table de faits, ce qui garde des règles simples et rapides à évaluer. Des filtres complexes sur de gros faits pèsent sur la performance et la maintenance.",
+   "mots_cles": [
+    "rls",
+    "dimension",
+    "fait",
+    "relation|propag",
+    "perform|simple|maintenance"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Déploiement",
+   "question": "Quel est le rôle d'une passerelle de données ?",
+   "modele": "La passerelle relie le Service Power BI à des sources locales ou privées pour l'actualisation planifiée et DirectQuery. Le mode entreprise est partagé, alors que le mode personnel est limité à un utilisateur.",
+   "mots_cles": [
+    "passerelle|gateway",
+    "service",
+    "source",
+    "local|prive|on-premise",
+    "actualis|directquery|entreprise"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Déploiement",
+   "question": "Comment organiser les environnements de développement, de test et de production ?",
+   "modele": "On utilise des espaces de travail distincts liés par un pipeline de déploiement. Le développement a lieu dans le premier, la validation dans le deuxième et la production n'est modifiée que par promotion, avec des règles de paramètres par étape.",
+   "mots_cles": [
+    "espace de travail|workspace",
+    "pipeline",
+    "developpement",
+    "test",
+    "production|promotion"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Gouvernance",
+   "question": "Qu'apporte un flux de données (dataflow) par rapport à une préparation dans chaque rapport ?",
+   "modele": "Un dataflow centralise la préparation Power Query dans le Service, réutilisable par plusieurs modèles. Cela évite la duplication de logique, uniformise les données et allège les actualisations sur les sources.",
+   "mots_cles": [
+    "dataflow|flux",
+    "power query|preparation|transform",
+    "reutilis|plusieurs|centralis",
+    "duplic|coheren|uniform",
+    "source|actualis"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Gouvernance",
+   "question": "Expliquez la différence entre certification et promotion d'un contenu.",
+   "modele": "La promotion est un signal libre d'un propriétaire indiquant que le contenu est prêt à être partagé. La certification est accordée par des réviseurs désignés par l'administrateur après contrôle, et signale un contenu officiel et fiable.",
+   "mots_cles": [
+    "certif",
+    "promotion|promu",
+    "reviseur|administrateur|valid|controle",
+    "fiable|officiel|confiance",
+    "contenu|modele|jeu"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Gouvernance",
+   "question": "Quels éléments d'accessibilité doit-on traiter dans un rapport professionnel ?",
+   "modele": "On ajoute un texte de remplacement aux visuels, on définit l'ordre de tabulation et le titre des pages, on assure des contrastes suffisants et on évite de transmettre l'information par la seule couleur. Cela rend le rapport utilisable avec un lecteur d'écran.",
+   "mots_cles": [
+    "texte de remplacement|alternatif|alt",
+    "tabulation|ordre",
+    "contraste|couleur",
+    "lecteur d'ecran|lecteur",
+    "accessib"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Modèle avancé",
+   "question": "Quand recourir à un groupe de calcul ?",
+   "modele": "Quand plusieurs mesures nécessitent les mêmes variantes de calcul (YTD, année précédente, variation), un groupe de calcul remplace des dizaines de mesures dupliquées. On l'applique via des éléments dont l'expression utilise SELECTEDMEASURE.",
+   "mots_cles": [
+    "groupe de calcul|calculation group",
+    "mesure",
+    "variante|ytd|temps|devise",
+    "element|selectedmeasure",
+    "duplic|reduc|maintenance"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Modèle avancé",
+   "question": "Pourquoi éviter les colonnes calculées volumineuses dans la table de faits ?",
+   "modele": "Les colonnes calculées sont stockées en mémoire et recalculées à l'actualisation, ce qui alourdit le modèle et allonge l'actualisation. Il vaut mieux calculer en amont dans Power Query ou la source, ou utiliser une mesure.",
+   "mots_cles": [
+    "colonne calculee",
+    "memoire|taille|stock",
+    "actualis",
+    "power query|source|amont",
+    "mesure"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Performance",
+   "question": "Pourquoi désactiver la hiérarchie de dates automatique dans un grand modèle ?",
+   "modele": "Power BI crée une table de dates masquée pour chaque colonne de date, ce qui alourdit le modèle. En la désactivant et en utilisant une seule table Calendrier partagée, on réduit la taille, on gagne en cohérence et on contrôle les calculs temporels.",
+   "mots_cles": [
+    "date",
+    "automatique|auto",
+    "table masquee|masque|cachee",
+    "taille|memoire|alourd",
+    "calendrier|coheren|une seule"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Sécurité",
+   "question": "Comment tester une règle RLS avant de la déployer ?",
+   "modele": "Dans Desktop, on utilise Afficher en tant que rôle, éventuellement avec un utilisateur simulé, pour vérifier que les visuels ne montrent que les lignes autorisées. Dans le Service, on teste via la sécurité du modèle sémantique avant d'ajouter les membres.",
+   "mots_cles": [
+    "tester|verifier",
+    "afficher en tant que|role",
+    "utilisateur|simul",
+    "desktop",
+    "service|membre|modele"
+   ]
   }
  ]
 }

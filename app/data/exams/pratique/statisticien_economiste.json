@@ -1,0 +1,188 @@
+{
+ "code": "statisticien_economiste",
+ "regle": "Sauf indication contraire : supprimez d'abord les lignes entièrement identiques (doublons exacts), ignorez les valeurs manquantes dans chaque calcul, utilisez l'écart-type d'échantillon (n-1) et les quantiles par interpolation linéaire.",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier tel que fourni (en-tête exclu) ?",
+   "reponse": 6000,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes sont des doublons exacts d'une ligne précédente ?",
+   "reponse": 0,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient la colonne « age_chef » (après suppression des doublons exacts) ?",
+   "reponse": 167,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « revenu_mensuel » ? (2 décimales)",
+   "reponse": 148563.33,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la médiane de « revenu_mensuel » ? (2 décimales)",
+   "reponse": 120250.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la modalité la plus fréquente de « region » ?",
+   "reponse": "San-Pédro",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est l'écart-type de « revenu_mensuel » ? (2 décimales)",
+   "reponse": 109414.25,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « revenu_mensuel » pour les lignes où « region » vaut « Abengourou » ? (2 décimales)",
+   "reponse": 142446.9,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « milieu » a la moyenne de « revenu_mensuel » la plus élevée ?",
+   "reponse": "Urbain",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est cette moyenne la plus élevée de « revenu_mensuel » par « milieu » ? (2 décimales)",
+   "reponse": 164970.78,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la corrélation de Pearson entre « revenu_mensuel » et « depenses_totales » (lignes complètes) ? (3 décimales)",
+   "reponse": 0.966,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "On estime par MCO « revenu_mensuel » = a + b × « taille_menage ». Quelle est la valeur de la pente b ? (3 décimales)",
+   "reponse": 1263.757,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de valeurs de « revenu_mensuel » sont aberrantes selon la règle de l'écart interquartile (hors de [Q1 - 1,5 IQR ; Q3 + 1,5 IQR]) ?",
+   "reponse": 314,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Après imputation des valeurs manquantes de « age_chef » par la médiane de la colonne, quel est l'écart-type de « age_chef » ? (3 décimales)",
+   "reponse": 12.531,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle part (en %) du total de « revenu_mensuel » représente la modalité « San-Pédro » de « region » ? (2 décimales)",
+   "reponse": 10.51,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « region » a le coefficient de variation (écart-type / moyenne) de « revenu_mensuel » le plus élevé ?",
+   "reponse": "Odienné",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le R² de la régression MCO de « revenu_mensuel » sur « taille_menage » et « depenses_totales » (avec constante) ? (3 décimales)",
+   "reponse": 0.933,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans la régression simple de « revenu_mensuel » sur « taille_menage », quelle est la statistique t de la pente ? (2 décimales)",
+   "reponse": 1.87,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le 95e percentile de « revenu_mensuel » ? (2 décimales)",
+   "reponse": 354175.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Test t de Welch (variances inégales) de l'égalité des moyennes de « revenu_mensuel » entre « Urbain » et « Rural » de « milieu » : quelle est la statistique t (« Urbain » moins « Rural ») ? (2 décimales)",
+   "reponse": 13.62,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la statistique du khi-deux d'indépendance de Pearson (sans correction) entre « region » et « milieu » ? (1 décimale)",
+   "reponse": 3.3,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle part (en %) du total de « revenu_mensuel » représentent les 3 modalités les plus importantes de « region » ? (2 décimales)",
+   "reponse": 31.54,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Combien de lignes ont un score centré-réduit de « revenu_mensuel » supérieur à 2 en valeur absolue ?",
+   "reponse": 258,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le coefficient d'asymétrie (skewness, estimateur d'échantillon ajusté) de « revenu_mensuel » ? (2 décimales)",
+   "reponse": 3.05,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est l'indice de Gini du revenu mensuel (formule sur données triées, sans pondération, lignes avec revenu renseigné) ? (3 décimales)",
+   "reponse": 0.35,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Seuil de pauvreté relative = 50 % de la médiane du revenu par personne (revenu / taille du ménage). Quelle part (en %) des ménages (lignes avec revenu renseigné) est sous ce seuil ? (2 décimales)",
+   "reponse": 18.01,
+   "tol": 0.005,
+   "type": "num"
+  }
+ ]
+}

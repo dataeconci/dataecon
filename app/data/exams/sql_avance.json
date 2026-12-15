@@ -491,6 +491,657 @@
    "correct": 3,
    "explication": "La durabilité assure que les changements validés (COMMIT) sont enregistrés de façon permanente.",
    "id": "q35"
+  },
+  {
+   "id": "q36",
+   "theme": "LEAD",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT LEAD(quantite) OVER (ORDER BY id)\nFROM ventes\nORDER BY id\nLIMIT 1;",
+   "options": [
+    "120",
+    "85",
+    "NULL",
+    "200"
+   ],
+   "correct": 1,
+   "explication": "LEAD lit la valeur de la ligne suivante dans l'ordre de la fenêtre : après la vente 1 vient la vente 2, de quantité 85."
+  },
+  {
+   "id": "q37",
+   "theme": "Rang sur un agrégat",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT produit, RANK() OVER (ORDER BY SUM(quantite) DESC)\nFROM ventes\nGROUP BY produit\nORDER BY 2;",
+   "options": [
+    "Cacao | 1; Anacarde | 2; Coton | 3; Café | 4",
+    "Anacarde | 1; Cacao | 2; Coton | 3; Café | 4",
+    "Cacao | 1; Café | 2; Anacarde | 3; Coton | 4",
+    "Cacao | 1; Anacarde | 2; Café | 3; Coton | 4"
+   ],
+   "correct": 0,
+   "explication": "Les fonctions de fenêtre s'évaluent après GROUP BY : on peut donc classer des totaux agrégés. Le cacao domine en quantités, suivi de l'anacarde, du coton puis du café."
+  },
+  {
+   "id": "q38",
+   "theme": "LAST_VALUE et cadre par défaut",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT id, LAST_VALUE(quantite) OVER (ORDER BY id)\nFROM ventes\nORDER BY id\nLIMIT 3;",
+   "options": [
+    "1 | 95; 2 | 95; 3 | 95",
+    "1 | 160; 2 | 160; 3 | 160",
+    "1 | 120; 2 | 120; 3 | 120",
+    "1 | 120; 2 | 85; 3 | 200"
+   ],
+   "correct": 3,
+   "explication": "Avec ORDER BY, le cadre par défaut s'arrête à la ligne courante : LAST_VALUE renvoie donc la valeur de la ligne courante. Il faut ajouter ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING pour atteindre la dernière ligne."
+  },
+  {
+   "id": "q39",
+   "theme": "Moyenne mobile centrée",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ROUND(AVG(quantite) OVER (\n  ORDER BY id ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING), 1)\nFROM ventes\nORDER BY id\nLIMIT 1 OFFSET 1;",
+   "options": [
+    "85.0",
+    "102.5",
+    "135.0",
+    "200.0"
+   ],
+   "correct": 2,
+   "explication": "Pour la vente 2, le cadre couvre les ventes 1, 2 et 3 (120, 85 et 200) : la moyenne vaut 135."
+  },
+  {
+   "id": "q40",
+   "theme": "CUME_DIST",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT CUME_DIST() OVER (ORDER BY quantite)\nFROM ventes\nORDER BY quantite DESC\nLIMIT 1;",
+   "options": [
+    "0.95",
+    "1.0",
+    "0.0",
+    "100"
+   ],
+   "correct": 1,
+   "explication": "CUME_DIST donne la proportion de lignes dont la valeur est inférieure ou égale à la ligne courante ; pour la valeur maximale, elle atteint 1.0."
+  },
+  {
+   "id": "q41",
+   "theme": "WHERE avant la fenêtre",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ROUND(quantite * 100.0 / SUM(quantite) OVER (), 2)\nFROM ventes\nWHERE id = 1;",
+   "options": [
+    "100.0",
+    "3.73",
+    "6.0",
+    "37.5"
+   ],
+   "correct": 0,
+   "explication": "WHERE s'applique avant les fonctions de fenêtre : seule la vente 1 reste, donc SUM(quantite) OVER () vaut 120 et le résultat est 100.0, et non 3,73 % (120 / 3 220). Pour une part du total, il faut calculer la fenêtre dans une sous-requête puis filtrer."
+  },
+  {
+   "id": "q42",
+   "theme": "Cadre RANGE et ex aequo",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT DISTINCT produit, SUM(quantite) OVER (ORDER BY produit)\nFROM ventes\nORDER BY produit\nLIMIT 2;",
+   "options": [
+    "Anacarde | 150; Cacao | 350",
+    "Anacarde | 735; Cacao | 735",
+    "Anacarde | 150; Cacao | 735",
+    "Anacarde | 735; Cacao | 2275"
+   ],
+   "correct": 3,
+   "explication": "Le cadre par défaut est RANGE : les lignes qui ont la même valeur d'ORDER BY (les ex aequo) sont traitées ensemble. Les quatre ventes d'anacarde reçoivent donc le même cumul, 735, puis le cacao s'ajoute."
+  },
+  {
+   "id": "q43",
+   "theme": "Meilleure vente par produit",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT produit, ville\nFROM (\n  SELECT produit, ville,\n    ROW_NUMBER() OVER (PARTITION BY produit ORDER BY quantite DESC) AS rn\n  FROM ventes\n)\nWHERE rn = 1\nORDER BY produit;",
+   "options": [
+    "Anacarde | Bouaké; Cacao | San-Pédro; Café | Man; Coton | Korhogo",
+    "Anacarde | Korhogo; Cacao | San-Pédro; Café | Man; Coton | Bouaké",
+    "Anacarde | Korhogo; Cacao | Abidjan; Café | Man; Coton | Bouaké",
+    "Anacarde | Korhogo; Cacao | Abidjan; Café | Daloa; Coton | Korhogo"
+   ],
+   "correct": 2,
+   "explication": "ROW_NUMBER numérote les ventes de chaque produit de la plus grande quantité à la plus petite ; en filtrant rn = 1 dans la requête externe, on garde la meilleure vente de chaque produit."
+  },
+  {
+   "id": "q44",
+   "theme": "Variation mensuelle avec LAG",
+   "question": "Que renvoie cette requête ?",
+   "code": "WITH m AS (\n  SELECT strftime('%m', date) AS mois, SUM(quantite) AS q\n  FROM ventes GROUP BY mois\n)\nSELECT mois, ROUND((q - LAG(q) OVER (ORDER BY mois)) * 100.0\n  / LAG(q) OVER (ORDER BY mois), 1)\nFROM m\nLIMIT 1 OFFSET 3;",
+   "options": [
+    "04 | 27.3",
+    "04 | -27.3",
+    "04 | 360.0",
+    "03 | -27.3"
+   ],
+   "correct": 1,
+   "explication": "La CTE calcule les quantités mensuelles ; LAG lit le mois précédent. Pour avril : (360 - 495) / 495, soit une baisse de 27,3 %."
+  },
+  {
+   "id": "q45",
+   "theme": "CTE récursive",
+   "question": "Que renvoie cette requête ?",
+   "code": "WITH RECURSIVE n(i) AS (\n  SELECT 1\n  UNION ALL\n  SELECT i * 2 FROM n WHERE i < 50\n)\nSELECT SUM(i) FROM n;",
+   "options": [
+    "127",
+    "63",
+    "31",
+    "50"
+   ],
+   "correct": 0,
+   "explication": "La partie récursive double i tant que i < 50 : elle produit 1, 2, 4, 8, 16, 32 puis 64 (car 32 < 50), puis s'arrête. La somme vaut 127."
+  },
+  {
+   "id": "q46",
+   "theme": "NOT IN et NULL",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM villes\nWHERE ville NOT IN (SELECT NULL UNION SELECT 'Man');",
+   "options": [
+    "6",
+    "7",
+    "1",
+    "0"
+   ],
+   "correct": 3,
+   "explication": "La liste contient un NULL : pour toute autre ville, le test ville <> NULL est inconnu, donc NOT IN n'est jamais vrai et aucune ligne ne passe. NOT EXISTS ne souffre pas de ce piège."
+  },
+  {
+   "id": "q47",
+   "theme": "COUNT en fenêtre",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT ville, COUNT(*) OVER (PARTITION BY ville)\nFROM ventes\nWHERE ville = 'Man'\nLIMIT 1;",
+   "options": [
+    "Man | 1",
+    "Man | 20",
+    "Man | 2",
+    "Man | NULL"
+   ],
+   "correct": 2,
+   "explication": "Avec PARTITION BY, COUNT(*) OVER compte les lignes de chaque ville sans les regrouper : Man a deux ventes, et chaque ligne de Man affiche 2."
+  },
+  {
+   "id": "q48",
+   "theme": "LAG avec valeur par défaut",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT LAG(quantite, 1, 0) OVER (ORDER BY id)\nFROM ventes\nORDER BY id\nLIMIT 1;",
+   "options": [
+    "NULL",
+    "0",
+    "120",
+    "1"
+   ],
+   "correct": 1,
+   "explication": "Pour la première ligne il n'existe pas de ligne précédente : LAG renvoie la valeur par défaut fournie en troisième argument (0) au lieu de NULL."
+  },
+  {
+   "id": "q49",
+   "theme": "Cumul par groupe",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT MAX(c) FROM (\n  SELECT SUM(quantite) OVER (PARTITION BY produit ORDER BY date) AS c\n  FROM ventes\n  WHERE produit = 'Café'\n);",
+   "options": [
+    "420",
+    "110",
+    "85",
+    "525"
+   ],
+   "correct": 0,
+   "explication": "Le cumul, calculé dans l'ordre des dates pour le café, croît jusqu'au total de la partition : 85 + 60 + 110 + 90 + 75 = 420."
+  },
+  {
+   "id": "q50",
+   "theme": "DISTINCT et fenêtre",
+   "question": "Que renvoie cette requête ?",
+   "code": "SELECT COUNT(*) FROM (\n  SELECT DISTINCT produit,\n    SUM(quantite) OVER (PARTITION BY produit) AS total\n  FROM ventes\n);",
+   "options": [
+    "20",
+    "1",
+    "5",
+    "4"
+   ],
+   "correct": 3,
+   "explication": "La fenêtre ajoute le total du produit à chaque vente ; DISTINCT supprime ensuite les lignes identiques, ne laissant qu'une ligne par produit vendu, soit quatre."
+  },
+  {
+   "id": "q51",
+   "theme": "Deux CTE enchaînées",
+   "question": "Que renvoie cette requête ?",
+   "code": "WITH t AS (\n  SELECT ville, SUM(quantite) AS q FROM ventes GROUP BY ville\n),\nm AS (SELECT AVG(q) AS moy FROM t)\nSELECT COUNT(*) FROM t, m WHERE t.q > m.moy;",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "6"
+   ],
+   "correct": 2,
+   "explication": "La première CTE calcule le total par ville, la seconde la moyenne de ces totaux (536,7). Les villes au-dessus sont Abidjan (965), Bouaké (770) et San-Pédro (660)."
+  },
+  {
+   "id": "q52",
+   "theme": "Fonction sur colonne indexée",
+   "question": "Pourquoi cette requête n'utilise-t-elle pas un index créé sur la colonne date ?",
+   "code": "SELECT * FROM ventes\nWHERE strftime('%Y', date) = '2024';",
+   "options": [
+    "Les index ne fonctionnent jamais avec les dates",
+    "Appliquer une fonction à la colonne empêche d'utiliser l'index (condition non sargable)",
+    "strftime renvoie toujours NULL",
+    "L'index ne s'applique qu'aux colonnes numériques"
+   ],
+   "correct": 1,
+   "explication": "Pour exploiter l'index, il faut comparer la colonne brute à des bornes, par exemple date >= '2024-01-01' AND date < '2025-01-01'."
+  },
+  {
+   "id": "q53",
+   "theme": "Anomalie de lecture non répétable",
+   "question": "Une transaction lit deux fois la même ligne et obtient deux valeurs différentes parce qu'une autre transaction validée l'a modifiée entre-temps. Quelle anomalie est-ce ?",
+   "code": "",
+   "options": [
+    "Une lecture non répétable",
+    "Une lecture sale",
+    "Une lecture fantôme",
+    "Un verrou mort (deadlock)"
+   ],
+   "correct": 0,
+   "explication": "Une lecture sale concerne des données non validées ; une lecture fantôme concerne l'apparition de nouvelles lignes. Ici une ligne validée change : la lecture n'est pas répétable."
+  },
+  {
+   "id": "q54",
+   "theme": "Index couvrant",
+   "question": "Qu'est-ce qu'un index couvrant ?",
+   "code": "",
+   "options": [
+    "Un index créé sur toutes les tables de la base",
+    "Un index qui contient uniquement des clés primaires",
+    "Un index temporaire supprimé à la fin de la requête",
+    "Un index contenant toutes les colonnes utilisées par la requête, qui évite d'accéder à la table"
+   ],
+   "correct": 3,
+   "explication": "Quand toutes les colonnes lues figurent dans l'index, le moteur répond sans lire les lignes de la table, ce qui accélère la requête."
+  },
+  {
+   "id": "q55",
+   "theme": "UPSERT",
+   "question": "Qu'affiche le dernier SELECT ?",
+   "code": "CREATE TABLE s (k TEXT PRIMARY KEY, v INTEGER);\nINSERT INTO s VALUES ('a', 1);\nINSERT INTO s VALUES ('a', 5)\n  ON CONFLICT (k) DO UPDATE SET v = v + excluded.v;\nSELECT v FROM s;",
+   "options": [
+    "5",
+    "1",
+    "6",
+    "Erreur de clé dupliquée"
+   ],
+   "correct": 2,
+   "explication": "ON CONFLICT ... DO UPDATE transforme l'insertion en mise à jour lorsque la clé existe déjà ; excluded désigne la ligne proposée (5), d'où 1 + 5 = 6."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Fonction de fenêtre vs GROUP BY",
+   "question": "Quelle différence fondamentale y a-t-il entre une fonction de fenêtre et un GROUP BY ?",
+   "modele": "GROUP BY réduit les lignes : on obtient une ligne par groupe. Une fonction de fenêtre calcule un agrégat ou un rang sans réduire les lignes : chaque ligne d'origine est conservée avec le résultat ajouté en colonne. On peut ainsi comparer une ligne à son groupe.",
+   "mots_cles": [
+    "group by",
+    "reduit|une ligne par|regroupe",
+    "fenetre|over",
+    "conserv|garde|chaque ligne|toutes les lignes"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "PARTITION BY et ORDER BY",
+   "question": "Expliquez le rôle de PARTITION BY et de ORDER BY dans la clause OVER.",
+   "modele": "PARTITION BY découpe les lignes en groupes indépendants dans lesquels la fonction est calculée séparément, par exemple par produit. ORDER BY définit l'ordre des lignes dans chaque partition, ce qui est indispensable pour les rangs, LAG ou les cumuls.",
+   "mots_cles": [
+    "partition|groupe|decoupe",
+    "independant|separ|chaque",
+    "order by|ordre",
+    "rang|cumul|lag"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "RANK, DENSE_RANK et ROW_NUMBER",
+   "question": "Comparez RANK, DENSE_RANK et ROW_NUMBER en cas d'ex aequo.",
+   "modele": "ROW_NUMBER attribue des numéros uniques même en cas d'égalité. RANK donne le même rang aux ex aequo puis saute des rangs (1, 1, 3), alors que DENSE_RANK ne laisse aucun trou (1, 1, 2). Le choix dépend du besoin de classement.",
+   "mots_cles": [
+    "row_number|unique",
+    "rank",
+    "dense_rank",
+    "saute|trou|ecart",
+    "ex aequo|egalite"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Cadre de fenêtre",
+   "question": "Que définit la clause ROWS BETWEEN et quelle est la différence entre ROWS et RANGE ?",
+   "modele": "ROWS BETWEEN définit le cadre de calcul autour de la ligne courante, par exemple 2 PRECEDING AND CURRENT ROW pour une moyenne mobile. ROWS compte des lignes physiques, tandis que RANGE regroupe aussi les lignes ex aequo sur la clé de tri.",
+   "mots_cles": [
+    "cadre|frame|ligne courante",
+    "preceding|following|mobile",
+    "rows",
+    "range",
+    "ex aequo|egal|meme valeur"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Cumul",
+   "question": "Comment calculer le cumul des quantités vendues dans l'ordre des dates ? Précisez les pièges possibles.",
+   "modele": "On utilise SUM(quantite) OVER (ORDER BY date). Le piège est qu'avec le cadre RANGE par défaut, les ventes de même date reçoivent le même cumul ; on précise ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, ou on ajoute une clé de départage comme l'id.",
+   "mots_cles": [
+    "sum",
+    "over",
+    "order by",
+    "range|meme date|ex aequo|egal",
+    "rows|id|depart"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "LAG et LEAD",
+   "question": "À quoi servent LAG et LEAD ? Donnez un exemple d'analyse de séries temporelles.",
+   "modele": "LAG lit la valeur de la ligne précédente et LEAD celle de la ligne suivante dans l'ordre de la fenêtre. Avec LAG, on calcule par exemple la variation mensuelle des ventes : (valeur - LAG(valeur)) / LAG(valeur). La première ligne vaut NULL ou une valeur par défaut.",
+   "mots_cles": [
+    "precedent",
+    "suivant",
+    "variation|croissance|evolution|difference",
+    "null|defaut|premiere"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Top N par groupe",
+   "question": "Comment obtenir les deux plus grosses ventes de chaque produit ?",
+   "modele": "On numérote les ventes avec ROW_NUMBER() OVER (PARTITION BY produit ORDER BY quantite DESC) dans une sous-requête ou une CTE, puis on filtre rn <= 2 dans la requête externe. Le filtre ne peut pas se faire directement dans le WHERE de la même requête.",
+   "mots_cles": [
+    "row_number|rank",
+    "partition by produit|partition",
+    "order by quantite|desc",
+    "sous-requete|cte|with|externe",
+    "rn|<= 2|filtr"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Fonction de fenêtre et WHERE",
+   "question": "Pourquoi ne peut-on pas filtrer sur le résultat d'une fonction de fenêtre dans le WHERE ?",
+   "modele": "Les fonctions de fenêtre sont évaluées après WHERE, GROUP BY et HAVING, au moment du SELECT. Leur résultat n'existe donc pas encore quand WHERE s'exécute. On les calcule dans une sous-requête ou une CTE, puis on filtre dans la requête englobante.",
+   "mots_cles": [
+    "apres|ordre|evalue",
+    "where",
+    "select",
+    "sous-requete|cte|englob|externe"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "CTE",
+   "question": "Quel est l'intérêt d'une CTE (WITH) par rapport à une sous-requête imbriquée ?",
+   "modele": "Une CTE donne un nom à un résultat intermédiaire, ce qui rend la requête plus lisible et structurée par étapes. On peut la réutiliser plusieurs fois dans la requête et en enchaîner plusieurs, ce qui évite de dupliquer du code.",
+   "mots_cles": [
+    "nom|nomm",
+    "lisib|clair|structur|etape",
+    "reutilis|plusieurs|enchain|dupli"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "CTE récursive",
+   "question": "Décrivez la structure d'une CTE récursive et son critère d'arrêt, avec un cas d'usage.",
+   "modele": "Une CTE récursive comprend une requête d'ancrage qui fournit les lignes de départ, reliée par UNION ALL à une partie récursive qui s'appuie sur la CTE elle-même. Elle s'arrête quand la partie récursive ne produit plus de ligne, d'où l'importance d'une condition d'arrêt. On l'utilise pour parcourir une hiérarchie ou générer une série de dates.",
+   "mots_cles": [
+    "ancrage|depart|initial",
+    "union all",
+    "recursi",
+    "arret|condition|plus de ligne|fin",
+    "hierarchi|serie|date|arbre"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "NOT IN et NOT EXISTS",
+   "question": "Pourquoi préfère-t-on NOT EXISTS à NOT IN pour une anti-jointure fiable ?",
+   "modele": "Si la sous-requête de NOT IN renvoie un NULL, aucune ligne n'est retenue car la comparaison est inconnue. NOT EXISTS teste simplement l'absence de ligne correspondante, sans ce piège lié à NULL, et il est souvent aussi performant grâce à l'arrêt à la première correspondance.",
+   "mots_cles": [
+    "null",
+    "not in",
+    "not exists",
+    "inconnu|aucune ligne|vide|piege",
+    "performan|premiere|efficace"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Sous-requête corrélée",
+   "question": "Qu'est-ce qu'une sous-requête corrélée et quel est son coût potentiel ?",
+   "modele": "Une sous-requête corrélée fait référence à une colonne de la requête externe, elle est donc réévaluée pour chaque ligne externe. Cela peut devenir coûteux sur de gros volumes. On peut souvent la remplacer par une jointure ou une fonction de fenêtre, plus efficace.",
+   "mots_cles": [
+    "reference|colonne|externe",
+    "chaque ligne|reevalu|repet",
+    "couteux|lent|volume|performan",
+    "jointure|fenetre|remplac"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Normalisation",
+   "question": "Expliquez le principe de la normalisation et ses avantages, puis ses limites.",
+   "modele": "La normalisation découpe les données en tables liées pour éviter la redondance et les anomalies de mise à jour, d'insertion et de suppression. Elle améliore la cohérence et réduit l'espace. En contrepartie, elle multiplie les jointures, d'où une dénormalisation parfois volontaire pour l'analyse.",
+   "mots_cles": [
+    "redondan|repet|doublon",
+    "anomalie|coherence",
+    "jointure",
+    "denormalis|limite|analyse|lecture"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Schéma en étoile",
+   "question": "Qu'est-ce qu'un schéma en étoile et pourquoi est-il utilisé en analyse de données ?",
+   "modele": "Un schéma en étoile organise l'entrepôt autour d'une table de faits, qui contient les mesures comme les ventes, reliée à des tables de dimensions comme produit, ville et temps. Il simplifie les requêtes analytiques, limite les jointures et accélère les agrégations.",
+   "mots_cles": [
+    "table de faits|faits",
+    "dimension",
+    "mesure|vente|agreg|analyti",
+    "jointure|simpl|rapide"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Transactions et ACID",
+   "question": "Citez les quatre propriétés ACID et expliquez leur rôle.",
+   "modele": "Atomicité : une transaction s'exécute en entier ou pas du tout. Cohérence : elle fait passer la base d'un état valide à un autre. Isolation : les transactions concurrentes n'interfèrent pas. Durabilité : une transaction validée survit à une panne.",
+   "mots_cles": [
+    "atomic",
+    "coheren",
+    "isolation",
+    "durab",
+    "tout ou rien|entier|panne|valid"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Niveaux d'isolation",
+   "question": "Citez deux anomalies de concurrence et le niveau d'isolation qui les prévient.",
+   "modele": "La lecture sale consiste à lire des données non validées, évitée par READ COMMITTED. La lecture non répétable ou fantôme, où une relecture donne un autre résultat, est évitée par REPEATABLE READ ou SERIALIZABLE. Plus l'isolation est forte, plus la concurrence diminue.",
+   "mots_cles": [
+    "lecture sale|dirty|non valid",
+    "non repetable|fantome|phantom",
+    "read committed|repeatable|serializ",
+    "concurrence|performance|verrou"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "COMMIT et ROLLBACK",
+   "question": "Dans quel cas utilise-t-on une transaction avec ROLLBACK ? Illustrez avec un virement.",
+   "modele": "Une transaction regroupe plusieurs opérations qui doivent réussir ensemble, comme débiter un compte puis en créditer un autre. Si une étape échoue, ROLLBACK annule tout et rétablit l'état initial ; sinon COMMIT valide définitivement l'ensemble.",
+   "mots_cles": [
+    "transaction|ensemble|plusieurs operations",
+    "rollback|annul",
+    "commit|valid",
+    "echec|erreur|etat initial|virement"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Choix d'un index",
+   "question": "Comment choisir les colonnes à indexer et dans quel ordre pour un index composite ?",
+   "modele": "On indexe les colonnes fréquemment utilisées dans WHERE, JOIN et ORDER BY. Dans un index composite, on place d'abord les colonnes testées par égalité, puis celles de plage, car l'index n'est exploitable que par son préfixe gauche. Trop d'index ralentissent les écritures.",
+   "mots_cles": [
+    "where|join|order by|frequent",
+    "composite|plusieurs colonnes",
+    "prefixe|gauche|ordre|egalite",
+    "ecriture|ralenti|trop"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Plan d'exécution",
+   "question": "Comment analyser et améliorer une requête lente ?",
+   "modele": "On examine le plan avec EXPLAIN QUERY PLAN pour repérer les parcours complets de table. On ajoute ou ajuste un index, on évite les fonctions sur les colonnes filtrées, on sélectionne seulement les colonnes utiles et on réduit les données le plus tôt possible. On mesure ensuite le gain.",
+   "mots_cles": [
+    "explain|plan",
+    "scan|parcours|complet",
+    "index",
+    "fonction|colonne|select|reduire|filtr",
+    "mesur|gain|compar"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Injection SQL",
+   "question": "Qu'est-ce qu'une injection SQL et comment s'en protéger ?",
+   "modele": "Une injection SQL consiste à insérer du code SQL dans une saisie utilisateur pour détourner la requête. On s'en protège avec des requêtes paramétrées ou préparées qui séparent le code des données, et par la validation des entrées et des droits minimaux.",
+   "mots_cles": [
+    "saisie|entree|utilisateur",
+    "code|detourn",
+    "parametr|prepar",
+    "valid|droit|minimal"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Pivot",
+   "question": "Comment transformer des lignes en colonnes (tableau croisé) en SQLite ?",
+   "modele": "SQLite n'a pas d'opérateur PIVOT : on utilise l'agrégation conditionnelle, par exemple SUM(CASE WHEN produit = 'Cacao' THEN quantite ELSE 0 END) pour chaque colonne, avec un GROUP BY sur la dimension en lignes.",
+   "mots_cles": [
+    "pivot|croise",
+    "sum",
+    "case",
+    "group by"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Doublons",
+   "question": "Comment détecter puis supprimer les doublons exacts dans une table ?",
+   "modele": "On les détecte avec GROUP BY sur les colonnes concernées et HAVING COUNT(*) > 1. Pour les supprimer, on numérote avec ROW_NUMBER() OVER (PARTITION BY ...) ou on garde MIN(rowid) par groupe, et on supprime les autres lignes avec DELETE.",
+   "mots_cles": [
+    "group by|partition",
+    "having|count",
+    "row_number|min|rowid|garder",
+    "delete|supprim"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Percentiles et quartiles",
+   "question": "Comment répartir des ventes en quartiles avec une fonction de fenêtre ?",
+   "modele": "NTILE(4) OVER (ORDER BY quantite) découpe les lignes triées en quatre groupes de taille quasi égale, numérotés de 1 à 4. Le groupe 4 contient les plus fortes ventes. On peut ensuite agréger par quartile.",
+   "mots_cles": [
+    "ntile",
+    "4|quatre|quartile",
+    "trie|order by|groupe",
+    "taille|egal|numero|1 a 4"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "COALESCE et NULL en agrégation",
+   "question": "Quels pièges NULL peut-on rencontrer dans un calcul d'agrégats et comment les traiter ?",
+   "modele": "Les agrégats ignorent les NULL, ce qui fausse les moyennes ; une opération arithmétique avec NULL donne NULL, et SUM d'un ensemble vide renvoie NULL. On traite ces cas avec COALESCE, NULLIF ou un filtre explicite pour obtenir un comportement maîtrisé.",
+   "mots_cles": [
+    "ignor",
+    "null",
+    "fauss|moyenne|vide",
+    "coalesce|nullif|filtre|traite"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "UPSERT",
+   "question": "À quoi sert INSERT ... ON CONFLICT DO UPDATE ?",
+   "modele": "Cette syntaxe, appelée UPSERT, insère une ligne si la clé n'existe pas et met à jour la ligne existante en cas de conflit sur une clé unique. Elle évite une erreur de doublon et un test préalable, et reste atomique.",
+   "mots_cles": [
+    "insere|insert",
+    "conflit|existe|cle",
+    "mise a jour|update|met a jour",
+    "doublon|erreur|atomique|test"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Vue matérialisée",
+   "question": "Quelle différence y a-t-il entre une vue et une vue matérialisée ?",
+   "modele": "Une vue enregistre une requête et la réexécute à chaque lecture, sans stocker de données. Une vue matérialisée stocke physiquement le résultat, ce qui accélère les lectures mais demande de la rafraîchir pour rester à jour. SQLite ne propose pas de vue matérialisée native.",
+   "mots_cles": [
+    "vue",
+    "reexecut|recalcul|ne stocke pas",
+    "stocke|physique|materialis",
+    "rafraichi|a jour|rapide"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Sargabilité",
+   "question": "Qu'appelle-t-on une condition sargable et pourquoi est-ce important ?",
+   "modele": "Une condition est sargable si le moteur peut l'évaluer avec un index. Appliquer une fonction à la colonne, comme strftime sur date, empêche d'utiliser l'index. Il vaut mieux comparer la colonne brute à des bornes, par exemple date >= '2024-01-01'.",
+   "mots_cles": [
+    "index",
+    "fonction|colonne",
+    "sargable|utiliser|exploit",
+    "borne|brute|comparer|date"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Stratégie d'analyse",
+   "question": "Vous devez produire un classement des villes par chiffre d'affaires avec leur part du total et l'écart à la ville précédente. Décrivez votre requête.",
+   "modele": "On calcule d'abord le chiffre d'affaires par ville dans une CTE avec SUM(quantite * prix_unitaire) et GROUP BY. Ensuite, dans la requête principale, RANK() OVER (ORDER BY ca DESC) donne le classement, ca / SUM(ca) OVER () la part du total, et ca - LAG(ca) OVER (ORDER BY ca DESC) l'écart avec la ville précédente.",
+   "mots_cles": [
+    "cte|with|sous-requete",
+    "sum",
+    "rank|classement",
+    "over|fenetre",
+    "lag|ecart|precedent",
+    "part|total"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Semi-jointure",
+   "question": "Pourquoi utiliser EXISTS plutôt qu'une jointure pour savoir si une ville a au moins une vente importante ?",
+   "modele": "Une jointure renvoie une ligne par vente correspondante et multiplie donc les villes, ce qui oblige à ajouter DISTINCT. EXISTS se contente de tester l'existence d'au moins une ligne, renvoie chaque ville une seule fois et s'arrête à la première correspondance.",
+   "mots_cles": [
+    "jointure",
+    "multipli|doublon|repet|distinct",
+    "exists",
+    "existence|au moins une|une seule fois|premiere"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Moyenne mobile",
+   "question": "Comment lisser une série mensuelle avec une moyenne mobile sur trois mois ?",
+   "modele": "On calcule d'abord le total mensuel dans une CTE, puis on applique AVG(total) OVER (ORDER BY mois ROWS BETWEEN 2 PRECEDING AND CURRENT ROW). Les deux premiers mois utilisent moins de trois valeurs, ce qu'il faut signaler ou exclure.",
+   "mots_cles": [
+    "mensuel|mois|cte",
+    "avg",
+    "rows between|preceding|cadre",
+    "premiers|moins de trois|bord|exclure"
+   ]
   }
  ]
 }

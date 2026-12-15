@@ -491,6 +491,669 @@
    ],
    "correct": 2,
    "explication": "Null indique qu'aucune valeur n'est renseignée ; elle se distingue de zéro et du texte vide."
+  },
+  {
+   "id": "q36",
+   "theme": "Power Query",
+   "question": "Une colonne Région n'est renseignée que sur la première ligne de chaque groupe, les lignes suivantes contiennent null. Quelle transformation propage la valeur ?",
+   "code": "",
+   "options": [
+    "Remplacer les erreurs",
+    "Supprimer les doublons",
+    "Remplir vers le bas",
+    "Dépivoter les colonnes"
+   ],
+   "correct": 2,
+   "explication": "La commande Remplir > Vers le bas copie la dernière valeur non nulle sur les cellules null situées en dessous."
+  },
+  {
+   "id": "q37",
+   "theme": "Power Query",
+   "question": "Quelle commande de l'onglet Ajouter une colonne crée une colonne dont la valeur dépend de conditions si/alors/sinon, sans écrire de code ?",
+   "code": "",
+   "options": [
+    "Colonne conditionnelle",
+    "Colonne à partir d'exemples uniquement",
+    "Colonne d'index",
+    "Fusionner les colonnes"
+   ],
+   "correct": 0,
+   "explication": "La colonne conditionnelle propose une interface pour définir des règles si/alors/sinon et génère la formule M correspondante."
+  },
+  {
+   "id": "q38",
+   "theme": "Concepts",
+   "question": "En mode Importer, où se trouvent les données utilisées par les visuels ?",
+   "code": "",
+   "options": [
+    "Uniquement dans la source, interrogée à chaque clic",
+    "Dans un fichier Excel créé automatiquement à côté du rapport",
+    "Dans le navigateur de l'utilisateur, jamais enregistrées",
+    "Copiées dans le modèle du fichier, elles doivent être actualisées pour refléter la source"
+   ],
+   "correct": 3,
+   "explication": "Le mode Importer charge une copie des données dans le modèle ; elle ne change que lorsqu'on actualise."
+  },
+  {
+   "id": "q39",
+   "theme": "Visuels",
+   "question": "Quand on glisse une colonne numérique dans la zone Valeurs d'un visuel, quelle agrégation est appliquée par défaut ?",
+   "code": "",
+   "options": [
+    "La moyenne",
+    "La somme",
+    "Le maximum",
+    "Le nombre de lignes"
+   ],
+   "correct": 1,
+   "explication": "Pour une colonne numérique, Power BI applique par défaut la Somme ; on peut la changer dans la zone Valeurs."
+  },
+  {
+   "id": "q40",
+   "theme": "Visuels",
+   "question": "Pour compter le nombre de clients différents à partir d'une colonne Client contenant des répétitions, quelle agrégation choisit-on ?",
+   "code": "",
+   "options": [
+    "La somme",
+    "Le premier",
+    "Le compte distinct",
+    "Le compte simple de toutes les lignes"
+   ],
+   "correct": 2,
+   "explication": "Le compte distinct ignore les répétitions, alors que le compte simple compte chaque ligne non vide."
+  },
+  {
+   "id": "q41",
+   "theme": "Visuels",
+   "question": "Quel visuel montre comment des variations positives et négatives font passer d'une valeur de départ à une valeur finale ?",
+   "code": "",
+   "options": [
+    "Le graphique en secteurs",
+    "Le graphique en cascade",
+    "La jauge",
+    "Le nuage de points"
+   ],
+   "correct": 1,
+   "explication": "Le graphique en cascade décompose l'écart entre deux valeurs en augmentations et diminutions successives."
+  },
+  {
+   "id": "q42",
+   "theme": "Visuels",
+   "question": "Quel visuel sert à observer la relation entre deux mesures numériques pour chaque élément (par exemple CA et marge par produit) ?",
+   "code": "",
+   "options": [
+    "L'histogramme empilé à 100 %",
+    "La carte à une valeur",
+    "Le graphique en anneau",
+    "Le nuage de points"
+   ],
+   "correct": 3,
+   "explication": "Le nuage de points place chaque élément selon deux valeurs numériques, une sur chaque axe."
+  },
+  {
+   "id": "q43",
+   "theme": "Visuels",
+   "question": "Un filtre défini au niveau d'un visuel s'applique :",
+   "code": "",
+   "options": [
+    "Uniquement à ce visuel",
+    "À toutes les pages du rapport",
+    "À toute la page contenant le visuel",
+    "À tous les rapports de l'espace de travail"
+   ],
+   "correct": 0,
+   "explication": "Les filtres de visuel n'affectent que le visuel sélectionné ; les filtres de page et de rapport ont une portée plus large."
+  },
+  {
+   "id": "q44",
+   "theme": "Modèle",
+   "question": "Quel élément est recalculé selon les filtres et les regroupements du visuel qui l'affiche ?",
+   "code": "",
+   "options": [
+    "Une colonne chargée depuis la source",
+    "Un nom de table",
+    "Une mesure",
+    "Une relation inactive"
+   ],
+   "correct": 2,
+   "explication": "Une mesure est évaluée à la volée dans le contexte du visuel, alors qu'une colonne a une valeur fixée par ligne."
+  },
+  {
+   "id": "q45",
+   "theme": "Modèle",
+   "question": "Dans une relation un-à-plusieurs entre Produits et Ventes, que peut-on dire du côté « plusieurs » (Ventes) ?",
+   "code": "",
+   "options": [
+    "Chaque clé doit y être unique",
+    "Une même clé produit peut y apparaître sur plusieurs lignes",
+    "Il ne peut contenir aucune valeur dupliquée ni vide",
+    "Il doit contenir moins de lignes que la dimension"
+   ],
+   "correct": 1,
+   "explication": "Un produit peut être vendu plusieurs fois : sa clé se répète dans la table de faits, mais est unique dans la dimension."
+  },
+  {
+   "id": "q46",
+   "theme": "Power Query",
+   "question": "Pourquoi l'ordre des étapes appliquées est-il important dans Power Query ?",
+   "code": "",
+   "options": [
+    "Chaque étape travaille sur le résultat de la précédente, donc déplacer une étape peut provoquer une erreur",
+    "Les étapes s'exécutent toutes en parallèle, l'ordre n'a pas d'effet",
+    "L'ordre ne sert qu'à l'affichage dans le volet de droite",
+    "Seule la première étape est exécutée à l'actualisation"
+   ],
+   "correct": 0,
+   "explication": "Les étapes forment une chaîne : une étape qui référence une colonne supprimée ou renommée plus haut échoue si on la déplace."
+  },
+  {
+   "id": "q47",
+   "theme": "Power Query",
+   "question": "Quelle source de données permet de combiner dans une seule table plusieurs fichiers de même structure stockés dans un même répertoire ?",
+   "code": "",
+   "options": [
+    "La source Table vide",
+    "La source Page web",
+    "La source Entrer des données",
+    "La source Dossier"
+   ],
+   "correct": 3,
+   "explication": "Avec la source Dossier, on combine les fichiers (par exemple un classeur mensuel) en une seule table et les nouveaux fichiers sont pris en compte à l'actualisation."
+  },
+  {
+   "id": "q48",
+   "theme": "Power Query",
+   "question": "Que fait la commande Actualiser dans Power BI Desktop ?",
+   "code": "",
+   "options": [
+    "Elle réinterroge les sources et réexécute les requêtes pour recharger les données",
+    "Elle supprime les relations inutilisées",
+    "Elle publie le rapport dans le Service",
+    "Elle convertit le rapport en modèle (.pbit)"
+   ],
+   "correct": 0,
+   "explication": "Actualiser relit les sources en appliquant de nouveau les étapes de transformation enregistrées."
+  },
+  {
+   "id": "q49",
+   "theme": "Modèle",
+   "question": "Comment retirer une colonne de clé technique du volet Champs sans la supprimer du modèle ?",
+   "code": "",
+   "options": [
+    "Supprimer la relation qui l'utilise",
+    "La déplacer dans un autre dossier de visuels",
+    "La masquer dans la vue Rapport",
+    "La convertir en type Texte"
+   ],
+   "correct": 2,
+   "explication": "Une colonne masquée reste disponible pour les relations et les calculs mais n'apparaît plus dans la liste des champs du rapport."
+  },
+  {
+   "id": "q50",
+   "theme": "Visuels",
+   "question": "Que permet d'appliquer un thème à un rapport ?",
+   "code": "",
+   "options": [
+    "Une actualisation automatique des données",
+    "Un jeu cohérent de couleurs et de polices à l'ensemble du rapport",
+    "Un chiffrement des données du modèle",
+    "Une relation entre les tables"
+   ],
+   "correct": 1,
+   "explication": "Un thème change l'apparence globale (palette, polices) sans modifier les données ni le modèle."
+  },
+  {
+   "id": "q51",
+   "theme": "Visuels",
+   "question": "Quel visuel représente les parts de nombreuses catégories sous forme de rectangles dont la surface est proportionnelle à la valeur ?",
+   "code": "",
+   "options": [
+    "La treemap (carte proportionnelle)",
+    "Le graphique en courbes",
+    "La matrice",
+    "La jauge"
+   ],
+   "correct": 0,
+   "explication": "La treemap est adaptée à beaucoup de catégories car la surface des rectangles suit la valeur, avec possibilité de hiérarchie."
+  },
+  {
+   "id": "q52",
+   "theme": "Types de données",
+   "question": "Quel type de données convient pour un code produit comme 00742 dont les zéros initiaux doivent être conservés ?",
+   "code": "",
+   "options": [
+    "Nombre entier",
+    "Texte",
+    "Nombre décimal fixe",
+    "Pourcentage"
+   ],
+   "correct": 1,
+   "explication": "Un type numérique supprimerait les zéros initiaux ; un identifiant n'est pas une quantité et se stocke en texte."
+  },
+  {
+   "id": "q53",
+   "theme": "Service Power BI",
+   "question": "À quoi sert la mise en page mobile d'un rapport ?",
+   "code": "",
+   "options": [
+    "À chiffrer le rapport pour les appareils mobiles",
+    "À copier le rapport dans Excel",
+    "À organiser les visuels pour un affichage adapté aux téléphones",
+    "À restreindre l'accès aux seuls ordinateurs"
+   ],
+   "correct": 2,
+   "explication": "La mise en page mobile est une disposition alternative des visuels pour les petits écrans verticaux."
+  },
+  {
+   "id": "q54",
+   "theme": "Visuels",
+   "question": "Que permet le visuel Questions et réponses ?",
+   "code": "",
+   "options": [
+    "Programmer une actualisation planifiée",
+    "Créer une relation entre deux tables",
+    "Fusionner deux requêtes",
+    "Taper une question en langage naturel pour obtenir un visuel"
+   ],
+   "correct": 3,
+   "explication": "Le visuel Q&R interprète une question écrite (par exemple « ventes par région ») et construit le visuel correspondant."
+  },
+  {
+   "id": "q55",
+   "theme": "Power Query",
+   "question": "Que fait « Remplacer les erreurs » appliqué à une colonne ?",
+   "code": "",
+   "options": [
+    "Elle supprime la colonne entière",
+    "Elle remplace les cellules en erreur par une valeur choisie",
+    "Elle corrige automatiquement la source",
+    "Elle convertit les erreurs en doublons"
+   ],
+   "correct": 1,
+   "explication": "La commande remplace chaque cellule en erreur (par exemple après un changement de type raté) par la valeur indiquée, comme 0 ou null."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Concepts",
+   "question": "Expliquez la différence de rôle entre Power BI Desktop et le Service Power BI.",
+   "modele": "Power BI Desktop est l'application installée sur Windows où l'on crée les rapports : connexion aux données, Power Query, modèle et visuels. Le Service Power BI est la plateforme en ligne où l'on publie ces rapports pour les partager, les actualiser et construire des tableaux de bord.",
+   "mots_cles": [
+    "desktop",
+    "creat|construi|conce",
+    "service",
+    "publi|partag",
+    "en ligne|navigateur|cloud|web"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Power Query",
+   "question": "Pourquoi transforme-t-on les données dans Power Query plutôt que de corriger directement le fichier source ?",
+   "modele": "Power Query enregistre chaque transformation comme une étape appliquée sans modifier la source. Les étapes sont rejouées automatiquement à chaque actualisation, ce qui rend le nettoyage reproductible et sans risque pour les données d'origine.",
+   "mots_cles": [
+    "sans modifier|intact|pas modif|ne touche|prot|abim",
+    "etape",
+    "actualis|rejou|automat|reproduc|repet",
+    "source|origine|fichier"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Power Query",
+   "question": "Qu'est-ce que le volet des étapes appliquées et comment s'en sert-on ?",
+   "modele": "Le volet Étapes appliquées liste dans l'ordre toutes les transformations effectuées sur une requête. On peut cliquer sur une étape pour voir l'état intermédiaire, la renommer, la modifier, la supprimer ou la déplacer, en vérifiant que l'ordre reste cohérent.",
+   "mots_cles": [
+    "etape",
+    "ordre|sequen|chronolog|success",
+    "modifi|supprim|renomm|deplac",
+    "intermediaire|apercu|resultat|voir|consult"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Modèle",
+   "question": "Décrivez un schéma en étoile et expliquez pourquoi il est recommandé dans Power BI.",
+   "modele": "Un schéma en étoile place au centre une table de faits (ventes, transactions) reliée à des tables de dimensions (produits, clients, dates). Il évite la redondance, simplifie les relations et les filtres, réduit la taille du modèle et améliore les performances et la lisibilité des calculs.",
+   "mots_cles": [
+    "fait",
+    "dimension",
+    "centre|etoile|relie|entoure",
+    "redondan|performan|simpl|taille|lisib|clair"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Modèle",
+   "question": "Quelle différence faites-vous entre une table de faits et une table de dimension ? Donnez un exemple de chaque.",
+   "modele": "Une table de faits enregistre des événements mesurables, comme les ventes avec montant et quantité, et contient des clés vers les dimensions. Une table de dimension décrit les objets analysés, comme les produits ou les clients, avec une clé unique par ligne.",
+   "mots_cles": [
+    "fait",
+    "evenement|transaction|vente|mesur|montant|quantit",
+    "dimension",
+    "descri|attribut|produit|client|calendrier",
+    "cle|identifiant|unique"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Modèle",
+   "question": "Pourquoi une relation entre dimension et table de faits est-elle de type un-à-plusieurs et pourquoi privilégier un filtre dans un seul sens ?",
+   "modele": "La clé de la dimension est unique alors qu'elle se répète dans la table de faits, d'où le un-à-plusieurs. Le filtre à sens unique, de la dimension vers les faits, rend le comportement prévisible, évite les ambiguïtés et les chemins multiples, et coûte moins en performance.",
+   "mots_cles": [
+    "unique|un seul|une seule fois",
+    "plusieurs|repet|multiple",
+    "dimension",
+    "sens|direction",
+    "simpl|previsible|ambigu|performan|evite"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Modèle",
+   "question": "Quelle est la différence entre une colonne calculée et une mesure ? Quand choisir l'une ou l'autre ?",
+   "modele": "Une colonne calculée est évaluée ligne par ligne à l'actualisation et stockée dans le modèle ; elle sert à classer ou segmenter. Une mesure est évaluée à la volée selon les filtres du visuel et sert aux totaux et agrégations, sans occuper de place ligne par ligne.",
+   "mots_cles": [
+    "colonne",
+    "ligne",
+    "mesure",
+    "filtre|contexte|visuel|dynamique|a la volee",
+    "agreg|total|somme|stock|memoire"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Concepts",
+   "question": "Comparez le mode Importer et le mode DirectQuery dans leur principe, leurs avantages et leurs limites.",
+   "modele": "En mode Importer, les données sont copiées dans le modèle : c'est rapide mais il faut actualiser. En DirectQuery, rien n'est copié et chaque visuel interroge la source en direct : les données sont à jour mais les performances dépendent de la source et certaines fonctions sont limitées.",
+   "mots_cles": [
+    "import",
+    "copie|memoire|charge|stock",
+    "actualis",
+    "directquery|direct",
+    "source|temps reel|a jour|lent|performan|limit"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Visuels",
+   "question": "Expliquez la différence entre le filtrage croisé et la mise en surbrillance entre visuels.",
+   "modele": "Quand on clique sur un élément d'un visuel, les autres visuels de la page réagissent. Avec le filtrage croisé, ils n'affichent plus que les données de l'élément sélectionné ; avec la surbrillance, ils montrent tout mais mettent en évidence la part correspondante. On règle cela avec Modifier les interactions.",
+   "mots_cles": [
+    "clic|selection|selectionn",
+    "autre|visuel",
+    "filtr",
+    "surbrillance|mis en evidence|accentu|grise",
+    "interaction"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Visuels",
+   "question": "Quel visuel choisir pour montrer une évolution mensuelle, et lequel pour comparer le chiffre d'affaires de plusieurs régions ? Justifiez.",
+   "modele": "Pour une évolution dans le temps, on choisit un graphique en courbes car il met en évidence la tendance entre les mois. Pour comparer des régions, un histogramme ou des barres conviennent car la longueur permet de comparer facilement des catégories distinctes.",
+   "mots_cles": [
+    "courbe|ligne",
+    "temps|evolution|tendance|mois",
+    "barre|histogramme",
+    "compar",
+    "categor|region"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Visuels",
+   "question": "Quelle est la différence entre un segment (slicer) et un filtre du volet Filtres ?",
+   "modele": "Le segment est un visuel placé sur la page : les utilisateurs du rapport le manipulent directement par des clics. Le filtre du volet Filtres est défini par le concepteur, à un niveau visuel, page ou rapport, et est moins visible, même si le lecteur peut parfois le modifier.",
+   "mots_cles": [
+    "segment",
+    "visuel|page|clic|visible|interactif",
+    "filtre",
+    "volet",
+    "niveau|portee|visuel|page|rapport|concepteur"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Types de données",
+   "question": "Pourquoi doit-on vérifier le type de données des colonnes avant de construire des visuels ? Donnez un exemple.",
+   "modele": "Le type détermine les opérations possibles : un montant importé en texte ne peut pas être additionné ni agrégé, une date en texte ne permet pas les hiérarchies de dates. Il faut donc convertir chaque colonne dans le bon type dans Power Query.",
+   "mots_cles": [
+    "type",
+    "texte",
+    "nombre|numerique|montant|somme|additionn|agreg",
+    "date|hierarchie",
+    "convert|modifi|corrig"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Power Query",
+   "question": "Comment traitez-vous les valeurs null et les doublons lors du nettoyage d'une table ?",
+   "modele": "On repère les null et on décide : les remplacer par une valeur par défaut, les remplir à partir des lignes voisines ou supprimer les lignes concernées. Pour les doublons, on utilise Supprimer les doublons en sélectionnant la ou les colonnes qui identifient une ligne unique.",
+   "mots_cles": [
+    "null|vide|manquant",
+    "remplac|rempli|supprim|filtr",
+    "doublon",
+    "colonne|cle|identif|unique",
+    "supprim"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Visuels",
+   "question": "Les mois s'affichent par ordre alphabétique dans un graphique. Expliquez la cause et la solution.",
+   "modele": "Les noms de mois sont du texte, donc triés alphabétiquement. Il suffit d'avoir une colonne numérique du mois (1 à 12) et d'utiliser Trier par colonne sur la colonne du nom du mois pour obtenir l'ordre chronologique.",
+   "mots_cles": [
+    "texte|alphabet",
+    "numero|numerique|1 a 12|chiffre",
+    "trier par colonne|trier|tri",
+    "chronolog|calendaire|ordre"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Visuels",
+   "question": "À quoi sert une hiérarchie (Année, Trimestre, Mois) dans un visuel et comment l'explore-t-on ?",
+   "modele": "Une hiérarchie regroupe plusieurs niveaux d'une même dimension dans un visuel. On peut explorer vers le bas pour passer à un niveau plus détaillé ou remonter au niveau supérieur avec les flèches d'exploration, sans multiplier les visuels.",
+   "mots_cles": [
+    "hierarchie|niveau",
+    "annee|trimestre|mois",
+    "explor|descend|detail|drill",
+    "fleche|bas|haut|detail"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Service Power BI",
+   "question": "Comment publie-t-on un rapport et que devient-il dans le Service ?",
+   "modele": "On utilise Publier dans Power BI Desktop en choisissant un espace de travail. Le rapport et son modèle sémantique arrivent dans le Service, où l'on peut le partager, planifier son actualisation et y épingler des visuels dans un tableau de bord.",
+   "mots_cles": [
+    "publi",
+    "espace de travail|workspace",
+    "service",
+    "partag",
+    "actualis|tableau de bord|epingl|modele semantique|jeu de donnees"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Service Power BI",
+   "question": "Quelle différence existe-t-il entre un rapport et un tableau de bord dans le Service ?",
+   "modele": "Un rapport est composé d'une ou plusieurs pages de visuels interactifs construits sur un modèle. Un tableau de bord est une page unique où l'on épingle des vignettes issues de plusieurs rapports pour avoir une vue synthétique.",
+   "mots_cles": [
+    "rapport",
+    "page",
+    "interactif|visuel",
+    "tableau de bord",
+    "vignette|epingl|une seule|unique|synthese|vue d'ensemble|plusieurs rapports|plusieurs sources"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Service Power BI",
+   "question": "Pourquoi une actualisation planifiée peut-elle nécessiter une passerelle de données ?",
+   "modele": "Quand la source est locale, par exemple un serveur interne ou un fichier sur un poste, le Service dans le cloud ne peut pas l'atteindre seul. La passerelle de données installée sur le réseau local fait le pont sécurisé pour que l'actualisation planifiée s'exécute.",
+   "mots_cles": [
+    "locale|interne|on-premise|sur site|reseau|poste",
+    "service|cloud|en ligne",
+    "passerelle",
+    "actualis|planif",
+    "pont|connect|securis|acces"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Modèle",
+   "question": "Pourquoi vaut-il mieux avoir une table Produits séparée plutôt qu'une seule grande table de ventes contenant tout ?",
+   "modele": "Une table de ventes unique répète pour chaque ligne les descriptions du produit, ce qui alourdit le modèle et multiplie les risques d'incohérence. Une dimension séparée stocke chaque produit une fois, se relie aux ventes par une clé et simplifie les mises à jour et les filtres.",
+   "mots_cles": [
+    "repet|redondan|duplic",
+    "lourd|taille|volume|memoire|performan",
+    "une fois|unique|chaque produit",
+    "cle|relation|relie",
+    "coheren|erreur|mise a jour|simpl"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Visuels",
+   "question": "Quelles bonnes pratiques de lisibilité appliquez-vous en construisant une page de rapport ?",
+   "modele": "Je limite le nombre de visuels, je donne un titre clair à chacun, j'utilise des couleurs cohérentes et sobres et j'aligne les éléments. Je place les indicateurs clés en haut et j'évite les graphiques en secteurs surchargés pour que le message soit compris d'un coup d'oeil.",
+   "mots_cles": [
+    "limit|peu|simpl|epur|sobre",
+    "titre",
+    "couleur",
+    "align|dispos|organis|haut|cle|kpi|indicateur",
+    "message|lisib|clair|comprend"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Power Query",
+   "question": "Vous recevez un classeur Excel par mois avec la même structure. Comment obtenir une seule table ?",
+   "modele": "On place les fichiers dans un dossier et on utilise la source Dossier avec la commande Combiner les fichiers. Power Query applique la même transformation à chaque fichier et les empile dans une table unique ; un nouveau fichier est pris en compte à la prochaine actualisation.",
+   "mots_cles": [
+    "dossier",
+    "combin|empil|ajout|append",
+    "meme|structure|identique",
+    "transform",
+    "actualis|nouveau fichier|automat"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Power Query",
+   "question": "Quelle est la différence entre Fusionner des requêtes et Ajouter des requêtes ?",
+   "modele": "Fusionner associe deux tables côte à côte par une jointure sur une colonne commune, ce qui ajoute des colonnes. Ajouter empile les lignes d'une table sous celles d'une autre, ce qui augmente le nombre de lignes pour des tables de même structure.",
+   "mots_cles": [
+    "fusion",
+    "jointure|colonne commune|cle|cote a cote",
+    "ajout|ajouter|empil",
+    "ligne",
+    "colonne|structure"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Power Query",
+   "question": "Que fait la commande Utiliser la première ligne comme en-têtes et dans quel cas en a-t-on besoin ?",
+   "modele": "Elle transforme la première ligne de données en noms de colonnes. On en a besoin quand un fichier CSV ou une feuille Excel est importé avec ses titres dans la première ligne de données, ce qui laisserait des noms génériques comme Column1.",
+   "mots_cles": [
+    "premiere ligne",
+    "en-tete|nom de colonne|titre",
+    "csv|excel|fichier|import",
+    "column1|colonne1|generique|donnee"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Power Query",
+   "question": "Pourquoi supprime-t-on les lignes vides ou les premières lignes parasites d'un fichier importé ?",
+   "modele": "Les lignes de titre, de commentaires ou vides faussent les types de données et les agrégations : elles produisent des erreurs de conversion et des totaux incorrects. On les retire avec Supprimer les lignes avant de promouvoir les en-têtes.",
+   "mots_cles": [
+    "ligne",
+    "vide|parasite|titre|commentaire|haut",
+    "type|conversion|erreur",
+    "total|agreg|incorrect|fauss|calcul",
+    "supprim|retir|filtr"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Visuels",
+   "question": "Qu'est-ce qu'une info-bulle et comment peut-elle enrichir un visuel ?",
+   "modele": "L'info-bulle apparaît au survol d'un élément et affiche la valeur exacte. On peut y ajouter des champs supplémentaires ou même une page d'info-bulle contenant un petit visuel, ce qui donne du détail sans surcharger la page.",
+   "mots_cles": [
+    "survol|souris|passe",
+    "valeur|detail|information",
+    "champ|page|visuel|ajout",
+    "surcharg|sans|lisib|epur"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Visuels",
+   "question": "Quelle est la portée d'un filtre de page, par rapport à un filtre de rapport ?",
+   "modele": "Un filtre de page s'applique à tous les visuels de la page où il est défini, alors qu'un filtre de rapport s'applique à toutes les pages du rapport. Le filtre de visuel, lui, ne concerne que son visuel.",
+   "mots_cles": [
+    "page",
+    "tous les visuels|ensemble des visuels|tous",
+    "rapport",
+    "toutes les pages|toutes pages|ensemble du rapport",
+    "visuel|uniquement|seul"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Power Query",
+   "question": "À quoi sert de désactiver le chargement d'une requête intermédiaire ?",
+   "modele": "Une requête intermédiaire n'est utile qu'à la préparation d'autres requêtes, comme un dossier combiné ou une table de référence. Désactiver son chargement évite de l'ajouter au modèle, ce qui allège le fichier et garde un modèle propre.",
+   "mots_cles": [
+    "intermediaire|preparation|reference|etape",
+    "modele",
+    "charg",
+    "allege|leger|taille|propre|inutile|clair|performan|memoire"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Concepts",
+   "question": "Décrivez les grandes étapes pour réaliser un premier rapport de ventes dans Power BI Desktop.",
+   "modele": "On commence par obtenir les données, puis on les nettoie dans Power Query et on les charge. On relie ensuite les tables dans la vue Modèle, on crée les visuels et filtres en vue Rapport, puis on publie le rapport dans le Service pour le partager.",
+   "mots_cles": [
+    "obtenir|import|connect",
+    "power query|transform|nettoy",
+    "modele|relation|relie",
+    "visuel",
+    "publi|partag"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Modèle",
+   "question": "Dans un visuel, la somme des montants se répète à l'identique pour chaque catégorie d'une autre table. Quelle est la cause probable et comment la corriger ?",
+   "modele": "Il n'existe probablement pas de relation entre les deux tables, ou elle est inactive : le filtre de la catégorie ne se propage donc pas à la table de montants et chaque ligne affiche le total. Il faut créer ou activer la relation sur les clés correspondantes.",
+   "mots_cles": [
+    "relation",
+    "absen|manqu|aucune|inactive|pas de",
+    "filtre|propag",
+    "total|meme|repet",
+    "creer|activer|cle|corrig"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Modèle",
+   "question": "Pourquoi masque-t-on certaines colonnes dans la vue Rapport sans les supprimer ?",
+   "modele": "Les colonnes de clés techniques servent aux relations et aux calculs mais n'ont pas d'intérêt pour l'utilisateur du rapport. Les masquer allège la liste des champs, évite les erreurs d'utilisation et conserve pourtant leur rôle dans le modèle.",
+   "mots_cles": [
+    "cle|technique|identifiant",
+    "relation|calcul|modele",
+    "masqu|cach",
+    "liste|champ|allege|clair|simpl|erreur|utilisateur"
+   ]
   }
  ]
 }

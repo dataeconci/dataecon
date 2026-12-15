@@ -491,6 +491,648 @@
    ],
    "correct": 3,
    "explication": "L'analyse de redondance évalue la validité convergente d'un construit formatif ; un chemin d'au moins 0,70 environ (R² d'environ 0,50) est attendu."
+  },
+  {
+   "id": "q36",
+   "theme": "Médiation",
+   "question": "L'effet direct de X sur Y vaut 0,15 ; deux médiateurs parallèles ont des effets indirects spécifiques de 0,12 et 0,08. Quel est l'effet total ?",
+   "code": "",
+   "options": [
+    "0,20",
+    "0,35",
+    "0,15",
+    "0,05"
+   ],
+   "correct": 1,
+   "explication": "L'effet total est la somme de l'effet direct et de tous les effets indirects : 0,15 + 0,12 + 0,08 = 0,35."
+  },
+  {
+   "id": "q37",
+   "theme": "Médiation",
+   "question": "Effets direct et indirect significatifs et de même signe : on parle de médiation :",
+   "code": "",
+   "options": [
+    "Indirecte seule",
+    "Compétitive",
+    "Absente",
+    "Complémentaire (partielle)"
+   ],
+   "correct": 3,
+   "explication": "Selon Zhao et al. (2010), la médiation complémentaire correspond à des effets direct et indirect de même signe."
+  },
+  {
+   "id": "q38",
+   "theme": "Médiation",
+   "question": "Dans une médiation sérielle X → M1 → M2 → Y, avec a = 0,50 (X → M1), d = 0,40 (M1 → M2) et b = 0,30 (M2 → Y), l'effet indirect spécifique est :",
+   "code": "",
+   "options": [
+    "0,06",
+    "1,20",
+    "0,12",
+    "0,90"
+   ],
+   "correct": 0,
+   "explication": "L'effet indirect sériel est le produit des trois coefficients : 0,50 × 0,40 × 0,30 = 0,06."
+  },
+  {
+   "id": "q39",
+   "theme": "Médiation",
+   "question": "Pour un effet direct de 0,22 et un effet indirect de 0,14, quel est le VAF (part de l'effet total médiatisée) ?",
+   "code": "",
+   "options": [
+    "Environ 64 %",
+    "Environ 14 %",
+    "Environ 39 %",
+    "Environ 61 %"
+   ],
+   "correct": 2,
+   "explication": "VAF = effet indirect / effet total = 0,14 / (0,22 + 0,14) = 0,389."
+  },
+  {
+   "id": "q40",
+   "theme": "Modération",
+   "question": "Dans un modèle de modération, un coefficient d'interaction de 0,20 signifie que :",
+   "code": "",
+   "options": [
+    "Le modérateur explique 20 % de Y",
+    "L'effet de X est toujours de 0,20",
+    "L'effet de X sur Y augmente de 0,20 pour chaque hausse d'un écart-type du modérateur",
+    "Le modérateur est un médiateur"
+   ],
+   "correct": 2,
+   "explication": "Le terme d'interaction mesure la variation de l'effet de X sur Y lorsque le modérateur augmente d'une unité (ici un écart-type)."
+  },
+  {
+   "id": "q41",
+   "theme": "Modération",
+   "question": "L'effet principal de X sur Y est de 0,30 et l'interaction X×W de 0,15. Quel est l'effet de X sur Y pour W = -1 écart-type ?",
+   "code": "",
+   "options": [
+    "0,15",
+    "0,45",
+    "0,30",
+    "-0,15"
+   ],
+   "correct": 0,
+   "explication": "Effet conditionnel = 0,30 + 0,15 × (-1) = 0,15."
+  },
+  {
+   "id": "q42",
+   "theme": "Modération",
+   "question": "Quand le modérateur est une variable catégorielle (par exemple le sexe), quelle approche est possible ?",
+   "code": "",
+   "options": [
+    "Un test de Harman",
+    "Un calcul de l'IPMA",
+    "Une analyse de redondance",
+    "Une analyse multi-groupes comparant les coefficients entre groupes"
+   ],
+   "correct": 3,
+   "explication": "Un modérateur catégoriel se traite par comparaison de groupes (MGA), après vérification de l'invariance."
+  },
+  {
+   "id": "q43",
+   "theme": "Multi-groupes",
+   "question": "Quel test non paramétrique est recommandé pour comparer les coefficients de chemin entre groupes dans SmartPLS ?",
+   "code": "",
+   "options": [
+    "Le test du khi-deux de Pearson",
+    "Le test de permutation",
+    "Le test de Shapiro-Wilk",
+    "Le test de Kaiser-Meyer-Olkin"
+   ],
+   "correct": 1,
+   "explication": "Le test de permutation ne suppose pas de distribution et est recommandé par Hair et al. pour la MGA."
+  },
+  {
+   "id": "q44",
+   "theme": "Multi-groupes",
+   "question": "À l'étape 3 de MICOM, que compare-t-on entre les groupes ?",
+   "code": "",
+   "options": [
+    "Les moyennes et les variances des scores composites",
+    "Les loadings des indicateurs uniquement",
+    "Les tailles d'échantillon",
+    "Les alphas de Cronbach"
+   ],
+   "correct": 0,
+   "explication": "L'étape 3 teste l'égalité des moyennes et des variances des composites ; sa réussite donne l'invariance complète."
+  },
+  {
+   "id": "q45",
+   "theme": "Prédiction",
+   "question": "Quelle procédure de validation PLSpredict utilise-t-il et avec quels réglages usuels ?",
+   "code": "",
+   "options": [
+    "Un unique découpage 50/50 sans répétition",
+    "Le bootstrap à 10 000 échantillons",
+    "Validation croisée k-fold avec 10 plis et 10 répétitions",
+    "Le test de permutation"
+   ],
+   "correct": 2,
+   "explication": "PLSpredict repose sur la validation croisée k-fold ; Shmueli et al. recommandent 10 plis et 10 répétitions pour un échantillon suffisant."
+  },
+  {
+   "id": "q46",
+   "theme": "Prédiction",
+   "question": "Pourquoi le R² seul ne suffit-il pas à juger le pouvoir prédictif d'un modèle ?",
+   "code": "",
+   "options": [
+    "Il est toujours négatif",
+    "Il est calculé dans l'échantillon d'estimation et ne dit rien sur la prédiction hors échantillon",
+    "Il ne dépend pas des données",
+    "Il n'existe que pour les modèles formatifs"
+   ],
+   "correct": 1,
+   "explication": "Le R² mesure l'explication, non la prédiction sur de nouvelles données."
+  },
+  {
+   "id": "q47",
+   "theme": "Prédiction",
+   "question": "Quelle condition sur les poids externes est requise pour réaliser une IPMA ?",
+   "code": "",
+   "options": [
+    "Tous les indicateurs doivent être formatifs",
+    "L'échantillon doit dépasser 5 000",
+    "Les poids doivent être égaux à 1",
+    "Les poids externes ne doivent pas être négatifs, et les indicateurs doivent être codés dans le même sens"
+   ],
+   "correct": 3,
+   "explication": "L'IPMA remet les indicateurs à l'échelle de 0 à 100 : des poids négatifs ou un codage inversé faussent la performance."
+  },
+  {
+   "id": "q48",
+   "theme": "Ordre supérieur",
+   "question": "Dans l'approche en deux étapes pour un construit d'ordre supérieur, que fait-on à la seconde étape ?",
+   "code": "",
+   "options": [
+    "On supprime les composantes d'ordre inférieur",
+    "On répète tous les indicateurs sur le construit supérieur",
+    "On teste uniquement la médiation",
+    "On utilise les scores des composantes d'ordre inférieur comme indicateurs du construit d'ordre supérieur"
+   ],
+   "correct": 3,
+   "explication": "À la première étape on estime le modèle pour obtenir les scores des composantes ; à la seconde, ils deviennent les indicateurs du HOC."
+  },
+  {
+   "id": "q49",
+   "theme": "Ordre supérieur",
+   "question": "Quand des composantes d'ordre inférieur réflexives forment un construit d'ordre supérieur formatif, on parle de type :",
+   "code": "",
+   "options": [
+    "Formatif-réflexif",
+    "Réflexif-formatif",
+    "Réflexif-réflexif",
+    "Formatif-formatif"
+   ],
+   "correct": 1,
+   "explication": "Le premier terme décrit le mode de mesure des composantes d'ordre inférieur, le second celui du construit d'ordre supérieur."
+  },
+  {
+   "id": "q50",
+   "theme": "Biais",
+   "question": "En quoi consiste la technique de la variable marqueur pour contrôler le biais de méthode commune ?",
+   "code": "",
+   "options": [
+    "Supprimer les indicateurs de plus faible loading",
+    "Doubler la taille de l'échantillon",
+    "Introduire une variable théoriquement sans lien avec le modèle et examiner son effet sur les construits",
+    "Normaliser les indicateurs"
+   ],
+   "correct": 2,
+   "explication": "Une variable marqueur sans rapport théorique capte la variance commune de méthode ; sa corrélation avec les construits révèle le biais."
+  },
+  {
+   "id": "q51",
+   "theme": "Biais",
+   "question": "Où relie-t-on une variable de contrôle dans le modèle structurel ?",
+   "code": "",
+   "options": [
+    "Au construit endogène dont on veut contrôler l'effet confondant",
+    "Aux indicateurs de tous les construits exogènes",
+    "À aucun construit, elle reste isolée",
+    "Uniquement aux construits formatifs"
+   ],
+   "correct": 0,
+   "explication": "Une variable de contrôle est reliée au construit endogène pour neutraliser son influence sur les relations testées."
+  },
+  {
+   "id": "q52",
+   "theme": "Hétérogénéité",
+   "question": "Quelle méthode permet de détecter une hétérogénéité non observée en PLS-SEM ?",
+   "code": "",
+   "options": [
+    "Le test de Fornell-Larcker",
+    "FIMIX-PLS (segmentation à mélange fini)",
+    "La validation croisée de PLSpredict",
+    "L'IPMA"
+   ],
+   "correct": 1,
+   "explication": "FIMIX-PLS identifie des segments latents dans les données quand les groupes ne sont pas connus à l'avance."
+  },
+  {
+   "id": "q53",
+   "theme": "Endogénéité",
+   "question": "Quelle approche permet de traiter l'endogénéité d'un prédicteur en PLS-SEM ?",
+   "code": "",
+   "options": [
+    "L'approche de la copule gaussienne",
+    "Le test de permutation",
+    "Le calcul du VIF",
+    "Le blindfolding"
+   ],
+   "correct": 0,
+   "explication": "La copule gaussienne teste et corrige l'endogénéité en s'appuyant sur la non-normalité des variables."
+  },
+  {
+   "id": "q54",
+   "theme": "Mesure formative",
+   "question": "À quoi sert l'analyse tétrade confirmatoire (CTA-PLS) ?",
+   "code": "",
+   "options": [
+    "À comparer deux groupes",
+    "À calculer l'IPMA",
+    "À tester empiriquement si un modèle de mesure est réflexif ou formatif",
+    "À estimer l'effet indirect"
+   ],
+   "correct": 2,
+   "explication": "La CTA-PLS teste si les tétrades vanishing sont nulles, ce qui est compatible avec un mode réflexif."
+  },
+  {
+   "id": "q55",
+   "theme": "Concepts",
+   "question": "Que corrige le PLS consistant (PLSc) lorsqu'il est appliqué à un modèle réflexif ?",
+   "code": "",
+   "options": [
+    "L'absence de normalité",
+    "Le choix du seuil du VIF",
+    "La taille d'échantillon insuffisante",
+    "Le biais d'atténuation lié à l'erreur de mesure, rendant les estimations cohérentes"
+   ],
+   "correct": 3,
+   "explication": "Le PLSc corrige les corrélations pour la non-fiabilité, ce qui rend les estimations cohérentes pour les construits réflexifs."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Médiation",
+   "question": "Expliquez comment tester une médiation simple en PLS-SEM selon Zhao et al. (2010).",
+   "modele": "On estime l'effet indirect par bootstrap (produit a×b) et on teste sa significativité par intervalle de confiance. Puis on regarde l'effet direct : médiation complémentaire, compétitive ou indirecte seule si le direct n'est pas significatif.",
+   "mots_cles": [
+    "indirect",
+    "bootstrap",
+    "direct",
+    "complementaire|competitive|indirecte seule|zhao"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Médiation",
+   "question": "Pourquoi teste-t-on l'effet indirect par bootstrap plutôt que par le test de Sobel ?",
+   "modele": "Le produit de deux coefficients n'est pas normalement distribué, alors que le test de Sobel suppose la normalité et manque de puissance. Le bootstrap fait confiance à la distribution empirique et fournit un intervalle asymétrique.",
+   "mots_cles": [
+    "produit",
+    "normal",
+    "sobel",
+    "bootstrap|intervalle"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Médiation",
+   "question": "Définissez médiation complémentaire et compétitive.",
+   "modele": "La médiation complémentaire a un effet direct et un effet indirect significatifs de même signe. La compétitive a des effets direct et indirect significatifs de signes opposés, l'indirect réduisant l'effet total.",
+   "mots_cles": [
+    "meme signe",
+    "signe oppose|opposes",
+    "direct",
+    "indirect"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Médiation",
+   "question": "Comment interprétez-vous un effet indirect significatif et un effet direct non significatif ?",
+   "modele": "On parle de médiation indirecte seule (totale) : l'effet de X sur Y passe entièrement par le médiateur M. C'est un cas favorable pour les théories qui postulent un mécanisme.",
+   "mots_cles": [
+    "indirect",
+    "direct non|non signific",
+    "total|entiere|seule",
+    "mediateur"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Médiation",
+   "question": "Comment calculer et interpréter un effet total ?",
+   "modele": "L'effet total est la somme de l'effet direct et de tous les effets indirects spécifiques de X sur Y. Il mesure l'influence globale de X, et sert aussi pour l'IPMA.",
+   "mots_cles": [
+    "somme|direct",
+    "indirect",
+    "effet total|total",
+    "ipma|globale"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Médiation",
+   "question": "Qu'est-ce qu'une médiation sérielle et comment la teste-t-on ?",
+   "modele": "Deux médiateurs ou plus s'enchaînent : X → M1 → M2 → Y. L'effet indirect spécifique est le produit des coefficients le long du chemin, et on le teste par bootstrap pour chaque trajet.",
+   "mots_cles": [
+    "mediateur",
+    "produit",
+    "chemin|trajet",
+    "bootstrap"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Modération",
+   "question": "Expliquez la modération et comment la reconnaître dans les résultats.",
+   "modele": "Il y a modération quand l'effet de X sur Y dépend d'un troisième construit W. Elle est confirmée si le coefficient du terme d'interaction X×W est significatif par bootstrap.",
+   "mots_cles": [
+    "effet",
+    "depend|varie",
+    "interaction",
+    "signific"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Modération",
+   "question": "Quelle approche de construction du terme d'interaction privilégiez-vous et pourquoi ?",
+   "modele": "L'approche en deux étapes est recommandée quand le modérateur ou le prédicteur est formatif. Elle estime d'abord les scores latents, puis forme l'interaction à partir de ces scores. L'approche orthogonale est recommandée pour limiter la colinéarité.",
+   "mots_cles": [
+    "deux etapes|two-stage",
+    "score",
+    "formatif|colinearite",
+    "orthogonal|produit"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Modération",
+   "question": "Comment réaliser et interpréter une analyse de pentes simples ?",
+   "modele": "On trace l'effet de X sur Y pour trois niveaux du modérateur : la moyenne, plus un écart-type et moins un écart-type. Les pentes différentes illustrent comment le modérateur renforce ou affaiblit l'effet de X.",
+   "mots_cles": [
+    "pente",
+    "ecart-type|ecart type",
+    "moyenne",
+    "renforce|affaibli|modere"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Modération",
+   "question": "Comment évaluer la taille de l'effet de modération ?",
+   "modele": "On calcule le f² du terme d'interaction. Kenny (2018) propose 0,005 (petit), 0,01 (moyen) et 0,025 (grand), des repères bien plus bas que ceux de Cohen pour les effets directs.",
+   "mots_cles": [
+    "f2",
+    "interaction",
+    "kenny|0,005|0,01",
+    "petit|moyen"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Modération",
+   "question": "Pourquoi faut-il standardiser ou centrer les variables avant de créer un terme d'interaction ?",
+   "modele": "Le produit de variables non centrées est fortement corrélé à ses composantes, ce qui crée de la colinéarité et brouille les coefficients. Centrer ou standardiser limite ce problème et facilite l'interprétation.",
+   "mots_cles": [
+    "colinearite|correl",
+    "produit",
+    "centr|standardis",
+    "interpret"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Multi-groupes",
+   "question": "Pourquoi réaliser MICOM avant une comparaison multi-groupes ?",
+   "modele": "Pour s'assurer que les construits sont mesurés de façon équivalente dans les groupes. Sans invariance, les différences de coefficients peuvent provenir de la mesure plutôt que de relations structurelles réelles.",
+   "mots_cles": [
+    "invariance",
+    "mesure",
+    "groupe",
+    "difference|coefficient"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Multi-groupes",
+   "question": "Décrivez les trois étapes de MICOM.",
+   "modele": "L'étape 1 vérifie l'invariance configurale (mêmes indicateurs, même traitement des données). L'étape 2 teste l'invariance compositionnelle par permutation. L'étape 3 teste l'égalité des moyennes et des variances des composites.",
+   "mots_cles": [
+    "configural",
+    "compositionnel",
+    "moyenne",
+    "variance"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Multi-groupes",
+   "question": "Quelle invariance faut-il pour comparer les coefficients de chemin ?",
+   "modele": "L'invariance partielle (étapes 1 et 2 satisfaites) suffit pour comparer les coefficients de chemin. L'invariance complète (étape 3 aussi) permet en plus de regrouper les données.",
+   "mots_cles": [
+    "partielle",
+    "etape 1|etape 2|configural|compositionnel",
+    "complete",
+    "regroup|comparer"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Multi-groupes",
+   "question": "Comment interprète-t-on le test de permutation de MICOM à l'étape 2 ?",
+   "modele": "On compare la corrélation c entre les scores calculés dans chaque groupe à la distribution issue des permutations. Une p-value supérieure à 0,05 indique que la différence n'est pas significative : l'invariance compositionnelle est établie.",
+   "mots_cles": [
+    "correlation",
+    "permutation",
+    "p-value|p",
+    "0,05|5"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Multi-groupes",
+   "question": "Quelles précautions prendre sur les tailles de groupes en analyse multi-groupes ?",
+   "modele": "Chaque groupe doit avoir un effectif suffisant pour la puissance requise, et les tailles doivent être raisonnablement proches. Les groupes très déséquilibrés limitent la fiabilité des comparaisons.",
+   "mots_cles": [
+    "effectif|taille",
+    "puissance",
+    "groupe",
+    "desequilibr|proche|equilibre"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Prédiction",
+   "question": "Expliquez comment lire les résultats de PLSpredict.",
+   "modele": "Pour chaque indicateur de la variable cible, on compare le RMSE (ou MAE) du PLS à celui du modèle linéaire LM. Si tous les indicateurs ont un RMSE inférieur, le pouvoir est élevé ; si aucun, il est absent. Un Q²predict positif est requis.",
+   "mots_cles": [
+    "rmse|mae",
+    "lineaire|lm",
+    "indicateur",
+    "q2predict|q2|positif"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Prédiction",
+   "question": "Quand privilégier le MAE plutôt que le RMSE dans PLSpredict ?",
+   "modele": "Lorsque la distribution des erreurs de prédiction est fortement asymétrique ou comporte des valeurs extrêmes, car le RMSE est sensible aux grands écarts. Le MAE est alors plus robuste.",
+   "mots_cles": [
+    "asymetri|extreme|aberrant",
+    "erreur",
+    "rmse",
+    "mae|robuste"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Prédiction",
+   "question": "Pourquoi la prédiction hors échantillon est-elle importante en plus de l'explication ?",
+   "modele": "Un modèle qui explique bien l'échantillon peut mal prédire de nouvelles données (surajustement). La validation croisée de PLSpredict évalue la capacité de généralisation, ce qui aide à la décision pratique.",
+   "mots_cles": [
+    "hors echantillon|nouvelles donnees",
+    "surajust|sur-ajust",
+    "generalis|validation",
+    "explication|explique"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Prédiction",
+   "question": "Décrivez la démarche et l'intérêt d'une IPMA.",
+   "modele": "L'IPMA croise l'importance (effets totaux non standardisés) et la performance moyenne (échelle 0-100) des construits sur un construit cible. Les construits très importants mais peu performants sont prioritaires pour l'amélioration.",
+   "mots_cles": [
+    "importance",
+    "performance",
+    "total",
+    "prioritaire|priorite|faible performance"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Prédiction",
+   "question": "Comment lire une carte IPMA et en tirer des recommandations ?",
+   "modele": "On repère les construits à forte importance et faible performance, qui sont les leviers d'action prioritaires. Ceux à forte importance et forte performance sont à maintenir, ceux de faible importance ne justifient pas d'investissement.",
+   "mots_cles": [
+    "importance",
+    "performance",
+    "prioritaire|priorite|levier",
+    "maintenir|investissement"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Ordre supérieur",
+   "question": "Quel est l'intérêt d'un construit d'ordre supérieur et quelles approches existent ?",
+   "modele": "Il permet de modéliser un concept abstrait à plusieurs dimensions, de réduire la complexité et la colinéarité. On utilise l'approche des indicateurs répétés ou l'approche en deux étapes, plus adaptée si l'on veut un modèle plus simple.",
+   "mots_cles": [
+    "dimension|abstrait",
+    "indicateurs repetes|repetes",
+    "deux etapes",
+    "complexite|colinearite"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Ordre supérieur",
+   "question": "Comment valider un construit d'ordre supérieur de type réflexif-formatif ?",
+   "modele": "On évalue d'abord les composantes d'ordre inférieur comme des construits réflexifs (loadings, fiabilité, AVE, HTMT). Puis on évalue le construit supérieur comme formatif : VIF des composantes, poids externes et leur significativité.",
+   "mots_cles": [
+    "inferieur|composante",
+    "reflexif",
+    "formatif",
+    "poids|vif"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Biais",
+   "question": "Expliquez le biais de méthode commune et comment le détecter par le VIF.",
+   "modele": "Le biais de méthode commune vient d'une variance partagée due au mode de collecte. Avec le test de colinéarité complète de Kock, un VIF supérieur à 3,3 pour un construit signale un biais possible, à corriger.",
+   "mots_cles": [
+    "methode commune|biais",
+    "variance",
+    "vif",
+    "3,3"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Biais",
+   "question": "Quelles mesures procédurales limitent le biais de méthode commune ?",
+   "modele": "On garantit l'anonymat des répondants, on varie les échelles et l'ordre des questions, on sépare les mesures dans le temps ou les sources, et on évite les formulations ambiguës.",
+   "mots_cles": [
+    "anonymat|anonym",
+    "echelle|ordre",
+    "source|temps",
+    "formulation|ambig|question"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Biais",
+   "question": "Pourquoi et comment introduire des variables de contrôle ?",
+   "modele": "Elles neutralisent l'effet de variables confondantes (âge, taille de l'entreprise) sur le construit endogène. On les relie au construit cible, et on vérifie que les résultats des hypothèses restent stables.",
+   "mots_cles": [
+    "confond|neutralis",
+    "endogene|cible",
+    "relie|chemin",
+    "stable|robust"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Hétérogénéité",
+   "question": "Comment traiter une hétérogénéité non observée dans vos données ?",
+   "modele": "On applique FIMIX-PLS pour détecter des segments latents et choisir leur nombre par critères d'information (AIC, BIC, CAIC). On compare ensuite les segments, puis on caractérise leur profil avec des variables explicatives.",
+   "mots_cles": [
+    "fimix|segment",
+    "critere|aic|bic",
+    "latent",
+    "profil|variable explicative|compare"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Concepts",
+   "question": "Quand recourir à PLSc plutôt qu'au PLS-SEM traditionnel ?",
+   "modele": "Quand le modèle ne comporte que des construits réflexifs et que l'on vise des estimations cohérentes, proches du CB-SEM. Le PLSc corrige le biais d'atténuation mais augmente la variance et ne convient pas aux construits formatifs.",
+   "mots_cles": [
+    "reflexif",
+    "coherent|biais|attenuation",
+    "cb-sem|covariance",
+    "formatif|variance"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Endogénéité",
+   "question": "Qu'est-ce que l'endogénéité en PLS-SEM et comment la traiter ?",
+   "modele": "Un prédicteur est endogène quand il est corrélé avec le terme d'erreur du construit expliqué, par omission de variable ou causalité inverse, ce qui biaise les coefficients. On teste et corrige par la copule gaussienne, ou par des variables instrumentales.",
+   "mots_cles": [
+    "correl|erreur",
+    "biais|omission|inverse",
+    "copule",
+    "instrument"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Mesure formative",
+   "question": "Comment valider un construit formatif par analyse de redondance ?",
+   "modele": "On relie le construit formatif à une mesure globale réflexive du même concept (mono-item ou multi-items). Un coefficient de chemin d'au moins 0,70 (soit R² d'environ 0,50) soutient la validité convergente du construit formatif.",
+   "mots_cles": [
+    "redondance",
+    "global|reflexif",
+    "0,70|0,7",
+    "convergent|r2|0,50"
+   ]
   }
  ]
 }

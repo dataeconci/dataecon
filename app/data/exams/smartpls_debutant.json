@@ -491,6 +491,641 @@
    ],
    "correct": 1,
    "explication": "Sans recodage, l'item produirait un loading négatif et dégraderait la fiabilité ; l'inversion (par exemple 6 - x sur une échelle à 5 points) aligne le sens des échelles."
+  },
+  {
+   "id": "q36",
+   "theme": "Concepts",
+   "question": "Comment le PLS-SEM estime-t-il les paramètres du modèle ?",
+   "code": "",
+   "options": [
+    "Par maximum de vraisemblance sur la matrice de covariance",
+    "Par une série de régressions des moindres carrés ordinaires (MCO) appliquées de façon itérative",
+    "Par une analyse factorielle exploratoire unique",
+    "Par un test du khi-deux global"
+   ],
+   "correct": 1,
+   "explication": "Le PLS-SEM estime des scores de composites puis les coefficients par régressions MCO successives, sans passer par le maximum de vraisemblance."
+  },
+  {
+   "id": "q37",
+   "theme": "Concepts",
+   "question": "Comment appelle-t-on le modèle structurel dans la terminologie PLS ?",
+   "code": "",
+   "options": [
+    "Le modèle externe (outer model)",
+    "Le modèle de mesure",
+    "Le modèle d'échantillonnage",
+    "Le modèle interne (inner model)"
+   ],
+   "correct": 3,
+   "explication": "Le modèle interne décrit les relations entre construits, le modèle externe décrit celles entre indicateurs et construits."
+  },
+  {
+   "id": "q38",
+   "theme": "Concepts",
+   "question": "Comment est calculé le score d'un construit en PLS-SEM ?",
+   "code": "",
+   "options": [
+    "Comme une combinaison linéaire pondérée de ses indicateurs",
+    "Comme la médiane des indicateurs sans pondération",
+    "Comme la valeur du premier indicateur du construit",
+    "Comme l'écart-type des indicateurs"
+   ],
+   "correct": 0,
+   "explication": "Le score latent est un composite : somme pondérée des indicateurs, les poids étant estimés par l'algorithme."
+  },
+  {
+   "id": "q39",
+   "theme": "Concepts",
+   "question": "Que représentent les rectangles dans le diagramme d'un modèle SmartPLS ?",
+   "code": "",
+   "options": [
+    "Les construits (variables latentes)",
+    "Les termes d'erreur de structure",
+    "Les indicateurs (variables observées)",
+    "Les hypothèses de recherche"
+   ],
+   "correct": 2,
+   "explication": "Les rectangles sont les variables manifestes issues du questionnaire ; les construits sont dessinés en ellipses."
+  },
+  {
+   "id": "q40",
+   "theme": "Données",
+   "question": "Selon Hair et al., à partir de quelle part de valeurs manquantes sur un indicateur envisage-t-on de le supprimer ?",
+   "code": "",
+   "options": [
+    "Plus de 0,5 % de valeurs manquantes",
+    "Plus de 40 % de valeurs manquantes",
+    "Plus de 5 % de valeurs manquantes",
+    "Dès la première valeur manquante"
+   ],
+   "correct": 2,
+   "explication": "Au-delà de 5 % de manquants par indicateur, la suppression de l'indicateur est envisagée plutôt que l'imputation."
+  },
+  {
+   "id": "q41",
+   "theme": "Données",
+   "question": "Selon Hair et al., quel seuil de valeurs manquantes sur une observation justifie de la retirer de l'échantillon ?",
+   "code": "",
+   "options": [
+    "Plus de 15 % de valeurs manquantes",
+    "Plus de 1 % de valeurs manquantes",
+    "Plus de 60 % de valeurs manquantes",
+    "Aucun seuil : on conserve toujours l'observation"
+   ],
+   "correct": 0,
+   "explication": "Une observation comportant plus de 15 % de valeurs manquantes est généralement supprimée."
+  },
+  {
+   "id": "q42",
+   "theme": "Données",
+   "question": "Pourquoi examine-t-on l'asymétrie et l'aplatissement des indicateurs alors que le PLS-SEM n'exige pas la normalité ?",
+   "code": "",
+   "options": [
+    "Parce que le logiciel refuse les données non normales",
+    "Parce que la normalité est requise pour calculer le R²",
+    "Parce que ces indices remplacent le test de significativité",
+    "Parce qu'une forte non-normalité peut gonfler les erreurs-types du bootstrap"
+   ],
+   "correct": 3,
+   "explication": "Sans être exigée, une distribution très asymétrique peut dégrader la précision des erreurs-types obtenues par bootstrap."
+  },
+  {
+   "id": "q43",
+   "theme": "Données",
+   "question": "Un répondant déclare un âge de 250 ans. Quelle démarche est appropriée ?",
+   "code": "",
+   "options": [
+    "La conserver telle quelle car PLS-SEM est robuste",
+    "Vérifier la saisie, puis corriger la valeur ou la traiter comme manquante ou supprimer l'observation",
+    "Remplacer toutes les valeurs de l'échantillon par la moyenne",
+    "Supprimer systématiquement la variable âge"
+   ],
+   "correct": 1,
+   "explication": "Une valeur aberrante manifestement erronée doit être vérifiée puis corrigée ou écartée."
+  },
+  {
+   "id": "q44",
+   "theme": "Échantillon",
+   "question": "Quelle valeur de puissance statistique est conventionnellement retenue dans G*Power pour dimensionner l'échantillon ?",
+   "code": "",
+   "options": [
+    "0,80",
+    "0,05",
+    "0,20",
+    "0,50"
+   ],
+   "correct": 0,
+   "explication": "Une puissance de 80 % est la convention, avec un seuil alpha de 5 % et une taille d'effet f² moyenne de 0,15."
+  },
+  {
+   "id": "q45",
+   "theme": "Mesure",
+   "question": "Un construit réflexif présente un loading de 0,80 sur un indicateur. Quelle part de la variance de l'indicateur le construit explique-t-il ?",
+   "code": "",
+   "options": [
+    "80 %",
+    "20 %",
+    "64 %",
+    "36 %"
+   ],
+   "correct": 2,
+   "explication": "La fiabilité de l'indicateur est le loading au carré : 0,80 × 0,80 = 0,64."
+  },
+  {
+   "id": "q46",
+   "theme": "Mesure",
+   "question": "Que signifie le caractère non interchangeable des indicateurs d'un construit formatif ?",
+   "code": "",
+   "options": [
+    "Tous les indicateurs doivent être fortement corrélés entre eux",
+    "Chaque indicateur apporte une facette propre et sa suppression modifie le contenu du construit",
+    "On peut retirer n'importe quel indicateur sans conséquence",
+    "Les indicateurs sont forcément mesurés sur des échelles différentes"
+   ],
+   "correct": 1,
+   "explication": "Contrairement au réflexif, chaque indicateur formatif définit une dimension du construit."
+  },
+  {
+   "id": "q47",
+   "theme": "Concepts",
+   "question": "Que corrige le PLS consistant (PLSc) par rapport au PLS-SEM traditionnel pour les construits réflexifs ?",
+   "code": "",
+   "options": [
+    "L'absence de bootstrap dans SmartPLS",
+    "Le fait que le PLS-SEM ignore les indicateurs formatifs",
+    "La nécessité d'un échantillon supérieur à 1 000",
+    "Le biais qui surestime les loadings et sous-estime les relations structurelles"
+   ],
+   "correct": 3,
+   "explication": "Le PLS-SEM classique est biaisé pour les construits réflexifs ; PLSc corrige les estimations pour les rendre cohérentes."
+  },
+  {
+   "id": "q48",
+   "theme": "Concepts",
+   "question": "Qu'est-ce qu'un modèle structurel récursif ?",
+   "code": "",
+   "options": [
+    "Un modèle comportant uniquement des construits formatifs",
+    "Un modèle qui comporte une seule variable endogène",
+    "Un modèle estimé plusieurs fois de suite",
+    "Un modèle sans boucle ni relation causale circulaire entre construits"
+   ],
+   "correct": 3,
+   "explication": "L'algorithme PLS standard de SmartPLS requiert un modèle sans boucle de rétroaction."
+  },
+  {
+   "id": "q49",
+   "theme": "Concepts",
+   "question": "Quel doit être le fondement du diagramme de chemin avant toute estimation ?",
+   "code": "",
+   "options": [
+    "Les corrélations les plus fortes observées dans les données",
+    "Une théorie ou des travaux antérieurs justifiant les construits et les relations",
+    "Le nombre de répondants disponibles",
+    "Le choix du logiciel"
+   ],
+   "correct": 1,
+   "explication": "Le modèle est spécifié a priori à partir de la théorie, non en fonction des résultats."
+  },
+  {
+   "id": "q50",
+   "theme": "Mesure",
+   "question": "Pourquoi privilégier plusieurs indicateurs pour un construit réflexif plutôt qu'un seul ?",
+   "code": "",
+   "options": [
+    "Parce que SmartPLS refuse les construits à un indicateur",
+    "Pour augmenter mécaniquement le R²",
+    "Cela permet d'estimer la fiabilité et de mieux couvrir le concept",
+    "Pour supprimer le besoin de bootstrap"
+   ],
+   "correct": 2,
+   "explication": "Un indicateur unique ne permet pas d'évaluer la fiabilité ni de capter les facettes du concept."
+  },
+  {
+   "id": "q51",
+   "theme": "Données",
+   "question": "Comment PLS-SEM traite-t-il en général les échelles de Likert en cinq points ?",
+   "code": "",
+   "options": [
+    "Comme des mesures quasi-métriques utilisables dans l'estimation",
+    "Comme des variables nominales à recoder en indicatrices obligatoirement",
+    "Elles sont rejetées par l'algorithme",
+    "Seules les échelles à dix points sont acceptées"
+   ],
+   "correct": 0,
+   "explication": "Les échelles de Likert sont couramment traitées comme quasi-métriques, surtout à cinq points ou plus."
+  },
+  {
+   "id": "q52",
+   "theme": "Algorithme",
+   "question": "Pourquoi recourt-on au bootstrapping pour tester la significativité en PLS-SEM ?",
+   "code": "",
+   "options": [
+    "Parce que le bootstrap augmente la taille réelle de l'échantillon",
+    "Parce que le PLS ne repose pas sur une distribution paramétrique des estimateurs",
+    "Parce que le R² n'existe pas sans bootstrap",
+    "Parce que les loadings sont toujours significatifs"
+   ],
+   "correct": 1,
+   "explication": "Sans hypothèse de normalité, la distribution des estimateurs est approchée par rééchantillonnage."
+  },
+  {
+   "id": "q53",
+   "theme": "Algorithme",
+   "question": "Quelle commande de SmartPLS lance l'estimation du modèle ?",
+   "code": "",
+   "options": [
+    "Calculate puis PLS-SEM algorithm",
+    "File puis Export",
+    "Edit puis Undo",
+    "View puis Zoom"
+   ],
+   "correct": 0,
+   "explication": "L'estimation s'exécute depuis le menu Calculate, option PLS-SEM algorithm."
+  },
+  {
+   "id": "q54",
+   "theme": "Algorithme",
+   "question": "Quelle est la valeur initiale des poids externes dans l'algorithme PLS-SEM de SmartPLS ?",
+   "code": "",
+   "options": [
+    "0",
+    "0,5",
+    "1",
+    "La moyenne de l'indicateur"
+   ],
+   "correct": 2,
+   "explication": "Par défaut, tous les poids externes sont initialisés à 1 avant les itérations."
+  },
+  {
+   "id": "q55",
+   "theme": "Algorithme",
+   "question": "Comment SmartPLS traite-t-il par défaut les données avant le calcul ?",
+   "code": "",
+   "options": [
+    "Il les convertit en rangs",
+    "Il les laisse brutes sans transformation",
+    "Il les met à l'échelle de 0 à 100 uniquement",
+    "Il les standardise (moyenne nulle, variance égale à un)"
+   ],
+   "correct": 3,
+   "explication": "Les indicateurs sont standardisés, ce qui rend les coefficients de chemin comparables."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Concepts",
+   "question": "Expliquez la différence entre PLS-SEM et SEM fondée sur la covariance (CB-SEM).",
+   "modele": "Le CB-SEM reproduit la matrice de covariance observée et sert surtout à confirmer une théorie, tandis que le PLS-SEM maximise la variance expliquée des construits endogènes et vise la prédiction. Le PLS-SEM tolère de petits échantillons et des modèles complexes sans normalité stricte.",
+   "mots_cles": [
+    "covarianc",
+    "variance expliquee|r2|predict",
+    "theorie|confirm",
+    "petit echantillon|normalite"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Concepts",
+   "question": "Définissez une variable latente et donnez un exemple.",
+   "modele": "Une variable latente est un concept non directement observable, mesuré par plusieurs indicateurs. Par exemple, la satisfaction client est mesurée par des questions du questionnaire.",
+   "mots_cles": [
+    "non observ|inobserv|invisible",
+    "indicateur|item",
+    "exemple|satisfaction|confiance|qualite"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Concepts",
+   "question": "Distinguez construit exogène et construit endogène dans un modèle de chemin.",
+   "modele": "Un construit exogène n'est expliqué par aucun autre construit du modèle : il n'a que des flèches sortantes. Un construit endogène reçoit au moins une flèche et possède donc un R².",
+   "mots_cles": [
+    "exogene",
+    "endogene",
+    "flech",
+    "r2|variance expliquee"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Concepts",
+   "question": "Pourquoi doit-on fonder le diagramme de chemin sur la théorie ?",
+   "modele": "Les relations hypothétiques doivent être justifiées par la littérature avant l'estimation. Sans cela, on risque de retenir des liens fortuits issus des données. La théorie garantit la validité du modèle et la crédibilité des hypothèses testées.",
+   "mots_cles": [
+    "theori|litterature",
+    "hypothes",
+    "donnees|fortuit|hasard",
+    "valid|credib"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Concepts",
+   "question": "Que signifie un modèle sans boucle de rétroaction et pourquoi est-ce exigé par l'algorithme standard ?",
+   "modele": "Les relations vont dans un seul sens, des exogènes vers les endogènes, sans cycle. L'algorithme de SmartPLS suppose un modèle récursif ; une relation circulaire empêcherait le calcul des scores de façon séquentielle.",
+   "mots_cles": [
+    "recursif|sans boucle|cycle|circulaire",
+    "sens|direction|unidirection",
+    "algorithme"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Données",
+   "question": "Décrivez la structure attendue d'un fichier de données pour SmartPLS.",
+   "modele": "Un fichier CSV ou texte où chaque ligne est un répondant et chaque colonne un indicateur, avec des noms de variables en première ligne. Les valeurs doivent être numériques, et les manquants codés par une valeur unique déclarée dans le logiciel.",
+   "mots_cles": [
+    "csv|txt|texte",
+    "ligne|repondant|observation",
+    "colonne|indicateur|variable",
+    "numerique|manquant"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Données",
+   "question": "Expliquez comment traiter les valeurs manquantes selon Hair et al.",
+   "modele": "Si un indicateur dépasse 5 % de manquants, on envisage de le supprimer ; une observation avec plus de 15 % de manquants est retirée. Sinon, on peut remplacer par la moyenne si les manquants sont peu nombreux (moins de 5 % par indicateur).",
+   "mots_cles": [
+    "5",
+    "15",
+    "suppress|retir|supprim",
+    "moyenne|imput|remplac"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Données",
+   "question": "Qu'est-ce que le straight-lining et pourquoi faut-il le détecter ?",
+   "modele": "Le straight-lining désigne un répondant qui donne la même réponse à tous les items. Cela signale un manque d'attention ou de sincérité et biaise l'estimation ; on retire ces observations avant l'analyse.",
+   "mots_cles": [
+    "meme reponse|identique|constant|uniforme",
+    "attention|sincer|qualite",
+    "biais|fausse|supprim|retir"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Données",
+   "question": "Pourquoi vérifier la distribution des données alors que PLS-SEM est non paramétrique ?",
+   "modele": "Le PLS-SEM n'exige pas la normalité, mais une forte asymétrie ou des valeurs extrêmes peuvent gonfler les erreurs-types du bootstrap. On examine donc skewness et kurtosis pour détecter des problèmes.",
+   "mots_cles": [
+    "normalite|distribution",
+    "asymetrie|skewness|kurtosis|aplatissement",
+    "bootstrap|erreur",
+    "extrem|aberrant"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Données",
+   "question": "Comment traiteriez-vous un item formulé négativement dans une échelle d'items positifs ?",
+   "modele": "Il faut inverser le codage de l'item (recodage inverse) avant l'analyse, afin que tous les items du construit aillent dans le même sens. Sans cela, son loading sera négatif ou faible.",
+   "mots_cles": [
+    "invers|recod",
+    "sens|meme direction",
+    "loading|faible|negatif"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Échantillon",
+   "question": "Expliquez comment dimensionner l'échantillon avec G*Power.",
+   "modele": "On choisit le test de régression linéaire multiple, avec une taille d'effet f² (par exemple 0,15), un seuil alpha de 0,05, une puissance de 0,80 et un nombre de prédicteurs égal au maximum de flèches pointant vers un construit. Le logiciel donne la taille minimale.",
+   "mots_cles": [
+    "g*power|gpower",
+    "f2|taille d'effet|effet",
+    "alpha|0,05|5 %",
+    "puissance|0,80|80",
+    "predicteur|fleche"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Échantillon",
+   "question": "Quelles sont les limites de la règle des 10 fois ?",
+   "modele": "Elle ignore la taille d'effet, la puissance et le niveau de significativité visés, donc peut sous- ou surestimer la taille requise. Elle reste une règle empirique approximative, et G*Power est préférable.",
+   "mots_cles": [
+    "effet|puissance",
+    "approxim|empirique|simpl",
+    "g*power|gpower|alternative"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Mesure",
+   "question": "Comparez construit réflexif et formatif : sens des flèches et conséquences.",
+   "modele": "Dans un construit réflexif, les flèches vont du construit vers les indicateurs : ils sont interchangeables et corrélés. Dans un formatif, les flèches vont des indicateurs vers le construit : chacun apporte une facette distincte, et en retirer un modifie le contenu.",
+   "mots_cles": [
+    "fleche|sens|direction",
+    "reflexif",
+    "formatif",
+    "interchang|facette|contenu|correl"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Mesure",
+   "question": "Donnez un exemple de construit formatif et justifiez ce choix.",
+   "modele": "Le niveau de vie défini par le revenu, le logement et l'équipement est formatif : chaque indicateur est une composante différente, non interchangeable, qui définit le construit plutôt que de le refléter.",
+   "mots_cles": [
+    "revenu|indice|niveau de vie|exemple",
+    "definit|compos|forme|cause",
+    "non interchangeable|distinct|facette"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Mesure",
+   "question": "Pourquoi n'évalue-t-on pas un construit formatif avec l'alpha de Cronbach ?",
+   "modele": "Les indicateurs formatifs n'ont pas de raison d'être corrélés entre eux, donc la cohérence interne n'a pas de sens. On évalue plutôt les poids externes, leur significativité et la colinéarité par le VIF.",
+   "mots_cles": [
+    "coherence|correl",
+    "poids|weight",
+    "vif|colinearite",
+    "signific"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Algorithme",
+   "question": "Expliquez le principe général de l'algorithme PLS-SEM.",
+   "modele": "L'algorithme alterne l'estimation des scores des construits, la pondération par le modèle structurel et la mise à jour des poids externes, jusqu'à convergence. Il produit ensuite les loadings, les coefficients de chemin et les R².",
+   "mots_cles": [
+    "iter|alterne|boucle",
+    "poids",
+    "converg|stabil",
+    "score|composite|construit"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Algorithme",
+   "question": "Comment interprète-t-on les outer loadings d'un construit réflexif ?",
+   "modele": "Chaque loading mesure la corrélation entre l'indicateur et son construit ; on vise au moins 0,708 car le loading au carré indique plus de 50 % de variance expliquée. Entre 0,40 et 0,70, on examine l'effet de la suppression sur la fiabilité.",
+   "mots_cles": [
+    "correlation|lien",
+    "0,708|0,7|seuil",
+    "variance|carre|50",
+    "suppress|supprim|retirer"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Algorithme",
+   "question": "Que faire d'un indicateur dont le loading est de 0,55 ?",
+   "modele": "On l'examine : s'il est entre 0,40 et 0,70, on le supprime seulement si cela améliore la fiabilité composite ou l'AVE au-dessus des seuils, en tenant compte de la validité de contenu. Sinon on le conserve.",
+   "mots_cles": [
+    "0,40|0,4|0,70|0,7",
+    "fiabilite|ave",
+    "contenu",
+    "suppress|supprim|conserv"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Algorithme",
+   "question": "Comment interprétez-vous un R² de 0,45 pour un construit endogène ?",
+   "modele": "Les construits prédicteurs expliquent 45 % de la variance du construit endogène. C'est un pouvoir explicatif modéré, à juger selon le domaine, car les repères 0,25, 0,50 et 0,75 correspondent à faible, modéré et substantiel.",
+   "mots_cles": [
+    "45",
+    "variance",
+    "explique",
+    "moder|moyen"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Algorithme",
+   "question": "Comment interprétez-vous un coefficient de chemin de 0,35 ?",
+   "modele": "Une augmentation d'un écart-type du construit prédicteur entraîne en moyenne une augmentation de 0,35 écart-type du construit endogène, les autres variables étant constantes. Il faut ensuite vérifier sa significativité par bootstrap.",
+   "mots_cles": [
+    "ecart-type|ecart type|standard",
+    "0,35",
+    "constant|toutes choses",
+    "bootstrap|signific"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Algorithme",
+   "question": "Pourquoi un construit exogène n'a-t-il pas de R² ?",
+   "modele": "Le R² mesure la part de variance expliquée par les prédicteurs. Un exogène n'est prédit par aucun construit du modèle, donc aucun R² n'est calculé pour lui.",
+   "mots_cles": [
+    "variance",
+    "predit|predicteur|explique",
+    "aucun|pas de fleche|exogene"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Algorithme",
+   "question": "Pourquoi le bootstrapping est-il nécessaire après l'algorithme PLS-SEM ?",
+   "modele": "L'algorithme donne des estimations ponctuelles sans test. Le bootstrap rééchantillonne avec remise pour obtenir des erreurs-types, des valeurs t et des intervalles de confiance qui permettent de tester la significativité.",
+   "mots_cles": [
+    "rechantillon|tirage|remise",
+    "erreur",
+    "t|p-value|valeur p",
+    "signific|intervalle"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Algorithme",
+   "question": "Quels éléments signalent la convergence de l'algorithme PLS-SEM ?",
+   "modele": "L'algorithme converge quand la variation des poids externes entre deux itérations devient inférieure au critère d'arrêt (10 puissance -7) avant le maximum d'itérations. Un défaut de convergence signale un problème de données ou de modèle.",
+   "mots_cles": [
+    "poids",
+    "iteration",
+    "critere|seuil|10",
+    "converg"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Algorithme",
+   "question": "Dans quel ordre évalue-t-on les résultats d'un modèle PLS-SEM ?",
+   "modele": "On évalue d'abord le modèle de mesure (loadings, fiabilité, validités), puis seulement le modèle structurel (colinéarité, coefficients, R², effets). Un modèle de mesure insuffisant rendrait les résultats structurels non fiables.",
+   "mots_cles": [
+    "mesure",
+    "structurel",
+    "d'abord|avant|puis|ensuite",
+    "fiab|valid"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Concepts",
+   "question": "Pourquoi le PLS-SEM convient-il à un petit échantillon ?",
+   "modele": "Il repose sur des régressions MCO et non sur la covariance complète, ce qui permet d'estimer des modèles complexes avec des tailles d'échantillon modestes, tant que la puissance est suffisante.",
+   "mots_cles": [
+    "mco|regression|ordinaire",
+    "complexe|modele",
+    "petit|modeste|echantillon",
+    "puissance"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Concepts",
+   "question": "Expliquez la différence entre indicateur et construit.",
+   "modele": "Un indicateur est une variable observée, un item du questionnaire. Un construit est la variable latente non observable que plusieurs indicateurs mesurent. Le modèle de mesure relie les uns aux autres.",
+   "mots_cles": [
+    "indicateur|item|observ",
+    "construit|latent",
+    "mesure|relie"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Algorithme",
+   "question": "Que signifie un loading négatif ou proche de zéro pour un indicateur réflexif ?",
+   "modele": "Il indique que l'indicateur ne reflète pas le construit, ou qu'il est codé en sens inverse. On vérifie d'abord le recodage, puis on envisage de supprimer l'indicateur si le problème persiste.",
+   "mots_cles": [
+    "inverse|recod|sens",
+    "reflet|mesure|construit",
+    "suppress|supprim|verif"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Données",
+   "question": "Pourquoi doit-on déclarer le code des valeurs manquantes dans SmartPLS ?",
+   "modele": "Sans cette déclaration, le logiciel traiterait par exemple -99 comme une vraie valeur et fausserait les moyennes et les corrélations. On indique donc le code pour qu'il soit exclu ou traité comme manquant.",
+   "mots_cles": [
+    "code|-99",
+    "valeur|faux|biais",
+    "manquant",
+    "moyenne|correlation|calcul"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Concepts",
+   "question": "Quelles sont les étapes d'une démarche simple d'analyse PLS-SEM ?",
+   "modele": "On spécifie le modèle à partir de la théorie, prépare et importe les données, estime avec l'algorithme PLS, évalue le modèle de mesure, puis le modèle structurel par bootstrap, et enfin interprète les résultats.",
+   "mots_cles": [
+    "specifi|theori",
+    "donnees|import",
+    "algorithme|estim",
+    "mesure",
+    "structurel|bootstrap"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Mesure",
+   "question": "Pourquoi déconseille-t-on de mesurer un construit réflexif par un seul indicateur ?",
+   "modele": "Avec un seul indicateur, on ne peut pas estimer la fiabilité ni vérifier la validité convergente, et on couvre mal le concept. Plusieurs indicateurs réduisent l'erreur de mesure et améliorent la robustesse.",
+   "mots_cles": [
+    "fiabilite",
+    "valid",
+    "concept|couvr",
+    "erreur|plusieurs"
+   ]
   }
  ]
 }

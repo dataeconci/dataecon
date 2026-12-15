@@ -491,6 +491,678 @@
    ],
    "correct": 3,
    "explication": "Un fichier JSON définit couleurs, polices et styles par défaut ; il s'importe depuis le menu Affichage, Thèmes."
+  },
+  {
+   "id": "q36",
+   "theme": "Modèle",
+   "question": "Dans un modèle en étoile, que contient la table de faits ?",
+   "code": "",
+   "options": [
+    "Uniquement des libellés descriptifs",
+    "Les mesures numériques et les clés étrangères vers les dimensions",
+    "Les hiérarchies de dates",
+    "Les rôles de sécurité"
+   ],
+   "correct": 1,
+   "explication": "La table de faits porte les valeurs à agréger (quantités, montants) et les clés vers les dimensions qui les décrivent."
+  },
+  {
+   "id": "q37",
+   "theme": "Modèle",
+   "question": "Quelle cardinalité de relation est la plus courante entre une dimension et une table de faits ?",
+   "code": "",
+   "options": [
+    "Plusieurs à plusieurs systématiquement",
+    "Un à un systématiquement",
+    "Plusieurs à un depuis la table de faits vers la dimension avec filtre bidirectionnel",
+    "Un à plusieurs (1:*), du côté un vers le côté plusieurs"
+   ],
+   "correct": 3,
+   "explication": "Une valeur de dimension unique correspond à plusieurs lignes de faits : c'est une relation un à plusieurs."
+  },
+  {
+   "id": "q38",
+   "theme": "Modèle",
+   "question": "Quelle est la direction de filtrage croisé par défaut d'une relation un à plusieurs ?",
+   "code": "",
+   "options": [
+    "Unique, de la dimension vers la table de faits",
+    "Bidirectionnelle",
+    "De la table de faits vers la dimension",
+    "Aucune direction"
+   ],
+   "correct": 0,
+   "explication": "Par défaut le filtre se propage du côté un vers le côté plusieurs ; le mode bidirectionnel est à utiliser avec prudence."
+  },
+  {
+   "id": "q39",
+   "theme": "Modèle",
+   "question": "Quelle fonction DAX, utilisée dans une colonne calculée de la table de faits, ramène une valeur de la table de dimension liée ?",
+   "code": "Prix = RELATED(Produits[Prix])",
+   "options": [
+    "RELATEDTABLE",
+    "LOOKUPVALUE sans argument",
+    "RELATED",
+    "VALUES"
+   ],
+   "correct": 2,
+   "explication": "RELATED suit la relation du côté plusieurs vers le côté un pour récupérer une valeur."
+  },
+  {
+   "id": "q40",
+   "theme": "Modèle",
+   "question": "Pourquoi trier un mois texte (Janvier, Février...) par une colonne numérique de mois ?",
+   "code": "",
+   "options": [
+    "Pour accélérer l'actualisation",
+    "Pour créer une relation",
+    "Pour obtenir l'ordre chronologique au lieu de l'ordre alphabétique",
+    "Pour réduire la taille du fichier"
+   ],
+   "correct": 2,
+   "explication": "L'option Trier par colonne remplace l'ordre alphabétique par l'ordre du numéro de mois."
+  },
+  {
+   "id": "q41",
+   "theme": "Modèle",
+   "question": "Qu'apporte une hiérarchie (Année > Trimestre > Mois) dans un visuel ?",
+   "code": "",
+   "options": [
+    "La navigation par exploration vers le bas et vers le haut",
+    "Un calcul automatique de totaux cumulés",
+    "Une relation supplémentaire",
+    "Une actualisation plus rapide"
+   ],
+   "correct": 0,
+   "explication": "Les hiérarchies permettent le drill-down et le drill-up dans un même visuel."
+  },
+  {
+   "id": "q42",
+   "theme": "Power Query",
+   "question": "Quelle transformation remplace les valeurs manquantes d'une colonne en répétant la dernière valeur non vide au-dessus ?",
+   "code": "",
+   "options": [
+    "Dépivoter les colonnes",
+    "Supprimer les doublons",
+    "Fractionner la colonne",
+    "Remplir vers le bas"
+   ],
+   "correct": 3,
+   "explication": "Remplir vers le bas propage la valeur précédente dans les cellules null en dessous."
+  },
+  {
+   "id": "q43",
+   "theme": "Power Query",
+   "question": "Quelle opération sépare « Dupont;Marie » en deux colonnes ?",
+   "code": "",
+   "options": [
+    "Fusionner les colonnes",
+    "Fractionner la colonne par délimiteur",
+    "Regrouper par",
+    "Ajouter une requête"
+   ],
+   "correct": 1,
+   "explication": "Le fractionnement par délimiteur (ici le point-virgule) produit une colonne par segment."
+  },
+  {
+   "id": "q44",
+   "theme": "Power Query",
+   "question": "Quel est l'effet de « Supprimer les doublons » sur une colonne ?",
+   "code": "",
+   "options": [
+    "Il ne garde que la première ligne pour chaque valeur distincte de la colonne sélectionnée",
+    "Il supprime toutes les lignes ayant des doublons, y compris la première",
+    "Il trie la colonne",
+    "Il remplace les doublons par null"
+   ],
+   "correct": 0,
+   "explication": "Une seule occurrence de chaque valeur est conservée ; les autres lignes sont supprimées."
+  },
+  {
+   "id": "q45",
+   "theme": "Power Query",
+   "question": "Quelle fonctionnalité permet de créer une colonne selon des conditions si... alors... sinon sans écrire de code ?",
+   "code": "",
+   "options": [
+    "Colonne d'index",
+    "Colonne à partir d'exemples uniquement",
+    "Colonne conditionnelle",
+    "Colonne personnalisée en DAX"
+   ],
+   "correct": 2,
+   "explication": "La colonne conditionnelle de Power Query génère l'instruction if...then...else en langage M."
+  },
+  {
+   "id": "q46",
+   "theme": "Power Query",
+   "question": "Quelle différence existe entre « Charger » et « Désactiver le chargement » d'une requête ?",
+   "code": "",
+   "options": [
+    "La requête est supprimée définitivement",
+    "Une requête dont le chargement est désactivé sert d'étape intermédiaire et n'apparaît pas dans le modèle",
+    "La requête n'est plus actualisable en aucun cas",
+    "La requête est publiée seule dans le Service"
+   ],
+   "correct": 1,
+   "explication": "Les requêtes intermédiaires (référentiels, préparations) alimentent d'autres requêtes sans encombrer le modèle."
+  },
+  {
+   "id": "q47",
+   "theme": "DAX",
+   "question": "Quelle mesure renvoie la valeur unique sélectionnée dans un segment, ou une valeur par défaut sinon ?",
+   "code": "Choix = SELECTEDVALUE(Produits[Catégorie], \"Toutes\")",
+   "options": [
+    "COUNTROWS",
+    "SUM",
+    "ALL",
+    "SELECTEDVALUE"
+   ],
+   "correct": 3,
+   "explication": "SELECTEDVALUE renvoie la valeur si une seule est dans le contexte de filtre, sinon l'alternative fournie."
+  },
+  {
+   "id": "q48",
+   "theme": "DAX",
+   "question": "Que renvoie COUNTROWS(Ventes) ?",
+   "code": "",
+   "options": [
+    "La somme de toutes les colonnes numériques",
+    "Le nombre de colonnes de la table",
+    "Le nombre de valeurs distinctes d'une colonne",
+    "Le nombre de lignes de la table Ventes dans le contexte de filtre courant"
+   ],
+   "correct": 3,
+   "explication": "COUNTROWS compte les lignes visibles de la table selon les filtres actifs."
+  },
+  {
+   "id": "q49",
+   "theme": "DAX",
+   "question": "Quelle mesure calcule la moyenne du montant par ligne de vente ?",
+   "code": "Moyenne = AVERAGE(Ventes[Montant])",
+   "options": [
+    "MAX(Ventes[Montant])",
+    "SUMX(Ventes, 1)",
+    "AVERAGE(Ventes[Montant])",
+    "COUNTROWS(Ventes[Montant])"
+   ],
+   "correct": 2,
+   "explication": "AVERAGE calcule la moyenne arithmétique d'une colonne dans le contexte courant."
+  },
+  {
+   "id": "q50",
+   "theme": "DAX",
+   "question": "Que fait la fonction SWITCH dans une mesure ?",
+   "code": "",
+   "options": [
+    "Elle évalue une expression et renvoie le résultat correspondant à la première valeur égale, comme plusieurs IF imbriqués",
+    "Elle active une relation inactive",
+    "Elle remplace la table de dates",
+    "Elle supprime un filtre"
+   ],
+   "correct": 0,
+   "explication": "SWITCH remplace avantageusement une cascade de IF imbriqués."
+  },
+  {
+   "id": "q51",
+   "theme": "DAX",
+   "question": "Quelle mesure donne le CA toutes régions confondues, en ignorant le filtre sur Région ?",
+   "code": "CA toutes régions = CALCULATE([CA], ALL(Ventes[Région]))",
+   "options": [
+    "CALCULATE([CA], VALUES(Ventes[Région]))",
+    "CALCULATE([CA], ALL(Ventes[Région]))",
+    "SUMX(Ventes[Région], [CA])",
+    "[CA] * ALL(Ventes[Région])"
+   ],
+   "correct": 1,
+   "explication": "ALL, utilisé comme modificateur de filtre dans CALCULATE, supprime le filtre sur la colonne indiquée."
+  },
+  {
+   "id": "q52",
+   "theme": "DAX",
+   "question": "Quelle expression DAX donne le cumul depuis le début de l'année ?",
+   "code": "CA YTD = TOTALYTD([CA], Calendrier[Date])",
+   "options": [
+    "SAMEPERIODLASTYEAR(Calendrier[Date])",
+    "DIVIDE([CA], [CA])",
+    "TOTALYTD([CA], Calendrier[Date])",
+    "COUNTROWS(Calendrier)"
+   ],
+   "correct": 2,
+   "explication": "TOTALYTD cumule la mesure du 1er janvier à la date courante du contexte."
+  },
+  {
+   "id": "q53",
+   "theme": "Visuels",
+   "question": "Quel visuel convient le mieux à l'évolution d'un indicateur dans le temps ?",
+   "code": "",
+   "options": [
+    "Un graphique en courbes",
+    "Un graphique en secteurs avec 20 catégories",
+    "Une carte de valeur unique",
+    "Un tableau matriciel sans axe"
+   ],
+   "correct": 0,
+   "explication": "La courbe met en évidence les tendances sur un axe chronologique."
+  },
+  {
+   "id": "q54",
+   "theme": "Visuels",
+   "question": "Que permet le filtre Top N appliqué à un visuel ?",
+   "code": "",
+   "options": [
+    "Trier alphabétiquement les catégories",
+    "Supprimer les valeurs nulles du modèle",
+    "Créer une hiérarchie",
+    "Afficher uniquement les N premiers éléments selon une mesure choisie"
+   ],
+   "correct": 3,
+   "explication": "Le filtre Top N limite l'affichage aux N meilleurs (ou derniers) éléments selon la valeur d'un champ."
+  },
+  {
+   "id": "q55",
+   "theme": "Visuels",
+   "question": "À quoi sert une page d'info-bulle (tooltip) ?",
+   "code": "",
+   "options": [
+    "À protéger le rapport par mot de passe",
+    "À afficher un visuel personnalisé au survol d'une valeur",
+    "À fusionner deux requêtes",
+    "À planifier l'actualisation"
+   ],
+   "correct": 1,
+   "explication": "Une page de type Info-bulle est affichée dynamiquement au survol d'un point d'un autre visuel."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Modèle",
+   "question": "Pourquoi recommande-t-on le modèle en étoile plutôt qu'une table unique très large ?",
+   "modele": "Le modèle en étoile sépare les faits des dimensions : il évite la redondance, réduit la taille du modèle et simplifie les relations et les formules DAX. Les filtres se propagent de façon claire et prévisible des dimensions vers les faits.",
+   "mots_cles": [
+    "etoile",
+    "fait",
+    "dimension",
+    "redondan|taille|perform|simpl",
+    "filtre|relation"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Modèle",
+   "question": "Expliquez comment un filtre se propage entre deux tables liées par une relation un à plusieurs.",
+   "modele": "Le filtre appliqué à la table du côté un (la dimension) se propage vers la table du côté plusieurs (les faits) : seules les lignes de faits correspondantes sont conservées. La direction par défaut est unique, et le sens inverse n'a lieu qu'avec un filtre bidirectionnel.",
+   "mots_cles": [
+    "un a plusieurs|cote un",
+    "dimension",
+    "fait|cote plusieurs",
+    "propag|filtr",
+    "direction|sens|unique"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Modèle",
+   "question": "Dans quels cas faut-il éviter le filtre bidirectionnel entre deux tables ?",
+   "modele": "Le filtre bidirectionnel peut créer des ambiguïtés entre chemins de filtrage et ralentir les calculs. Il faut l'éviter sauf besoin précis, par exemple pour une table de liaison, et lui préférer des mesures DAX adaptées.",
+   "mots_cles": [
+    "bidirection",
+    "ambigu|ambigi|conflit",
+    "perform|lent",
+    "mesure|dax",
+    "prudence|eviter|precis"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Modèle",
+   "question": "Que signifie marquer une table comme table de dates et pourquoi le faire ?",
+   "modele": "Marquer une table comme table de dates indique à Power BI quelle colonne contient des dates uniques et continues. Les fonctions d'intelligence temporelle (YTD, mois précédent) fonctionnent alors correctement sur cette table.",
+   "mots_cles": [
+    "table de dates|calendrier",
+    "marquer|indiquer",
+    "colonne|date",
+    "unique|continu|sans trou",
+    "temporel|ytd|time intelligence"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Modèle",
+   "question": "Quel est l'intérêt de masquer des colonnes de clés dans la vue rapport ?",
+   "modele": "Les clés techniques n'ont pas d'intérêt pour l'utilisateur et risquent d'être agrégées à tort. Les masquer rend la liste des champs plus lisible et incite à utiliser les mesures et les colonnes descriptives.",
+   "mots_cles": [
+    "cle",
+    "masquer|cacher",
+    "lisib|clair|encombr",
+    "utilisateur|rapport",
+    "agreg|mesure"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Modèle",
+   "question": "Expliquez la différence entre une colonne calculée et une mesure en termes de moment de calcul et de stockage.",
+   "modele": "Une colonne calculée est évaluée à l'actualisation, ligne par ligne, et stockée dans le modèle, ce qui augmente sa taille. Une mesure est évaluée à la volée selon le contexte de filtre du visuel et n'est pas stockée.",
+   "mots_cles": [
+    "colonne calculee",
+    "mesure",
+    "actualis|chargement",
+    "stock|memoire|taille",
+    "contexte|volee|dynamique"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Power Query",
+   "question": "Décrivez la démarche pour combiner les fichiers mensuels d'un dossier en une seule table.",
+   "modele": "On utilise le connecteur Dossier puis l'option Combiner et transformer les données. Power Query génère une fonction appliquée à chaque fichier, puis ajoute les résultats ; les nouveaux fichiers déposés dans le dossier sont pris en compte à l'actualisation.",
+   "mots_cles": [
+    "dossier",
+    "combiner|ajouter|append",
+    "fichier",
+    "fonction|exemple|echantillon",
+    "actualis|nouveau"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Power Query",
+   "question": "Quand utiliser Fusionner les requêtes plutôt qu'Ajouter les requêtes ?",
+   "modele": "Fusionner associe des colonnes de deux tables selon une clé commune, comme une jointure SQL. Ajouter empile les lignes de tables de même structure. On fusionne pour enrichir, on ajoute pour cumuler des périodes ou des sources.",
+   "mots_cles": [
+    "fusion",
+    "jointure|cle|colonne",
+    "ajout|empil|ligne",
+    "structure|meme|identique",
+    "enrichi|cumul"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Power Query",
+   "question": "Pourquoi dépivote-t-on des colonnes d'années (2021, 2022, 2023) ?",
+   "modele": "Le dépivotage transforme des colonnes d'années en deux colonnes, Attribut et Valeur, une ligne par année. Ce format long est celui attendu par le modèle : il facilite les relations avec la table de dates, les filtres et les agrégations.",
+   "mots_cles": [
+    "depivot",
+    "colonne",
+    "ligne",
+    "long|attribut|valeur|tidy|normalis",
+    "modele|agreg|filtre|visuel"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Power Query",
+   "question": "Pourquoi vérifier les types de données dans Power Query avant de charger ?",
+   "modele": "Un mauvais type empêche les calculs ou fausse les tris, par exemple un montant en texte ou une date non reconnue. Définir les bons types dès l'import garantit des agrégations, des relations et des formats d'affichage corrects.",
+   "mots_cles": [
+    "type",
+    "texte|nombre|date",
+    "calcul|somme|agreg",
+    "tri|relation|format",
+    "erreur|faux|incorrect|correct"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Power Query",
+   "question": "Comment gérer des erreurs de conversion dans une colonne lors de l'import ?",
+   "modele": "On repère les erreurs avec le profil de colonne, puis on les remplace, on les supprime ou on corrige la cause (format de date, séparateur décimal, texte parasite). On peut aussi paramétrer les paramètres régionaux pour que la conversion réussisse.",
+   "mots_cles": [
+    "erreur",
+    "remplac|supprim|corrig",
+    "profil|qualite|distribution",
+    "format|separateur|regional|local",
+    "cause|source"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Power Query",
+   "question": "Expliquez le rôle des étapes appliquées et l'intérêt de bien les nommer.",
+   "modele": "Les étapes appliquées forment la séquence reproductible des transformations. Des noms explicites facilitent la relecture, le débogage et la maintenance par d'autres analystes.",
+   "mots_cles": [
+    "etape",
+    "applique|sequence|ordre",
+    "reproduc|rejou|actualis",
+    "nom|renomm|explicit|document",
+    "maintenance|lisib|debog|equipe"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "DAX",
+   "question": "Pourquoi préférer une mesure explicite à la somme implicite d'une colonne ?",
+   "modele": "Une mesure explicite est nommée, réutilisable dans d'autres mesures et formatée une fois pour toutes. Elle garantit une agrégation maîtrisée et facilite la maintenance, alors que l'agrégation implicite dépend du visuel.",
+   "mots_cles": [
+    "mesure",
+    "explicite",
+    "reutilis|nomm",
+    "agreg|somme",
+    "maintenan|coheren|control|format"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "DAX",
+   "question": "Expliquez ce qu'est le contexte de filtre dans un visuel de type tableau.",
+   "modele": "Le contexte de filtre est l'ensemble des filtres actifs sur une cellule : lignes, colonnes, segments et filtres de page ou de rapport. Une mesure est évaluée pour chaque cellule dans son contexte propre.",
+   "mots_cles": [
+    "contexte",
+    "filtre",
+    "cellule|ligne|colonne",
+    "segment|page|visuel",
+    "mesure|evalu"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "DAX",
+   "question": "Comment CALCULATE modifie-t-elle le contexte de filtre d'une mesure ?",
+   "modele": "CALCULATE évalue une expression dans un contexte de filtre modifié par ses arguments de filtre. Elle peut ajouter des conditions, en remplacer ou en supprimer avec ALL, ce qui permet des calculs comme un total toutes régions ou un indicateur ciblé.",
+   "mots_cles": [
+    "calculate",
+    "expression|mesure",
+    "filtre|condition",
+    "modifi|remplac|ajout",
+    "all|supprim|ignor"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "DAX",
+   "question": "Comment calculer un taux de variation entre deux mesures en évitant les erreurs de division ?",
+   "modele": "On calcule (actuel - précédent) divisé par précédent avec la fonction DIVIDE. DIVIDE gère le cas du dénominateur nul en renvoyant BLANK ou une valeur alternative, ce qui évite les erreurs d'affichage.",
+   "mots_cles": [
+    "variation|evolution|taux",
+    "divide",
+    "denominateur|zero|nul",
+    "blank|vide|alternati",
+    "precedent|reference|actuel"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "DAX",
+   "question": "Qu'est-ce qu'une table Calendrier et que doit-elle contenir ?",
+   "modele": "C'est une table de dates continues, une ligne par jour, sans doublon, couvrant toute la période des faits. Elle contient année, trimestre, mois, numéro de mois et jour de semaine, et se relie à la date de la table de faits.",
+   "mots_cles": [
+    "calendrier|date",
+    "continu|chaque jour|sans trou",
+    "unique|doublon",
+    "annee|mois|trimestre",
+    "relation|relie|fait"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "DAX",
+   "question": "Quand utiliser un itérateur comme SUMX plutôt que SUM ?",
+   "modele": "SUM additionne une colonne existante. SUMX évalue une expression ligne par ligne puis additionne les résultats, ce qui est nécessaire quand la valeur dépend de plusieurs colonnes, comme quantité multipliée par prix.",
+   "mots_cles": [
+    "sumx|iterateur",
+    "sum",
+    "ligne par ligne|chaque ligne",
+    "expression|calcul",
+    "plusieurs colonnes|quantite|prix"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "DAX",
+   "question": "Comment mettre en place un classement des produits par chiffre d'affaires ?",
+   "modele": "On utilise RANKX sur la table des produits avec la mesure de chiffre d'affaires comme expression. Le rang est calculé dans le contexte de filtre, et un ordre décroissant donne le rang 1 au plus gros chiffre d'affaires.",
+   "mots_cles": [
+    "rankx|rang|classement",
+    "produit",
+    "mesure|expression|chiffre",
+    "decroissant|ordre",
+    "contexte|all"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Visuels",
+   "question": "Comment choisir entre un graphique en barres et un graphique en secteurs ?",
+   "modele": "Les barres comparent précisément des catégories et supportent beaucoup d'éléments. Les secteurs ne conviennent qu'à quelques parts d'un tout, car les angles sont difficiles à comparer ; on privilégie donc les barres dans la majorité des cas.",
+   "mots_cles": [
+    "barre",
+    "secteur|camembert",
+    "categorie|comparer|comparaison",
+    "part|tout|proportion",
+    "lisib|peu|limite|precis"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Visuels",
+   "question": "À quoi servent les segments (slicers) et comment les synchroniser entre pages ?",
+   "modele": "Les segments filtrent interactivement les visuels. Le volet Synchroniser les segments permet d'appliquer un même segment à plusieurs pages, pour conserver la sélection de l'utilisateur d'une page à l'autre.",
+   "mots_cles": [
+    "segment|slicer",
+    "filtr",
+    "synchronis",
+    "page",
+    "selection|coheren|utilisateur"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Visuels",
+   "question": "Décrivez l'intérêt de la mise en forme conditionnelle dans une matrice.",
+   "modele": "Elle colore les cellules ou ajoute des icônes selon la valeur ou une règle, ce qui fait ressortir rapidement les écarts, seuils ou extrêmes. Elle améliore la lecture sans ajouter de colonnes.",
+   "mots_cles": [
+    "condition",
+    "couleur|icone|mise en forme",
+    "valeur|regle|seuil",
+    "ecart|repere|ressort|extreme",
+    "lecture|rapide|lisib"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Visuels",
+   "question": "Comment limiter la surcharge d'un rapport pour le rendre lisible ?",
+   "modele": "On limite le nombre de visuels par page, on privilégie les indicateurs clés, on aligne et on harmonise les couleurs et on déplace le détail vers des pages d'exploration ou des info-bulles. Chaque visuel doit répondre à une question précise.",
+   "mots_cles": [
+    "visuel",
+    "page|limit|nombre",
+    "indicateur|cle|essentiel",
+    "couleur|aligne|harmon|coheren",
+    "detail|question|info-bulle|exploration"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Visuels",
+   "question": "Expliquez l'intérêt des signets pour la présentation d'un rapport.",
+   "modele": "Un signet capture l'état d'une page : filtres, visibilité des objets, sélection. On peut les lier à des boutons pour créer une navigation ou basculer entre des vues, ce qui rend le rapport interactif et guidé.",
+   "mots_cles": [
+    "signet",
+    "etat|capture|sauvegard",
+    "filtre|visib|selection",
+    "bouton|navigation",
+    "interactif|vue|presentation"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Visuels",
+   "question": "Comment fonctionne l'exploration vers le bas (drill-down) sur une hiérarchie ?",
+   "modele": "Le drill-down descend d'un niveau de la hiérarchie à un niveau plus détaillé, par exemple de l'année au trimestre puis au mois. L'utilisateur peut remonter avec drill-up et ainsi analyser à différentes granularités dans un même visuel.",
+   "mots_cles": [
+    "drill|explor|descend|bas",
+    "hierarchie",
+    "niveau|annee|mois",
+    "detail|granularit",
+    "remonte|up|haut"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Service",
+   "question": "Quelle différence entre un rapport et un tableau de bord dans le Service Power BI ?",
+   "modele": "Un rapport comprend une ou plusieurs pages de visuels construites dans Desktop et reliées à un jeu de données. Un tableau de bord est une page unique de vignettes épinglées provenant de rapports ou d'autres sources, pour une vue synthétique.",
+   "mots_cles": [
+    "rapport",
+    "page",
+    "tableau de bord",
+    "vignette|epingl|tuile",
+    "synthes|resume|vue d'ensemble|source"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Service",
+   "question": "Pourquoi planifier l'actualisation d'un jeu de données publié ?",
+   "modele": "Sans actualisation planifiée, les visuels affichent les données du moment de la publication. La planification relit la source à intervalles réguliers pour que le rapport reste à jour sans intervention manuelle.",
+   "mots_cles": [
+    "actualis",
+    "planifi|programm|horaire",
+    "donnee|source|jeu|modele",
+    "a jour|recent|frais",
+    "automat|manuel|publication"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Service",
+   "question": "Comment partager un rapport avec des collègues tout en contrôlant l'accès ?",
+   "modele": "On publie le rapport dans un espace de travail, puis on partage via le bouton Partager ou une application, en attribuant des droits aux personnes ou aux groupes. Les rôles de l'espace et la sécurité au niveau des lignes limitent ce que chacun peut voir.",
+   "mots_cles": [
+    "partag",
+    "espace de travail|workspace",
+    "droit|role|acces|autoris",
+    "personne|groupe|utilisateur",
+    "securite|ligne|rls|limit"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Service",
+   "question": "Expliquez le rôle d'une alerte de données sur une vignette de tableau de bord.",
+   "modele": "Une alerte surveille une vignette de valeur et envoie une notification lorsque la donnée franchit un seuil défini. Elle permet de réagir sans consulter le tableau de bord en permanence.",
+   "mots_cles": [
+    "alerte",
+    "vignette|carte|valeur",
+    "seuil|limite",
+    "notif|email|mail|message",
+    "surveill|reag|suivi"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Modèle",
+   "question": "Pourquoi une relation plusieurs à plusieurs est-elle à manier avec précaution ?",
+   "modele": "Elle ne repose pas sur une clé unique d'un côté, ce qui rend les agrégations ambiguës et peut dupliquer ou fausser des totaux. On préfère introduire une table de dimension intermédiaire avec des valeurs uniques pour retrouver deux relations un à plusieurs.",
+   "mots_cles": [
+    "plusieurs a plusieurs",
+    "unique|cle",
+    "ambigu|ambigi|faux|total|duplic",
+    "dimension|intermediaire|liaison",
+    "un a plusieurs|etoile"
+   ]
   }
  ]
 }

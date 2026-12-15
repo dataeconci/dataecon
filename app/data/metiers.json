@@ -1,0 +1,593 @@
+[
+ {
+  "code": "data_analyst",
+  "nom": "Data analyst",
+  "description": "Commerce et distribution : ventes de 8 points de vente sur 3 ans.",
+  "fichier": "metier_data_analyst.csv",
+  "lignes": 8240,
+  "colonnes": [
+   {
+    "nom": "id_vente",
+    "description": "Identifiant de la vente"
+   },
+   {
+    "nom": "date",
+    "description": "Date (AAAA-MM-JJ)"
+   },
+   {
+    "nom": "magasin",
+    "description": "Point de vente"
+   },
+   {
+    "nom": "categorie",
+    "description": "Catégorie de produit"
+   },
+   {
+    "nom": "canal",
+    "description": "Canal de vente"
+   },
+   {
+    "nom": "segment_client",
+    "description": "Type de client"
+   },
+   {
+    "nom": "quantite",
+    "description": "Quantité vendue"
+   },
+   {
+    "nom": "prix_unitaire",
+    "description": "Prix unitaire en FCFA"
+   },
+   {
+    "nom": "remise_pct",
+    "description": "Remise en %"
+   },
+   {
+    "nom": "montant",
+    "description": "Montant encaissé en FCFA"
+   },
+   {
+    "nom": "mode_paiement",
+    "description": "Mode de paiement"
+   },
+   {
+    "nom": "note_client",
+    "description": "Note de satisfaction de 1 à 5"
+   }
+  ]
+ },
+ {
+  "code": "data_scientist",
+  "nom": "Data scientist",
+  "description": "Télécommunications : prédire la résiliation des abonnés.",
+  "fichier": "metier_data_scientist.csv",
+  "lignes": 7000,
+  "colonnes": [
+   {
+    "nom": "id_client",
+    "description": "Identifiant de l'abonné"
+   },
+   {
+    "nom": "anciennete_mois",
+    "description": "Ancienneté en mois"
+   },
+   {
+    "nom": "forfait",
+    "description": "Forfait"
+   },
+   {
+    "nom": "data_go",
+    "description": "Consommation data mensuelle en Go"
+   },
+   {
+    "nom": "minutes",
+    "description": "Minutes d'appel par mois"
+   },
+   {
+    "nom": "nb_plaintes",
+    "description": "Nombre de plaintes au service client"
+   },
+   {
+    "nom": "facture_mensuelle",
+    "description": "Facture mensuelle en FCFA"
+   },
+   {
+    "nom": "retard_paiement_jours",
+    "description": "Retard moyen de paiement en jours"
+   },
+   {
+    "nom": "age",
+    "description": "Âge"
+   },
+   {
+    "nom": "region",
+    "description": "Région"
+   },
+   {
+    "nom": "mobile_money",
+    "description": "Utilise le mobile money"
+   },
+   {
+    "nom": "resiliation",
+    "description": "1 si l'abonné a résilié, 0 sinon"
+   }
+  ]
+ },
+ {
+  "code": "data_engineer",
+  "nom": "Data engineer",
+  "description": "Journaux bruts de transactions mobile money à nettoyer et normaliser (pipeline de qualité des données).",
+  "fichier": "metier_data_engineer.csv",
+  "lignes": 9360,
+  "colonnes": [
+   {
+    "nom": "id_transaction",
+    "description": "Identifiant de la transaction (des doublons existent)"
+   },
+   {
+    "nom": "horodatage",
+    "description": "Date et heure, formats hétérogènes"
+   },
+   {
+    "nom": "operateur",
+    "description": "Opérateur, casse et espaces incohérents"
+   },
+   {
+    "nom": "montant_fcfa",
+    "description": "Montant en texte, parfois suffixé « FCFA » avec espaces"
+   },
+   {
+    "nom": "statut",
+    "description": "SUCCES, ECHEC ou EN_ATTENTE"
+   },
+   {
+    "nom": "id_agent",
+    "description": "Identifiant de l'agent"
+   },
+   {
+    "nom": "region",
+    "description": "Région, quelques variantes d'écriture"
+   },
+   {
+    "nom": "frais_fcfa",
+    "description": "Frais en FCFA"
+   }
+  ]
+ },
+ {
+  "code": "analyste_risque_credit",
+  "nom": "Analyste risque crédit",
+  "description": "Portefeuille de crédits d'une institution financière : mesurer et modéliser le défaut.",
+  "fichier": "metier_analyste_risque_credit.csv",
+  "lignes": 6000,
+  "colonnes": [
+   {
+    "nom": "id_credit",
+    "description": "Identifiant du crédit"
+   },
+   {
+    "nom": "date_octroi",
+    "description": "Date d'octroi"
+   },
+   {
+    "nom": "agence",
+    "description": "Agence"
+   },
+   {
+    "nom": "produit",
+    "description": "Produit de crédit"
+   },
+   {
+    "nom": "montant_fcfa",
+    "description": "Montant octroyé en FCFA"
+   },
+   {
+    "nom": "duree_mois",
+    "description": "Durée en mois"
+   },
+   {
+    "nom": "taux_pct",
+    "description": "Taux d'intérêt annuel en %"
+   },
+   {
+    "nom": "revenu_mensuel",
+    "description": "Revenu mensuel de l'emprunteur en FCFA"
+   },
+   {
+    "nom": "age",
+    "description": "Âge"
+   },
+   {
+    "nom": "secteur",
+    "description": "Secteur d'activité"
+   },
+   {
+    "nom": "anciennete_emploi_ans",
+    "description": "Ancienneté dans l'emploi en années"
+   },
+   {
+    "nom": "ratio_endettement",
+    "description": "Mensualité sur revenu"
+   },
+   {
+    "nom": "garantie",
+    "description": "Garantie présentée"
+   },
+   {
+    "nom": "retard_max_jours",
+    "description": "Retard maximal observé en jours"
+   },
+   {
+    "nom": "defaut",
+    "description": "1 si défaut (retard de 90 jours ou plus), 0 sinon"
+   }
+  ]
+ },
+ {
+  "code": "modelisateur_financier",
+  "nom": "Modélisateur financier",
+  "description": "Marchés financiers : cours de 6 actifs et indice de marché, 1000 séances chacun.",
+  "fichier": "metier_modelisateur_financier.csv",
+  "lignes": 6000,
+  "colonnes": [
+   {
+    "nom": "date",
+    "description": "Séance de bourse"
+   },
+   {
+    "nom": "actif",
+    "description": "Nom de l'actif"
+   },
+   {
+    "nom": "prix_cloture",
+    "description": "Cours de clôture"
+   },
+   {
+    "nom": "volume",
+    "description": "Volume échangé"
+   },
+   {
+    "nom": "indice_marche",
+    "description": "Niveau de l'indice de marché"
+   }
+  ]
+ },
+ {
+  "code": "statisticien_economiste",
+  "nom": "Statisticien économiste",
+  "description": "Enquête auprès de ménages : revenus, dépenses et conditions de vie.",
+  "fichier": "metier_statisticien_economiste.csv",
+  "lignes": 6000,
+  "colonnes": [
+   {
+    "nom": "id_menage",
+    "description": "Identifiant du ménage"
+   },
+   {
+    "nom": "region",
+    "description": "Région"
+   },
+   {
+    "nom": "milieu",
+    "description": "Urbain ou rural"
+   },
+   {
+    "nom": "taille_menage",
+    "description": "Nombre de personnes"
+   },
+   {
+    "nom": "age_chef",
+    "description": "Âge du chef de ménage"
+   },
+   {
+    "nom": "sexe_chef",
+    "description": "Sexe du chef"
+   },
+   {
+    "nom": "niveau_educ",
+    "description": "Niveau d'éducation du chef"
+   },
+   {
+    "nom": "secteur_activite",
+    "description": "Secteur d'activité"
+   },
+   {
+    "nom": "revenu_mensuel",
+    "description": "Revenu mensuel en FCFA"
+   },
+   {
+    "nom": "depenses_totales",
+    "description": "Dépenses mensuelles totales en FCFA"
+   },
+   {
+    "nom": "depenses_alimentaires",
+    "description": "Dépenses alimentaires en FCFA"
+   },
+   {
+    "nom": "electricite",
+    "description": "Accès à l'électricité"
+   },
+   {
+    "nom": "mobile_money",
+    "description": "Utilise le mobile money"
+   },
+   {
+    "nom": "poids_sondage",
+    "description": "Poids de sondage"
+   }
+  ]
+ },
+ {
+  "code": "analyste_sante",
+  "nom": "Analyste en santé publique",
+  "description": "Consultations dans des établissements de santé sur 2 ans.",
+  "fichier": "metier_analyste_sante.csv",
+  "lignes": 7000,
+  "colonnes": [
+   {
+    "nom": "id_consultation",
+    "description": "Identifiant"
+   },
+   {
+    "nom": "date",
+    "description": "Date"
+   },
+   {
+    "nom": "district",
+    "description": "District sanitaire"
+   },
+   {
+    "nom": "type_etablissement",
+    "description": "Type d'établissement"
+   },
+   {
+    "nom": "pathologie",
+    "description": "Pathologie principale"
+   },
+   {
+    "nom": "age_patient",
+    "description": "Âge du patient"
+   },
+   {
+    "nom": "sexe",
+    "description": "Sexe"
+   },
+   {
+    "nom": "delai_attente_min",
+    "description": "Délai d'attente en minutes"
+   },
+   {
+    "nom": "duree_consultation_min",
+    "description": "Durée de la consultation en minutes"
+   },
+   {
+    "nom": "cout_soins_fcfa",
+    "description": "Coût des soins en FCFA"
+   },
+   {
+    "nom": "hospitalise",
+    "description": "1 si le patient a été hospitalisé"
+   },
+   {
+    "nom": "satisfaction",
+    "description": "Satisfaction de 1 à 5"
+   }
+  ]
+ },
+ {
+  "code": "analyste_agricole",
+  "nom": "Analyste agricole et agro-industrie",
+  "description": "Exploitations cacao, café, anacarde, hévéa, riz et manioc sur 4 campagnes.",
+  "fichier": "metier_analyste_agricole.csv",
+  "lignes": 6000,
+  "colonnes": [
+   {
+    "nom": "id_exploitation",
+    "description": "Identifiant"
+   },
+   {
+    "nom": "campagne",
+    "description": "Année de campagne"
+   },
+   {
+    "nom": "region",
+    "description": "Région"
+   },
+   {
+    "nom": "culture",
+    "description": "Culture principale"
+   },
+   {
+    "nom": "superficie_ha",
+    "description": "Superficie en hectares"
+   },
+   {
+    "nom": "engrais_kg_ha",
+    "description": "Engrais en kg par hectare"
+   },
+   {
+    "nom": "pluviometrie_mm",
+    "description": "Pluviométrie annuelle en mm"
+   },
+   {
+    "nom": "main_oeuvre_jours",
+    "description": "Jours de main-d'œuvre"
+   },
+   {
+    "nom": "cooperative",
+    "description": "Membre d'une coopérative"
+   },
+   {
+    "nom": "rendement_kg_ha",
+    "description": "Rendement en kg par hectare"
+   },
+   {
+    "nom": "prix_vente_fcfa_kg",
+    "description": "Prix de vente en FCFA par kg"
+   },
+   {
+    "nom": "revenu_fcfa",
+    "description": "Revenu brut en FCFA"
+   }
+  ]
+ },
+ {
+  "code": "analyste_rh",
+  "nom": "Analyste RH (people analytics)",
+  "description": "Effectifs d'une grande entreprise : salaires, évaluations et départs.",
+  "fichier": "metier_analyste_rh.csv",
+  "lignes": 5500,
+  "colonnes": [
+   {
+    "nom": "id_employe",
+    "description": "Identifiant"
+   },
+   {
+    "nom": "date_embauche",
+    "description": "Date d'embauche"
+   },
+   {
+    "nom": "departement",
+    "description": "Département"
+   },
+   {
+    "nom": "sexe",
+    "description": "Sexe"
+   },
+   {
+    "nom": "age",
+    "description": "Âge"
+   },
+   {
+    "nom": "anciennete_ans",
+    "description": "Ancienneté en années"
+   },
+   {
+    "nom": "salaire_mensuel_fcfa",
+    "description": "Salaire mensuel en FCFA"
+   },
+   {
+    "nom": "heures_formation",
+    "description": "Heures de formation suivies"
+   },
+   {
+    "nom": "evaluation",
+    "description": "Évaluation annuelle de 1 à 5"
+   },
+   {
+    "nom": "absences_jours",
+    "description": "Jours d'absence"
+   },
+   {
+    "nom": "a_quitte",
+    "description": "1 si l'employé a quitté l'entreprise"
+   }
+  ]
+ },
+ {
+  "code": "actuaire_assurance",
+  "nom": "Actuaire et analyste assurance",
+  "description": "Portefeuille d'assurance automobile : fréquence, sévérité et tarification.",
+  "fichier": "metier_actuaire_assurance.csv",
+  "lignes": 6500,
+  "colonnes": [
+   {
+    "nom": "id_police",
+    "description": "Identifiant de la police"
+   },
+   {
+    "nom": "zone",
+    "description": "Zone de résidence"
+   },
+   {
+    "nom": "usage",
+    "description": "Usage du véhicule"
+   },
+   {
+    "nom": "age_vehicule",
+    "description": "Âge du véhicule"
+   },
+   {
+    "nom": "age_conducteur",
+    "description": "Âge du conducteur"
+   },
+   {
+    "nom": "exposition_annees",
+    "description": "Exposition en années"
+   },
+   {
+    "nom": "coef_bonus_malus",
+    "description": "Coefficient bonus-malus"
+   },
+   {
+    "nom": "prime_fcfa",
+    "description": "Prime annuelle en FCFA"
+   },
+   {
+    "nom": "nb_sinistres",
+    "description": "Nombre de sinistres"
+   },
+   {
+    "nom": "cout_sinistres_fcfa",
+    "description": "Coût total des sinistres en FCFA"
+   }
+  ]
+ },
+ {
+  "code": "analyste_logistique",
+  "nom": "Analyste logistique et supply chain",
+  "description": "Livraisons de marchandises par camion, rail et mer.",
+  "fichier": "metier_analyste_logistique.csv",
+  "lignes": 6000,
+  "colonnes": [
+   {
+    "nom": "id_livraison",
+    "description": "Identifiant"
+   },
+   {
+    "nom": "date",
+    "description": "Date"
+   },
+   {
+    "nom": "origine",
+    "description": "Origine"
+   },
+   {
+    "nom": "destination",
+    "description": "Destination"
+   },
+   {
+    "nom": "mode_transport",
+    "description": "Mode de transport"
+   },
+   {
+    "nom": "distance_km",
+    "description": "Distance en km"
+   },
+   {
+    "nom": "poids_tonnes",
+    "description": "Poids en tonnes"
+   },
+   {
+    "nom": "cout_fcfa",
+    "description": "Coût en FCFA"
+   },
+   {
+    "nom": "duree_heures",
+    "description": "Durée en heures"
+   },
+   {
+    "nom": "retard_heures",
+    "description": "Retard en heures"
+   },
+   {
+    "nom": "pluie",
+    "description": "Pluie pendant le trajet"
+   },
+   {
+    "nom": "incident",
+    "description": "1 si un incident est survenu"
+   }
+  ]
+ }
+]

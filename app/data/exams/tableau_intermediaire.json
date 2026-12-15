@@ -491,6 +491,648 @@
    ],
    "correct": 3,
    "explication": "Le menu du filtre propose Appliquer aux feuilles de calcul, puis Toutes celles utilisant cette source de données ou une sélection."
+  },
+  {
+   "id": "q36",
+   "theme": "DATEDIFF et frontières",
+   "question": "Que renvoie ce calcul ?",
+   "code": "DATEDIFF('month', #2024-01-31#, #2024-03-01#)",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "correct": 2,
+   "explication": "DATEDIFF compte le nombre de frontières de mois franchies, non les mois complets écoulés : on passe de janvier à février puis à mars, soit 2."
+  },
+  {
+   "id": "q37",
+   "theme": "IF ELSEIF",
+   "question": "Que renvoie ce champ calculé pour une ligne où [CA] vaut 70 ?",
+   "code": "IF [CA] >= 100 THEN \"Élevé\"\nELSEIF [CA] >= 50 THEN \"Moyen\"\nELSE \"Faible\"\nEND",
+   "options": [
+    "Moyen",
+    "Élevé",
+    "Faible",
+    "Null"
+   ],
+   "correct": 0,
+   "explication": "Les conditions sont testées dans l'ordre : 70 n'est pas >= 100 mais est >= 50, la branche ELSEIF renvoie donc Moyen."
+  },
+  {
+   "id": "q38",
+   "theme": "Jointure externe complète",
+   "question": "Clients : identifiants 1, 2, 3, 4 ; Commandes : identifiants 2, 3, 5 (une ligne par identifiant). Combien de lignes donne une jointure externe complète sur l'identifiant ?",
+   "code": "",
+   "options": [
+    "3",
+    "4",
+    "7",
+    "5"
+   ],
+   "correct": 3,
+   "explication": "La jointure externe complète conserve toutes les lignes des deux tables : identifiants 1, 2, 3, 4 et 5, soit 5 lignes."
+  },
+  {
+   "id": "q39",
+   "theme": "Jointure droite",
+   "question": "Avec les mêmes tables (Clients : 1, 2, 3, 4 ; Commandes : 2, 3, 5), que donne une jointure droite Clients - Commandes ?",
+   "code": "",
+   "options": [
+    "4 lignes, dont une avec des valeurs nulles côté Commandes",
+    "3 lignes, dont une avec des valeurs nulles côté Clients",
+    "2 lignes seulement",
+    "5 lignes sans aucune valeur nulle"
+   ],
+   "correct": 1,
+   "explication": "La jointure droite conserve toutes les lignes de la table de droite (3 commandes) ; l'identifiant 5 n'a pas de client correspondant, d'où des nulls côté Clients."
+  },
+  {
+   "id": "q40",
+   "theme": "Fusion de données",
+   "question": "Dans une fusion de données (data blending), comment les deux sources sont-elles reliées ?",
+   "code": "",
+   "options": [
+    "Par une jointure SQL exécutée dans la base de données",
+    "Par un champ de liaison commun, la source secondaire étant agrégée au niveau de la vue",
+    "Par une union empilant les lignes des deux sources",
+    "Par une copie automatique de la source primaire dans la secondaire"
+   ],
+   "correct": 1,
+   "explication": "La fusion lie la source secondaire à la primaire via des champs de liaison et agrège les données secondaires au niveau de la vue."
+  },
+  {
+   "id": "q41",
+   "theme": "Filtre sur mesure",
+   "question": "Quelle est la particularité d'un filtre posé sur SUM([Ventes]) ?",
+   "code": "",
+   "options": [
+    "Il s'applique ligne par ligne avant toute agrégation",
+    "Il supprime les lignes de la source de données",
+    "Il fonctionne uniquement sur les dates",
+    "Il s'applique sur la valeur agrégée, après l'agrégation par la vue"
+   ],
+   "correct": 3,
+   "explication": "Un filtre de mesure agrégée porte sur le résultat de l'agrégation au niveau de détail de la vue, pas sur les lignes individuelles."
+  },
+  {
+   "id": "q42",
+   "theme": "Dates relatives",
+   "question": "Quel est l'avantage d'un filtre de date relative (par exemple les 3 derniers mois) ?",
+   "code": "",
+   "options": [
+    "Il se met à jour automatiquement avec la date du jour",
+    "Il fige définitivement trois mois précis",
+    "Il supprime les données plus anciennes de la source",
+    "Il convertit la date en texte"
+   ],
+   "correct": 0,
+   "explication": "Un filtre relatif est évalué par rapport à la date courante, la fenêtre se déplace donc d'elle-même à l'actualisation."
+  },
+  {
+   "id": "q43",
+   "theme": "Ligne de référence",
+   "question": "Que permet d'ajouter une ligne de référence sur un axe ?",
+   "code": "",
+   "options": [
+    "Trier les barres automatiquement",
+    "Changer le type de marque en camembert",
+    "Matérialiser une valeur de comparaison comme une moyenne ou une cible",
+    "Filtrer les valeurs inférieures à zéro"
+   ],
+   "correct": 2,
+   "explication": "Une ligne de référence trace sur l'axe une constante, une moyenne ou une cible pour situer visuellement les valeurs."
+  },
+  {
+   "id": "q44",
+   "theme": "Ligne de tendance",
+   "question": "Que fournit une ligne de tendance linéaire ajoutée à un nuage de points ?",
+   "code": "",
+   "options": [
+    "Une moyenne mobile sur trois points",
+    "Un filtre excluant les points atypiques",
+    "Un regroupement des points en classes",
+    "Un modèle d'ajustement avec des indicateurs comme le R² et la valeur p"
+   ],
+   "correct": 3,
+   "explication": "Le volet Analyse ajoute un ajustement dont la description donne l'équation, le R² et la valeur p."
+  },
+  {
+   "id": "q45",
+   "theme": "Classes (bins)",
+   "question": "Que produit la création de classes (bins) sur une mesure ?",
+   "code": "",
+   "options": [
+    "Une dimension discrète regroupant les valeurs en intervalles de taille égale",
+    "Une mesure continue arrondie à l'entier",
+    "Un filtre de type Top N",
+    "Une jointure avec une table de classes"
+   ],
+   "correct": 0,
+   "explication": "Les classes découpent la mesure en intervalles de même taille ; le champ obtenu est une dimension, base d'un histogramme."
+  },
+  {
+   "id": "q46",
+   "theme": "Paramètre et calcul",
+   "question": "Pourquoi créer un paramètre ne modifie-t-il pas la vue à lui seul ?",
+   "code": "",
+   "options": [
+    "Il doit d'abord être publié sur Tableau Server",
+    "Il ne fonctionne que sur les dates",
+    "Il doit être référencé par un champ calculé, un filtre ou une ligne de référence",
+    "Il doit être converti en dimension"
+   ],
+   "correct": 2,
+   "explication": "Un paramètre est une valeur dynamique sans effet propre : il agit lorsqu'un calcul, un filtre ou un élément de la vue l'utilise."
+  },
+  {
+   "id": "q47",
+   "theme": "Calcul rapide",
+   "question": "Quelle option du calcul de table rapide transforme une mesure en part de l'ensemble ?",
+   "code": "",
+   "options": [
+    "Cumul",
+    "Pourcentage du total",
+    "Différence",
+    "Classement"
+   ],
+   "correct": 1,
+   "explication": "Le calcul rapide Pourcentage du total divise chaque valeur par le total sur le périmètre de calcul."
+  },
+  {
+   "id": "q48",
+   "theme": "Alias",
+   "question": "À quoi sert un alias sur un membre d'une dimension ?",
+   "code": "",
+   "options": [
+    "À afficher un libellé plus lisible sans modifier la donnée source",
+    "À fusionner deux colonnes de la source",
+    "À créer une nouvelle mesure",
+    "À trier les membres de la dimension"
+   ],
+   "correct": 0,
+   "explication": "L'alias change l'étiquette affichée d'une valeur (par exemple CI en Côte d'Ivoire) sans toucher à la source."
+  },
+  {
+   "id": "q49",
+   "theme": "Fractionner un champ",
+   "question": "Que fait la commande Fractionner sur un champ texte contenant \"CI-ABJ\" ?",
+   "code": "",
+   "options": [
+    "Elle supprime les caractères spéciaux du champ",
+    "Elle convertit le texte en date",
+    "Elle crée des champs à partir des morceaux séparés par un délimiteur",
+    "Elle duplique le champ sans modification"
+   ],
+   "correct": 2,
+   "explication": "Fractionner découpe la chaîne selon un séparateur, ici le tiret, et crée un champ calculé par morceau."
+  },
+  {
+   "id": "q50",
+   "theme": "Pivoter",
+   "question": "Dans quel cas pivote-t-on des colonnes en lignes ?",
+   "code": "",
+   "options": [
+    "Quand on veut afficher un camembert",
+    "Quand plusieurs colonnes représentent des valeurs d'une même variable, par exemple une colonne par année",
+    "Quand on doit joindre deux sources",
+    "Quand la source dépasse un million de lignes"
+   ],
+   "correct": 1,
+   "explication": "Le pivot convertit des colonnes (2022, 2023, 2024) en deux champs : Nom du pivot et Valeur du pivot, format adapté à l'analyse."
+  },
+  {
+   "id": "q51",
+   "theme": "DATETRUNC",
+   "question": "Que renvoie ce calcul ?",
+   "code": "DATETRUNC('month', #2024-05-17#)",
+   "options": [
+    "Le 31 mai 2024",
+    "Le 17 mai 2024",
+    "Le 1er janvier 2024",
+    "Le 1er mai 2024"
+   ],
+   "correct": 3,
+   "explication": "DATETRUNC tronque la date au niveau indiqué : on obtient le premier jour du mois, soit le 1er mai 2024."
+  },
+  {
+   "id": "q52",
+   "theme": "DATEPART",
+   "question": "Que renvoie ce calcul ?",
+   "code": "DATEPART('quarter', #2024-05-17#)",
+   "options": [
+    "5",
+    "1",
+    "2",
+    "3"
+   ],
+   "correct": 2,
+   "explication": "Mai appartient au deuxième trimestre : DATEPART('quarter') renvoie l'entier 2."
+  },
+  {
+   "id": "q53",
+   "theme": "ROUND",
+   "question": "Que renvoie ce calcul ?",
+   "code": "ROUND(2.567, 1)",
+   "options": [
+    "2,5",
+    "2,6",
+    "2,57",
+    "3"
+   ],
+   "correct": 1,
+   "explication": "ROUND arrondit au nombre de décimales indiqué : 2,567 arrondi à une décimale donne 2,6."
+  },
+  {
+   "id": "q54",
+   "theme": "Types des branches",
+   "question": "Pourquoi ce champ calculé provoque-t-il une erreur ?",
+   "code": "IF [CA] > 100 THEN \"Élevé\" ELSE 0 END",
+   "options": [
+    "ELSE est interdit dans un IF",
+    "Le mot Élevé contient un accent",
+    "La condition ne peut pas utiliser le signe >",
+    "Les branches THEN et ELSE renvoient des types différents (texte et nombre)"
+   ],
+   "correct": 3,
+   "explication": "Toutes les branches d'un IF doivent renvoyer le même type de données ; ici texte et nombre sont mélangés."
+  },
+  {
+   "id": "q55",
+   "theme": "Agrégé et non agrégé",
+   "question": "Pourquoi ce calcul est-il refusé ?",
+   "code": "SUM([Ventes]) / [Coût]",
+   "options": [
+    "Il mélange un argument agrégé et un argument non agrégé",
+    "La division est interdite entre mesures",
+    "Le champ Coût doit être une dimension",
+    "SUM exige une date en argument"
+   ],
+   "correct": 0,
+   "explication": "Tableau refuse de mélanger agrégats et valeurs ligne à ligne : il faut écrire SUM([Ventes]) / SUM([Coût]) ou agréger les deux côtés de la même manière."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Filtre et tri",
+   "question": "Expliquez la différence entre filtrer et trier une vue.",
+   "modele": "Filtrer retire des données de la vue selon une condition, ce qui change les valeurs et les catégories visibles. Trier ne supprime rien : il change seulement l'ordre d'affichage, par exemple de la plus grande à la plus petite valeur.",
+   "mots_cles": [
+    "filtr|retire|exclu|condition",
+    "trier|tri|ordre",
+    "supprim|change|visible|affich",
+    "ordre|croissant|decroissant"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Top N correct",
+   "question": "Décrivez la démarche pour obtenir un Top 3 des villes par chiffre d'affaires, et le piège à éviter.",
+   "modele": "On place la ville en dimension et le chiffre d'affaires en mesure, puis on applique un filtre Top 3 selon la somme du CA. Il faut trier le résultat pour que l'ordre soit lisible ; sans tri explicite, on obtient les bonnes villes mais dans le désordre.",
+   "mots_cles": [
+    "filtre|top",
+    "3|trois",
+    "somme|chiffre|mesure",
+    "tri|ordre|desordre"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Choix du graphique",
+   "question": "Quelle question faut-il se poser avant de choisir un graphique ? Illustrez avec deux cas.",
+   "modele": "Il faut d'abord se demander ce que l'on veut montrer : comparaison, évolution, parts d'un tout ou relation. Pour une comparaison de villes je choisis des barres, pour une évolution mensuelle une ligne.",
+   "mots_cles": [
+    "question|objectif|montrer|message",
+    "compar",
+    "evolution|temps|ligne",
+    "barre|part|relation"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Lire une tendance",
+   "question": "Comment décrire une tendance dans une série mensuelle ?",
+   "modele": "On décrit le sens général, hausse ou baisse, puis on repère les sommets et les creux. On note aussi les ruptures ou la saisonnalité éventuelle, en citant des valeurs chiffrées plutôt qu'une impression.",
+   "mots_cles": [
+    "sens|hausse|baisse|tendance",
+    "sommet|pic|maximum",
+    "creux|minimum",
+    "chiffr|valeur|saison|rupture"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Champ calculé conditionnel",
+   "question": "Expliquez comment construire un champ calculé qui classe les ventes en Élevée ou Faible selon un seuil.",
+   "modele": "On écrit une instruction IF avec la condition sur la mesure, par exemple IF SUM([Ventes]) > 1000 THEN \"Élevée\" ELSE \"Faible\" END. On place ensuite le champ sur Couleur ou en dimension. Les deux branches doivent renvoyer le même type.",
+   "mots_cles": [
+    "if|condition|si",
+    "seuil|1000|mesure|ventes",
+    "then|else|branche",
+    "couleur|dimension|meme type"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Paramètre",
+   "question": "Qu'est-ce qu'un paramètre et quel scénario d'usage proposez-vous ?",
+   "modele": "Un paramètre est une valeur dynamique que l'utilisateur modifie, par exemple choisir la mesure à afficher ou un seuil. Il ne fait rien seul : il est référencé dans un champ calculé ou un filtre, ce qui rend la vue interactive.",
+   "mots_cles": [
+    "valeur|dynamique|utilisateur",
+    "mesure|seuil|choix|choisir",
+    "calcul|filtre|reference",
+    "interactif|interaction"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Groupes et jeux",
+   "question": "Comparez un groupe et un jeu (set) dans Tableau.",
+   "modele": "Un groupe regroupe manuellement des membres d'une dimension sous une même étiquette, comme deux pays. Un jeu définit un sous-ensemble des données, fixe ou calculé par une condition, et indique pour chaque membre s'il est dedans ou dehors.",
+   "mots_cles": [
+    "groupe|regroup",
+    "jeu|set|sous-ensemble",
+    "condition|calcul|dynamique|fixe",
+    "dedans|dehors|in|out|membre"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Jointure interne et gauche",
+   "question": "Expliquez la différence entre une jointure interne et une jointure gauche.",
+   "modele": "La jointure interne ne garde que les lignes présentes dans les deux tables. La jointure gauche garde toutes les lignes de la table de gauche et complète avec des valeurs nulles quand il n'y a pas de correspondance à droite.",
+   "mots_cles": [
+    "interne|commun|correspondance",
+    "gauche",
+    "toutes|conserv",
+    "null|nul|vide"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Union",
+   "question": "Dans quel cas utilise-t-on une union plutôt qu'une jointure ?",
+   "modele": "On utilise une union pour empiler des tables de même structure, par exemple les ventes du trimestre 1 et du trimestre 2. La jointure, elle, ajoute des colonnes en associant les lignes selon une clé.",
+   "mots_cles": [
+    "empil|ajout",
+    "meme structure|memes colonnes|structure",
+    "ligne",
+    "jointure|colonne|cle"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Relations",
+   "question": "Qu'apporte une relation par rapport à une jointure classique ?",
+   "modele": "Une relation relie des tables logiques sans les fusionner à l'avance. Tableau choisit la jointure adaptée au moment de l'analyse selon les champs utilisés, ce qui évite les doublons de lignes et conserve le bon niveau de détail.",
+   "mots_cles": [
+    "relation",
+    "sans fusion|sans fusionner|logique|separ",
+    "analyse|champs utilis|contexte|dynamique",
+    "doublon|niveau de detail|agreg"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Ratio de totaux",
+   "question": "Pourquoi écrire SUM([Profit]) / SUM([Ventes]) plutôt que [Profit] / [Ventes] ?",
+   "modele": "Le ratio des sommes donne le taux global, correctement pondéré par les montants. Un ratio ligne à ligne puis agrégé donnerait une moyenne de taux, sensible aux petites ventes. De plus, mélanger agrégé et non agrégé est refusé.",
+   "mots_cles": [
+    "somme|sum|global|agreg",
+    "pondere|montant|poids",
+    "moyenne de taux|ligne a ligne|ligne",
+    "refus|erreur|melang"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Dates discrètes ou continues",
+   "question": "Quelle différence visuelle entre une date discrète et une date continue ?",
+   "modele": "Une date discrète crée des en-têtes séparés pour chaque partie, comme chaque mois. Une date continue forme un axe temporel ininterrompu, adapté aux lignes. Le choix change la lecture de l'évolution.",
+   "mots_cles": [
+    "discret|en-tete|separ",
+    "continu|axe",
+    "mois|temps|temporel",
+    "ligne|evolution|lecture"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "ZN et nuls",
+   "question": "Que fait ZN et pourquoi est-ce utile ?",
+   "modele": "ZN remplace une valeur nulle par zéro. Cela évite que les calculs contenant une valeur manquante renvoient eux-mêmes null, par exemple une somme ou une différence entre deux mesures.",
+   "mots_cles": [
+    "null|nul|manquant",
+    "zero|0|remplac",
+    "calcul|somme|difference",
+    "evite|resultat"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "COUNT et COUNTD",
+   "question": "Quelle différence entre COUNT et COUNTD ?",
+   "modele": "COUNT compte toutes les valeurs non nulles, doublons compris, alors que COUNTD compte les valeurs distinctes. Pour les clients A, B, A, C, B, COUNT donne 5 et COUNTD donne 3.",
+   "mots_cles": [
+    "count|compte",
+    "countd|distinct",
+    "doublon|unique|different",
+    "5|3|exemple"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Filtres de tableau de bord",
+   "question": "Comment appliquer un filtre à plusieurs feuilles d'un tableau de bord ?",
+   "modele": "On affiche le filtre depuis une feuille, puis on choisit Appliquer aux feuilles de la source de données ou Feuilles sélectionnées. Tous les graphiques concernés réagissent à la même sélection.",
+   "mots_cles": [
+    "afficher|filtre",
+    "appliquer|feuilles",
+    "selection|source",
+    "reagi|plusieurs|tous"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Axe double",
+   "question": "Quand utilise-t-on un axe double et quel risque présente-t-il ?",
+   "modele": "On l'utilise pour superposer deux mesures d'unités ou d'échelles différentes, comme le CA et un taux. Le risque est de suggérer à tort une corrélation selon la manière dont les échelles sont réglées, d'où l'importance d'étiqueter clairement.",
+   "mots_cles": [
+    "deux mesures|deux",
+    "echelle|unite",
+    "superpos|meme graphique",
+    "risque|trompeu|correl|etiquet"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Hiérarchie",
+   "question": "À quoi sert une hiérarchie Pays > Région > Ville ?",
+   "modele": "Elle permet de descendre ou de remonter dans les niveaux de détail d'un simple clic sur le signe plus. On part d'une vue agrégée puis on explore chaque niveau sans reconstruire la vue.",
+   "mots_cles": [
+    "niveau|detail",
+    "descendre|monter|explor|drill",
+    "clic|plus|signe",
+    "agreg|vue"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Ligne de référence",
+   "question": "Comment une ligne de moyenne aide-t-elle à interpréter des barres ?",
+   "modele": "Elle matérialise la valeur moyenne sur l'axe, ce qui permet de voir d'un coup d'oeil quelles catégories sont au-dessus ou en dessous. On peut y ajouter une étiquette avec la valeur.",
+   "mots_cles": [
+    "moyenne",
+    "dessus|dessous|ecart",
+    "categor|barre",
+    "axe|etiquette|repere"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Classes et histogramme",
+   "question": "Comment construire un histogramme dans Tableau ?",
+   "modele": "On crée des classes (bins) sur la mesure pour obtenir une dimension discrète d'intervalles. On place cette dimension en colonnes et le nombre d'enregistrements en lignes. On ajuste la taille de la classe selon la dispersion.",
+   "mots_cles": [
+    "classe|bin",
+    "dimension|intervalle",
+    "nombre|compte|enregistrement|count",
+    "taille|ajust"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Calcul rapide",
+   "question": "Qu'est-ce qu'un calcul de table rapide et donnez un exemple.",
+   "modele": "C'est un calcul appliqué aux valeurs affichées dans la vue, accessible par un menu rapide. Par exemple Pourcentage du total ou Cumul. Il dépend du périmètre choisi, par exemple le tableau ou le panneau.",
+   "mots_cles": [
+    "calcul de table|rapide|menu",
+    "valeurs|vue|affich",
+    "pourcentage|cumul|difference",
+    "perimetre|tableau|panneau|utilisant"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Date partielle",
+   "question": "Comment obtenir le chiffre d'affaires par trimestre quelle que soit l'année ?",
+   "modele": "On utilise la partie de date Trimestre, c'est-à-dire DATEPART trimestre, qui regroupe les trimestres de toutes les années. Pour distinguer les années, on garde plutôt la troncature qui conserve l'année dans la date.",
+   "mots_cles": [
+    "trimestre|quarter",
+    "datepart|partie",
+    "annee",
+    "regroup|tronc|datetrunc"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Pivot de colonnes",
+   "question": "Vous avez une colonne par année (2022, 2023, 2024). Comment préparer ces données pour un graphique en lignes ?",
+   "modele": "Il faut pivoter les colonnes en lignes pour obtenir deux champs : l'année et la valeur. Ainsi l'année devient une dimension utilisable sur l'axe du temps et la valeur une mesure unique.",
+   "mots_cles": [
+    "pivot",
+    "colonne",
+    "annee|dimension|champ",
+    "valeur|mesure|ligne"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Ordre de lecture",
+   "question": "Comment structurez-vous un tableau de bord pour qu'il soit lisible ?",
+   "modele": "Je place l'indicateur principal en haut à gauche, puis les détails en dessous. Je limite le nombre de feuilles, harmonise les couleurs et ajoute des filtres cohérents avec un titre clair.",
+   "mots_cles": [
+    "principal|cle|indicateur",
+    "haut|gauche|en premier|ordre",
+    "limit|peu|sobre",
+    "couleur|filtre|titre|coheren"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Valeurs manquantes",
+   "question": "Comment traitez-vous des valeurs manquantes dans une mesure avant analyse ?",
+   "modele": "J'identifie d'abord leur nombre et leur cause. Selon le cas je les exclus par un filtre, je les remplace par zéro avec ZN si le zéro a un sens, ou je les signale dans le titre pour ne pas biaiser l'interprétation.",
+   "mots_cles": [
+    "identifi|detect|nombre|cause",
+    "filtr|exclu",
+    "zn|zero|remplac",
+    "signal|biais|interpret"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Choix de jointure",
+   "question": "Clients et Commandes : vous voulez la liste de tous les clients, y compris ceux sans commande. Quelle jointure et pourquoi ?",
+   "modele": "Je prends une jointure gauche avec Clients à gauche. Elle conserve tous les clients et renvoie des valeurs nulles pour ceux qui n'ont aucune commande, ce que ne ferait pas la jointure interne.",
+   "mots_cles": [
+    "gauche|left",
+    "client",
+    "tous|conserv",
+    "null|nul|sans commande|interne"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Ratio et pondération",
+   "question": "Pourquoi la moyenne des taux de marge de plusieurs villes peut-elle différer du taux de marge global ?",
+   "modele": "La moyenne des taux traite chaque ville de la même façon, quelle que soit son chiffre d'affaires. Le taux global divise le profit total par le CA total et pondère donc chaque ville par son poids. Les deux diffèrent si les tailles sont inégales.",
+   "mots_cles": [
+    "moyenne des taux|moyenne",
+    "global|total",
+    "pondere|poids|taille|inegal",
+    "ville|ca|chiffre"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Libellés et alias",
+   "question": "Comment rendre lisibles des codes pays (CI, SN, BF) dans une vue sans modifier la source ?",
+   "modele": "On crée des alias sur les membres du champ pour afficher Côte d'Ivoire, Sénégal et Burkina Faso. La source reste intacte et seul l'affichage change, ce qui améliore la lecture du graphique.",
+   "mots_cles": [
+    "alias",
+    "code|membre|libelle",
+    "source|intact|sans modif",
+    "affichage|lecture|lisib"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Fractionner",
+   "question": "Un champ contient des codes du type CI-ABJ-01. Comment extraire la ville ABJ ?",
+   "modele": "On peut fractionner le champ avec le séparateur tiret, ou utiliser une formule de texte comme SPLIT([Code], \"-\", 2). Le résultat devient un nouveau champ calculé utilisable comme dimension.",
+   "mots_cles": [
+    "fraction|split|decoup",
+    "tiret|separ|delimit",
+    "champ calcul|nouveau champ",
+    "dimension|ville"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Filtre de mesure",
+   "question": "Quelle différence entre un filtre sur une dimension et un filtre sur une mesure agrégée ?",
+   "modele": "Le filtre de dimension retient des catégories, par exemple certaines villes. Le filtre de mesure agrégée s'applique au résultat de l'agrégation, comme SUM des ventes supérieure à 1000, au niveau de détail de la vue.",
+   "mots_cles": [
+    "dimension|categor|ville",
+    "mesure|agreg|somme",
+    "niveau de detail|vue|resultat",
+    "seuil|superieur|condition|valeur"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Fusion et relation",
+   "question": "Comparez la fusion de données et la relation entre deux sources.",
+   "modele": "La fusion lie une source secondaire à une source primaire par des champs de liaison et agrège la secondaire au niveau de la vue. La relation relie des tables d'une même source de façon flexible, sans agrégation préalable ni fusion des lignes.",
+   "mots_cles": [
+    "fusion|blend",
+    "primaire|secondaire",
+    "liaison|champ commun|lien",
+    "agreg|relation|flexible"
+   ]
   }
  ]
 }

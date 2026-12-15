@@ -1,0 +1,174 @@
+{
+ "code": "modelisateur_financier",
+ "regle": "",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier (en-tête exclu) ?",
+   "reponse": 6000,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien d'actifs distincts contient le fichier ?",
+   "reponse": 6,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient la colonne « volume » ?",
+   "reponse": 39,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est le dernier cours de clôture de « Telecom CI » ? (1 décimale)",
+   "reponse": 1558.9,
+   "tol": 0.001,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est le cours de clôture maximal de « Agro Palme » sur la période ? (1 décimale)",
+   "reponse": 2974.0,
+   "tol": 0.001,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est le volume moyen échangé de « Cimenterie » (valeurs manquantes ignorées) ? (0 décimale)",
+   "reponse": 4588.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel actif a le volume total échangé le plus élevé ?",
+   "reponse": "Agro Palme",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la première date de cotation du fichier (AAAA-MM-JJ) ?",
+   "reponse": "2021-01-04",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Les rendements sont les rendements logarithmiques quotidiens ln(Pt / Pt-1). Quel est le rendement moyen quotidien de « Telecom CI » en % ? (4 décimales)",
+   "reponse": 0.0458,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la volatilité annualisée (écart-type quotidien × racine de 252, en %) de « Agro Palme » ? (2 décimales)",
+   "reponse": 29.98,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel actif a la volatilité annualisée la plus élevée ?",
+   "reponse": "Agro Palme",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la corrélation des rendements entre « Telecom CI » et « Banque UEMOA » ? (3 décimales)",
+   "reponse": 0.459,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le bêta de « Cimenterie » par rapport à l'indice de marché (covariance des rendements log / variance des rendements log de l'indice) ? (3 décimales)",
+   "reponse": 1.163,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel actif a le rendement total le plus élevé entre la première et la dernière séance ((P final / P initial) - 1) ?",
+   "reponse": "Distribution",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le rendement total en % de l'indice de marché sur la période ? (2 décimales)",
+   "reponse": 6.75,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de jours de baisse (rendement log négatif) compte « Energie CI » ?",
+   "reponse": 502,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la plus forte hausse quotidienne (rendement log en %) de « Distribution » ? (2 décimales)",
+   "reponse": 5.45,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la VaR historique à 95 % sur 1 jour de « Energie CI » (percentile 5 des rendements log, en %, valeur négative) ? (3 décimales)",
+   "reponse": -2.306,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est l'Expected Shortfall historique à 95 % de « Energie CI » (moyenne des rendements log inférieurs ou égaux au percentile 5, en %) ? (3 décimales)",
+   "reponse": -3.053,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le drawdown maximal de « Distribution » (plus forte baisse depuis un maximum antérieur, en %, valeur négative) ? (2 décimales)",
+   "reponse": -22.5,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le ratio de Sharpe annualisé de « Banque UEMOA » (moyenne / écart-type des rendements log × racine de 252, taux sans risque nul) ? (3 décimales)",
+   "reponse": -0.086,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le coefficient d'aplatissement excédentaire (kurtosis en excès) des rendements log de « Telecom CI » ? (2 décimales)",
+   "reponse": 1.67,
+   "tol": 0.03,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la volatilité annualisée (%) d'un portefeuille équipondéré des 6 actifs (rendement quotidien = moyenne des 6 rendements log) ? (2 décimales)",
+   "reponse": 17.13,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est l'autocorrélation d'ordre 1 des rendements log au carré de l'indice de marché ? (3 décimales)",
+   "reponse": 0.204,
+   "tol": 0.05,
+   "type": "num"
+  }
+ ]
+}

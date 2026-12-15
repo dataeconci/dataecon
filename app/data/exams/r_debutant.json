@@ -491,6 +491,646 @@
    ],
    "correct": 2,
    "explication": "round(x, 2) arrondit à deux décimales : 3.14."
+  },
+  {
+   "id": "q36",
+   "theme": "Chaînes de caractères",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(toupper('man'))",
+   "options": [
+    "[1] \"Man\"",
+    "[1] \"man\"",
+    "[1] \"MAN\"",
+    "Erreur"
+   ],
+   "correct": 2,
+   "explication": "toupper() convertit tous les caractères en majuscules ; print() affiche la chaîne entre guillemets."
+  },
+  {
+   "id": "q37",
+   "theme": "Opérateurs arithmétiques",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(17 %/% 5)",
+   "options": [
+    "[1] 3",
+    "[1] 2",
+    "[1] 3.4",
+    "[1] 85"
+   ],
+   "correct": 0,
+   "explication": "%/% est la division entière : 17 contient 3 fois 5 (le reste, 2, s'obtient avec %%)."
+  },
+  {
+   "id": "q38",
+   "theme": "Types de données",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(class(5L))",
+   "options": [
+    "[1] \"numeric\"",
+    "[1] \"double\"",
+    "[1] \"character\"",
+    "[1] \"integer\""
+   ],
+   "correct": 3,
+   "explication": "Le suffixe L déclare un entier : la classe de 5L est integer, alors que 5 serait numeric."
+  },
+  {
+   "id": "q39",
+   "theme": "Statistiques de base",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "x <- c(4, 8, 6)\nprint(max(x) - min(x))",
+   "options": [
+    "[1] 8",
+    "[1] 4",
+    "[1] 2",
+    "[1] 6"
+   ],
+   "correct": 1,
+   "explication": "max(x) vaut 8 et min(x) vaut 4 : l'étendue est 8 - 4 = 4."
+  },
+  {
+   "id": "q40",
+   "theme": "Vecteurs",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(rev(c(1, 2, 3)))",
+   "options": [
+    "[1] 1 2 3",
+    "[1] 3 2 1",
+    "[1] 3 1 2",
+    "[1] 2 3 1"
+   ],
+   "correct": 1,
+   "explication": "rev() inverse l'ordre des éléments d'un vecteur."
+  },
+  {
+   "id": "q41",
+   "theme": "Statistiques de base",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(mean(c(2, 4, 9)))",
+   "options": [
+    "[1] 4",
+    "[1] 6",
+    "[1] 15",
+    "[1] 5"
+   ],
+   "correct": 3,
+   "explication": "La somme vaut 15 et il y a 3 valeurs : la moyenne est 15 / 3 = 5."
+  },
+  {
+   "id": "q42",
+   "theme": "Vecteurs nommés",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "v <- c(a = 1, b = 2)\nprint(names(v))",
+   "options": [
+    "[1] \"a\" \"b\"",
+    "[1] 1 2",
+    "[1] \"1\" \"2\"",
+    "NULL"
+   ],
+   "correct": 0,
+   "explication": "names() renvoie les étiquettes des éléments du vecteur, ici a et b."
+  },
+  {
+   "id": "q43",
+   "theme": "Listes",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(length(list(1:5, 'a')))",
+   "options": [
+    "[1] 6",
+    "[1] 5",
+    "[1] 2",
+    "[1] 1"
+   ],
+   "correct": 2,
+   "explication": "length() d'une liste compte ses éléments de premier niveau : le vecteur 1:5 est un seul élément, 'a' le second."
+  },
+  {
+   "id": "q44",
+   "theme": "Logique",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(all(c(1, 5, 9) > 2))",
+   "options": [
+    "[1] TRUE",
+    "[1] NA",
+    "[1] 2",
+    "[1] FALSE"
+   ],
+   "correct": 3,
+   "explication": "all() renvoie TRUE seulement si toutes les comparaisons sont vraies ; ici 1 > 2 est faux, donc le résultat est FALSE."
+  },
+  {
+   "id": "q45",
+   "theme": "Vecteurs",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(unique(c(3, 1, 3, 2, 1)))",
+   "options": [
+    "[1] 1 2 3",
+    "[1] 3 1 2",
+    "[1] 3 1 3 2 1",
+    "[1] 3 3 1 1 2"
+   ],
+   "correct": 1,
+   "explication": "unique() supprime les doublons en conservant l'ordre de première apparition."
+  },
+  {
+   "id": "q46",
+   "theme": "Recherche d'indices",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(which.max(c(10, 40, 25)))",
+   "options": [
+    "[1] 2",
+    "[1] 40",
+    "[1] 3",
+    "[1] 1"
+   ],
+   "correct": 0,
+   "explication": "which.max() renvoie la position du maximum (le deuxième élément), et non sa valeur."
+  },
+  {
+   "id": "q47",
+   "theme": "Valeurs manquantes",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(is.na(c(1, NA, 3)))",
+   "options": [
+    "[1] FALSE FALSE FALSE",
+    "[1] 2",
+    "[1] FALSE  TRUE FALSE",
+    "[1] 1 NA 3"
+   ],
+   "correct": 2,
+   "explication": "is.na() teste chaque élément et renvoie un vecteur logique ; seul le deuxième est manquant."
+  },
+  {
+   "id": "q48",
+   "theme": "Boucles for",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "s <- 0\nfor (i in 1:5) {\n  if (i == 4) break\n  s <- s + i\n}\nprint(s)",
+   "options": [
+    "[1] 6",
+    "[1] 10",
+    "[1] 15",
+    "[1] 4"
+   ],
+   "correct": 0,
+   "explication": "break interrompt la boucle à i = 4 : on a additionné 1 + 2 + 3 = 6."
+  },
+  {
+   "id": "q49",
+   "theme": "Boucles for",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "s <- 0\nfor (i in 1:4) {\n  if (i %% 2 == 0) next\n  s <- s + i\n}\nprint(s)",
+   "options": [
+    "[1] 10",
+    "[1] 6",
+    "[1] 2",
+    "[1] 4"
+   ],
+   "correct": 3,
+   "explication": "next saute l'itération pour les nombres pairs : seuls 1 et 3 sont additionnés, soit 4."
+  },
+  {
+   "id": "q50",
+   "theme": "Chaînes de caractères",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(paste0('a', 1:2))",
+   "options": [
+    "[1] \"a 1\" \"a 2\"",
+    "[1] \"a1\" \"a2\"",
+    "[1] \"a1 a2\"",
+    "[1] \"a\" \"1\" \"a\" \"2\""
+   ],
+   "correct": 1,
+   "explication": "paste0() colle sans séparateur et fonctionne élément par élément : 'a' est recyclé avec 1 puis 2."
+  },
+  {
+   "id": "q51",
+   "theme": "Logique",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(TRUE & FALSE | TRUE)",
+   "options": [
+    "[1] FALSE",
+    "[1] NA",
+    "[1] TRUE",
+    "Erreur"
+   ],
+   "correct": 2,
+   "explication": "& est prioritaire sur | : (TRUE & FALSE) donne FALSE, puis FALSE | TRUE donne TRUE."
+  },
+  {
+   "id": "q52",
+   "theme": "Data.frame",
+   "question": "Quelle expression extrait la colonne revenu d'un data.frame df sous forme de vecteur ?",
+   "code": "",
+   "options": [
+    "df(revenu)",
+    "df$revenu",
+    "df.revenu",
+    "df->revenu"
+   ],
+   "correct": 1,
+   "explication": "L'opérateur $ extrait une colonne par son nom ; df[['revenu']] est équivalent."
+  },
+  {
+   "id": "q53",
+   "theme": "Séquences",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(seq(10, 1, by = -3))",
+   "options": [
+    "[1] 10  7  4  1",
+    "[1] 10  7  4",
+    "[1] 1 4 7 10",
+    "[1] 10  6  2"
+   ],
+   "correct": 0,
+   "explication": "Le pas négatif -3 fait décroître la suite depuis 10 jusqu'à 1 inclus : 10, 7, 4, 1."
+  },
+  {
+   "id": "q54",
+   "theme": "Indexation",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(c(10, 20, 30)[-1])",
+   "options": [
+    "[1] 10",
+    "[1] 30",
+    "[1] 10 20",
+    "[1] 20 30"
+   ],
+   "correct": 3,
+   "explication": "Un indice négatif exclut l'élément correspondant : [-1] supprime le premier élément."
+  },
+  {
+   "id": "q55",
+   "theme": "Fonctions",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "f <- function(x) {\n  x * 2\n  x + 1\n}\nprint(f(3))",
+   "options": [
+    "[1] 6",
+    "[1] 7",
+    "[1] 4",
+    "[1] 3"
+   ],
+   "correct": 2,
+   "explication": "Sans return(), une fonction renvoie la dernière expression évaluée : x + 1 = 4. La ligne x * 2 est calculée puis perdue."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Variables",
+   "question": "Expliquez comment on crée une variable en R et pourquoi on préfère la flèche au signe égal.",
+   "modele": "On crée une variable avec l'opérateur d'affectation <-, par exemple age <- 25, ce qui stocke la valeur sous un nom. Le signe = fonctionne aussi, mais la flèche est la convention du langage et évite la confusion avec les arguments de fonctions.",
+   "mots_cles": [
+    "affect|stock|assign|memoris",
+    "fleche|convention|recommand|usage",
+    "argument|confusion|lisib|clair"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Variables",
+   "question": "Pourquoi Age <- 25 suivi de print(age) provoque-t-il une erreur ? Expliquez.",
+   "modele": "R distingue majuscules et minuscules : Age et age sont deux objets différents. Comme age n'a jamais été créé, R signale une erreur indiquant qu'il est introuvable (object 'age' not found).",
+   "mots_cles": [
+    "majuscul|minuscul|casse",
+    "different|distinct|deux objets|pas le meme",
+    "introuvable|not found|existe pas|inconnu|jamais cree|pas defini",
+    "erreur|signal|message"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Types de données",
+   "question": "Présentez les quatre types de base d'une valeur en R en donnant un exemple pour chacun.",
+   "modele": "Le type numeric représente les nombres décimaux (3.5), integer les entiers (5L), character les textes ('Daloa') et logical les booléens (TRUE ou FALSE). La fonction class() permet de connaître le type d'une valeur.",
+   "mots_cles": [
+    "numeric|numerique|decimal|double",
+    "character|caractere|texte|chaine",
+    "logical|logique|booleen",
+    "integer|entier"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Coercition de types",
+   "question": "Pourquoi class(c(1, 'a', TRUE)) renvoie-t-il character ? Expliquez la règle appliquée.",
+   "modele": "Un vecteur est homogène : tous ses éléments doivent avoir le même type. R convertit donc (coercition) les valeurs vers le type le plus général, selon l'ordre logique, numérique, caractère. Le texte l'emporte, d'où le résultat character.",
+   "mots_cles": [
+    "homogene|meme type|seul type|un seul type",
+    "coerc|conver|transform",
+    "caractere|character|texte|chaine",
+    "ordre|hierarch|general|englobe|souple"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Vecteurs",
+   "question": "Expliquez comment extraire le premier élément, tous les éléments sauf le deuxième, puis les éléments 2 à 3 d'un vecteur prix.",
+   "modele": "On utilise les crochets : prix[1] donne le premier élément, car l'indexation commence à 1. prix[-2] exclut le deuxième élément grâce à l'indice négatif, et prix[2:3] extrait la plage des positions 2 à 3.",
+   "mots_cles": [
+    "1|premier|commence",
+    "negatif|exclu|retire|sauf|moins",
+    "2 3|plage|sequence|deux points|intervalle",
+    "crochet|indice|position"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Opérations vectorielles",
+   "question": "Que se passe-t-il quand on additionne c(1, 2, 3, 4) et c(10, 20) ? Donnez le résultat et le mécanisme.",
+   "modele": "R applique l'opération élément par élément et recycle le vecteur le plus court : 10 et 20 sont répétés. On obtient 11 22 13 24, car le vecteur court est réutilisé dans l'ordre sur toute la longueur du plus long.",
+   "mots_cles": [
+    "recycl|repet|reutilis|rejou",
+    "terme|element|vectori|position",
+    "court|plus petit|moins long|longueur",
+    "11 22 13 24|13 24"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Opérations vectorielles",
+   "question": "Pourquoi sum(prix > 1000) permet-il de compter les prix supérieurs à 1000 ?",
+   "modele": "La comparaison prix > 1000 produit un vecteur de valeurs logiques TRUE ou FALSE. R convertit TRUE en 1 et FALSE en 0 lors d'un calcul, donc la somme compte le nombre de valeurs vraies, c'est-à-dire de prix supérieurs à 1000.",
+   "mots_cles": [
+    "logique|booleen|true|false",
+    "1|un",
+    "0|zero",
+    "somm|sum|compt|nombre|denombr"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Chaînes de caractères",
+   "question": "Quelle différence y a-t-il entre paste() et paste0() ? Que contrôle l'argument sep ?",
+   "modele": "paste() et paste0() concatènent des éléments en une chaîne. paste() sépare par défaut les éléments par un espace, et l'argument sep permet de changer ce séparateur. paste0() colle directement, sans séparateur ni espace.",
+   "mots_cles": [
+    "colle|concat|assembl|paste",
+    "sep|separateur",
+    "espace|defaut|par defaut",
+    "paste0|sans separateur|sans espace|directement"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Chaînes de caractères",
+   "question": "Comment extraire les trois premières lettres de 'Korhogo' et obtenir la longueur du mot ?",
+   "modele": "On utilise substr('Korhogo', 1, 3), qui prend le début (position 1) et la fin (position 3) et renvoie 'Kor'. La longueur s'obtient avec nchar('Korhogo'), qui compte les caractères et donne 7.",
+   "mots_cles": [
+    "substr|substring",
+    "debut|start|premier|1",
+    "fin|stop|dernier|3",
+    "nchar|longueur|compte"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Listes",
+   "question": "Quelle différence y a-t-il entre un vecteur et une liste, et comment accède-t-on à un élément d'une liste ?",
+   "modele": "Un vecteur est homogène : tous ses éléments ont le même type. Une liste peut mélanger des types différents (texte, nombre, vecteur). On accède à un élément nommé avec le dollar, par exemple menage$taille, ou par son nom ou sa position avec les doubles crochets.",
+   "mots_cles": [
+    "heterogene|types differents|differents types|melang",
+    "vecteur|meme type|homogene",
+    "dollar|nom|champ|element nomme",
+    "double|crochet"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Conditions",
+   "question": "Expliquez la structure if / else if / else et l'ordre dans lequel R évalue les conditions.",
+   "modele": "R évalue les conditions de haut en bas, dans l'ordre. Dès qu'une condition est vraie, son bloc est exécuté et les suivantes sont ignorées. Le bloc else s'exécute par défaut, si aucune condition n'a été satisfaite.",
+   "mots_cles": [
+    "premiere|ordre|successi|haut en bas|sequenti",
+    "vrai|true|verifie|satisfait",
+    "arrete|stoppe|ignore|suivant|autres",
+    "else|sinon|defaut|aucune"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "ifelse",
+   "question": "Dans quel cas préfère-t-on ifelse() à if ... else ? Justifiez.",
+   "modele": "if ... else teste une seule condition logique de longueur 1, alors que ifelse() est vectorisée : elle teste chaque élément d'un vecteur et renvoie un résultat pour chacun. Elle sert par exemple à créer une nouvelle colonne de catégories à partir d'une colonne numérique.",
+   "mots_cles": [
+    "vecteur|plusieurs|chaque element|toute la colonne",
+    "condition|test|logique",
+    "un seul|scalaire|une seule|longueur 1",
+    "colonne|nouvelle variable|recod|categor|classe"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Boucles for",
+   "question": "Expliquez le fonctionnement d'une boucle for et pourquoi on initialise total <- 0 avant la boucle.",
+   "modele": "La boucle for répète un bloc d'instructions en faisant prendre successivement à la variable de boucle chaque valeur d'une séquence. On initialise total à 0 pour avoir un point de départ neutre : à chaque tour on ajoute la valeur courante, ce qui accumule la somme.",
+   "mots_cles": [
+    "repete|iter|chaque element|parcour|successiv",
+    "initial|depart|zero|0",
+    "accumul|cumul|ajout|somme|mise a jour",
+    "variable de boucle|prend|valeur"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Boucles while",
+   "question": "Quelle différence y a-t-il entre for et while ? Quel risque est propre à while ?",
+   "modele": "for parcourt une séquence dont le nombre de tours est connu à l'avance, alors que while répète tant qu'une condition reste vraie. Si la condition ne devient jamais fausse, par exemple parce qu'on oublie de modifier le compteur, la boucle est infinie et bloque la session.",
+   "mots_cles": [
+    "nombre connu|fixe|sequence|parcour|determine|avance",
+    "condition",
+    "infini|jamais|oubli|modifi|bloque",
+    "tant que|vrai|true"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Boucles for",
+   "question": "À quoi servent break et next dans une boucle ?",
+   "modele": "break interrompt complètement la boucle et sort immédiatement. next abandonne seulement l'itération en cours et passe directement au tour suivant, le reste de la boucle continuant normalement.",
+   "mots_cles": [
+    "break|interromp|arrete|sort|quitte",
+    "next|passe|saute|ignore|abandonne",
+    "iteration|tour|suivant|reste|courant"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Fonctions",
+   "question": "Décrivez les éléments qui composent une fonction R : mot-clé, arguments, valeur par défaut et valeur retournée.",
+   "modele": "On définit une fonction avec le mot-clé function, suivi de ses arguments entre parenthèses, éventuellement avec une valeur par défaut comme taux = 0.18. Le corps entre accolades calcule le résultat, et la fonction renvoie la dernière expression évaluée ou la valeur donnée à return().",
+   "mots_cles": [
+    "function",
+    "argument|parametre",
+    "defaut|par defaut",
+    "retour|renvoie|derniere|return|resultat"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Fonctions",
+   "question": "Que renvoie une fonction R qui n'utilise pas return() ? Pourquoi f <- function(x) { x * 2; x + 1 } appliquée à 3 donne-t-elle 4 ?",
+   "modele": "Sans return(), une fonction renvoie la valeur de la dernière expression évaluée. Ici la ligne x * 2 est calculée puis ignorée, car elle n'est pas conservée, et c'est x + 1 qui est retourné, soit 4.",
+   "mots_cles": [
+    "derniere|dernier",
+    "evalu|expression|ligne|instruction",
+    "4",
+    "ignore|perdu|pas retourne|pas conserve|jete|inutile|n est pas"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Fonctions",
+   "question": "Pourquoi tva(1000, taux = 0.2) est-il plus lisible que tva(1000, 0.2) ? Que se passe-t-il si on omet taux ?",
+   "modele": "Nommer l'argument rend l'appel explicite et indépendant de l'ordre des paramètres, donc plus clair à relire. Si on omet taux, la fonction utilise sa valeur par défaut (0.18), à condition qu'elle ait été définie dans la fonction.",
+   "mots_cles": [
+    "nomm|nom de l argument|explicite",
+    "lisib|clair|comprehen",
+    "defaut|0.18|valeur par defaut",
+    "position|ordre"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Charger un jeu de données",
+   "question": "Décrivez les étapes pour charger menages.csv dans R et vérifier que l'import est correct.",
+   "modele": "On lit le fichier avec read.csv('menages.csv'), en vérifiant que le répertoire de travail ou le chemin est correct, et on stocke le résultat dans un data.frame. On contrôle ensuite l'import avec head(), str(), dim() ou summary() pour voir les premières lignes, les types et le nombre d'observations.",
+   "mots_cles": [
+    "read.csv|read csv|lire|importe",
+    "data.frame|tableau|dataframe",
+    "head|str|dim|summary|nrow|ncol|structure|apercu|premieres lignes",
+    "repertoire|chemin|working directory|getwd|setwd|dossier"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Valeurs manquantes",
+   "question": "Pourquoi des cellules vides d'un CSV apparaissent-elles comme NA, et que provoque mean(x) quand x en contient ?",
+   "modele": "Les cellules vides sont lues comme des valeurs manquantes, notées NA, c'est-à-dire inconnues. Un calcul comme mean(x) propage l'inconnu et renvoie NA. Il faut ajouter na.rm = TRUE pour ignorer les manquants dans le calcul.",
+   "mots_cles": [
+    "manquant|vide|absent|inconnu",
+    "propag|renvoie na|resultat na|contamin|donne na",
+    "na.rm|true|ignorer|exclure|retire|supprim",
+    "moyenne|mean|calcul"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Facteurs",
+   "question": "Qu'est-ce qu'un facteur en R et pourquoi levels(factor(c('b', 'a', 'b', 'c'))) renvoie-t-il a, b, c ?",
+   "modele": "Un facteur représente une variable qualitative ou catégorielle, stockée avec ses niveaux (levels). Les niveaux sont les valeurs distinctes, sans doublon, triées par défaut dans l'ordre alphabétique, d'où a, b, c.",
+   "mots_cles": [
+    "categor|qualitativ|modalit|nominal",
+    "levels|niveaux",
+    "alphabet|trie|ordre",
+    "valeurs distinctes|uniques|sans doublon|distinct"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Data.frame",
+   "question": "Expliquez ce qu'est un data.frame et comment accéder à une colonne et à une cellule.",
+   "modele": "Un data.frame est un tableau de lignes (observations) et de colonnes (variables), chaque colonne étant un vecteur d'un seul type. On accède à une colonne par df$nom, et à une cellule avec des crochets en précisant la ligne puis la colonne, par exemple df[2, 'b'].",
+   "mots_cles": [
+    "tableau|lignes et colonnes|observations",
+    "vecteur|meme type|chaque colonne",
+    "dollar|df nom|nom de la colonne",
+    "crochet|indice|ligne et colonne|position"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Opérateurs arithmétiques",
+   "question": "À quoi servent les opérateurs %% et %/% ? Donnez un exemple d'usage.",
+   "modele": "%% renvoie le reste de la division (modulo) et %/% le quotient de la division entière. Par exemple 17 %% 5 vaut 2 et 17 %/% 5 vaut 3. On s'en sert pour tester la parité d'un nombre ou regrouper des mois en trimestres.",
+   "mots_cles": [
+    "reste|modulo",
+    "division entiere|quotient|entier",
+    "pair|impair|parite|multiple|divisib|heure|mois|groupe|trimestre"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Séquences",
+   "question": "Comparez seq(2, 10, by = 4), rep(c(1, 2), times = 2) et 1:5 : que génère chaque expression ?",
+   "modele": "seq(2, 10, by = 4) génère une suite avec un pas de 4 : 2 6 10. rep(c(1, 2), times = 2) répète le vecteur deux fois : 1 2 1 2. L'expression 1:5 produit les entiers consécutifs 1 2 3 4 5.",
+   "mots_cles": [
+    "seq|sequence|suite",
+    "rep|repete|repetition",
+    "2 6 10",
+    "1 2 1 2",
+    "entiers|consecutif|1 5|1 2 3 4 5"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Tri",
+   "question": "Expliquez la différence entre sort(x) et which(x == 9) sur un vecteur x.",
+   "modele": "sort(x) renvoie les valeurs de x ordonnées, par ordre croissant par défaut ou décroissant avec decreasing = TRUE. which(x == 9) teste une condition logique et renvoie les positions (indices) où elle est vraie, et non les valeurs.",
+   "mots_cles": [
+    "valeurs|ordonn|trie|croissant|decroissant",
+    "positions|indices|index|places",
+    "condition|test|logique|egal|true",
+    "decreasing|decroissant|ordre"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Matrices",
+   "question": "Qu'est-ce qu'une matrice en R ? Que fait matrix(1:6, nrow = 2) et que renvoie dim() ?",
+   "modele": "Une matrice est un tableau à deux dimensions dont tous les éléments ont le même type. matrix(1:6, nrow = 2) range les valeurs colonne par colonne en 2 lignes et 3 colonnes, et dim() renvoie donc 2 3.",
+   "mots_cles": [
+    "meme type|homogene|nombres|numerique",
+    "lignes|nrow",
+    "colonnes|ncol",
+    "2 3|deux lignes|trois colonnes|dim",
+    "colonne par colonne|remplit|ordre"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Logique",
+   "question": "Comment combine-t-on deux conditions avec & et | ? Que vaut TRUE & FALSE | TRUE et pourquoi ?",
+   "modele": "& exige que les deux conditions soient vraies (conjonction) et | demande qu'au moins une le soit (disjonction). & a priorité sur |, donc TRUE & FALSE vaut FALSE, puis FALSE | TRUE vaut TRUE. Des parenthèses lèvent l'ambiguïté.",
+   "mots_cles": [
+    "les deux|conjonction|and",
+    "au moins un|au moins une|ou logique|disjonction",
+    "priorite|precedence|d abord|avant|parenthese",
+    "true|vrai"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Packages",
+   "question": "Distinguez install.packages() et library() et dites quand utiliser chacune.",
+   "modele": "install.packages() télécharge et installe un package depuis le CRAN, une seule fois par machine. library() charge le package déjà installé dans la session en cours et doit être exécutée à chaque nouvelle session.",
+   "mots_cles": [
+    "install|telecharg|une seule fois|une fois",
+    "library|charge|session|chaque fois",
+    "cran|depot|internet|connexion"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Bonnes pratiques",
+   "question": "Pourquoi faut-il commenter son code et choisir des noms de variables explicites ? Donnez deux bonnes pratiques.",
+   "modele": "Un code commenté et clairement nommé est plus facile à relire, à partager et à maintenir, y compris par soi-même plus tard. On introduit un commentaire par le dièse # et on choisit des noms explicites comme revenu_mensuel plutôt que x1.",
+   "mots_cles": [
+    "comprehen|lisib|relire|clair",
+    "reproduct|collabor|partag|maintenance|futur|autre",
+    "commentaire|diese|hashtag",
+    "nom explicite|nom clair|nom significatif|explicite|parlant|nommage|snake"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Arrondis",
+   "question": "Comment arrondit-on 3.14159 à deux décimales ? Que signifie le préfixe [1] devant un résultat ?",
+   "modele": "On utilise round(3.14159, 2), qui donne 3.14 : le second argument, digits, fixe le nombre de décimales. Le préfixe [1] est l'indice du premier élément affiché sur la ligne, car R affiche tout résultat comme un vecteur.",
+   "mots_cles": [
+    "round",
+    "digits|decimale|2",
+    "3.14",
+    "indice|position|premier element|vecteur"
+   ]
   }
  ]
 }

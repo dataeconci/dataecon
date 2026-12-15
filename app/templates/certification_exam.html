@@ -5,39 +5,92 @@
 <div class="cert">
   <div class="ex-bar"><div class="container in">
     <strong>{{ outil_nom }} - {{ niveau_nom }}</strong>
-    <span id="answered">0 / {{ questions|length }} répondues</span>
+    <span id="answered">0 réponse(s)</span>
     <span class="ex-timer" id="timer" data-left="{{ reste }}">--:--</span>
   </div></div>
-  <div class="container" style="max-width:860px;margin-top:22px">
-    <form method="post" id="exform" action="{{ url_for('certification_submit', attempt_id=att.id) }}">
-      {% for q in questions %}
-      <div class="ex-q">
-        <div class="th">Question {{ loop.index }} / {{ questions|length }} - {{ q.theme }}</div>
-        <h3>{{ q.question }}</h3>
-        {% if q.code %}<pre>{{ q.code }}</pre>{% endif %}
-        {% set qi = loop.index0 %}
-        {% for o in q.options %}
-        <label class="ex-opt"><input type="radio" name="q_{{ q.id }}" value="{{ loop.index0 }}"><span>{{ o }}</span></label>
+  <div class="container" style="max-width:900px;margin-top:18px">
+    <nav class="ex-tabs" id="tabs">
+      <button type="button" data-p="A" class="on">Partie A - Choix multiple ({{ questions|length }})</button>
+      {% if ouvertes %}<button type="button" data-p="B">Partie B - Réponses rédigées ({{ ouvertes|length }})</button>{% endif %}
+      <button type="button" data-p="C">Partie C - Atelier pratique ({{ taches|length }})</button>
+    </nav>
+    <form method="post" id="exform" action="{{ url_for('certification_submit', attempt_id=att.id) }}" autocomplete="off">
+      <section data-s="A">
+        {% for q in questions %}
+        <div class="ex-q">
+          <div class="th">Question {{ loop.index }} / {{ questions|length }} - {{ q.theme }}</div>
+          <h3>{{ q.question }}</h3>
+          {% if q.code %}<pre>{{ q.code }}</pre>{% endif %}
+          {% for o in q.options %}
+          <label class="ex-opt"><input type="radio" name="q_{{ q.id }}" value="{{ loop.index0 }}" {{ 'checked' if saved.q.get(q.id) == loop.index0 }}><span>{{ o }}</span></label>
+          {% endfor %}
+        </div>
         {% endfor %}
-      </div>
-      {% endfor %}
+      </section>
+      <section data-s="B" hidden>
+        <div class="ex-note">Répondez en 2 à 5 phrases précises. La correction recherche les notions et termes attendus : soyez complet et utilisez le vocabulaire du cours.</div>
+        {% for q in ouvertes %}
+        <div class="ex-q">
+          <div class="th">Question {{ loop.index }} / {{ ouvertes|length }} - {{ q.theme }}</div>
+          <h3>{{ q.question }}</h3>
+          <textarea name="o_{{ q.id }}" rows="4" maxlength="1500" placeholder="Votre réponse">{{ saved.o.get(q.id, '') }}</textarea>
+        </div>
+        {% endfor %}
+      </section>
+      <section data-s="C" hidden>
+        {% if metier %}
+        <div class="ex-q">
+          <div class="th">Profil : {{ metier.nom }}</div>
+          <h3>{{ metier.description }}</h3>
+          <p>Téléchargez le jeu de données ({{ '{:,}'.format(metier.lignes).replace(',', ' ') }} observations) et traitez-le avec l'outil de votre choix : Python, R, SQL, Excel, Power BI, Tableau, etc.</p>
+          <p><a class="cert-btn gold" href="{{ url_for('static', filename='data/' ~ metier.fichier) }}" download>Télécharger {{ metier.fichier }}</a></p>
+          <details><summary><strong>Dictionnaire des variables</strong></summary>
+            <table class="ex-dico"><thead><tr><th>Variable</th><th>Signification</th></tr></thead><tbody>
+            {% for c in metier.colonnes %}<tr><td><code>{{ c.nom }}</code></td><td>{{ c.description }}</td></tr>{% endfor %}
+            </tbody></table></details>
+          {% if regle_pratique %}<div class="ex-note">{{ regle_pratique }}</div>{% endif %}
+          <div class="ex-note">Saisissez uniquement le résultat demandé (nombre ou mot). Pour les nombres, respectez le nombre de décimales indiqué ; la virgule ou le point sont acceptés.</div>
+        </div>
+        {% for t in taches %}
+        <div class="ex-q">
+          <div class="th">Tâche {{ loop.index }} / {{ taches|length }}</div>
+          <h3>{{ t.enonce }}</h3>
+          <input type="text" name="p_{{ t.i }}" maxlength="80" value="{{ saved.p.get(t.i|string, '') }}" placeholder="{{ 'Réponse (texte)' if t.type == 'txt' else 'Réponse (nombre)' }}" class="ex-in">
+        </div>
+        {% endfor %}
+        {% else %}<p>Aucun jeu de données associé à cette tentative.</p>{% endif %}
+      </section>
       <div class="text-center mb-5">
         <button class="cert-btn" type="submit" id="send">Terminer et corriger</button>
       </div>
     </form>
   </div>
 </div>
+<style>
+.ex-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;position:sticky;top:48px;z-index:5;background:#fff;padding:8px 0}
+.ex-tabs button{border:1px solid #c7d2de;background:#fff;color:#0b2a4a;padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+.ex-tabs button.on{background:#0b2a4a;color:#fff;border-color:#0b2a4a}
+.ex-note{background:#eaf1f8;border-left:4px solid #c2a15a;padding:10px 14px;margin:10px 0;border-radius:6px;color:#0b2a4a}
+.ex-q textarea,.ex-in{width:100%;border:1px solid #c7d2de;border-radius:8px;padding:9px;font:inherit}
+.ex-dico{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92rem}.ex-dico td,.ex-dico th{border-bottom:1px solid #e1e8f0;padding:5px 8px;text-align:left}
+</style>
 <script>
 (function(){
   var left = parseInt(document.getElementById('timer').dataset.left, 10), t = document.getElementById('timer'), f = document.getElementById('exform');
-  var total = {{ questions|length }};
-  function fmt(s){ var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
-  function tick(){ t.textContent = fmt(Math.max(left,0)); if(left<=60) t.classList.add('low'); if(left<=0){ f.submit(); return; } left--; setTimeout(tick,1000); }
+  function fmt(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), r=s%60; return h+':'+(m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
+  var sending=false;
+  function tick(){ t.textContent = fmt(Math.max(left,0)); if(left<=300) t.classList.add('low'); if(left<=0){ sending=true; f.submit(); return; } left--; setTimeout(tick,1000); }
   tick();
-  f.addEventListener('change', function(){ document.getElementById('answered').textContent = f.querySelectorAll('input:checked').length + ' / ' + total + ' répondues'; });
+  var tabs=document.querySelectorAll('#tabs button'), secs=document.querySelectorAll('section[data-s]');
+  tabs.forEach(function(b){ b.onclick=function(){ tabs.forEach(function(x){x.classList.toggle('on',x===b)}); secs.forEach(function(s){s.hidden=s.dataset.s!==b.dataset.p}); window.scrollTo({top:0}); }; });
+  function count(){ var n=f.querySelectorAll('input[type=radio]:checked').length; f.querySelectorAll('textarea,input.ex-in').forEach(function(e){ if(e.value.trim()) n++; }); document.getElementById('answered').textContent = n + ' réponse(s)'; }
+  count(); f.addEventListener('change', count); f.addEventListener('input', count);
+  function save(){ if(sending) return; try{ fetch('{{ url_for("certification_save", attempt_id=att.id) }}',{method:'POST',body:new FormData(f),credentials:'same-origin'}); }catch(e){} }
+  setInterval(save, 45000);
+  f.addEventListener('change', function(){ setTimeout(save, 400); });
   f.addEventListener('submit', function(e){
-    var n = f.querySelectorAll('input:checked').length;
-    if (left > 0 && n < total && !confirm('Il reste ' + (total-n) + ' question(s) sans réponse. Terminer quand même ?')) { e.preventDefault(); }
+    if (left > 0 && !confirm('Terminer l\'examen et lancer la correction des trois parties ?')) { e.preventDefault(); return; }
+    sending=true;
   });
 })();
 </script>

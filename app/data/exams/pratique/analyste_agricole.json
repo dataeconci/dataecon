@@ -1,0 +1,188 @@
+{
+ "code": "analyste_agricole",
+ "regle": "Sauf indication contraire : supprimez d'abord les lignes entièrement identiques (doublons exacts), ignorez les valeurs manquantes dans chaque calcul, utilisez l'écart-type d'échantillon (n-1) et les quantiles par interpolation linéaire.",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier tel que fourni (en-tête exclu) ?",
+   "reponse": 6000,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes sont des doublons exacts d'une ligne précédente ?",
+   "reponse": 0,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient la colonne « pluviometrie_mm » (après suppression des doublons exacts) ?",
+   "reponse": 221,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « rendement_kg_ha » ? (2 décimales)",
+   "reponse": 2328.7,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la médiane de « rendement_kg_ha » ? (2 décimales)",
+   "reponse": 755.5,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la modalité la plus fréquente de « culture » ?",
+   "reponse": "Cacao",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est l'écart-type de « rendement_kg_ha » ? (2 décimales)",
+   "reponse": 3214.83,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « rendement_kg_ha » pour les lignes où « culture » vaut « Anacarde » ? (2 décimales)",
+   "reponse": 761.46,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « region » a la moyenne de « rendement_kg_ha » la plus élevée ?",
+   "reponse": "Gagnoa",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est cette moyenne la plus élevée de « rendement_kg_ha » par « region » ? (2 décimales)",
+   "reponse": 2687.6,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la corrélation de Pearson entre « rendement_kg_ha » et « superficie_ha » (lignes complètes) ? (3 décimales)",
+   "reponse": -0.013,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "On estime par MCO « rendement_kg_ha » = a + b × « engrais_kg_ha ». Quelle est la valeur de la pente b ? (3 décimales)",
+   "reponse": 2.553,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de valeurs de « rendement_kg_ha » sont aberrantes selon la règle de l'écart interquartile (hors de [Q1 - 1,5 IQR ; Q3 + 1,5 IQR]) ?",
+   "reponse": 890,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Après imputation des valeurs manquantes de « pluviometrie_mm » par la médiane de la colonne, quel est l'écart-type de « pluviometrie_mm » ? (3 décimales)",
+   "reponse": 243.521,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle part (en %) du total de « rendement_kg_ha » représente la modalité « Cacao » de « culture » ? (2 décimales)",
+   "reponse": 7.27,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « culture » a le coefficient de variation (écart-type / moyenne) de « rendement_kg_ha » le plus élevé ?",
+   "reponse": "Hévéa",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le R² de la régression MCO de « rendement_kg_ha » sur « engrais_kg_ha » et « superficie_ha » (avec constante) ? (3 décimales)",
+   "reponse": 0.002,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans la régression simple de « rendement_kg_ha » sur « engrais_kg_ha », quelle est la statistique t de la pente ? (2 décimales)",
+   "reponse": 3.67,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le 95e percentile de « rendement_kg_ha » ? (2 décimales)",
+   "reponse": 10256.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Test t de Welch (variances inégales) de l'égalité des moyennes de « rendement_kg_ha » entre « Abengourou » et « Bouaké » de « region » : quelle est la statistique t (« Abengourou » moins « Bouaké ») ? (2 décimales)",
+   "reponse": 1.23,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la statistique du khi-deux d'indépendance de Pearson (sans correction) entre « culture » et « region » ? (1 décimale)",
+   "reponse": 71.3,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle part (en %) du total de « rendement_kg_ha » représentent les 3 modalités les plus importantes de « culture » ? (2 décimales)",
+   "reponse": 84.9,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Combien de lignes ont un score centré-réduit de « rendement_kg_ha » supérieur à 2 en valeur absolue ?",
+   "reponse": 688,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le coefficient d'asymétrie (skewness, estimateur d'échantillon ajusté) de « rendement_kg_ha » ? (2 décimales)",
+   "reponse": 1.93,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle culture génère le revenu total le plus élevé ?",
+   "reponse": "Cacao",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la différence de rendement moyen (kg/ha) pour la culture Cacao entre exploitations membres d'une coopérative et non membres (membres moins non-membres) ? (2 décimales)",
+   "reponse": 44.18,
+   "tol": 0.005,
+   "type": "num"
+  }
+ ]
+}

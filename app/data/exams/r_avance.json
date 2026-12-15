@@ -491,6 +491,648 @@
    ],
    "correct": 2,
    "explication": "Par défaut, predict renvoie le prédicteur linéaire (log-odds) ; type = \"response\" applique la fonction logistique inverse."
+  },
+  {
+   "id": "q36",
+   "theme": "Variance",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(var(c(2, 4, 6)))",
+   "options": [
+    "[1] 2",
+    "[1] 2.666667",
+    "[1] 4",
+    "[1] 8"
+   ],
+   "correct": 2,
+   "explication": "var() utilise le diviseur n - 1 : somme des carrés des écarts (4 + 0 + 4) / 2 = 4."
+  },
+  {
+   "id": "q37",
+   "theme": "Corrélation de Spearman",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(cor(1:5, c(1, 4, 9, 16, 25), method = 'spearman'))",
+   "options": [
+    "[1] 1",
+    "[1] 0.9811",
+    "[1] 0",
+    "[1] 25"
+   ],
+   "correct": 0,
+   "explication": "Le coefficient de Spearman travaille sur les rangs ; la relation étant strictement croissante, les rangs sont identiques et la corrélation vaut 1."
+  },
+  {
+   "id": "q38",
+   "theme": "Standardisation",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "x <- c(2, 4, 6)\nprint(as.numeric(scale(x))[3])",
+   "options": [
+    "[1] 6",
+    "[1] 0",
+    "[1] 2",
+    "[1] 1"
+   ],
+   "correct": 3,
+   "explication": "scale() centre par la moyenne (4) et divise par l'écart-type (2) : (6 - 4) / 2 = 1."
+  },
+  {
+   "id": "q39",
+   "theme": "Effectifs théoriques",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "tab <- matrix(c(30, 10, 20, 40), nrow = 2)\nprint(chisq.test(tab)$expected[1, 1])",
+   "options": [
+    "[1] 30",
+    "[1] 20",
+    "[1] 25",
+    "[1] 50"
+   ],
+   "correct": 1,
+   "explication": "Effectif théorique = total de la ligne 1 (50) x total de la colonne 1 (40) / total général (100) = 20."
+  },
+  {
+   "id": "q40",
+   "theme": "R² et corrélation",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "x <- 1:4\ny <- c(1, 3, 2, 4)\nprint(round(summary(lm(y ~ x))$r.squared, 2))",
+   "options": [
+    "[1] 0.8",
+    "[1] 0.64",
+    "[1] 0.36",
+    "[1] 0.5"
+   ],
+   "correct": 1,
+   "explication": "Dans une régression simple, R² est le carré de la corrélation : la corrélation vaut 0,8 donc R² = 0,64."
+  },
+  {
+   "id": "q41",
+   "theme": "Rapport de cotes",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(round(exp(0.693), 1))",
+   "options": [
+    "[1] 0.7",
+    "[1] 1.9",
+    "[1] 0.5",
+    "[1] 2"
+   ],
+   "correct": 3,
+   "explication": "exp(0,693) est proche de 2 : un coefficient logit de 0,693 correspond à un rapport de cotes (odds ratio) d'environ 2."
+  },
+  {
+   "id": "q42",
+   "theme": "Fonction logistique",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(plogis(log(3)))",
+   "options": [
+    "[1] 0.75",
+    "[1] 0.5",
+    "[1] 3",
+    "[1] 0.25"
+   ],
+   "correct": 0,
+   "explication": "plogis(z) = 1 / (1 + exp(-z)). Avec z = log(3), on obtient 3 / (1 + 3) = 0,75."
+  },
+  {
+   "id": "q43",
+   "theme": "Fenêtrage d'une série",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "s <- ts(1:24, start = c(2020, 1), frequency = 12)\nprint(length(window(s, start = c(2020, 6), end = c(2020, 12))))",
+   "options": [
+    "[1] 6",
+    "[1] 12",
+    "[1] 7",
+    "[1] 24"
+   ],
+   "correct": 2,
+   "explication": "window() extrait de juin à décembre 2020 inclus, soit 7 observations mensuelles."
+  },
+  {
+   "id": "q44",
+   "theme": "Différence d'ordre saisonnier",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(length(diff(1:10, lag = 2)))",
+   "options": [
+    "[1] 9",
+    "[1] 10",
+    "[1] 5",
+    "[1] 8"
+   ],
+   "correct": 3,
+   "explication": "Avec un décalage de 2, on perd les 2 premières observations : 10 - 2 = 8 différences."
+  },
+  {
+   "id": "q45",
+   "theme": "Tirage avec remise",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "set.seed(1)\nprint(length(sample(1:10, 20, replace = TRUE)))",
+   "options": [
+    "[1] 10",
+    "[1] 20",
+    "Erreur",
+    "[1] 2"
+   ],
+   "correct": 1,
+   "explication": "Avec replace = TRUE, on peut tirer plus d'éléments que la population ; sans remise, sample(1:10, 20) provoquerait une erreur."
+  },
+  {
+   "id": "q46",
+   "theme": "Écart absolu médian",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(mad(c(1, 2, 3, 4, 100)))",
+   "options": [
+    "[1] 1",
+    "[1] 97",
+    "[1] 1.4826",
+    "[1] 39.4"
+   ],
+   "correct": 2,
+   "explication": "La médiane vaut 3, les écarts absolus 2, 1, 0, 1, 97 ont pour médiane 1 ; mad multiplie par la constante 1,4826 : l'indicateur est robuste à la valeur 100."
+  },
+  {
+   "id": "q47",
+   "theme": "Tests multiples",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "print(p.adjust(c(0.01, 0.02, 0.03), method = 'bonferroni'))",
+   "options": [
+    "[1] 0.03 0.06 0.09",
+    "[1] 0.01 0.02 0.03",
+    "[1] 0.03 0.03 0.03",
+    "[1] 0.01 0.04 0.09"
+   ],
+   "correct": 0,
+   "explication": "La correction de Bonferroni multiplie chaque p-value par le nombre de tests (3), en plafonnant à 1."
+  },
+  {
+   "id": "q48",
+   "theme": "Degrés de liberté résiduels",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "x <- 1:10\ny <- c(2, 1, 4, 3, 6, 5, 8, 7, 10, 9)\nprint(df.residual(lm(y ~ x)))",
+   "options": [
+    "[1] 8",
+    "[1] 10",
+    "[1] 9",
+    "[1] 7"
+   ],
+   "correct": 0,
+   "explication": "Il y a 10 observations et 2 paramètres estimés (constante et pente) : 10 - 2 = 8 degrés de liberté."
+  },
+  {
+   "id": "q49",
+   "theme": "Variable catégorielle",
+   "question": "Quel est le résultat affiché par ce code ?",
+   "code": "y <- c(1, 2, 3, 4, 5, 6)\ng <- factor(c('a', 'a', 'b', 'b', 'c', 'c'))\nprint(length(coef(lm(y ~ g))))",
+   "options": [
+    "[1] 2",
+    "[1] 4",
+    "[1] 3",
+    "[1] 6"
+   ],
+   "correct": 2,
+   "explication": "R crée k - 1 = 2 variables indicatrices pour un facteur à 3 modalités, auxquelles s'ajoute la constante : 3 coefficients."
+  },
+  {
+   "id": "q50",
+   "theme": "Test t apparié",
+   "question": "Dans quel cas utilise-t-on t.test(x, y, paired = TRUE) ?",
+   "code": "",
+   "options": [
+    "Quand x et y ont des variances différentes",
+    "Quand x et y sont mesurés sur les mêmes individus, par exemple avant et après un traitement",
+    "Quand les deux échantillons ont des tailles différentes",
+    "Quand les données ne suivent pas une loi normale"
+   ],
+   "correct": 1,
+   "explication": "Le test apparié travaille sur les différences individuelles ; il convient aux mesures répétées sur les mêmes unités."
+  },
+  {
+   "id": "q51",
+   "theme": "Test de Ljung-Box",
+   "question": "Quelle est l'hypothèse nulle du test de Ljung-Box appliqué aux résidus d'un modèle de série temporelle ?",
+   "code": "",
+   "options": [
+    "Les résidus suivent une loi normale",
+    "La série est stationnaire",
+    "La variance des résidus est constante",
+    "Les résidus ne sont pas autocorrélés (bruit blanc)"
+   ],
+   "correct": 3,
+   "explication": "Box.test(type = 'Ljung-Box') teste l'absence d'autocorrélation ; une p-value élevée indique que le modèle a bien capté la dépendance."
+  },
+  {
+   "id": "q52",
+   "theme": "Test KPSS",
+   "question": "Quelle différence d'hypothèse nulle distingue le test KPSS du test de Dickey-Fuller augmenté ?",
+   "code": "",
+   "options": [
+    "KPSS teste la normalité alors que l'ADF teste l'autocorrélation",
+    "Les deux ont la même hypothèse nulle de non-stationnarité",
+    "KPSS a pour hypothèse nulle la stationnarité, alors que l'ADF a pour hypothèse nulle la présence d'une racine unitaire",
+    "KPSS s'applique seulement aux données de panel"
+   ],
+   "correct": 2,
+   "explication": "Les deux tests sont complémentaires : on conclut avec plus de confiance lorsque l'ADF rejette et que le KPSS ne rejette pas."
+  },
+  {
+   "id": "q53",
+   "theme": "Spécification log-log",
+   "question": "Dans lm(log(depenses) ~ log(revenu)), comment interprète-t-on un coefficient de 0,8 sur log(revenu) ?",
+   "code": "",
+   "options": [
+    "Une hausse de 1 % du revenu est associée à une hausse d'environ 0,8 % des dépenses (élasticité)",
+    "Une hausse de 1 unité du revenu augmente les dépenses de 0,8 unité",
+    "Le revenu explique 80 % de la variance des dépenses",
+    "Une hausse de 1 % du revenu augmente les dépenses de 80 %"
+   ],
+   "correct": 0,
+   "explication": "Dans une spécification log-log, le coefficient s'interprète directement comme une élasticité."
+  },
+  {
+   "id": "q54",
+   "theme": "ANOVA",
+   "question": "Que teste la fonction aov suivie de summary lorsqu'on compare le revenu entre trois régions ?",
+   "code": "",
+   "options": [
+    "Que la variance du revenu est identique dans les trois régions",
+    "Que le revenu suit une loi normale dans chaque région",
+    "Qu'au moins deux régions ont exactement le même revenu",
+    "L'hypothèse nulle que les moyennes de revenu des trois régions sont toutes égales"
+   ],
+   "correct": 3,
+   "explication": "L'ANOVA à un facteur compare les moyennes ; une p-value faible indique qu'au moins une moyenne diffère des autres."
+  },
+  {
+   "id": "q55",
+   "theme": "Observations influentes",
+   "question": "À quoi sert la distance de Cook après une régression lm ?",
+   "code": "",
+   "options": [
+    "À tester la normalité des résidus",
+    "À repérer les observations qui modifient fortement les coefficients estimés lorsqu'on les retire",
+    "À mesurer la multicolinéarité entre les variables explicatives",
+    "À comparer deux modèles emboîtés"
+   ],
+   "correct": 1,
+   "explication": "La distance de Cook combine l'effet de levier et la taille du résidu ; les valeurs élevées signalent des points influents à examiner."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Valeurs aberrantes",
+   "question": "Comment détectez-vous les valeurs aberrantes d'une variable de revenu et comment décidez-vous de les traiter ?",
+   "modele": "On les repère avec un boxplot et la règle de Tukey (au-delà de 1,5 fois l'écart interquartile) ou avec des scores z. On vérifie ensuite s'il s'agit d'erreurs de saisie ou de valeurs réelles ; on corrige ou supprime les erreurs, et on utilise des indicateurs robustes comme la médiane si elles sont légitimes.",
+   "mots_cles": [
+    "boxplot|tukey|iqr|interquartile|score z",
+    "erreur|saisie|legitime|reel",
+    "robuste|mediane",
+    "supprim|corrig|traite"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Moyenne et médiane",
+   "question": "Que signifie une moyenne nettement supérieure à la médiane et quelle mesure de position retenir ?",
+   "modele": "Cela indique une distribution asymétrique à droite, tirée par quelques valeurs très élevées. La médiane est alors plus représentative d'un individu typique, car elle est insensible aux valeurs extrêmes.",
+   "mots_cles": [
+    "asymetri|droite",
+    "extreme|elevee|aberrant|queue",
+    "mediane",
+    "representatif|robuste|insensible|typique"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Corrélation de Pearson et Spearman",
+   "question": "Quand préférer la corrélation de Spearman à celle de Pearson ?",
+   "modele": "Pearson mesure une liaison linéaire et est sensible aux valeurs extrêmes, alors que Spearman travaille sur les rangs. On choisit Spearman pour des relations monotones non linéaires, des variables ordinales ou des données avec valeurs aberrantes.",
+   "mots_cles": [
+    "lineaire",
+    "rang",
+    "monotone|ordinal",
+    "aberrant|extreme|sensible"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Test t",
+   "question": "Expliquez les hypothèses d'un test t à deux échantillons et comment interpréter une p-value de 0,03 au seuil de 5 %.",
+   "modele": "L'hypothèse nulle est l'égalité des moyennes des deux groupes, l'alternative leur différence. Avec p = 0,03 inférieur à 0,05, on rejette l'hypothèse nulle : la différence est statistiquement significative, ce qui ne dit rien sur son importance pratique.",
+   "mots_cles": [
+    "nulle|h0",
+    "egalite|moyenne",
+    "rejet|rejette|significati",
+    "0,05|0.05|seuil|5 %"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Welch",
+   "question": "Pourquoi R utilise-t-il par défaut le test de Welch et quand le test de Student classique est-il justifié ?",
+   "modele": "Le test de Welch ne suppose pas l'égalité des variances des deux groupes et ajuste les degrés de liberté, ce qui le rend plus sûr. Le test de Student classique, activé par var.equal = TRUE, n'est justifié que si les variances sont homogènes.",
+   "mots_cles": [
+    "variance",
+    "egal|homogene",
+    "var.equal|student",
+    "degre|ajust|sur|robuste"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Normalité et alternatives",
+   "question": "Que faire lorsque la normalité est rejetée et que les effectifs sont faibles avant de comparer deux groupes ?",
+   "modele": "On passe à un test non paramétrique comme le test de Wilcoxon-Mann-Whitney, qui compare les rangs et ne suppose pas la normalité. On peut aussi transformer la variable, par exemple en logarithme, ou recourir au bootstrap.",
+   "mots_cles": [
+    "non parametrique|wilcoxon|mann",
+    "rang|mediane",
+    "transform|log",
+    "bootstrap|normalite"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Khi-deux",
+   "question": "Expliquez ce que teste chisq.test sur un tableau croisé et ses conditions de validité.",
+   "modele": "Il teste l'indépendance de deux variables qualitatives en comparant les effectifs observés aux effectifs théoriques attendus sous l'indépendance. Les effectifs théoriques doivent être suffisants, en pratique au moins 5 par case, sinon on utilise le test exact de Fisher.",
+   "mots_cles": [
+    "independance",
+    "observe",
+    "theorique|attendu",
+    "fisher|au moins 5|suffisant"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "V de Cramér",
+   "question": "Un test du khi-deux est significatif sur un grand échantillon. Pourquoi calculer aussi le V de Cramér ?",
+   "modele": "Avec un grand échantillon, même une très faible association devient significative. Le V de Cramér, compris entre 0 et 1, mesure l'intensité de la liaison et permet d'apprécier si elle est importante en pratique.",
+   "mots_cles": [
+    "grand|echantillon|taille",
+    "significati",
+    "intensite|force|mesure|ampleur",
+    "cramer"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "ANOVA",
+   "question": "Dans quel cas utiliser une ANOVA plutôt que plusieurs tests t et quel est le risque évité ?",
+   "modele": "L'ANOVA compare les moyennes de plus de deux groupes en un seul test dont l'hypothèse nulle est l'égalité de toutes les moyennes. Multiplier les tests t augmenterait le risque global d'erreur de type I, c'est-à-dire de faux positifs.",
+   "mots_cles": [
+    "groupe|plus de deux|trois",
+    "moyenne",
+    "erreur|risque|faux positif",
+    "type i|multiple|global"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Hypothèses de la régression",
+   "question": "Quelles sont les principales hypothèses du modèle linéaire et comment les vérifier sous R ?",
+   "modele": "On suppose la linéarité, l'indépendance des erreurs, une variance constante des résidus et leur normalité. On les contrôle avec plot(modele), un qqplot des résidus, un test de Breusch-Pagan et un test de Durbin-Watson.",
+   "mots_cles": [
+    "lineaire|linearite",
+    "variance|homoscedast",
+    "normalite|qqplot",
+    "residu|plot|breusch|durbin"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Hétéroscédasticité",
+   "question": "Que provoque l'hétéroscédasticité dans une régression par MCO et comment corriger l'inférence ?",
+   "modele": "Les coefficients restent sans biais mais les erreurs-types usuelles sont faussées, donc les tests et intervalles de confiance sont peu fiables. On utilise des erreurs-types robustes de type White avec les packages sandwich et lmtest.",
+   "mots_cles": [
+    "biais",
+    "erreur",
+    "robuste|white|hc",
+    "sandwich|lmtest|test|intervalle"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Multicolinéarité",
+   "question": "Comment diagnostiquer et traiter la multicolinéarité entre variables explicatives ?",
+   "modele": "On calcule les facteurs d'inflation de la variance avec vif du package car ; une valeur supérieure à 5 ou 10 signale un problème. On peut alors retirer ou regrouper les variables redondantes, ou recourir à une régression pénalisée.",
+   "mots_cles": [
+    "vif|inflation",
+    "seuil|superieur|10",
+    "redondan|correl|retire|regroup",
+    "penalis|ridge|lasso|acp"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "R² ajusté",
+   "question": "Pourquoi préférer le R² ajusté au R² pour comparer des modèles de régression multiple ?",
+   "modele": "Le R² augmente mécaniquement à chaque variable ajoutée, même inutile. Le R² ajusté pénalise le nombre de variables explicatives et ne progresse que si la variable apporte une information réelle.",
+   "mots_cles": [
+    "augmente|mecanique",
+    "variable",
+    "penalis",
+    "ajuste"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Interprétation multiple",
+   "question": "Comment interprète-t-on un coefficient dans une régression multiple, par exemple celui de l'éducation sur le revenu ?",
+   "modele": "Le coefficient mesure la variation moyenne du revenu associée à une unité supplémentaire d'éducation, toutes choses égales par ailleurs, c'est-à-dire en contrôlant les autres variables du modèle. Il décrit une association conditionnelle, non une causalité.",
+   "mots_cles": [
+    "unite|variation",
+    "toutes choses egales|controle|ceteris",
+    "autres variables|modele",
+    "causal|association"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Sélection de modèles",
+   "question": "Comment comparer plusieurs modèles de régression avec AIC et BIC, et quel risque évite-t-on ?",
+   "modele": "L'AIC et le BIC mesurent l'ajustement en pénalisant la complexité, et on retient le modèle qui a la valeur la plus faible. Cela limite le surajustement, c'est-à-dire un modèle trop complexe qui colle au bruit de l'échantillon.",
+   "mots_cles": [
+    "aic|bic|critere",
+    "penalis|complexite",
+    "faible|minimum|plus petit",
+    "surajust|sur-ajust|overfit|bruit"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Validation croisée",
+   "question": "Pourquoi évaluer un modèle prédictif sur des données de test ou par validation croisée ?",
+   "modele": "Un modèle évalué sur les données qui ont servi à l'estimer paraît trop performant et masque le surajustement. La validation croisée ou un échantillon de test mesure la performance sur des données nouvelles et donne une estimation plus honnête de l'erreur de prévision.",
+   "mots_cles": [
+    "surajust|overfit|optimiste|trop",
+    "nouvelle|test|hors echantillon",
+    "validation|croisee",
+    "erreur|performance|prevision"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Régression logistique",
+   "question": "Comment interprète-t-on le coefficient d'une régression logistique et son exponentielle ?",
+   "modele": "Le coefficient est une variation du logit, le log du rapport de cotes. Son exponentielle exp(coef) donne l'odds ratio : une valeur supérieure à 1 augmente les chances de l'événement, inférieure à 1 les diminue.",
+   "mots_cles": [
+    "logit|log du|logarithme",
+    "odds|rapport de cotes|cote",
+    "exp",
+    "augmente|diminue|chance"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Évaluation d'un classifieur",
+   "question": "Comment évaluez-vous la qualité d'un modèle logistique de prédiction de la pauvreté ?",
+   "modele": "On fixe un seuil de probabilité et on construit la matrice de confusion pour calculer précision globale, sensibilité et spécificité. La courbe ROC et l'AUC résument la capacité de discrimination sur tous les seuils possibles.",
+   "mots_cles": [
+    "confusion|matrice",
+    "sensibilite|specificite|precision",
+    "roc|auc",
+    "seuil"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Stationnarité",
+   "question": "Pourquoi exiger la stationnarité d'une série avant de modéliser avec un ARMA et comment l'obtenir ?",
+   "modele": "Une série non stationnaire a une moyenne ou une variance qui évolue, ce qui produit des régressions fallacieuses et des prévisions peu fiables. On la teste avec un test ADF, puis on la rend stationnaire par différenciation ou transformation logarithmique.",
+   "mots_cles": [
+    "moyenne|variance|tendance",
+    "fallac|spurieu|fiable",
+    "adf|dickey|test",
+    "diff|log"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "ACF et PACF",
+   "question": "Comment utilise-t-on les graphiques ACF et PACF pour choisir les ordres d'un modèle ARIMA ?",
+   "modele": "L'ACF qui s'annule après q retards suggère un terme moyenne mobile d'ordre q, tandis que la PACF qui s'annule après p retards suggère un terme autorégressif d'ordre p. On confirme ensuite le choix avec les critères AIC et l'analyse des résidus.",
+   "mots_cles": [
+    "acf",
+    "pacf",
+    "autoregressi",
+    "moyenne mobile|retard"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Prévision",
+   "question": "Quelles étapes suivre pour produire une prévision fiable d'une série temporelle avec R ?",
+   "modele": "On visualise la série, on teste la stationnarité et on différencie si nécessaire, puis on estime un modèle comme auto.arima. On vérifie que les résidus sont un bruit blanc, puis on prévoit avec forecast en présentant des intervalles de confiance.",
+   "mots_cles": [
+    "visualis|graphique|trace",
+    "stationnar|differenci",
+    "arima|modele",
+    "residu|bruit blanc|intervalle"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Bootstrap",
+   "question": "Expliquez le principe du bootstrap et comment en tirer un intervalle de confiance.",
+   "modele": "Le bootstrap rééchantillonne avec remise les données observées un grand nombre de fois et recalcule la statistique à chaque fois. Les quantiles 2,5 % et 97,5 % de la distribution obtenue forment un intervalle de confiance à 95 % sans hypothèse de loi.",
+   "mots_cles": [
+    "reechantillon|remise|tirage",
+    "statistique|recalcul",
+    "quantile|percentile",
+    "intervalle|confiance"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Simulation de Monte-Carlo",
+   "question": "À quoi sert une simulation de Monte-Carlo et pourquoi fixer la graine aléatoire ?",
+   "modele": "On génère de nombreux échantillons aléatoires à partir d'un modèle connu pour étudier le comportement d'une statistique ou d'un estimateur. La graine fixée par set.seed rend les résultats reproductibles, ce qui est indispensable pour la vérification et le partage.",
+   "mots_cles": [
+    "simul|aleatoire|echantillon",
+    "statistique|estimateur|comportement|distribution",
+    "set.seed|graine",
+    "reproductib|reproduire"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Théorème central limite",
+   "question": "Que dit le théorème central limite et comment le visualiser par simulation ?",
+   "modele": "La distribution de la moyenne d'échantillons de grande taille tend vers une loi normale, quelle que soit la loi d'origine. On le visualise en tirant de nombreux échantillons avec replicate, en calculant leurs moyennes et en traçant l'histogramme.",
+   "mots_cles": [
+    "moyenne",
+    "normale|gauss",
+    "taille|grand",
+    "replicate|histogramme|simul"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Données de panel",
+   "question": "Comparez les modèles à effets fixes et à effets aléatoires et le rôle du test de Hausman.",
+   "modele": "Les effets fixes contrôlent l'hétérogénéité individuelle constante dans le temps, même corrélée aux variables explicatives. Les effets aléatoires sont plus efficaces mais exigent l'absence de corrélation avec les régresseurs ; le test de Hausman aide à choisir entre les deux.",
+   "mots_cles": [
+    "fixe",
+    "aleatoire",
+    "heterogeneite|individuel",
+    "hausman|correl"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Pondérations d'enquête",
+   "question": "Pourquoi tenir compte des poids d'échantillonnage dans l'analyse d'une enquête ménages ?",
+   "modele": "Les ménages n'ont pas la même probabilité d'être sélectionnés et les non-réponses déséquilibrent l'échantillon. Les poids redressent ces écarts pour que les estimations soient représentatives de la population, sinon moyennes et proportions seraient biaisées.",
+   "mots_cles": [
+    "probabilite|selection|echantillon",
+    "representati|population",
+    "poids|ponder",
+    "biais|redress"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Taille d'effet et puissance",
+   "question": "Pourquoi une p-value seule ne suffit-elle pas et quel rôle jouent taille d'effet et puissance ?",
+   "modele": "La p-value dépend de la taille de l'échantillon et ne mesure pas l'importance d'un résultat. La taille d'effet quantifie l'ampleur de la différence, et la puissance est la probabilité de détecter un effet réel : une étude trop petite risque de manquer un effet existant.",
+   "mots_cles": [
+    "taille d'effet|ampleur|importance",
+    "echantillon|taille",
+    "puissance",
+    "effet reel|detect|erreur"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Causalité",
+   "question": "Pourquoi une régression ne suffit-elle pas toujours à établir un effet causal et que faut-il craindre ?",
+   "modele": "Une régression mesure des associations ; des variables omises, une causalité inverse ou une erreur de mesure créent de l'endogénéité qui biaise les coefficients. Pour identifier un effet causal, il faut une expérience, des variables instrumentales ou une stratégie quasi expérimentale.",
+   "mots_cles": [
+    "association|correlation",
+    "omis|inverse|endogen",
+    "biais",
+    "instrument|experience|quasi"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Reproductibilité",
+   "question": "Comment rendre une analyse statistique sous R reproductible et partageable ?",
+   "modele": "On écrit un script ou un document R Markdown qui enchaîne importation, nettoyage et analyse, avec set.seed pour les tirages aléatoires. On consigne les versions des packages avec sessionInfo ou renv et on n'écrase jamais les données brutes.",
+   "mots_cles": [
+    "script|markdown|document",
+    "set.seed|graine",
+    "version|package|renv|sessioninfo",
+    "brut|donnees"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Intervalle de confiance",
+   "question": "Comment interpréter correctement un intervalle de confiance à 95 % pour une moyenne ?",
+   "modele": "La procédure produit des intervalles qui contiennent la vraie moyenne dans 95 % des échantillons répétés. Elle ne signifie pas que la vraie valeur a 95 % de chances d'être dans cet intervalle précis ; un intervalle étroit indique une estimation précise.",
+   "mots_cles": [
+    "95",
+    "vraie|parametre|moyenne",
+    "echantillon|repet|procedure",
+    "precis|large|etroit|amplitude"
+   ]
   }
  ]
 }

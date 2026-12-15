@@ -1,0 +1,188 @@
+{
+ "code": "data_engineer",
+ "regle": "",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier tel que fourni (en-tête exclu) ?",
+   "reponse": 9360,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes sont des doublons exacts d'une ligne précédente ?",
+   "reponse": 360,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs distinctes brutes la colonne « operateur » contient-elle (sans aucun nettoyage, après suppression des doublons exacts) ?",
+   "reponse": 11,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien d'opérateurs distincts reste-t-il après suppression des espaces autour du texte et passage en minuscules ?",
+   "reponse": 3,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient « frais_fcfa » (après suppression des doublons exacts) ?",
+   "reponse": 429,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien d'identifiants « id_transaction » distincts le fichier contient-il ?",
+   "reponse": 9000,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes (après suppression des doublons exacts) ont un statut ECHEC ?",
+   "reponse": 693,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes (après suppression des doublons exacts) ont un horodatage égal à « 00/00/0000 » ?",
+   "reponse": 131,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Après suppression des doublons exacts et conversion de « montant_fcfa » en nombre (retrait de « FCFA » et des espaces), quel est le montant total en millions de FCFA ? (2 décimales)",
+   "reponse": 146.93,
+   "tol": 0.002,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le montant moyen d'une transaction SUCCES (même nettoyage) en FCFA ? (0 décimale)",
+   "reponse": 16285.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de régions distinctes obtient-on après suppression des espaces autour du texte et regroupement de « San Pedro » avec « San-Pédro » ?",
+   "reponse": 10,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien d'horodatages ne sont pas convertibles en date (formats valides : AAAA-MM-JJ hh:mm:ss, JJ/MM/AAAA hh:mm, AAAA/MM/JJ) ?",
+   "reponse": 131,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le taux d'échec (en % des lignes dédoublonnées) ? (2 décimales)",
+   "reponse": 7.7,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel opérateur (en minuscules, après nettoyage) compte le plus de transactions ?",
+   "reponse": "orange",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le rapport moyen frais / montant en % (lignes avec frais renseigné, même nettoyage) ? (3 décimales)",
+   "reponse": 1.0,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien d'agents distincts (id_agent) apparaissent dans les données dédoublonnées ?",
+   "reponse": 400,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Parmi les horodatages valides, quel mois (AAAA-MM) compte le plus de transactions ?",
+   "reponse": "2024-07",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Parmi les horodatages valides contenant une heure, quelle heure de la journée (0 à 23) compte le plus de transactions ?",
+   "reponse": 9,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le 99e percentile des montants nettoyés (FCFA, 0 décimale) ?",
+   "reponse": 96554.0,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Combien de transactions dépassent strictement ce 99e percentile ?",
+   "reponse": 90,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel opérateur réalise le plus gros montant total de transactions SUCCES ?",
+   "reponse": "orange",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le montant total (millions de FCFA) des transactions SUCCES de la région « San-Pédro » après correction des régions ? (2 décimales)",
+   "reponse": 19.18,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Combien de lignes restent après suppression des doublons sur « id_transaction » seul (en gardant la première occurrence) ?",
+   "reponse": 9000,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la médiane des montants nettoyés des transactions de plus de 10 000 FCFA ? (0 décimale)",
+   "reponse": 19950.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le nombre moyen de transactions par jour calendaire (parmi les horodatages valides) ? (2 décimales)",
+   "reponse": 24.3,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la part (en %) des transactions SUCCES de l'opérateur « orange » après nettoyage, parmi toutes les lignes dédoublonnées ? (2 décimales)",
+   "reponse": 40.04,
+   "tol": 0.005,
+   "type": "num"
+  }
+ ]
+}

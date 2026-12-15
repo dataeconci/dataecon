@@ -1,0 +1,188 @@
+{
+ "code": "analyste_logistique",
+ "regle": "Sauf indication contraire : supprimez d'abord les lignes entièrement identiques (doublons exacts), ignorez les valeurs manquantes dans chaque calcul, utilisez l'écart-type d'échantillon (n-1) et les quantiles par interpolation linéaire.",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier tel que fourni (en-tête exclu) ?",
+   "reponse": 6000,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes sont des doublons exacts d'une ligne précédente ?",
+   "reponse": 0,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient la colonne « poids_tonnes » (après suppression des doublons exacts) ?",
+   "reponse": 197,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « cout_fcfa » ? (2 décimales)",
+   "reponse": 25597.32,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la médiane de « cout_fcfa » ? (2 décimales)",
+   "reponse": 25400.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la modalité la plus fréquente de « mode_transport » ?",
+   "reponse": "Camion",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est l'écart-type de « cout_fcfa » ? (2 décimales)",
+   "reponse": 661.55,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « cout_fcfa » pour les lignes où « mode_transport » vaut « Maritime » ? (2 décimales)",
+   "reponse": 25297.88,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « destination » a la moyenne de « cout_fcfa » la plus élevée ?",
+   "reponse": "Ouagadougou",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est cette moyenne la plus élevée de « cout_fcfa » par « destination » ? (2 décimales)",
+   "reponse": 25653.61,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la corrélation de Pearson entre « cout_fcfa » et « distance_km » (lignes complètes) ? (3 décimales)",
+   "reponse": 0.569,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "On estime par MCO « cout_fcfa » = a + b × « distance_km ». Quelle est la valeur de la pente b ? (3 décimales)",
+   "reponse": 1.336,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de valeurs de « cout_fcfa » sont aberrantes selon la règle de l'écart interquartile (hors de [Q1 - 1,5 IQR ; Q3 + 1,5 IQR]) ?",
+   "reponse": 348,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Après imputation des valeurs manquantes de « poids_tonnes » par la médiane de la colonne, quel est l'écart-type de « poids_tonnes » ? (3 décimales)",
+   "reponse": 11.018,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le taux (en %) de « incident » égal à 1 parmi les lignes où « mode_transport » vaut « Camion » ? (2 décimales)",
+   "reponse": 6.71,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel mois (AAAA-MM) présente le total de « cout_fcfa » le plus élevé ?",
+   "reponse": "2023-12",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le R² de la régression MCO de « cout_fcfa » sur « distance_km » (avec constante) ? (3 décimales)",
+   "reponse": 0.324,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans la régression simple de « cout_fcfa » sur « distance_km », quelle est la statistique t de la pente ? (2 décimales)",
+   "reponse": 53.59,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le 95e percentile de « cout_fcfa » ? (2 décimales)",
+   "reponse": 26900.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Test t de Welch (variances inégales) de l'égalité des moyennes de « cout_fcfa » entre « Yamoussoukro » et « San-Pédro » de « destination » : quelle est la statistique t (« Yamoussoukro » moins « San-Pédro ») ? (2 décimales)",
+   "reponse": -0.34,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la statistique du khi-deux d'indépendance de Pearson (sans correction) entre « mode_transport » et « incident » ? (1 décimale)",
+   "reponse": 10.8,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle part (en %) du total de « cout_fcfa » représentent les 3 modalités les plus importantes de « mode_transport » ? (2 décimales)",
+   "reponse": 100.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "On estime une régression logistique de « incident » sur « distance_km » seule (avec constante). Quel est le coefficient de « distance_km » ? (4 décimales)",
+   "reponse": 0.0007,
+   "tol": 0.03,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans ce même modèle logistique, quel est l'odds ratio associé à une hausse d'une unité de « distance_km » ? (4 décimales)",
+   "reponse": 1.0007,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le coût par tonne-kilomètre (somme des coûts / somme de poids × distance, lignes avec poids renseigné) en FCFA ? (2 décimales)",
+   "reponse": 3.51,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la différence entre le retard moyen (heures) des trajets avec pluie et sans pluie (avec moins sans) ? (2 décimales)",
+   "reponse": 2.69,
+   "tol": 0.005,
+   "type": "num"
+  }
+ ]
+}

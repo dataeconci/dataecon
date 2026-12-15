@@ -145,6 +145,7 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
 from security import harden_config, init_security, password_problem, client_ip
 harden_config(app)
+ADMIN_EMAIL = (os.environ.get('ADMIN_EMAIL') or 'dataeconci@gmail.com').strip().lower()
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['REMEMBER_COOKIE_SAMESITE'] = 'Lax'
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'postgresql://dataecon:dataecon123@db:5432/dataecon')
@@ -2673,7 +2674,7 @@ def init_db():
         if not admin:
             admin = User(
                 username='admin',
-                email='admin@dataecon.ci',
+                email=ADMIN_EMAIL,
                 first_name='Admin',
                 last_name='DataEcon',
                 is_admin=True,
@@ -2686,6 +2687,16 @@ def init_db():
             db.session.add(admin)
             db.session.commit()
             print("Admin créé avec succès !")
+        elif (admin.email or '').lower() != ADMIN_EMAIL:
+            # synchronise l'adresse de l'administrateur avec ADMIN_EMAIL (sans toucher au mot de passe)
+            autre = User.query.filter(db.func.lower(User.email) == ADMIN_EMAIL, User.id != admin.id).first()
+            if autre:
+                print("ADMIN_EMAIL déjà utilisé par un autre compte : adresse de l'admin inchangée", flush=True)
+            else:
+                admin.email = ADMIN_EMAIL
+                admin.email_confirmed = True
+                db.session.commit()
+                print("Adresse de l'administrateur mise à jour", flush=True)
 
         existing_courses = db.session.execute(db.select(Course)).scalars().all()
         

@@ -491,6 +491,648 @@
    ],
    "correct": 0,
    "explication": "Un écart important entre la performance d'apprentissage et celle du test traduit un modèle trop adapté au bruit de l'apprentissage."
+  },
+  {
+   "id": "q36",
+   "theme": "Corrélation de Spearman",
+   "question": "Qu'affiche ce code ?",
+   "code": "import numpy as np\nfrom scipy import stats\nx = [1, 2, 3, 4]\ny = [1, 4, 9, 16]\nprint(round(stats.spearmanr(x, y)[0], 2), round(np.corrcoef(x, y)[0, 1], 2))",
+   "options": [
+    "0.98 1.0",
+    "1.0 1.0",
+    "1.0 0.98",
+    "0.98 0.98"
+   ],
+   "correct": 2,
+   "explication": "La relation est strictement croissante mais non linéaire : Spearman, fondé sur les rangs, vaut 1.0 alors que Pearson reste légèrement inférieur (0.98)."
+  },
+  {
+   "id": "q37",
+   "theme": "Test de normalité",
+   "question": "Quelle est l'hypothèse nulle du test de Shapiro-Wilk ?",
+   "code": "",
+   "options": [
+    "L'échantillon provient d'une loi normale",
+    "Les deux variances sont égales",
+    "Les moyennes de deux groupes sont égales",
+    "La série possède une racine unitaire"
+   ],
+   "correct": 0,
+   "explication": "Une p-value faible au test de Shapiro-Wilk conduit à rejeter la normalité des données."
+  },
+  {
+   "id": "q38",
+   "theme": "Tests non paramétriques",
+   "question": "Dans quel cas préfère-t-on le test de Mann-Whitney au test t de Student pour comparer deux groupes indépendants ?",
+   "code": "",
+   "options": [
+    "Lorsque les groupes sont appariés",
+    "Lorsque l'on compare trois groupes ou plus",
+    "Lorsque les variances sont parfaitement égales",
+    "Lorsque les distributions sont fortement asymétriques et les effectifs faibles"
+   ],
+   "correct": 3,
+   "explication": "Mann-Whitney compare les rangs et ne suppose pas la normalité, ce qui le rend adapté aux petits échantillons asymétriques."
+  },
+  {
+   "id": "q39",
+   "theme": "Comparaisons multiples",
+   "question": "On réalise 5 tests indépendants au seuil global de 5 % ; quel seuil par test la correction de Bonferroni impose-t-elle ?",
+   "code": "print(0.05 / 5)",
+   "options": [
+    "0.25",
+    "0.01",
+    "0.1",
+    "0.05"
+   ],
+   "correct": 1,
+   "explication": "Bonferroni divise le seuil global par le nombre de tests pour contenir le risque global de faux positifs : 0.05 / 5 = 0.01."
+  },
+  {
+   "id": "q40",
+   "theme": "Taille d'effet",
+   "question": "Qu'affiche ce code ?",
+   "code": "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([3, 4, 5])\nsp = np.sqrt((a.var(ddof=1) + b.var(ddof=1)) / 2)\nprint((b.mean() - a.mean()) / sp)",
+   "options": [
+    "1.0",
+    "2.0",
+    "4.0",
+    "0.5"
+   ],
+   "correct": 1,
+   "explication": "Le d de Cohen est l'écart de moyennes (2) divisé par l'écart-type poolé (1) : 2.0, soit un effet très grand."
+  },
+  {
+   "id": "q41",
+   "theme": "Erreur standard de la moyenne",
+   "question": "Qu'affiche ce code ?",
+   "code": "from scipy import stats\nprint(round(stats.sem([2, 4, 6, 8]), 2))",
+   "options": [
+    "2.58",
+    "0.65",
+    "2.24",
+    "1.29"
+   ],
+   "correct": 3,
+   "explication": "L'erreur standard est l'écart-type corrigé (2.58) divisé par la racine de n = 4, soit 1.29."
+  },
+  {
+   "id": "q42",
+   "theme": "Erreurs standard robustes",
+   "question": "Qu'affiche ce code ?",
+   "code": "import numpy as np\nimport pandas as pd\nimport statsmodels.formula.api as smf\ndf = pd.DataFrame({'x': [1, 2, 3, 4, 5, 6], 'y': [2, 4, 5, 9, 9, 14]})\nm1 = smf.ols('y ~ x', df).fit()\nm2 = smf.ols('y ~ x', df).fit(cov_type='HC1')\nprint(np.allclose(m1.params, m2.params), np.allclose(m1.bse, m2.bse))",
+   "options": [
+    "True False",
+    "False False",
+    "True True",
+    "False True"
+   ],
+   "correct": 0,
+   "explication": "cov_type='HC1' ne change pas les coefficients estimés mais recalcule les erreurs standard, donc les statistiques t et les p-values."
+  },
+  {
+   "id": "q43",
+   "theme": "Hétéroscédasticité",
+   "question": "Quel test vérifie l'hypothèse d'homoscédasticité des résidus d'une régression ?",
+   "code": "",
+   "options": [
+    "Le test de Jarque-Bera",
+    "Le test de Durbin-Watson",
+    "Le test de Breusch-Pagan",
+    "Le test de Dickey-Fuller"
+   ],
+   "correct": 2,
+   "explication": "Breusch-Pagan teste si la variance des résidus dépend des variables explicatives ; Jarque-Bera concerne la normalité et Durbin-Watson l'autocorrélation."
+  },
+  {
+   "id": "q44",
+   "theme": "Interprétation d'une variable binaire",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\nimport statsmodels.formula.api as smf\ndf = pd.DataFrame({'d': [0, 0, 1, 1], 'y': [10, 12, 20, 22]})\nm = smf.ols('y ~ d', df).fit()\nprint(round(m.params['d'], 1))",
+   "options": [
+    "21.0",
+    "11.0",
+    "2.0",
+    "10.0"
+   ],
+   "correct": 3,
+   "explication": "Le coefficient d'une indicatrice est l'écart de moyenne entre les groupes : 21 - 11 = 10.0."
+  },
+  {
+   "id": "q45",
+   "theme": "R² ajusté",
+   "question": "Pourquoi le R² ajusté est-il préféré au R² pour comparer des modèles de tailles différentes ?",
+   "code": "",
+   "options": [
+    "Il mesure la significativité de chaque coefficient",
+    "Il pénalise l'ajout de variables peu utiles, alors que le R² ne diminue jamais",
+    "Il est toujours supérieur au R² simple",
+    "Il corrige l'autocorrélation des résidus"
+   ],
+   "correct": 1,
+   "explication": "Ajouter une variable fait mécaniquement monter le R² ; le R² ajusté tient compte du nombre de paramètres et peut baisser."
+  },
+  {
+   "id": "q46",
+   "theme": "Termes d'interaction",
+   "question": "Qu'affiche ce code ?",
+   "code": "import pandas as pd\nimport statsmodels.formula.api as smf\ndf = pd.DataFrame({'x': [1, 2, 3, 4, 5, 6], 'd': [0, 1, 0, 1, 0, 1], 'y': [2, 5, 4, 9, 7, 12]})\nprint(list(smf.ols('y ~ x * d', df).fit().params.index))",
+   "options": [
+    "['Intercept', 'x', 'd']",
+    "['Intercept', 'x:d']",
+    "['Intercept', 'x', 'd', 'x:d']",
+    "['x', 'd', 'x:d']"
+   ],
+   "correct": 2,
+   "explication": "La formule x * d équivaut à x + d + x:d : elle ajoute les deux effets principaux et leur interaction, en plus de la constante."
+  },
+  {
+   "id": "q47",
+   "theme": "Identification d'un AR(1)",
+   "question": "Une série stationnaire a une ACF qui décroît progressivement et une PACF qui s'annule après le retard 1. Quel modèle suggère-t-on ?",
+   "code": "",
+   "options": [
+    "Un processus autorégressif d'ordre 1, AR(1)",
+    "Une moyenne mobile d'ordre 1, MA(1)",
+    "Un bruit blanc",
+    "Une marche aléatoire"
+   ],
+   "correct": 0,
+   "explication": "Une PACF qui se coupe après le retard p est la signature d'un AR(p) ; pour un MA(q) c'est l'ACF qui se coupe."
+  },
+  {
+   "id": "q48",
+   "theme": "Pipeline et validation croisée",
+   "question": "Quel est l'avantage d'un Pipeline scikit-learn combinant standardisation et modèle dans une validation croisée ?",
+   "code": "",
+   "options": [
+    "Le standardiseur est réajusté sur chaque pli d'apprentissage, ce qui évite la fuite d'information",
+    "Il rend le modèle plus précis quels que soient les données",
+    "Il supprime le besoin de jeu de test",
+    "Il garantit des coefficients non biaisés"
+   ],
+   "correct": 0,
+   "explication": "Chaque pli ajuste le scaler uniquement sur ses données d'apprentissage, ce qui évite que le pli de validation influence la transformation."
+  },
+  {
+   "id": "q49",
+   "theme": "Échantillonnage stratifié",
+   "question": "Combien de cas positifs contient l'échantillon de test ?",
+   "code": "from sklearn.model_selection import train_test_split\ny = [0] * 8 + [1] * 2\nX = list(range(10))\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.5, stratify=y, random_state=0)\nprint(sum(y_te))",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "5"
+   ],
+   "correct": 2,
+   "explication": "stratify=y conserve la proportion de 20 % de positifs dans chaque échantillon : 1 positif sur 5 observations de test."
+  },
+  {
+   "id": "q50",
+   "theme": "Matrice de confusion",
+   "question": "Qu'affiche ce code ?",
+   "code": "from sklearn.metrics import confusion_matrix\nprint(confusion_matrix([0, 1, 1, 0, 1], [0, 1, 0, 0, 1]).ravel().tolist())",
+   "options": [
+    "[2, 1, 0, 2]",
+    "[2, 0, 1, 2]",
+    "[1, 2, 2, 0]",
+    "[0, 2, 1, 2]"
+   ],
+   "correct": 1,
+   "explication": "L'ordre est (vrais négatifs, faux positifs, faux négatifs, vrais positifs) : 2, 0, 1, 2."
+  },
+  {
+   "id": "q51",
+   "theme": "Score F1",
+   "question": "Qu'affiche ce code ?",
+   "code": "from sklearn.metrics import f1_score\nprint(round(f1_score([1, 1, 0, 0], [1, 0, 0, 0]), 2))",
+   "options": [
+    "0.5",
+    "1.0",
+    "0.75",
+    "0.67"
+   ],
+   "correct": 3,
+   "explication": "La précision vaut 1 et le rappel 0.5 ; leur moyenne harmonique 2 x 1 x 0.5 / 1.5 donne 0.67."
+  },
+  {
+   "id": "q52",
+   "theme": "Aire sous la courbe ROC",
+   "question": "Qu'affiche ce code ?",
+   "code": "from sklearn.metrics import roc_auc_score\nprint(roc_auc_score([0, 0, 1, 1], [0.1, 0.4, 0.35, 0.8]))",
+   "options": [
+    "1.0",
+    "0.75",
+    "0.5",
+    "0.25"
+   ],
+   "correct": 1,
+   "explication": "L'AUC est la probabilité qu'un positif reçoive un score supérieur à celui d'un négatif : 3 paires sur 4 sont bien ordonnées."
+  },
+  {
+   "id": "q53",
+   "theme": "Standardisation",
+   "question": "Qu'affiche ce code ?",
+   "code": "from sklearn.preprocessing import StandardScaler\nprint(StandardScaler().fit_transform([[1], [2], [3]]).ravel().round(2).tolist())",
+   "options": [
+    "[-1.22, 0.0, 1.22]",
+    "[-1.0, 0.0, 1.0]",
+    "[0.0, 0.5, 1.0]",
+    "[-1.5, 0.0, 1.5]"
+   ],
+   "correct": 0,
+   "explication": "StandardScaler centre sur la moyenne (2) et divise par l'écart-type de population (0.816) : -1.22, 0.0 et 1.22."
+  },
+  {
+   "id": "q54",
+   "theme": "Importance des variables",
+   "question": "Qu'affiche ce code ?",
+   "code": "import numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\nrng = np.random.RandomState(0)\nX = rng.rand(60, 3)\ny = (X[:, 0] > 0.5).astype(int)\nrf = RandomForestClassifier(n_estimators=20, random_state=0).fit(X, y)\nprint(round(rf.feature_importances_.sum(), 1), rf.feature_importances_.argmax())",
+   "options": [
+    "3.0 2",
+    "0.5 0",
+    "1.0 1",
+    "1.0 0"
+   ],
+   "correct": 3,
+   "explication": "Les importances sont normalisées pour sommer à 1 et la variable 0, seule à déterminer y, est la plus importante."
+  },
+  {
+   "id": "q55",
+   "theme": "Validation temporelle",
+   "question": "Pourquoi utilise-t-on TimeSeriesSplit plutôt qu'une validation croisée aléatoire pour une série temporelle ?",
+   "code": "",
+   "options": [
+    "Pour augmenter le nombre d'observations disponibles",
+    "Pour rendre la série stationnaire",
+    "Pour entraîner uniquement sur le passé et tester sur le futur, sans fuite temporelle",
+    "Pour équilibrer les classes"
+   ],
+   "correct": 2,
+   "explication": "Mélanger les dates ferait apprendre au modèle sur des observations postérieures à celles qu'il doit prévoir, ce qui gonfle artificiellement la performance."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Visualisation",
+   "question": "Comment choisissez-vous entre un histogramme, un boxplot et un nuage de points pour explorer vos données ?",
+   "modele": "L'histogramme montre la distribution d'une variable quantitative, le boxplot résume médiane, quartiles et valeurs aberrantes et facilite la comparaison entre groupes, et le nuage de points révèle la relation entre deux variables quantitatives. Le choix dépend donc de la question posée.",
+   "mots_cles": [
+    "histogramme|distribution",
+    "boxplot|boite|quartile|aberrant",
+    "nuage|relation|deux variables",
+    "choix|depend|objectif"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Visualisation",
+   "question": "Quelles qualités doit présenter un graphique destiné à un rapport professionnel ?",
+   "modele": "Il doit avoir un titre explicite, des axes nommés avec leurs unités, une légende lisible et un choix de graphique adapté à la donnée. On évite les éléments décoratifs et on veille à ce que les échelles ne trompent pas le lecteur.",
+   "mots_cles": [
+    "titre",
+    "axe|unite|legende",
+    "adapte|choix|type de graphique",
+    "lisib|echelle|trompe|clair"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Statistiques descriptives",
+   "question": "Pourquoi la médiane et l'écart interquartile sont-ils plus adaptés que la moyenne et l'écart-type pour une variable fortement asymétrique ?",
+   "modele": "La moyenne et l'écart-type sont sensibles aux valeurs extrêmes qui les tirent vers le haut. La médiane et l'écart interquartile reposent sur les rangs et décrivent la majorité des observations sans être déformés par les queues de distribution.",
+   "mots_cles": [
+    "extreme|aberrant|queue",
+    "sensible",
+    "rang|robuste|resistant",
+    "asymetr|majorite|typique"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Statistiques descriptives",
+   "question": "Expliquez la règle de l'IQR pour détecter les valeurs aberrantes et ses limites.",
+   "modele": "On calcule IQR = Q3 - Q1 et l'on considère comme aberrantes les valeurs situées hors de l'intervalle [Q1 - 1,5 x IQR ; Q3 + 1,5 x IQR]. Elle ne prouve pas qu'une valeur soit erronée : il faut examiner le contexte avant de la supprimer ou de la conserver.",
+   "mots_cles": [
+    "q3|quartile|iqr",
+    "1.5|1,5|bornes|seuil",
+    "aberrant|extreme",
+    "contexte|erreur|verifier|supprim"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Statistiques descriptives",
+   "question": "Que mesurent l'asymétrie et l'aplatissement, et comment les interprète-t-on ?",
+   "modele": "L'asymétrie (skewness) indique si la distribution est étirée à droite (valeur positive) ou à gauche (négative). L'aplatissement (kurtosis) mesure l'épaisseur des queues ; un kurtosis élevé signale des valeurs extrêmes plus fréquentes que dans une loi normale.",
+   "mots_cles": [
+    "asymetr|skew",
+    "droite|gauche|positi|negati",
+    "aplatissement|kurtosis",
+    "queue|extreme|normale"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Corrélation",
+   "question": "Expliquez la différence entre les corrélations de Pearson et de Spearman et quand préférer la seconde.",
+   "modele": "Pearson mesure la liaison linéaire entre deux variables quantitatives et est sensible aux valeurs extrêmes. Spearman travaille sur les rangs : elle détecte toute relation monotone et convient aux données ordinales, asymétriques ou comportant des aberrants.",
+   "mots_cles": [
+    "pearson|lineaire",
+    "spearman|rang",
+    "monotone|ordinal",
+    "extreme|aberrant|asymetr|robuste"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Corrélation",
+   "question": "Pourquoi une corrélation forte n'établit-elle pas une relation de cause à effet ? Donnez deux explications possibles.",
+   "modele": "Deux variables peuvent évoluer ensemble à cause d'un facteur commun non observé, appelé variable de confusion, ou parce que le sens de la causalité est inverse. La corrélation peut aussi être fortuite, comme entre deux tendances temporelles.",
+   "mots_cles": [
+    "confusion|facteur commun|tierce|omise",
+    "inverse|sens|reciproque",
+    "fortuite|hasard|spurieuse|tendance",
+    "causal|cause"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Corrélation",
+   "question": "Comment lire et vérifier une matrice de corrélation avant de modéliser ?",
+   "modele": "On repère les paires de variables très corrélées, signe d'un risque de multicolinéarité, et celles liées à la variable cible. On complète par des nuages de points car un coefficient résumant une relation peut cacher une forme non linéaire ou des valeurs aberrantes.",
+   "mots_cles": [
+    "multicolineaire|colinear|tres correle",
+    "cible|expliquer|dependante",
+    "nuage|graphique|visuel",
+    "non lineaire|aberrant|forme"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Tests statistiques",
+   "question": "Expliquez la logique d'un test d'hypothèse et le rôle de la p-value.",
+   "modele": "On pose une hypothèse nulle H0 et une alternative, on calcule une statistique de test, puis la p-value, probabilité d'observer un résultat au moins aussi extrême si H0 est vraie. Si elle est inférieure au seuil, par exemple 5 %, on rejette H0 ; une p-value n'est pas la probabilité que H0 soit vraie.",
+   "mots_cles": [
+    "h0|nulle",
+    "statistique|test",
+    "p-value|probabilite|extreme",
+    "seuil|rejette|rejet"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Tests statistiques",
+   "question": "Quelles sont les hypothèses du test t de Student pour deux échantillons indépendants et que faire si elles ne sont pas satisfaites ?",
+   "modele": "Il suppose l'indépendance des observations, des distributions approximativement normales et, dans sa version classique, des variances égales. Sinon, on utilise le test de Welch si les variances diffèrent, ou un test non paramétrique comme Mann-Whitney.",
+   "mots_cles": [
+    "independan",
+    "normal",
+    "variance",
+    "welch|mann|non parametrique"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Tests statistiques",
+   "question": "Quand utilise-t-on le test du khi-deux d'indépendance et comment conclure ?",
+   "modele": "Il s'applique à deux variables qualitatives croisées dans un tableau de contingence. On compare les effectifs observés aux effectifs théoriques sous indépendance ; si la p-value est inférieure au seuil, on conclut à une association entre les variables.",
+   "mots_cles": [
+    "qualitative|categor",
+    "contingence|croise|tableau",
+    "observe|theorique|attendu",
+    "independance|association|p-value"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Tests statistiques",
+   "question": "Quelle différence faites-vous entre significativité statistique et importance pratique d'un effet ?",
+   "modele": "Avec un grand échantillon, un effet minuscule peut être statistiquement significatif sans intérêt concret. On complète donc la p-value par la taille d'effet et un intervalle de confiance pour juger de l'ampleur réelle.",
+   "mots_cles": [
+    "grand echantillon|taille|effectif",
+    "significati",
+    "taille d'effet|ampleur|effet",
+    "intervalle|confiance|pratique"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Régression",
+   "question": "Comment interprète-t-on la pente et la constante d'une régression linéaire simple ?",
+   "modele": "La pente est la variation moyenne prédite de y quand x augmente d'une unité. La constante est la valeur prédite de y lorsque x vaut zéro, qui n'a un sens concret que si zéro appartient au domaine des données.",
+   "mots_cles": [
+    "pente|coefficient",
+    "unite|augmente",
+    "constante|ordonnee",
+    "zero|sens|domaine"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Régression",
+   "question": "Quelles hypothèses sous-tendent les moindres carrés ordinaires et comment les vérifie-t-on sur les résidus ?",
+   "modele": "On suppose la linéarité, l'indépendance des erreurs, une variance constante et une distribution approximativement normale des résidus. On les contrôle par un graphique des résidus contre les valeurs ajustées, un QQ-plot et des tests comme Breusch-Pagan ou Durbin-Watson.",
+   "mots_cles": [
+    "lineaire|linearite",
+    "independan|autocorrelation|durbin",
+    "variance|homoscedast|breusch",
+    "residu|qq|normal"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Régression",
+   "question": "Comment interprète-t-on un coefficient dans un modèle log-linéaire log(y) sur x ?",
+   "modele": "Le coefficient multiplié par 100 donne approximativement la variation relative en pourcentage de y pour une unité de x supplémentaire. Par exemple 0,05 correspond à environ 5 % de hausse de y.",
+   "mots_cles": [
+    "pourcent|%|relative",
+    "unite|supplementaire",
+    "approximati|environ",
+    "log|multipli|100"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Régression multiple",
+   "question": "Que signifie « toutes choses égales par ailleurs » dans l'interprétation d'un coefficient de régression multiple ?",
+   "modele": "Le coefficient d'une variable mesure son effet associé sur y lorsque les autres variables du modèle sont maintenues constantes. Il est donc différent de la relation brute observée entre cette variable et y seule.",
+   "mots_cles": [
+    "constant|fixe|maintenu",
+    "autres variables|autres",
+    "effet|association|variation",
+    "brute|simple|isole"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Régression multiple",
+   "question": "Qu'est-ce que la multicolinéarité, comment la détecte-t-on et quelles conséquences a-t-elle ?",
+   "modele": "C'est une forte corrélation entre variables explicatives, détectée par une matrice de corrélation ou des VIF élevés (supérieurs à 5 ou 10). Elle rend les coefficients instables, avec des erreurs standard gonflées, sans nuire forcément à la qualité de prédiction globale.",
+   "mots_cles": [
+    "correlation|correle|explicative",
+    "vif|facteur d'inflation",
+    "instable|erreur standard|gonfl",
+    "prediction|coefficient"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Régression multiple",
+   "question": "Comment intègre-t-on une variable qualitative dans une régression et comment lire son coefficient ?",
+   "modele": "On la transforme en variables indicatrices, avec une modalité de référence omise pour éviter la colinéarité parfaite. Chaque coefficient mesure l'écart moyen de y entre la modalité et la référence, à autres variables constantes.",
+   "mots_cles": [
+    "indicatrice|dummy|binaire|codage",
+    "reference|omise",
+    "ecart|difference",
+    "constant|autres"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Séries temporelles",
+   "question": "Qu'est-ce que la stationnarité et comment la teste-t-on ?",
+   "modele": "Une série est stationnaire si sa moyenne, sa variance et ses autocovariances ne dépendent pas du temps. On l'évalue par un graphique, l'ACF et le test de Dickey-Fuller augmenté dont l'hypothèse nulle est une racine unitaire.",
+   "mots_cles": [
+    "moyenne|variance|constant",
+    "temps|stable",
+    "dickey|adf|racine",
+    "acf|graphique|autocorrelation"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Séries temporelles",
+   "question": "Pourquoi différencie-t-on une série et quel est le risque de la sur-différenciation ?",
+   "modele": "La différenciation supprime la tendance stochastique et rend la série stationnaire en travaillant sur les variations. La sur-différenciation introduit une autocorrélation artificielle et accroît la variance sans apporter d'information.",
+   "mots_cles": [
+    "tendance|stationnaire",
+    "variation|difference",
+    "autocorrelation|artificiel",
+    "variance|information"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Séries temporelles",
+   "question": "Comment interprétez-vous une moyenne mobile et quel est le compromis dans le choix de la fenêtre ?",
+   "modele": "La moyenne mobile lisse les fluctuations de court terme pour faire ressortir la tendance. Une fenêtre large lisse davantage mais réagit lentement et perd des observations en début de série, tandis qu'une fenêtre courte reste proche des données et bruitée.",
+   "mots_cles": [
+    "lisse|fluctuation|bruit",
+    "tendance",
+    "fenetre|large|courte",
+    "lent|reactiv|perd|retard"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Machine learning",
+   "question": "Pourquoi sépare-t-on les données en échantillons d'apprentissage et de test ?",
+   "modele": "Évaluer un modèle sur les données d'apprentissage ayant servi à l'ajuster donne une performance trop optimiste. L'échantillon de test, mis de côté, fournit une estimation honnête de la capacité de généralisation à de nouvelles données.",
+   "mots_cles": [
+    "apprentissage|entrainement",
+    "test|mis de cote",
+    "optimiste|surestim|biais",
+    "generalis|nouvelles donnees"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Machine learning",
+   "question": "Expliquez le surapprentissage et les moyens de s'en protéger.",
+   "modele": "Un modèle surappris mémorise le bruit de l'échantillon d'apprentissage et généralise mal : score élevé en apprentissage mais faible en test. On le limite par la régularisation, la validation croisée, un modèle plus simple ou davantage de données.",
+   "mots_cles": [
+    "bruit|memoris",
+    "test|generalis",
+    "regularis|ridge|lasso",
+    "validation croisee|simple|donnees"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Machine learning",
+   "question": "Qu'est-ce que la fuite d'information (data leakage) et donnez un exemple.",
+   "modele": "C'est l'utilisation lors de l'apprentissage d'informations indisponibles en situation réelle, ce qui gonfle les performances. Par exemple standardiser tout le jeu de données avant la séparation, ou inclure une variable calculée à partir de la cible.",
+   "mots_cles": [
+    "information|test|futur",
+    "apprentissage|entrainement",
+    "gonfl|optimiste|surestim",
+    "standardis|cible|separation"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Machine learning",
+   "question": "Pourquoi l'exactitude seule est-elle trompeuse avec des classes déséquilibrées et quelles métriques utiliser ?",
+   "modele": "Si 95 % des observations sont négatives, un modèle qui prédit toujours négatif atteint 95 % d'exactitude sans détecter aucun positif. Il vaut mieux examiner la précision, le rappel, le score F1 ou l'AUC.",
+   "mots_cles": [
+    "desequilibr|majoritaire|95",
+    "exactitude|accuracy",
+    "rappel|recall",
+    "precision|f1|auc"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Machine learning",
+   "question": "Expliquez l'arbitrage biais-variance à travers la régularisation Ridge ou Lasso.",
+   "modele": "Augmenter la pénalisation réduit la variance en contraignant les coefficients mais introduit du biais. Ridge rétrécit les coefficients vers zéro, Lasso peut en annuler certains et sélectionne ainsi des variables ; le paramètre alpha se choisit par validation croisée.",
+   "mots_cles": [
+    "biais",
+    "variance",
+    "coefficient|penalis|retreci",
+    "alpha|validation croisee|selection|annul"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Machine learning",
+   "question": "Comment procède-t-on pour comparer et choisir un modèle prédictif de façon rigoureuse ?",
+   "modele": "On définit une métrique adaptée au problème, on compare les modèles par validation croisée sur l'échantillon d'apprentissage et l'on règle les hyperparamètres. Le meilleur modèle n'est évalué qu'une fois sur l'échantillon de test, et l'on privilégie la simplicité à performance voisine.",
+   "mots_cles": [
+    "metrique|critere",
+    "validation croisee",
+    "hyperparametre|reglage|grille",
+    "test|simplic|parcimon"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Régression",
+   "question": "Que faire lorsque les résidus d'une régression sont hétéroscédastiques ?",
+   "modele": "On peut utiliser des erreurs standard robustes (HC1 ou HC3) qui corrigent les tests sans changer les coefficients estimés. On peut aussi transformer la variable à expliquer, par exemple en logarithme, ou recourir aux moindres carrés pondérés.",
+   "mots_cles": [
+    "robuste|hc1|hc3|white",
+    "coefficient|estim",
+    "logarithme|transform",
+    "pondere|moindres carres"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Tests statistiques",
+   "question": "Pourquoi faut-il corriger le seuil lorsque l'on réalise de nombreux tests simultanés ?",
+   "modele": "Chaque test au seuil de 5 % a un risque de faux positif ; en multipliant les tests, la probabilité d'au moins une fausse découverte augmente fortement. Des corrections comme Bonferroni ou Benjamini-Hochberg contrôlent ce risque global.",
+   "mots_cles": [
+    "faux positif|fausse decouverte|erreur de type",
+    "multipli|nombreux|plusieurs tests",
+    "bonferroni|benjamini|correction",
+    "risque|probabilite|global"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Machine learning",
+   "question": "Quel est l'intérêt de la validation croisée à k plis par rapport à une seule séparation apprentissage-test ?",
+   "modele": "Elle estime la performance en moyenne sur k découpages différents, ce qui réduit la dépendance à un tirage chanceux ou malchanceux. Chaque observation sert tour à tour à l'apprentissage et à la validation, et l'écart-type des scores renseigne sur la stabilité du modèle.",
+   "mots_cles": [
+    "k plis|decoupage|pli|fold",
+    "moyenne|stabilite|ecart-type",
+    "tirage|dependance|hasard|variabilit",
+    "apprentissage|validation|observation"
+   ]
   }
  ]
 }

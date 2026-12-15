@@ -3,8 +3,11 @@
 Examens de certification et certificats DataEcon.Ci
 
 Règles :
-- un examen par cours (outil + niveau) : 30 questions tirées au hasard dans la banque de 35,
-  options mélangées, durée limitée, note de passage 70 %
+- un examen par cours (outil + niveau), en 3 parties :
+    A. 40 questions à choix multiple tirées au hasard (options mélangées)
+    B. 25 questions à réponse rédigée (correction par concepts attendus)
+    C. un atelier pratique sur un jeu de données de plus de 5000 observations, selon le métier choisi
+  durée limitée (3 h), pondération 30/30/40, note de passage 70 % avec au moins 50 % à chaque partie
 - 2 tentatives maximum ; après 2 échecs consécutifs, nouvelle tentative possible
   30 jours après le second échec
 - la correction se fait uniquement côté serveur
@@ -24,9 +27,13 @@ from flask_login import login_required, current_user
 OUTILS = {'python': 'Python', 'r': 'R', 'sql': 'SQL', 'tableau': 'Tableau', 'smartpls': 'SmartPLS', 'powerbi': 'Power BI'}
 NIVEAUX = {'debutant': 'Débutant', 'intermediaire': 'Intermédiaire', 'avance': 'Avancé'}
 
-NB_QUESTIONS = 30
-DUREE_MIN = 45
-NOTE_PASSAGE = 70          # pourcentage
+NB_QCM = 40
+NB_OUVERTES = 25
+NB_QUESTIONS = NB_QCM + NB_OUVERTES      # compatibilité
+DUREE_MIN = 180
+NOTE_PASSAGE = 70          # pourcentage global
+MIN_PARTIE = 50            # pourcentage minimal dans chaque partie
+POIDS = {'qcm': 30, 'ouvertes': 30, 'pratique': 40}
 MAX_TENTATIVES = 2
 BLOCAGE_JOURS = 30
 
@@ -78,7 +85,47 @@ def charger_banque(outil, niveau):
         return json.load(f).get('questions', [])
 
 
-def tirer_questions(banque, n=NB_QUESTIONS):
+def charger_ouvertes(outil, niveau):
+    chemin = os.path.join(EXAM_DIR, f'{outil}_{niveau}.json')
+    if not os.path.exists(chemin):
+        return []
+    with open(chemin, 'r', encoding='utf-8') as f:
+        return json.load(f).get('ouvertes', [])
+
+
+_METIERS = None
+
+
+def charger_metiers():
+    global _METIERS
+    if _METIERS is None:
+        chemin = os.path.join(os.path.dirname(__file__), 'data', 'metiers.json')
+        try:
+            with open(chemin, 'r', encoding='utf-8') as f:
+                _METIERS = {m['code']: m for m in json.load(f)}
+        except Exception:
+            _METIERS = {}
+    return _METIERS
+
+
+def charger_pratique(metier):
+    chemin = os.path.join(EXAM_DIR, 'pratique', f'{metier}.json')
+    if metier not in charger_metiers() or not os.path.exists(chemin):
+        return {'regle': '', 'taches': []}
+    with open(chemin, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+
+def taches_niveau(metier, niveau):
+    """Liste de (indice, tâche) du niveau demandé."""
+    return [(i, t) for i, t in enumerate(charger_pratique(metier)['taches']) if t['niveau'] == niveau]
+
+
+def examen_disponible(outil, niveau):
+    return len(charger_banque(outil, niveau)) >= 30 and bool(charger_metiers())
+
+
+def tirer_questions(banque, n=NB_QCM):
     """Tire n questions et mélange les options. Retourne la liste de dicts stockés en base."""
     choix = random.sample(banque, min(n, len(banque)))
     sortie = []
@@ -87,6 +134,77 @@ def tirer_questions(banque, n=NB_QUESTIONS):
         random.shuffle(ordre)
         sortie.append({'id': q['id'], 'ordre': ordre})
     return sortie
+
+
+def tirer_examen(outil, niveau, metier):
+    """Tirage complet des trois parties (stocké en base)."""
+    banque_o = charger_ouvertes(outil, niveau)
+    ouv = random.sample(banque_o, NB_OUVERTES) if len(banque_o) >= NB_OUVERTES else []
+    return {'qcm': tirer_questions(charger_banque(outil, niveau)), 'ouvertes': [q['id'] for q in ouv],
+            'pratique': [i for i, _ in taches_niveau(metier, niveau)]}
+
+
+def _norm(txt):
+    import unicodedata, re
+    t = unicodedata.normalize('NFKD', str(txt or '')).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9%.]+', ' ', t).strip()
+
+
+def corriger_ouvertes(banque, ids, reponses):
+    """Chaque question porte des groupes de concepts attendus (alternatives séparées par |).
+    Score de la question = part des groupes retrouvés dans la réponse (réponse d'au moins 3 mots)."""
+    par_id = {q['id']: q for q in banque}
+    total, details = 0.0, []
+    for qid in ids:
+        q = par_id.get(qid)
+        if not q:
+            continue
+        rep = (reponses.get(qid) or '')[:1500]
+        n = _norm(rep)
+        trouves, manques = [], []
+        for g in q.get('mots_cles', []):
+            alts = [_norm(a) for a in str(g).split('|') if _norm(a)]
+            (trouves if len(n.split()) >= 3 and any(a in n for a in alts) else manques).append(str(g).split('|')[0])
+        nb = max(1, len(q.get('mots_cles', [])))
+        sc = len(trouves) / nb
+        total += sc
+        details.append({'theme': q.get('theme', ''), 'question': q['question'], 'reponse': rep, 'score': round(sc, 2),
+                        'trouves': trouves, 'manques': manques, 'modele': q.get('modele', '')})
+    return round(100.0 * total / max(1, len(details)), 1), details
+
+
+def _nombre(v):
+    import re
+    t = str(v or '').replace('\u00a0', ' ').replace('\u202f', ' ').lower()
+    t = re.sub(r'(fcfa|f cfa|xof|%|millions?|m)\b', '', t).replace(' ', '').replace(',', '.')
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def corriger_pratique(metier, indices, reponses):
+    taches = charger_pratique(metier)['taches']
+    ok_n, details = 0, []
+    for i in indices:
+        if i >= len(taches):
+            continue
+        t = taches[i]
+        rep = (reponses.get(str(i)) or '').strip()
+        if t['type'] == 'txt':
+            ok = bool(rep) and _norm(rep) == _norm(t['reponse'])
+        else:
+            v = _nombre(rep)
+            att = float(t['reponse'])
+            if v is None:
+                ok = False
+            elif t['tol'] == 0:
+                ok = abs(v - att) < 0.5
+            else:
+                ok = abs(v - att) <= max(t['tol'] * abs(att), 0.0051)
+        ok_n += 1 if ok else 0
+        details.append({'enonce': t['enonce'], 'reponse': rep, 'ok': ok})
+    return round(100.0 * ok_n / max(1, len(details)), 1), details
 
 
 def corriger(banque, tirage, reponses):
@@ -251,7 +369,9 @@ def init_certification(app, db, User, notify=None):
         submitted_at = db.Column(db.DateTime)
         score = db.Column(db.Float)
         passed = db.Column(db.Boolean, default=False)
-        tirage = db.Column(db.Text, nullable=False)       # JSON [{id, ordre}]
+        tirage = db.Column(db.Text, nullable=False)       # JSON {qcm:[{id,ordre}], ouvertes:[id], pratique:[indices]}
+        metier = db.Column(db.String(40))
+        scores = db.Column(db.Text)                       # JSON {qcm, ouvertes, pratique}
         reponses = db.Column(db.Text)                     # JSON {id: index}
         details = db.Column(db.Text)                      # JSON corrigé
 
@@ -286,6 +406,8 @@ def init_certification(app, db, User, notify=None):
             db.session.execute(text("ALTER TABLE certificate ADD COLUMN IF NOT EXISTS wave_tel VARCHAR(30)"))
             db.session.execute(text("ALTER TABLE certificate ADD COLUMN IF NOT EXISTS paiement_declare_at TIMESTAMP"))
             db.session.execute(text("ALTER TABLE certificate ADD COLUMN IF NOT EXISTS paye_at TIMESTAMP"))
+            db.session.execute(text("ALTER TABLE exam_attempt ADD COLUMN IF NOT EXISTS metier VARCHAR(40)"))
+            db.session.execute(text("ALTER TABLE exam_attempt ADD COLUMN IF NOT EXISTS scores TEXT"))
             db.session.commit()
         except Exception as e:
             print(f"Migration paiement certificat : {e}", flush=True)
@@ -307,15 +429,39 @@ def init_certification(app, db, User, notify=None):
         n = f'{user.first_name or ""} {user.last_name or ""}'.strip()
         return n or user.username
 
+    def _repons(att):
+        """Réponses sauvegardées au format {'q': {}, 'o': {}, 'p': {}} (ancien format = QCM seul)."""
+        try:
+            d = json.loads(att.reponses) if att.reponses else {}
+        except Exception:
+            d = {}
+        if not isinstance(d, dict) or not ({'q', 'o', 'p'} & set(d)):
+            d = {'q': d if isinstance(d, dict) else {}}
+        return {'q': d.get('q', {}), 'o': d.get('o', {}), 'p': d.get('p', {})}
+
+    def _tirage(att):
+        t = json.loads(att.tirage)
+        if isinstance(t, list):          # ancien format : QCM seul
+            t = {'qcm': t, 'ouvertes': [], 'pratique': []}
+        return t
+
     def _finaliser(att, reponses):
+        tirage = _tirage(att)
         banque = charger_banque(att.outil, att.niveau)
-        tirage = json.loads(att.tirage)
-        score, bonnes, details = corriger(banque, tirage, reponses)
+        sq, bonnes, det_q = corriger(banque, tirage['qcm'], reponses.get('q', {}))
+        so, det_o = (corriger_ouvertes(charger_ouvertes(att.outil, att.niveau), tirage['ouvertes'], reponses.get('o', {}))
+                     if tirage['ouvertes'] else (None, []))
+        sp, det_p = (corriger_pratique(att.metier, tirage['pratique'], reponses.get('p', {}))
+                     if tirage['pratique'] and att.metier else (None, []))
+        parts = {'qcm': sq, 'ouvertes': so, 'pratique': sp}
+        actifs = {k: v for k, v in parts.items() if v is not None}
+        score = round(sum(v * POIDS[k] for k, v in actifs.items()) / sum(POIDS[k] for k in actifs), 1)
         att.submitted_at = datetime.utcnow()
-        att.reponses = json.dumps(reponses)
+        att.reponses = json.dumps(reponses, ensure_ascii=False)
         att.score = score
-        att.passed = score >= NOTE_PASSAGE
-        att.details = json.dumps(details, ensure_ascii=False)
+        att.scores = json.dumps(parts)
+        att.passed = score >= NOTE_PASSAGE and all(v >= MIN_PARTIE for v in actifs.values())
+        att.details = json.dumps({'qcm': det_q, 'ouvertes': det_o, 'pratique': det_p}, ensure_ascii=False)
         if att.passed:
             deja = Certificate.query.filter_by(user_id=att.user_id, outil=att.outil, niveau=att.niveau).first()
             if not deja:
@@ -334,7 +480,7 @@ def init_certification(app, db, User, notify=None):
         limite = datetime.utcnow() - timedelta(minutes=DUREE_MIN + 1)
         for att in q.all():
             if att.started_at < limite:
-                _finaliser(att, json.loads(att.reponses) if att.reponses else {})
+                _finaliser(att, _repons(att))
 
     def _etat(user_id, outil, niveau):
         soumises = ExamAttempt.query.filter(
@@ -354,7 +500,7 @@ def init_certification(app, db, User, notify=None):
         for o, onom in OUTILS.items():
             niveaux = []
             for n, nnom in NIVEAUX.items():
-                if not charger_banque(o, n):
+                if not examen_disponible(o, n):
                     continue
                 etat = _etat(current_user.id, o, n)
                 niveaux.append({'code': n, 'nom': nnom, 'cert': certs.get((o, n)), 'etat': etat,
@@ -363,8 +509,8 @@ def init_certification(app, db, User, notify=None):
         return render_template('certification_hub.html', lignes=lignes, regles=_regles())
 
     def _regles():
-        return {'nb': NB_QUESTIONS, 'duree': DUREE_MIN, 'seuil': NOTE_PASSAGE,
-                'essais': MAX_TENTATIVES, 'jours': BLOCAGE_JOURS}
+        return {'nb': NB_QUESTIONS, 'qcm': NB_QCM, 'ouvertes': NB_OUVERTES, 'duree': DUREE_MIN, 'seuil': NOTE_PASSAGE,
+                'min_partie': MIN_PARTIE, 'poids': POIDS, 'essais': MAX_TENTATIVES, 'jours': BLOCAGE_JOURS}
 
     # ----- page d'un examen (règles + démarrage)
     @app.route('/certification/<outil>/<niveau>')
@@ -384,7 +530,7 @@ def init_certification(app, db, User, notify=None):
                                niveau=niveau, niveau_nom=NIVEAUX[niveau], cert=cert, ouverte=ouverte,
                                etat=_etat(current_user.id, outil, niveau), acces=_acces(niveau),
                                historique=historique, regles=_regles(),
-                               disponible=bool(charger_banque(outil, niveau)))
+                               disponible=examen_disponible(outil, niveau), metiers=list(charger_metiers().values()))
 
     @app.route('/certification/<outil>/<niveau>/demarrer', methods=['POST'])
     @login_required
@@ -397,10 +543,13 @@ def init_certification(app, db, User, notify=None):
         if Certificate.query.filter_by(user_id=current_user.id, outil=outil, niveau=niveau).first():
             flash('Vous avez déjà obtenu ce certificat.', 'info')
             return redirect(url_for('certification_course', outil=outil, niveau=niveau))
-        banque = charger_banque(outil, niveau)
-        if not banque:
+        if not examen_disponible(outil, niveau):
             flash('Cet examen n\'est pas encore disponible.', 'warning')
             return redirect(url_for('certification_hub'))
+        metier = (request.form.get('metier') or '').strip()
+        if metier not in charger_metiers():
+            flash('Choisissez le métier sur lequel portera la partie pratique.', 'warning')
+            return redirect(url_for('certification_course', outil=outil, niveau=niveau))
         _expirer_ouvertes(current_user.id, outil, niveau)
         ouverte = ExamAttempt.query.filter_by(user_id=current_user.id, outil=outil, niveau=niveau,
                                               submitted_at=None).first()
@@ -411,8 +560,8 @@ def init_certification(app, db, User, notify=None):
             flash('Vous avez épuisé vos deux tentatives. Nouvelle tentative possible le '
                   + etat['bloque_jusqu_au'].strftime('%d/%m/%Y') + '.', 'warning')
             return redirect(url_for('certification_course', outil=outil, niveau=niveau))
-        att = ExamAttempt(user_id=current_user.id, outil=outil, niveau=niveau,
-                          tirage=json.dumps(tirer_questions(banque)))
+        att = ExamAttempt(user_id=current_user.id, outil=outil, niveau=niveau, metier=metier,
+                          tirage=json.dumps(tirer_examen(outil, niveau, metier)))
         db.session.add(att)
         db.session.commit()
         return redirect(url_for('certification_exam', attempt_id=att.id))
@@ -431,18 +580,56 @@ def init_certification(app, db, User, notify=None):
             return redirect(url_for('certification_result', attempt_id=att.id))
         reste = DUREE_MIN * 60 - int((datetime.utcnow() - att.started_at).total_seconds())
         if reste <= 0:
-            _finaliser(att, json.loads(att.reponses) if att.reponses else {})
+            _finaliser(att, _repons(att))
             flash('Le temps imparti est écoulé : l\'examen a été clôturé.', 'warning')
             return redirect(url_for('certification_result', attempt_id=att.id))
+        tirage = _tirage(att)
         banque = {q['id']: q for q in charger_banque(att.outil, att.niveau)}
         questions = []
-        for t in json.loads(att.tirage):
+        for t in tirage['qcm']:
             q = banque[t['id']]
             questions.append({'id': q['id'], 'theme': q.get('theme', ''), 'question': q['question'],
                               'code': q.get('code', ''), 'options': [q['options'][i] for i in t['ordre']]})
-        return render_template('certification_exam.html', att=att, questions=questions, reste=reste,
+        ob = {q['id']: q for q in charger_ouvertes(att.outil, att.niveau)}
+        ouvertes = [{'id': i, 'theme': ob[i].get('theme', ''), 'question': ob[i]['question']} for i in tirage['ouvertes'] if i in ob]
+        metier = charger_metiers().get(att.metier)
+        prat = charger_pratique(att.metier) if metier else {'regle': '', 'taches': []}
+        taches = [{'i': i, 'enonce': prat['taches'][i]['enonce'], 'type': prat['taches'][i]['type']} for i in tirage['pratique'] if i < len(prat['taches'])]
+        return render_template('certification_exam.html', att=att, questions=questions, ouvertes=ouvertes,
+                               taches=taches, metier=metier, regle_pratique=prat.get('regle', ''),
+                               saved=_repons(att), reste=reste,
                                outil_nom=OUTILS[att.outil], niveau_nom=NIVEAUX[att.niveau],
                                regles=_regles())
+
+    def _lire_reponses(att, form):
+        t = _tirage(att)
+        rep = {'q': {}, 'o': {}, 'p': {}}
+        for x in t['qcm']:
+            v = form.get('q_' + x['id'])
+            if v is not None and v.isdigit() and int(v) < len(x['ordre']):
+                rep['q'][x['id']] = int(v)
+        for qid in t['ouvertes']:
+            v = (form.get('o_' + qid) or '').strip()
+            if v:
+                rep['o'][qid] = v[:1500]
+        for i in t['pratique']:
+            v = (form.get('p_%d' % i) or '').strip()
+            if v:
+                rep['p'][str(i)] = v[:80]
+        return rep
+
+    @app.route('/certification/examen/<int:attempt_id>/sauvegarder', methods=['POST'])
+    @login_required
+    def certification_save(attempt_id):
+        att = _ma_tentative(attempt_id)
+        if att.submitted_at:
+            return ('', 204)
+        reste = DUREE_MIN * 60 - int((datetime.utcnow() - att.started_at).total_seconds())
+        if reste < -60:
+            return ('', 204)
+        att.reponses = json.dumps(_lire_reponses(att, request.form), ensure_ascii=False)
+        db.session.commit()
+        return ('', 204)
 
     @app.route('/certification/examen/<int:attempt_id>/soumettre', methods=['POST'])
     @login_required
@@ -450,11 +637,7 @@ def init_certification(app, db, User, notify=None):
         att = _ma_tentative(attempt_id)
         if att.submitted_at:
             return redirect(url_for('certification_result', attempt_id=att.id))
-        reponses = {}
-        for t in json.loads(att.tirage):
-            v = request.form.get('q_' + t['id'])
-            if v is not None and v.isdigit() and int(v) < len(t['ordre']):
-                reponses[t['id']] = int(v)
+        reponses = _lire_reponses(att, request.form)
         # tolérance d'une minute pour la latence réseau
         _finaliser(att, reponses)
         return redirect(url_for('certification_result', attempt_id=att.id))
@@ -466,7 +649,12 @@ def init_certification(app, db, User, notify=None):
         if not att.submitted_at:
             return redirect(url_for('certification_exam', attempt_id=att.id))
         cert = Certificate.query.filter_by(user_id=att.user_id, outil=att.outil, niveau=att.niveau).first()
-        return render_template('certification_result.html', att=att, details=json.loads(att.details or '[]'),
+        det = json.loads(att.details or '[]')
+        if isinstance(det, list):
+            det = {'qcm': det, 'ouvertes': [], 'pratique': []}
+        scores = json.loads(att.scores) if att.scores else {'qcm': att.score, 'ouvertes': None, 'pratique': None}
+        return render_template('certification_result.html', att=att, details=det['qcm'], det_o=det['ouvertes'],
+                               det_p=det['pratique'], scores=scores, metier=charger_metiers().get(att.metier),
                                cert=cert, etat=_etat(att.user_id, att.outil, att.niveau),
                                outil_nom=OUTILS[att.outil], niveau_nom=NIVEAUX[att.niveau],
                                regles=_regles())

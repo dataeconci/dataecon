@@ -1,0 +1,188 @@
+{
+ "code": "analyste_rh",
+ "regle": "Sauf indication contraire : supprimez d'abord les lignes entièrement identiques (doublons exacts), ignorez les valeurs manquantes dans chaque calcul, utilisez l'écart-type d'échantillon (n-1) et les quantiles par interpolation linéaire.",
+ "taches": [
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes contient le fichier tel que fourni (en-tête exclu) ?",
+   "reponse": 5500,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de lignes sont des doublons exacts d'une ligne précédente ?",
+   "reponse": 0,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Combien de valeurs manquantes contient la colonne « evaluation » (après suppression des doublons exacts) ?",
+   "reponse": 290,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « salaire_mensuel_fcfa » ? (2 décimales)",
+   "reponse": 386630.09,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la médiane de « salaire_mensuel_fcfa » ? (2 décimales)",
+   "reponse": 372500.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la modalité la plus fréquente de « departement » ?",
+   "reponse": "Production",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quel est l'écart-type de « salaire_mensuel_fcfa » ? (2 décimales)",
+   "reponse": 120545.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "debutant",
+   "enonce": "Quelle est la moyenne de « salaire_mensuel_fcfa » pour les lignes où « departement » vaut « Commercial » ? (2 décimales)",
+   "reponse": 394241.64,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle modalité de « sexe » a la moyenne de « salaire_mensuel_fcfa » la plus élevée ?",
+   "reponse": "M",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est cette moyenne la plus élevée de « salaire_mensuel_fcfa » par « sexe » ? (2 décimales)",
+   "reponse": 386633.34,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quelle est la corrélation de Pearson entre « salaire_mensuel_fcfa » et « heures_formation » (lignes complètes) ? (3 décimales)",
+   "reponse": 0.086,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "On estime par MCO « salaire_mensuel_fcfa » = a + b × « anciennete_ans ». Quelle est la valeur de la pente b ? (3 décimales)",
+   "reponse": 27815.455,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Combien de valeurs de « salaire_mensuel_fcfa » sont aberrantes selon la règle de l'écart interquartile (hors de [Q1 - 1,5 IQR ; Q3 + 1,5 IQR]) ?",
+   "reponse": 111,
+   "tol": 0,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Après imputation des valeurs manquantes de « evaluation » par la médiane de la colonne, quel est l'écart-type de « evaluation » ? (3 décimales)",
+   "reponse": 0.819,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le taux (en %) de « a_quitte » égal à 1 parmi les lignes où « departement » vaut « Production » ? (2 décimales)",
+   "reponse": 11.1,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel mois (AAAA-MM) présente le total de « salaire_mensuel_fcfa » le plus élevé ?",
+   "reponse": "2022-04",
+   "tol": 0.005,
+   "type": "txt"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le R² de la régression MCO de « salaire_mensuel_fcfa » sur « anciennete_ans » et « heures_formation » (avec constante) ? (3 décimales)",
+   "reponse": 0.665,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans la régression simple de « salaire_mensuel_fcfa » sur « anciennete_ans », quelle est la statistique t de la pente ? (2 décimales)",
+   "reponse": 102.08,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est le 95e percentile de « salaire_mensuel_fcfa » ? (2 décimales)",
+   "reponse": 611050.0,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Test t de Welch (variances inégales) de l'égalité des moyennes de « salaire_mensuel_fcfa » entre « M » et « F » de « sexe » : quelle est la statistique t (« M » moins « F ») ? (2 décimales)",
+   "reponse": 0.0,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle est la statistique du khi-deux d'indépendance de Pearson (sans correction) entre « departement » et « a_quitte » ? (1 décimale)",
+   "reponse": 66.7,
+   "tol": 0.01,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quelle part (en %) du total de « salaire_mensuel_fcfa » représentent les 3 modalités les plus importantes de « departement » ? (2 décimales)",
+   "reponse": 63.73,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "On estime une régression logistique de « a_quitte » sur « anciennete_ans » seule (avec constante). Quel est le coefficient de « anciennete_ans » ? (4 décimales)",
+   "reponse": -0.0782,
+   "tol": 0.03,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Dans ce même modèle logistique, quel est l'odds ratio associé à une hausse d'une unité de « anciennete_ans » ? (4 décimales)",
+   "reponse": 0.9248,
+   "tol": 0.02,
+   "type": "num"
+  },
+  {
+   "niveau": "intermediaire",
+   "enonce": "Quel est le taux de départ (en %) du département Commercial ? (2 décimales)",
+   "reponse": 19.98,
+   "tol": 0.005,
+   "type": "num"
+  },
+  {
+   "niveau": "avance",
+   "enonce": "Quel est l'écart de salaire moyen entre hommes et femmes (hommes moins femmes, FCFA, 0 décimale) ?",
+   "reponse": 8.0,
+   "tol": 0.02,
+   "type": "num"
+  }
+ ]
+}

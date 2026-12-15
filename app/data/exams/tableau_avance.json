@@ -491,6 +491,653 @@
    ],
    "correct": 3,
    "explication": "Ces plateformes hébergent les classeurs pour des utilisateurs authentifiés, avec gestion des droits et actualisations planifiées."
+  },
+  {
+   "id": "q36",
+   "theme": "LOD sans dimension",
+   "question": "Que renvoie cette expression LOD ?",
+   "code": "{SUM([Ventes])}",
+   "options": [
+    "La somme des ventes au niveau de détail de la vue",
+    "Une erreur, car une dimension est obligatoire",
+    "La somme des ventes de l'ensemble des données, identique sur toutes les marques",
+    "La somme des ventes de la marque survolée"
+   ],
+   "correct": 2,
+   "explication": "Une expression LOD sans dimension équivaut à {FIXED : SUM([Ventes])} : elle renvoie une valeur unique calculée sur toute la source (après filtres de source et de contexte)."
+  },
+  {
+   "id": "q37",
+   "theme": "Filtre de calcul de table",
+   "question": "À quel moment s'applique un filtre portant sur un calcul de table, par exemple INDEX() <= 3 ?",
+   "code": "",
+   "options": [
+    "Après le calcul de table : il masque des marques sans modifier les valeurs calculées",
+    "Avant les filtres de contexte",
+    "Avant les filtres de dimension",
+    "Pendant la lecture de la source de données"
+   ],
+   "correct": 0,
+   "explication": "Les filtres de calcul de table s'évaluent presque en dernier : ils masquent les marques une fois les calculs effectués, sans recalculer les autres."
+  },
+  {
+   "id": "q38",
+   "theme": "Top N et dimension",
+   "question": "Une vue combine un filtre Top 5 produits et un filtre de dimension ordinaire sur la Région. Quel est l'effet par défaut ?",
+   "code": "",
+   "options": [
+    "Le filtre de Région est appliqué avant le Top 5, on obtient toujours cinq produits",
+    "Les deux filtres sont évalués simultanément et donnent toujours cinq produits",
+    "Tableau refuse cette combinaison",
+    "Le Top 5 est calculé avant le filtre de Région, on peut donc obtenir moins de cinq produits"
+   ],
+   "correct": 3,
+   "explication": "Les filtres Top N s'évaluent avant les filtres de dimension ordinaires ; il faut transformer le filtre de Région en filtre de contexte pour qu'il passe en premier."
+  },
+  {
+   "id": "q39",
+   "theme": "FIXED et contexte",
+   "question": "Un filtre de contexte porte sur Produit = Café. Que devient {FIXED [Région] : SUM([Ventes])} ?",
+   "code": "",
+   "options": [
+    "Il ignore le contexte et somme tous les produits",
+    "Il est calculé uniquement sur les lignes du Café",
+    "Il est calculé après les filtres de mesure",
+    "Il devient une expression INCLUDE"
+   ],
+   "correct": 1,
+   "explication": "Les filtres de contexte précèdent les expressions FIXED : le LOD ne voit que les lignes qui passent le contexte."
+  },
+  {
+   "id": "q40",
+   "theme": "Première commande",
+   "question": "Que calcule cette expression ?",
+   "code": "{FIXED [Client] : MIN([Date commande])}",
+   "options": [
+    "La date de la commande la plus récente de la vue",
+    "La date de la première commande de chaque client",
+    "Le nombre de commandes par client",
+    "La date minimale de toute la base, répétée pour chaque client"
+   ],
+   "correct": 1,
+   "explication": "Le MIN calculé par client donne sa première date d'achat, base classique d'une analyse de cohortes."
+  },
+  {
+   "id": "q41",
+   "theme": "SIZE",
+   "question": "Ventes par ville : 4 villes. Que renvoie SIZE() sur chaque ligne si le calcul s'applique à toute la table ?",
+   "code": "",
+   "options": [
+    "1",
+    "La somme des ventes",
+    "La position de la ville",
+    "4"
+   ],
+   "correct": 3,
+   "explication": "SIZE() renvoie le nombre de marques de la partition, ici 4 pour chaque ligne."
+  },
+  {
+   "id": "q42",
+   "theme": "LAST",
+   "question": "Dans une partition de 5 lignes, que renvoie LAST() sur la deuxième ligne ?",
+   "code": "",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "-3"
+   ],
+   "correct": 0,
+   "explication": "LAST() donne le nombre de lignes séparant la ligne courante de la dernière : 3 pour la deuxième de cinq."
+  },
+  {
+   "id": "q43",
+   "theme": "FIRST",
+   "question": "Que renvoie FIRST() sur la troisième ligne d'une partition ?",
+   "code": "",
+   "options": [
+    "2",
+    "0",
+    "-2",
+    "3"
+   ],
+   "correct": 2,
+   "explication": "FIRST() est le décalage vers la première ligne, négatif ou nul : -2 sur la troisième ligne."
+  },
+  {
+   "id": "q44",
+   "theme": "WINDOW_SUM",
+   "question": "Les ventes mensuelles sont 10, 20 et 30. Que renvoie ce calcul sur le troisième mois ?",
+   "code": "WINDOW_SUM(SUM([Ventes]), -1, 0)",
+   "options": [
+    "30",
+    "60",
+    "20",
+    "50"
+   ],
+   "correct": 3,
+   "explication": "La fenêtre couvre la ligne précédente et la ligne courante : 20 + 30 = 50."
+  },
+  {
+   "id": "q45",
+   "theme": "PREVIOUS_VALUE",
+   "question": "Les ventes mensuelles sont 10, 20 et 30. Que renvoie ce calcul sur le troisième mois ?",
+   "code": "PREVIOUS_VALUE(0) + SUM([Ventes])",
+   "options": [
+    "60",
+    "30",
+    "50",
+    "20"
+   ],
+   "correct": 0,
+   "explication": "PREVIOUS_VALUE reprend le résultat de la ligne précédente (0 pour la première) : 10, puis 30, puis 60, soit un cumul."
+  },
+  {
+   "id": "q46",
+   "theme": "RANK et égalités",
+   "question": "Les ventes de trois villes sont 100, 100 et 80. Quel rang RANK(SUM([Ventes])) donne-t-il à la troisième ville ?",
+   "code": "",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "correct": 2,
+   "explication": "RANK attribue 1, 1 puis 3 : les ex aequo partagent le rang et le suivant saute une position (RANK_DENSE donnerait 2)."
+  },
+  {
+   "id": "q47",
+   "theme": "Format d'extrait",
+   "question": "Quel est le format de fichier d'un extrait de données récent dans Tableau ?",
+   "code": "",
+   "options": [
+    ".tde seulement",
+    ".hyper",
+    ".csv",
+    ".twb"
+   ],
+   "correct": 1,
+   "explication": "Depuis Tableau 10.5, les extraits utilisent le format .hyper, plus rapide que l'ancien .tde."
+  },
+  {
+   "id": "q48",
+   "theme": "Agrégation d'extrait",
+   "question": "Que fait l'option Agréger les données pour les dimensions visibles lors de la création d'un extrait ?",
+   "code": "",
+   "options": [
+    "Elle réduit le nombre de lignes en agrégeant au niveau des dimensions utilisées",
+    "Elle supprime toutes les mesures",
+    "Elle chiffre l'extrait par défaut",
+    "Elle convertit les dimensions en mesures"
+   ],
+   "correct": 0,
+   "explication": "L'extrait est précalculé au niveau des dimensions visibles, ce qui diminue sa taille mais empêche un détail plus fin."
+  },
+  {
+   "id": "q49",
+   "theme": "Action de paramètre",
+   "question": "Quelle action modifie la valeur d'un paramètre à partir d'une sélection dans une vue ?",
+   "code": "",
+   "options": [
+    "L'action de filtre",
+    "L'action URL",
+    "L'action de paramètre",
+    "L'action de surbrillance"
+   ],
+   "correct": 2,
+   "explication": "Une action de paramètre affecte au paramètre la valeur du champ de la marque sélectionnée."
+  },
+  {
+   "id": "q50",
+   "theme": "Désélection",
+   "question": "Par défaut, que se passe-t-il quand on désélectionne la marque source d'une action de filtre ?",
+   "code": "",
+   "options": [
+    "La feuille cible devient vide",
+    "Toutes les valeurs s'affichent à nouveau dans la feuille cible",
+    "La feuille cible garde le dernier filtre",
+    "L'action est supprimée du classeur"
+   ],
+   "correct": 1,
+   "explication": "Le comportement par défaut à l'effacement de la sélection est Afficher toutes les valeurs."
+  },
+  {
+   "id": "q51",
+   "theme": "Coût de COUNTD",
+   "question": "Quelle fonction d'agrégation est réputée coûteuse sur de gros volumes ?",
+   "code": "",
+   "options": [
+    "SUM",
+    "MAX",
+    "COUNT",
+    "COUNTD"
+   ],
+   "correct": 3,
+   "explication": "Le dénombrement de valeurs distinctes exige de dédoublonner les données, ce qui est nettement plus lourd qu'une somme."
+  },
+  {
+   "id": "q52",
+   "theme": "Objet flottant",
+   "question": "Quelle est la caractéristique d'un objet flottant dans un tableau de bord ?",
+   "code": "",
+   "options": [
+    "Il est toujours redimensionné automatiquement",
+    "Il ne peut contenir que des filtres",
+    "Il se superpose aux autres et se positionne librement, sans repousser les objets en mosaïque",
+    "Il n'est visible qu'en mode présentation"
+   ],
+   "correct": 2,
+   "explication": "Un objet flottant se place à coordonnées libres au-dessus de la mise en page ; les objets en mosaïque se partagent l'espace."
+  },
+  {
+   "id": "q53",
+   "theme": "Viz dans l'info-bulle",
+   "question": "Que permet la fonctionnalité Viz dans l'info-bulle ?",
+   "code": "",
+   "options": [
+    "Exporter l'info-bulle en image",
+    "Afficher une feuille de calcul au survol d'une marque",
+    "Remplacer la source de données",
+    "Filtrer automatiquement le tableau de bord"
+   ],
+   "correct": 1,
+   "explication": "Une info-bulle peut intégrer une autre feuille, filtrée selon la marque survolée."
+  },
+  {
+   "id": "q54",
+   "theme": "ATTR",
+   "question": "Que renvoie ATTR([Région]) quand plusieurs régions sont agrégées dans la même marque ?",
+   "code": "",
+   "options": [
+    "La première région par ordre alphabétique",
+    "Un zéro",
+    "La région la plus fréquente",
+    "Un astérisque"
+   ],
+   "correct": 3,
+   "explication": "ATTR renvoie la valeur si elle est unique dans la marque et * si les valeurs diffèrent."
+  },
+  {
+   "id": "q55",
+   "theme": "Totaux de ratio",
+   "question": "Une vue affiche SUM([Profit]) / SUM([Ventes]) par ville. Que montre le total général par défaut ?",
+   "code": "",
+   "options": [
+    "Le ratio calculé sur la somme totale du profit et des ventes",
+    "La somme des ratios des villes",
+    "La moyenne simple des ratios des villes",
+    "Aucune valeur"
+   ],
+   "correct": 0,
+   "explication": "Le total est évalué au niveau de l'ensemble des données : somme du profit divisée par somme des ventes, non la somme des ratios."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "FIXED INCLUDE EXCLUDE",
+   "question": "Comparez les expressions LOD FIXED, INCLUDE et EXCLUDE et indiquez un usage de chacune.",
+   "modele": "FIXED calcule à un niveau défini indépendamment de la vue, par exemple la première commande par client. INCLUDE ajoute une dimension au niveau de la vue, par exemple la moyenne par client affichée par région. EXCLUDE retire une dimension, par exemple la part d'une région dans le total.",
+   "mots_cles": [
+    "fixed|fixe|independ",
+    "include|ajoute|inclu",
+    "exclude|retire|exclu",
+    "vue|niveau",
+    "exemple|client|region|part"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Ordre des opérations",
+   "question": "Décrivez l'ordre des opérations de Tableau pour les filtres, les LOD et les calculs de table.",
+   "modele": "Les filtres d'extrait et de source passent d'abord, puis les filtres de contexte. Viennent les jeux, les filtres conditionnels et Top N, puis les LOD FIXED, puis les filtres de dimension, ensuite INCLUDE et EXCLUDE, puis les filtres de mesure et enfin les calculs de table et leurs filtres.",
+   "mots_cles": [
+    "extrait|source",
+    "contexte",
+    "fixed",
+    "dimension",
+    "mesure",
+    "calcul de table|table"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Filtre de contexte",
+   "question": "Quand et pourquoi transformer un filtre de dimension en filtre de contexte ?",
+   "modele": "Quand un filtre doit s'appliquer avant un Top N ou un LOD FIXED qui l'ignorerait sinon. Le contexte passe en premier et définit le sous-ensemble sur lequel les autres calculs travaillent. Il peut en revanche ralentir les performances.",
+   "mots_cles": [
+    "avant|premier|priorit",
+    "top n|top|fixed|lod",
+    "sous-ensemble|contexte",
+    "perform|lent|cout"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Partitionnement et adressage",
+   "question": "Expliquez les notions de partition et d'adressage dans un calcul de table.",
+   "modele": "Le calcul de table opère sur les valeurs de la vue. L'adressage désigne les champs le long desquels on calcule, par exemple le temps pour un cumul. Les champs de partitionnement délimitent des groupes indépendants, où le calcul redémarre, par exemple par région.",
+   "mots_cles": [
+    "vue|valeurs",
+    "adressage|direction|calculer",
+    "partition|groupe",
+    "redemarre|independ|region"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Cumul",
+   "question": "Comment construire un total cumulé des ventes par mois et quelle précaution prendre ?",
+   "modele": "On place les ventes par mois puis on applique un calcul de table de type total cumulé, ou RUNNING_SUM(SUM([Ventes])). Il faut vérifier que le calcul s'adresse bien au mois et que les mois sont triés chronologiquement et sans trou.",
+   "mots_cles": [
+    "running_sum|cumul|total cumule",
+    "mois|temps",
+    "adress|calculer en utilisant|direction",
+    "tri|chronolog|ordre|trou"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Moyenne mobile",
+   "question": "Comment calculer une moyenne mobile sur trois mois et pourquoi l'utiliser ?",
+   "modele": "On utilise WINDOW_AVG(SUM([Ventes]), -2, 0), qui moyenne le mois courant et les deux précédents. Cela lisse les fluctuations de court terme pour mieux voir la tendance. Les premiers mois utilisent une fenêtre tronquée.",
+   "mots_cles": [
+    "window_avg|moyenne mobile|fenetre",
+    "-2|trois|3",
+    "lisse|fluctuation|tendance",
+    "tronqu|premier|debut"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "RANK et RANK_DENSE",
+   "question": "Quelle différence entre RANK et RANK_DENSE ?",
+   "modele": "RANK attribue le même rang aux ex aequo puis saute des positions, par exemple 1, 1, 3. RANK_DENSE ne saute pas de rang et donne 1, 1, 2. Le choix dépend de la manière dont on veut présenter les classements.",
+   "mots_cles": [
+    "rank",
+    "dense",
+    "ex aequo|egalite|meme rang",
+    "saute|3|2|pas de saut"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Variation avec LOOKUP",
+   "question": "Comment calculer la variation d'une mesure par rapport au mois précédent ?",
+   "modele": "On écrit SUM([Ventes]) - LOOKUP(SUM([Ventes]), -1), qui soustrait la valeur de la ligne précédente. Pour un pourcentage on divise par cette valeur précédente. Le premier mois renvoie null car il n'a pas de précédent.",
+   "mots_cles": [
+    "lookup",
+    "-1|precedent",
+    "difference|soustrai|variation",
+    "null|premier|pourcent"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Analyse de cohortes",
+   "question": "Comment utiliser un LOD pour une analyse de cohortes de clients ?",
+   "modele": "On calcule la date de première commande par client avec {FIXED [Client] : MIN([Date commande])}. Ce champ regroupe les clients par mois d'acquisition. On le croise ensuite avec la date des commandes pour suivre la rétention ou le chiffre d'affaires par cohorte.",
+   "mots_cles": [
+    "fixed",
+    "min|premiere",
+    "client",
+    "cohorte|acquisition",
+    "retention|croise|suivi|date"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Part dans la région",
+   "question": "Comment calculer la part d'une ville dans les ventes de sa région ?",
+   "modele": "Avec un LOD, SUM([Ventes]) / SUM({EXCLUDE [Ville] : SUM([Ventes])}) ou {FIXED [Région] : SUM([Ventes])} au dénominateur. Avec un calcul de table, on utilise Pourcentage du total avec partition par région. Les deux donnent le même résultat à ce niveau de vue.",
+   "mots_cles": [
+    "part|pourcentage|ratio",
+    "exclude|fixed|lod",
+    "region|denominateur",
+    "calcul de table|partition|total"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Moyenne par client",
+   "question": "Dans une vue par région, comment afficher la moyenne des dépenses par client ?",
+   "modele": "On utilise INCLUDE : AVG({INCLUDE [Client] : SUM([Ventes])}). Le LOD somme d'abord les ventes par client puis la moyenne est calculée par région. Une simple AVG([Ventes]) donnerait la moyenne par ligne de vente.",
+   "mots_cles": [
+    "include",
+    "client",
+    "somme|sum",
+    "moyenne|avg|region",
+    "ligne|vente|commande"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Extrait ou connexion directe",
+   "question": "Comparez une connexion directe et un extrait de données.",
+   "modele": "La connexion directe interroge la source en temps réel, ce qui donne des données fraîches mais dépend de la performance de la base. L'extrait est un instantané compressé, rapide et utilisable hors ligne, mais à actualiser régulièrement.",
+   "mots_cles": [
+    "direct|temps reel|live",
+    "extrait|instantane|snapshot",
+    "rapide|performance",
+    "actualis|frais|hors ligne"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Actualisation d'extrait",
+   "question": "Quand privilégier une actualisation incrémentale d'un extrait ?",
+   "modele": "Quand la source est volumineuse et que seules de nouvelles lignes arrivent, par exemple des ventes horodatées. On ajoute seulement les lignes dont l'identifiant ou la date dépasse la dernière valeur, ce qui économise du temps. Les modifications de lignes anciennes ne sont pas reprises.",
+   "mots_cles": [
+    "incrementa|nouvelles lignes|ajout",
+    "volumineu|gros|temps|economi",
+    "date|identifiant|colonne",
+    "ancien|modif|complet"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Optimiser un classeur",
+   "question": "Citez plusieurs mesures pour améliorer les performances d'un tableau de bord lent.",
+   "modele": "J'utilise un extrait, je limite le nombre de feuilles et de filtres, et j'évite les COUNTD et les calculs sur chaînes inutiles. Je masque les feuilles non utilisées, je réduis le nombre de marques et j'utilise l'enregistreur de performances pour trouver les goulots.",
+   "mots_cles": [
+    "extrait",
+    "limit|reduire|moins",
+    "countd|chaine|calcul",
+    "enregistreur|performance|goulot|marque"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Actions de tableau de bord",
+   "question": "Présentez trois types d'actions dans un tableau de bord et leur effet.",
+   "modele": "L'action de filtre filtre d'autres feuilles à partir d'une sélection. L'action de surbrillance met en valeur des marques liées sans filtrer. L'action URL ouvre une page web, et l'action de paramètre ou de jeu modifie un paramètre ou un jeu.",
+   "mots_cles": [
+    "filtre",
+    "surbrillance|highlight",
+    "url|page web",
+    "parametre|jeu|set"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Action de jeu",
+   "question": "À quoi sert une action de jeu (set action) ?",
+   "modele": "Elle met à jour les membres d'un jeu selon la sélection faite par l'utilisateur. On peut ensuite utiliser le jeu dans un calcul ou une comparaison, par exemple pour comparer la sélection au reste des données de façon interactive.",
+   "mots_cles": [
+    "jeu|set",
+    "membre|selection",
+    "utilisateur|interact",
+    "calcul|comparaison|reste"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Dashboard et conteneurs",
+   "question": "Pourquoi utiliser des conteneurs de disposition horizontaux et verticaux ?",
+   "modele": "Les conteneurs organisent les objets en blocs qui s'ajustent ensemble lors du redimensionnement. Ils facilitent l'alignement, la réutilisation et l'adaptation à différentes tailles d'écran, ce qui est plus robuste que de placer des objets flottants un par un.",
+   "mots_cles": [
+    "conteneur",
+    "horizontal|vertical",
+    "ajust|redimension|adapt",
+    "alignement|flottant|ecran"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Taille du tableau de bord",
+   "question": "Quels sont les avantages et inconvénients d'une taille fixe par rapport à une taille automatique ?",
+   "modele": "Une taille fixe garantit un rendu identique mais peut laisser des marges ou des barres de défilement sur d'autres écrans. Une taille automatique s'adapte à la fenêtre mais peut déformer la mise en page. On teste sur les appareils visés.",
+   "mots_cles": [
+    "fixe",
+    "automatique|adapt",
+    "rendu|identique|marge|defilement",
+    "ecran|appareil|deform"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Sécurité au niveau des lignes",
+   "question": "Comment limiter les données visibles selon l'utilisateur connecté ?",
+   "modele": "On crée un filtre utilisateur qui s'appuie sur USERNAME() ou sur un champ calculé comparant le nom de l'utilisateur à une table de droits. Il faut le publier sur Tableau Server ou Cloud, où l'identité est connue, et l'appliquer à la source de données.",
+   "mots_cles": [
+    "username|utilisateur",
+    "filtre|calcul",
+    "droit|table|region|permission",
+    "server|cloud|publi"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Fusion de données et limites",
+   "question": "Quelles sont les limites d'une fusion de données par rapport à une jointure ?",
+   "modele": "La source secondaire est agrégée au niveau de la vue, il n'y a donc pas de détail ligne à ligne. La fusion fonctionne comme une jointure gauche, certaines fonctions comme COUNTD ou MEDIAN sont limitées, et les champs de liaison doivent être présents dans la vue.",
+   "mots_cles": [
+    "secondaire|primaire",
+    "agreg|niveau de la vue",
+    "gauche|jointure",
+    "liaison|limite|countd|median"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Relations ou jointures",
+   "question": "Dans quels cas préférer une relation à une jointure physique ?",
+   "modele": "Quand les tables ont des niveaux de détail différents, par exemple clients et commandes, car la relation évite la duplication des lignes et des mesures. Tableau n'applique la jointure qu'au moment de l'analyse selon les champs utilisés.",
+   "mots_cles": [
+    "niveau de detail|granul|different",
+    "duplic|doublon",
+    "analyse|champs|moment",
+    "relation|jointure"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Axe double et synchronisation",
+   "question": "Comment construire et interpréter un graphique à axe double ?",
+   "modele": "On place deux mesures sur la ligne puis on clique droit pour choisir Axe double, éventuellement avec un axe synchronisé. On associe par exemple des barres au chiffre d'affaires et une ligne à une marge. Il faut étiqueter chaque axe pour ne pas suggérer de fausse relation.",
+   "mots_cles": [
+    "deux mesures|deux",
+    "axe double|dual",
+    "synchronis|echelle",
+    "etiquet|barre|ligne|interpret"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Pareto",
+   "question": "Comment réaliser une analyse de Pareto sur les produits ?",
+   "modele": "On trie les produits par chiffre d'affaires décroissant, puis on calcule un pourcentage du total cumulé avec un calcul de table. On compare cette courbe au seuil de 80 % pour montrer quels produits réalisent l'essentiel du chiffre d'affaires.",
+   "mots_cles": [
+    "trie|decroissant",
+    "pourcentage du total|part",
+    "cumul",
+    "80|seuil|essentiel"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Top N dynamique",
+   "question": "Comment laisser l'utilisateur choisir le nombre N dans un Top N ?",
+   "modele": "On crée un paramètre entier pour N, puis on filtre Top N en choisissant le paramètre comme valeur. Le paramètre est affiché dans la vue. L'utilisateur change N sans modifier le filtre.",
+   "mots_cles": [
+    "parametre",
+    "entier|nombre|n",
+    "filtre|top",
+    "afficher|utilisateur|dynamique"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "ATTR et astérisque",
+   "question": "Pourquoi voit-on parfois un astérisque dans une vue et comment le traiter ?",
+   "modele": "L'astérisque signale qu'ATTR a trouvé plusieurs valeurs dans la marque. Il indique que la vue est plus agrégée que le champ. On ajoute la dimension à la vue ou on utilise MIN ou MAX si une seule valeur est attendue.",
+   "mots_cles": [
+    "attr",
+    "plusieurs valeurs|different|agreg",
+    "dimension|niveau",
+    "min|max|vue|ajout"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Valeurs nulles",
+   "question": "Comment les valeurs nulles affectent-elles un calcul de table et comment les gérer ?",
+   "modele": "Un null peut rendre des résultats nuls ou fausser une moyenne mobile. On les remplace par zéro avec ZN si cela a du sens, ou on les ignore. On vérifie aussi les lignes manquantes dans la série, par exemple des mois absents.",
+   "mots_cles": [
+    "null|nul|manquant",
+    "zn|zero|remplac",
+    "moyenne|calcul|resultat",
+    "mois|serie|ligne|absent"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "LOD ou calcul de table",
+   "question": "Comment choisir entre un LOD et un calcul de table pour une même question ?",
+   "modele": "Un LOD s'évalue dans la base, indépendamment de la mise en forme de la vue, ce qui le rend stable et réutilisable. Un calcul de table travaille sur les valeurs déjà agrégées de la vue et dépend de l'adressage. Je choisis le LOD pour un niveau fixé, le calcul de table pour classement et cumul.",
+   "mots_cles": [
+    "lod",
+    "calcul de table",
+    "vue|adressage|agrege",
+    "base|stable|independ|classement|cumul"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Enregistreur de performances",
+   "question": "À quoi sert l'enregistreur de performances et comment l'exploiter ?",
+   "modele": "Il enregistre les événements pendant l'utilisation du classeur, comme les requêtes, le rendu et les calculs, avec leur durée. Un classeur d'analyse en résulte, qui montre les opérations les plus lentes à optimiser.",
+   "mots_cles": [
+    "enregistr|record",
+    "requete|rendu|calcul|evenement",
+    "duree|lent|temps",
+    "optimis|classeur|analyse"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Totaux et ratios",
+   "question": "Pourquoi le total général d'un ratio ne vaut-il pas la somme des ratios affichés ?",
+   "modele": "Le total est calculé à partir des agrégats de l'ensemble des données, par exemple la somme du profit divisée par la somme des ventes. Additionner des ratios n'a pas de sens, car un taux ne s'additionne pas. Le total est donc un ratio pondéré par les montants.",
+   "mots_cles": [
+    "total|general",
+    "agreg|somme du profit|ensemble",
+    "ratio|taux",
+    "pondere|additionn|montant|sens"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "FIXED et filtres",
+   "question": "Pourquoi une expression FIXED ignore-t-elle un filtre de dimension et comment le prendre en compte ?",
+   "modele": "Les expressions FIXED sont évaluées avant les filtres de dimension ordinaires dans l'ordre des opérations. Pour qu'un filtre les affecte, on le transforme en filtre de contexte, ou on le place dans la source ou dans l'extrait.",
+   "mots_cles": [
+    "fixed",
+    "avant|ordre",
+    "filtre de dimension|dimension",
+    "contexte|source|extrait"
+   ]
   }
  ]
 }

@@ -491,6 +491,649 @@
    ],
    "correct": 3,
    "explication": "Les dates forment une hiérarchie : développer l'année fait apparaître le trimestre, puis le mois, etc."
+  },
+  {
+   "id": "q36",
+   "theme": "Classeur et feuilles",
+   "question": "Qu'est-ce qu'un classeur Tableau ?",
+   "code": "",
+   "options": [
+    "Une seule feuille contenant un graphique",
+    "Une source de données au format Excel",
+    "Un fichier regroupant des feuilles, des tableaux de bord et des histoires",
+    "Une collection de couleurs et de polices"
+   ],
+   "correct": 2,
+   "explication": "Un classeur est le fichier de travail qui rassemble les feuilles de calcul, les tableaux de bord et les histoires."
+  },
+  {
+   "id": "q37",
+   "theme": "Connexion aux données",
+   "question": "Que fait-on en premier dans Tableau pour analyser un fichier Excel ?",
+   "code": "",
+   "options": [
+    "On se connecte au fichier depuis la page de connexion",
+    "On crée directement un tableau de bord",
+    "On publie le classeur sur Tableau Public",
+    "On choisit la couleur des marques"
+   ],
+   "correct": 0,
+   "explication": "Il faut d'abord se connecter à la source de données ; les champs apparaissent ensuite dans le volet Données."
+  },
+  {
+   "id": "q38",
+   "theme": "Afficher-moi",
+   "question": "À quoi sert le panneau Afficher-moi (Show Me) ?",
+   "code": "",
+   "options": [
+    "À afficher la liste des classeurs récents",
+    "À exporter la vue en image",
+    "À modifier le format des dates dans la source",
+    "À proposer des types de graphiques adaptés aux champs sélectionnés"
+   ],
+   "correct": 3,
+   "explication": "Afficher-moi suggère les graphiques réalisables selon les dimensions et mesures sélectionnées."
+  },
+  {
+   "id": "q39",
+   "theme": "Nombre d'enregistrements",
+   "question": "Que compte le champ généré Nombre d'enregistrements ?",
+   "code": "",
+   "options": [
+    "Le nombre de colonnes de la table",
+    "Le nombre de lignes de la table de données",
+    "Le nombre de feuilles du classeur",
+    "Le nombre de valeurs manquantes uniquement"
+   ],
+   "correct": 1,
+   "explication": "Ce champ généré vaut 1 par ligne ; sa somme donne donc le nombre de lignes de la source."
+  },
+  {
+   "id": "q40",
+   "theme": "Lire une icône",
+   "question": "Dans le volet Données, un champ précédé du symbole # est généralement :",
+   "code": "",
+   "options": [
+    "Un champ de texte",
+    "Un champ numérique",
+    "Un champ de date",
+    "Un champ géographique"
+   ],
+   "correct": 1,
+   "explication": "Le symbole # identifie un type numérique, Abc le texte et un calendrier une date."
+  },
+  {
+   "id": "q41",
+   "theme": "Type de données",
+   "question": "Quelle icône indique un champ de type texte (chaîne de caractères) ?",
+   "code": "",
+   "options": [
+    "#",
+    "Un globe",
+    "Un calendrier",
+    "Abc"
+   ],
+   "correct": 3,
+   "explication": "Abc représente une chaîne de caractères ; le globe correspond à un champ géographique."
+  },
+  {
+   "id": "q42",
+   "theme": "Barres et zéro",
+   "question": "Pourquoi l'axe d'un graphique en barres doit-il commencer à zéro ?",
+   "code": "",
+   "options": [
+    "Parce que la longueur des barres représente la valeur et doit rester proportionnelle",
+    "Parce que Tableau interdit un autre point de départ",
+    "Parce que cela réduit la taille du classeur",
+    "Parce que les valeurs négatives sont alors impossibles"
+   ],
+   "correct": 0,
+   "explication": "Tronquer l'axe exagère les écarts entre barres et fausse la perception des valeurs."
+  },
+  {
+   "id": "q43",
+   "theme": "Barres empilées",
+   "question": "Un graphique en barres empilées sert surtout à :",
+   "code": "",
+   "options": [
+    "Montrer l'évolution dans le temps d'une seule série",
+    "Placer des villes sur une carte",
+    "Montrer le total d'une catégorie et sa composition",
+    "Calculer une moyenne"
+   ],
+   "correct": 2,
+   "explication": "Chaque barre représente le total, subdivisé en segments selon une seconde dimension."
+  },
+  {
+   "id": "q44",
+   "theme": "Barres horizontales",
+   "question": "Pourquoi préfère-t-on souvent des barres horizontales pour des libellés longs ?",
+   "code": "",
+   "options": [
+    "Les barres horizontales sont plus précises",
+    "Tableau ne permet pas les barres verticales",
+    "Elles évitent d'utiliser une mesure",
+    "Les libellés restent lisibles sans rotation"
+   ],
+   "correct": 3,
+   "explication": "Les libellés longs s'affichent à l'horizontale à gauche des barres, ce qui facilite la lecture."
+  },
+  {
+   "id": "q45",
+   "theme": "Carte remplie",
+   "question": "Quel type de carte colore des zones entières selon une mesure ?",
+   "code": "",
+   "options": [
+    "Une carte remplie (choroplèthe)",
+    "Une carte de symboles",
+    "Un nuage de points",
+    "Une table de texte"
+   ],
+   "correct": 0,
+   "explication": "Une carte remplie colore les territoires (pays, régions) selon la valeur de la mesure placée sur Couleur."
+  },
+  {
+   "id": "q46",
+   "theme": "Table de texte",
+   "question": "Quelle vue obtient-on en plaçant une dimension en Lignes, une autre en Colonnes et une mesure sur Texte ?",
+   "code": "",
+   "options": [
+    "Un camembert",
+    "Un graphique en lignes",
+    "Un tableau croisé de valeurs",
+    "Une carte"
+   ],
+   "correct": 2,
+   "explication": "Ce montage produit un tableau croisé (table de texte) affichant la mesure à l'intersection des dimensions."
+  },
+  {
+   "id": "q47",
+   "theme": "Carte thermique",
+   "question": "Comment fonctionne une carte thermique (heatmap) dans Tableau ?",
+   "code": "",
+   "options": [
+    "La taille des barres représente la valeur",
+    "L'intensité de la couleur représente la valeur de la mesure",
+    "Chaque ligne est reliée à la suivante",
+    "Les valeurs sont toujours affichées en pourcentage"
+   ],
+   "correct": 1,
+   "explication": "Dans une carte thermique, les cases d'un tableau sont colorées selon l'intensité de la mesure."
+  },
+  {
+   "id": "q48",
+   "theme": "Totaux",
+   "question": "Quel menu permet d'ajouter les totaux généraux à une vue ?",
+   "code": "",
+   "options": [
+    "Analyse > Totaux",
+    "Fichier > Enregistrer",
+    "Serveur > Publier",
+    "Fenêtre > Présentation"
+   ],
+   "correct": 0,
+   "explication": "Le menu Analyse propose l'affichage des totaux généraux et des sous-totaux."
+  },
+  {
+   "id": "q49",
+   "theme": "Étagère Filtres",
+   "question": "Que se passe-t-il quand on glisse un champ sur l'étagère Filtres ?",
+   "code": "",
+   "options": [
+    "Le champ est supprimé de la source de données",
+    "Le champ est converti en mesure",
+    "Tableau propose de choisir les valeurs à conserver dans la vue",
+    "La vue est enregistrée dans un nouveau classeur"
+   ],
+   "correct": 2,
+   "explication": "Un filtre limite les données affichées sans modifier la source."
+  },
+  {
+   "id": "q50",
+   "theme": "Légende de couleur",
+   "question": "À quoi sert la légende associée à Couleur ?",
+   "code": "",
+   "options": [
+    "À changer le type de graphique",
+    "À expliquer la correspondance entre couleurs et valeurs ou catégories",
+    "À trier les barres automatiquement",
+    "À filtrer la source de données"
+   ],
+   "correct": 1,
+   "explication": "La légende traduit chaque couleur en catégorie (dimension) ou en plage de valeurs (mesure)."
+  },
+  {
+   "id": "q51",
+   "theme": "Titre de feuille",
+   "question": "Pourquoi donner un titre explicite à une feuille ?",
+   "code": "",
+   "options": [
+    "Pour accélérer le calcul des mesures",
+    "Pour changer le type de fichier",
+    "Pour convertir une dimension en mesure",
+    "Pour que le lecteur comprenne immédiatement ce que montre la vue"
+   ],
+   "correct": 3,
+   "explication": "Un titre clair indique le sujet et facilite l'interprétation du graphique."
+  },
+  {
+   "id": "q52",
+   "theme": "Ajustement de la vue",
+   "question": "Que permet l'option d'ajustement de la vue (Standard, Largeur entière, Hauteur entière, Vue entière) ?",
+   "code": "",
+   "options": [
+    "Modifier les valeurs de la mesure",
+    "Changer la source de données",
+    "Adapter la vue à l'espace disponible dans la fenêtre",
+    "Trier les dimensions"
+   ],
+   "correct": 2,
+   "explication": "Cette option règle la manière dont la vue occupe la zone de dessin."
+  },
+  {
+   "id": "q53",
+   "theme": "Annuler",
+   "question": "Quelle action permet de revenir en arrière après une mauvaise manipulation ?",
+   "code": "",
+   "options": [
+    "Fermer le classeur sans enregistrer systématiquement",
+    "Annuler (Ctrl+Z)",
+    "Supprimer la source de données",
+    "Changer de feuille"
+   ],
+   "correct": 1,
+   "explication": "La commande Annuler, accessible par Ctrl+Z, défait la dernière opération sur la vue."
+  },
+  {
+   "id": "q54",
+   "theme": "Renommer un champ",
+   "question": "Que fait-on lorsqu'on renomme un champ dans le volet Données ?",
+   "code": "",
+   "options": [
+    "On modifie la valeur de chaque ligne dans le fichier source",
+    "On supprime le champ",
+    "On change son type de graphique",
+    "On change son nom affiché, sans toucher aux données sources"
+   ],
+   "correct": 3,
+   "explication": "Le renommage agit sur le libellé dans Tableau ; le fichier d'origine reste intact."
+  },
+  {
+   "id": "q55",
+   "theme": "Noms des mesures",
+   "question": "Quel est le rôle du champ Noms des mesures ?",
+   "code": "",
+   "options": [
+    "Il liste les mesures pour les afficher ensemble dans une même vue",
+    "Il renomme automatiquement les dimensions",
+    "Il supprime les mesures inutilisées",
+    "Il convertit les mesures en dates"
+   ],
+   "correct": 0,
+   "explication": "Noms des mesures est une dimension générée dont les valeurs sont les noms des mesures ; associé à Valeurs des mesures, il permet de présenter plusieurs mesures ensemble."
+  }
+ ],
+ "ouvertes": [
+  {
+   "id": "o1",
+   "theme": "Dimension et mesure",
+   "question": "Expliquez la différence entre une dimension et une mesure et donnez un exemple de chacune.",
+   "modele": "Une dimension est un champ qualitatif qui sert à catégoriser les données, comme la ville ou le produit. Une mesure est un champ numérique que l'on agrège, comme le chiffre d'affaires ou la quantité. On découpe donc la mesure selon les dimensions.",
+   "mots_cles": [
+    "dimension|qualitatif|categor",
+    "mesure|numerique|quantitatif",
+    "ville|produit|chiffre|quantite|exemple",
+    "agreg|somme|decoup"
+   ]
+  },
+  {
+   "id": "o2",
+   "theme": "Choix barres ou lignes",
+   "question": "Comment choisissez-vous entre un graphique en barres et un graphique en lignes ? Justifiez.",
+   "modele": "On choisit les barres pour comparer des catégories distinctes, comme des villes, et les lignes pour montrer une évolution dans le temps. La ligne suggère une continuité entre les points, ce qui n'a pas de sens entre catégories sans ordre.",
+   "mots_cles": [
+    "barre|categor",
+    "ligne|temps|evolution|tendance",
+    "comparer|compar",
+    "continu|relie|ordre"
+   ]
+  },
+  {
+   "id": "o3",
+   "theme": "Quand éviter le camembert",
+   "question": "Pourquoi déconseille-t-on le camembert au-delà de quelques parts ? Que proposez-vous à la place ?",
+   "modele": "Un camembert devient illisible avec trop de parts, car l'oeil compare mal les angles et les petites tranches se confondent. Un graphique en barres triées permet de comparer plus précisément les valeurs.",
+   "mots_cles": [
+    "lisib|illisible|confus",
+    "angle|part|tranche",
+    "barre",
+    "compar|trie|precis"
+   ]
+  },
+  {
+   "id": "o4",
+   "theme": "Rôle des étagères",
+   "question": "Décrivez le rôle des étagères Colonnes et Lignes dans la construction d'une vue.",
+   "modele": "Les étagères Colonnes et Lignes déterminent la structure du graphique. Une dimension y crée des en-têtes de catégories et une mesure y crée un axe. Leur combinaison définit le type de vue obtenu, par exemple des barres.",
+   "mots_cles": [
+    "colonne",
+    "ligne",
+    "dimension|en-tete|categor",
+    "mesure|axe",
+    "structure|graphique|vue"
+   ]
+  },
+  {
+   "id": "o5",
+   "theme": "Carte Repères",
+   "question": "À quoi sert la carte Repères ? Citez au moins deux propriétés que l'on peut y régler.",
+   "modele": "La carte Repères contrôle l'apparence des marques de la vue. On y règle la couleur, la taille, l'étiquette ou l'info-bulle, ce qui permet d'encoder une dimension ou une mesure visuellement.",
+   "mots_cles": [
+    "repere|marque",
+    "couleur",
+    "taille|etiquette|info-bulle|forme",
+    "apparence|encod|visuel"
+   ]
+  },
+  {
+   "id": "o6",
+   "theme": "Discret et continu",
+   "question": "Expliquez la différence entre un champ discret (bleu) et un champ continu (vert).",
+   "modele": "Un champ discret est traité comme une catégorie distincte et crée des en-têtes. Un champ continu forme un axe avec une échelle de valeurs ininterrompue. Le bleu correspond au discret et le vert au continu.",
+   "mots_cles": [
+    "discret|bleu|categor|en-tete",
+    "continu|vert|axe|echelle",
+    "distinct|separ|valeur"
+   ]
+  },
+  {
+   "id": "o7",
+   "theme": "Agrégation",
+   "question": "Qu'est-ce que l'agrégation d'une mesure et pourquoi Tableau la somme-t-il par défaut ?",
+   "modele": "Agréger consiste à résumer plusieurs lignes en une valeur, par exemple une somme, une moyenne ou un comptage. Par défaut Tableau somme les mesures, ce qui convient aux quantités comme les ventes, mais on peut changer la fonction selon le besoin.",
+   "mots_cles": [
+    "resum|regroup|plusieurs lignes|combin",
+    "somme|sum",
+    "moyenne|comptage|fonction|autre",
+    "defaut"
+   ]
+  },
+  {
+   "id": "o8",
+   "theme": "Interpréter un graphique en barres",
+   "question": "Comment lisez-vous un graphique en barres du chiffre d'affaires par ville pour en tirer une conclusion ?",
+   "modele": "Je repère les barres les plus longues et les plus courtes pour identifier les villes qui contribuent le plus et le moins. Je compare les écarts, vérifie l'axe et formule une phrase chiffrée, par exemple que la ville la plus forte réalise le double de la plus faible.",
+   "mots_cles": [
+    "longue|haute|plus grand|maximum",
+    "courte|faible|minimum|plus petit",
+    "compar|ecart",
+    "chiffre|conclu|phrase"
+   ]
+  },
+  {
+   "id": "o9",
+   "theme": "Nuage de points",
+   "question": "Dans quel cas utilise-t-on un nuage de points et que cherche-t-on à y voir ?",
+   "modele": "On l'utilise pour étudier la relation entre deux mesures numériques. On cherche une tendance, positive ou négative, ainsi que des points atypiques éloignés du nuage. Chaque point correspond à une observation, comme une ville ou un produit.",
+   "mots_cles": [
+    "deux mesures|relation|lien|correlat",
+    "tendance|positi|negati",
+    "atypique|aberr|isole|ecart",
+    "point|observation"
+   ]
+  },
+  {
+   "id": "o10",
+   "theme": "Filtre sur une vue",
+   "question": "Expliquez ce qu'est un filtre et ce qu'il ne change pas.",
+   "modele": "Un filtre restreint les lignes affichées selon une condition, par exemple une seule ville ou un seul produit. Il modifie la vue et les valeurs agrégées, mais pas le fichier source qui reste intact.",
+   "mots_cles": [
+    "restrei|limit|exclu|conserv|selection",
+    "condition|valeur|ville|produit",
+    "source|fichier",
+    "intact|inchang|modifi"
+   ]
+  },
+  {
+   "id": "o11",
+   "theme": "Tableau de bord",
+   "question": "Qu'apporte un tableau de bord par rapport à une feuille isolée ?",
+   "modele": "Un tableau de bord assemble plusieurs feuilles sur une même page pour donner une vue d'ensemble. Il permet de croiser les indicateurs et d'ajouter des filtres ou des interactions. Le lecteur obtient ainsi un message plus complet.",
+   "mots_cles": [
+    "plusieurs feuilles|assembl|regroup|combin",
+    "vue d'ensemble|synthese|page",
+    "interact|filtre",
+    "indicateur|message|lecteur"
+   ]
+  },
+  {
+   "id": "o12",
+   "theme": "Histoire",
+   "question": "Qu'est-ce qu'une histoire Tableau et dans quel cas l'utiliser ?",
+   "modele": "Une histoire est une suite de points ordonnés, chacun pouvant contenir une feuille ou un tableau de bord. On l'utilise pour présenter une analyse pas à pas, avec une introduction, des constats et une conclusion.",
+   "mots_cles": [
+    "suite|sequence|point|page",
+    "feuille|tableau de bord",
+    "presenter|raconter|narrat",
+    "conclusion|etape|pas a pas"
+   ]
+  },
+  {
+   "id": "o13",
+   "theme": "Rôle géographique",
+   "question": "Comment Tableau peut-il construire une carte à partir d'un champ Ville ?",
+   "modele": "Si le champ reçoit un rôle géographique (ville, pays, région), Tableau reconnaît le lieu et génère les champs Latitude et Longitude. Il place alors les marques sur la carte automatiquement.",
+   "mots_cles": [
+    "role geograph|geograph|lieu",
+    "latitude|longitude",
+    "automatique|genere",
+    "carte|marque"
+   ]
+  },
+  {
+   "id": "o14",
+   "theme": "Tri d'un graphique",
+   "question": "Pourquoi trie-t-on un graphique en barres et comment procède-t-on ?",
+   "modele": "Trier de la plus grande à la plus petite barre facilite la comparaison et le classement. On utilise l'icône de tri de la barre d'outils ou le tri de la dimension par la mesure, en croissant ou décroissant.",
+   "mots_cles": [
+    "compar|classement|lisib",
+    "plus grand|plus petit|croissant|decroissant",
+    "icone|barre d'outils|menu|dimension",
+    "mesure|valeur"
+   ]
+  },
+  {
+   "id": "o15",
+   "theme": "Dimension date",
+   "question": "Qu'est-ce qui distingue un champ de date des autres dimensions et que permet la hiérarchie de dates ?",
+   "modele": "Un champ de date est reconnu comme temporel et possède une hiérarchie : année, trimestre, mois, jour. On peut dérouler cette hiérarchie pour changer le niveau de détail de l'analyse, par exemple passer de l'année au mois.",
+   "mots_cles": [
+    "date|temporel|temps",
+    "hierarchie|niveau",
+    "annee|trimestre|mois|jour",
+    "detail|derouler|plus|granul"
+   ]
+  },
+  {
+   "id": "o16",
+   "theme": "Éviter les graphiques trompeurs",
+   "question": "Citez deux pratiques qui rendent un graphique trompeur et la manière de les corriger.",
+   "modele": "Un axe tronqué exagère les écarts, et trop de couleurs ou de catégories brouille le message. On corrige en démarrant l'axe des barres à zéro, en limitant les couleurs et en choisissant un type de graphique adapté à la question.",
+   "mots_cles": [
+    "axe|tronqu|zero",
+    "couleur|categor|trop",
+    "corrig|adapte|choisir|limit",
+    "message|lisib|trompeu"
+   ]
+  },
+  {
+   "id": "o17",
+   "theme": "Étiquettes et info-bulle",
+   "question": "Quelle est la différence entre une étiquette et une info-bulle ?",
+   "modele": "Une étiquette affiche la valeur directement sur la marque, toujours visible. Une info-bulle apparaît au survol et peut donner plus de détails. On place l'étiquette sur l'essentiel et l'info-bulle sur le complément.",
+   "mots_cles": [
+    "etiquette|libelle",
+    "info-bulle|infobulle",
+    "survol|passer",
+    "visible|detail|valeur"
+   ]
+  },
+  {
+   "id": "o18",
+   "theme": "Types de fichiers",
+   "question": "Comparez un classeur .twb et un classeur .twbx.",
+   "modele": "Un .twb ne contient que la définition des feuilles et des connexions, pas les données. Un .twbx est un classeur compressé qui regroupe aussi les fichiers de données, ce qui le rend partageable sans accès à la source.",
+   "mots_cles": [
+    "twb",
+    "twbx|package|compress|emball",
+    "donnee|source",
+    "partag|connexion|definition"
+   ]
+  },
+  {
+   "id": "o19",
+   "theme": "Choix d'un indicateur",
+   "question": "On vous demande de comparer le salaire moyen entre six postes. Décrivez votre démarche dans Tableau.",
+   "modele": "Je place la dimension Poste en lignes et la mesure Salaire en colonnes avec l'agrégation Moyenne. Je choisis des barres horizontales triées et j'ajoute des étiquettes. Je titre la feuille avec le message principal.",
+   "mots_cles": [
+    "poste|dimension",
+    "salaire|mesure",
+    "moyenne|avg",
+    "barre",
+    "trier|etiquette|titre"
+   ]
+  },
+  {
+   "id": "o20",
+   "theme": "Pourcentage du total",
+   "question": "Comment présenter la part de chaque produit dans le chiffre d'affaires et quelle limite faut-il connaître ?",
+   "modele": "On peut utiliser un camembert pour peu de produits ou des barres avec un pourcentage du total. La somme des parts doit faire 100 %. Avec beaucoup de produits ou des parts proches, les barres triées sont plus lisibles.",
+   "mots_cles": [
+    "pourcentage|part|total",
+    "camembert|barre",
+    "100|somme",
+    "proche|beaucoup|limite|lisib"
+   ]
+  },
+  {
+   "id": "o21",
+   "theme": "Quantité et prix",
+   "question": "Une vente porte sur 12 unités à 500 FCFA. Comment calculer le chiffre d'affaires et dans quel type de champ le placer ?",
+   "modele": "Le chiffre d'affaires est le produit de la quantité par le prix : 12 x 500 = 6 000 FCFA. Il s'agit d'une mesure calculée, qui s'agrège ensuite par somme selon les dimensions choisies.",
+   "mots_cles": [
+    "12|quantite",
+    "500|prix",
+    "6000|6 000|produit|multipli",
+    "mesure|calcul"
+   ]
+  },
+  {
+   "id": "o22",
+   "theme": "Permuter les axes",
+   "question": "À quoi sert la commande Permuter les lignes et les colonnes ?",
+   "modele": "Elle échange le contenu des étagères Lignes et Colonnes. On passe ainsi de barres verticales à des barres horizontales, utile pour des libellés longs, sans reconstruire la vue.",
+   "mots_cles": [
+    "echang|inverse|permut",
+    "ligne",
+    "colonne",
+    "horizontal|vertical|libelle"
+   ]
+  },
+  {
+   "id": "o23",
+   "theme": "Nombre de catégories",
+   "question": "Pourquoi limiter le nombre de catégories dans un graphique et comment faire quand il y en a beaucoup ?",
+   "modele": "Trop de catégories surchargent la vue et nuisent à la lisibilité. On peut filtrer, regrouper les petites catégories ou afficher seulement les plus importantes en les triant.",
+   "mots_cles": [
+    "lisib|surcharge|illisible",
+    "filtr",
+    "regroup|autres",
+    "trie|important|top|principal"
+   ]
+  },
+  {
+   "id": "o24",
+   "theme": "Mesure ou dimension",
+   "question": "Un code client numérique doit-il être traité comme une mesure ? Expliquez.",
+   "modele": "Non, un code client est un identifiant : l'additionner n'a aucun sens. Il faut le convertir en dimension pour catégoriser les clients, même s'il est stocké sous forme de nombre.",
+   "mots_cles": [
+    "identifiant|code|etiquette",
+    "additionn|somme|sens",
+    "dimension|convert",
+    "nombre|numerique"
+   ]
+  },
+  {
+   "id": "o25",
+   "theme": "Valeurs des mesures",
+   "question": "Quand utilise-t-on Noms des mesures et Valeurs des mesures ?",
+   "modele": "On les utilise pour montrer plusieurs mesures dans une même vue, par exemple quantité et chiffre d'affaires côte à côte. Noms des mesures sert d'en-tête ou de couleur, Valeurs des mesures porte les chiffres.",
+   "mots_cles": [
+    "plusieurs mesures|plusieurs",
+    "noms des mesures|noms",
+    "valeurs des mesures|valeurs",
+    "meme vue|cote|ensemble"
+   ]
+  },
+  {
+   "id": "o26",
+   "theme": "Valider une vue",
+   "question": "Comment vérifiez-vous qu'une vue Tableau affiche des chiffres justes ?",
+   "modele": "Je compare le total affiché avec le fichier source ou un calcul simple, par exemple une somme dans Excel. Je vérifie aussi l'agrégation, les filtres actifs et les valeurs manquantes qui pourraient changer le résultat.",
+   "mots_cles": [
+    "compar|verifi|controle",
+    "total|somme|source|excel",
+    "filtre",
+    "agreg|manquant|nul"
+   ]
+  },
+  {
+   "id": "o27",
+   "theme": "Couleur et signification",
+   "question": "Comment utiliser la couleur de façon utile et non décorative ?",
+   "modele": "La couleur doit encoder une information, comme une catégorie ou l'intensité d'une mesure. On limite le nombre de teintes, on garde une cohérence et on la mentionne dans la légende pour ne pas surcharger le lecteur.",
+   "mots_cles": [
+    "encod|information|sens|categor|mesure",
+    "limit|peu|sobre|coheren",
+    "legende",
+    "surcharg|lecteur|lisib"
+   ]
+  },
+  {
+   "id": "o28",
+   "theme": "Source de données",
+   "question": "Pourquoi vérifie-t-on les types de champs juste après la connexion ?",
+   "modele": "Un champ mal typé donne une vue fausse : une date lue comme du texte n'aura pas de hiérarchie, un code lu comme nombre sera sommé. Contrôler les icônes et corriger les types garantit des analyses correctes.",
+   "mots_cles": [
+    "type|icone",
+    "date|texte|nombre",
+    "hierarchie|somme|faux|erreur",
+    "corrig|controle|verifi|correct"
+   ]
+  },
+  {
+   "id": "o29",
+   "theme": "Message d'un graphique",
+   "question": "Comment rédigez-vous la conclusion d'un graphique pour un décideur ?",
+   "modele": "J'énonce le constat principal avec un chiffre, par exemple la ville qui domine et sa part du total, puis son implication. Je reste factuel et bref, en lien direct avec ce que montre le graphique.",
+   "mots_cles": [
+    "constat|principal|message",
+    "chiffre|part|valeur|pourcent",
+    "implication|decision|recommand",
+    "bref|factuel|clair"
+   ]
+  },
+  {
+   "id": "o30",
+   "theme": "Camembert ou barres",
+   "question": "Trois produits pèsent 33 %, 33 % et 34 % du chiffre d'affaires. Quel graphique choisissez-vous et pourquoi ?",
+   "modele": "Les parts étant presque identiques, un camembert ne permet pas de les distinguer. Je choisis des barres, dont les longueurs se comparent précisément, et j'affiche les pourcentages en étiquettes.",
+   "mots_cles": [
+    "proche|identique|presque|similaire",
+    "camembert|angle",
+    "barre",
+    "compar|precis|etiquette|distingu"
+   ]
   }
  ]
 }
