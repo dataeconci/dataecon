@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const XL = root.XL, VBA = root.XLVBA;
-  const ROWH = 22, COLW = 92, HDRW = 46, HDRH = 22;
+  const ROWH = 20, COLW = 80, HDRW = 40, HDRH = 20;
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const FILLS = [['Aucun', null], ['Jaune', '#fff2a8'], ['Vert clair', '#c6efce'], ['Rouge clair', '#ffc7ce'], ['Bleu clair', '#cfe2f3'], ['Or', '#e8d9ae'], ['Gris', '#e5e7eb'], ['Bleu marine', '#0b2a4a']];
   const TXTC = [['Noir', null], ['Rouge', '#c00000'], ['Vert', '#2e7d32'], ['Bleu', '#1f5f99'], ['Blanc', '#ffffff'], ['Or', '#8a6d1d']];
@@ -26,12 +26,15 @@
     host.innerHTML = '';
     const el = document.createElement('div'); el.className = 'xl'; el.style.setProperty('--xlh', H + 'px'); host.appendChild(el);
     el.innerHTML =
+      '<div class="xl-tbar"><span class="xl-logo"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="2" width="20" height="20" rx="3" fill="#107c41"/><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>' +
+      '<button class="xl-qa" data-a="save" title="Enregistrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></button><button class="xl-qa" data-a="undo" title="Annuler (Ctrl+Z)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8 4 12l5 4M4 12h10a6 6 0 0 1 0 8h-3"/></svg></button><button class="xl-qa" data-a="redo" title="Rétablir (Ctrl+Y)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8l5 4-5 4M20 12H10a6 6 0 0 0 0 8h3"/></svg></button>' +
+      '<span class="xl-dt">' + esc(opts.title || 'Classeur1 - Excel') + '</span><div class="xl-search" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg> Rechercher</div><span class="xl-sp"></span></div>' +
       '<div class="xl-tabs"></div><div class="xl-ribbon"></div>' +
-      '<div class="xl-fbar"><input class="xl-name" value="A1" aria-label="Zone Nom" spellcheck="false"><span class="xl-fx">fx</span><input class="xl-formula" aria-label="Barre de formule" spellcheck="false" autocomplete="off"></div>' +
+      '<div class="xl-fbar"><div class="xl-nb"><input class="xl-name" value="A1" aria-label="Zone Nom" spellcheck="false"><svg class="xl-nbc" viewBox="0 0 10 6" width="9" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><span class="xl-dots">&#8942;</span><button class="xl-fcancel" title="Annuler la saisie">&times;</button><button class="xl-fok" title="Valider la saisie">&#10003;</button><span class="xl-fx">fx</span><input class="xl-formula" aria-label="Barre de formule" spellcheck="false" autocomplete="off"></div>' +
       '<div class="xl-main"><div class="xl-corner"></div><div class="xl-colh"><div class="xl-colh-in"></div></div><div class="xl-rowh"><div class="xl-rowh-in"></div></div>' +
       '<div class="xl-body" tabindex="0"><div class="xl-sizer"></div><div class="xl-cells"></div><div class="xl-over"></div></div></div>' +
       '<div class="xl-charts" hidden></div><div class="xl-vba" hidden></div>' +
-      '<div class="xl-bottom"><div class="xl-sheets"></div><div class="xl-stat"></div></div><div class="xl-modal" hidden></div><div class="xl-toast" hidden></div>';
+      '<div class="xl-bottom"><div class="xl-sheets"></div></div><div class="xl-status"><span class="xl-ready">Prêt</span><span class="xl-stat"></span></div><div class="xl-modal" hidden></div><div class="xl-toast" hidden></div>';
     const $ = s => el.querySelector(s);
     const body = $('.xl-body'), sizer = $('.xl-sizer'), cellsL = $('.xl-cells'), over = $('.xl-over'), colh = $('.xl-colh-in'), rowh = $('.xl-rowh-in'), nameBox = $('.xl-name'), fInput = $('.xl-formula');
 
@@ -78,6 +81,7 @@
         const r = rowAt(i); let skipTo = 0;
         for (let c = c0; c <= c1; c++) {
           if (c <= skipTo) continue;
+          const mg = mergeAt(r, c); if (mg && !(r === mg.r1 && c === mg.c1)) continue;
           const x = cur.cells.get(r * 16384 + c); const v = wb.value(cur, r, c);
           if (v === null && !(x && (x.st || x.fmt))) { out.push('<div class="xl-c" style="left:' + colX[c - 1] + 'px;top:' + i * ROWH + 'px;width:' + cw(c) + 'px"></div>'); continue; }
           let txt = showF && x && x.f ? x.f : formatV(v, x); const cf = cfStyle(r, c, v);
@@ -87,7 +91,8 @@
           if (al === 'left' && typeof v === 'string' && txt.length * 7.2 > wpx) { let k = c + 1; while (k <= nC && k < c + 12 && wpx < txt.length * 7.2 && wb.value(cur, r, k) === null && !cur.cells.get(r * 16384 + k)) { wpx += cw(k); k++; } skipTo = k - 1; }
           let s = 'left:' + colX[c - 1] + 'px;top:' + i * ROWH + 'px;width:' + wpx + 'px;text-align:' + al + ';';
           const fill = (cf && cf.fill) || st2.fill; if (fill) s += 'background:' + fill + ';'; const col = (cf && cf.color) || st2.color; if (col) s += 'color:' + col + ';';
-          if (st2.b) s += 'font-weight:700;'; if (st2.i) s += 'font-style:italic;'; if (st2.size) s += 'font-size:' + st2.size + 'px;';
+          if (st2.b) s += 'font-weight:700;'; if (st2.i) s += 'font-style:italic;'; if (st2.u) s += 'text-decoration:underline;'; if (st2.ff) s += "font-family:'" + st2.ff + "',sans-serif;"; if (st2.size) s += 'font-size:' + (st2.size * 13 / 11).toFixed(1) + 'px;'; if (st2.wrap) s += 'white-space:normal;line-height:1.15;'; if (st2.va === 'top') s += 'line-height:14px;'; else if (st2.va === 'bot') s += 'line-height:26px;'; if (st2.ind) s += 'padding-left:' + (4 + st2.ind * 9) + 'px;'; if (st2.bd) { if (st2.bd.t) s += 'border-top:1px solid #000;'; if (st2.bd.b) s += 'border-bottom:1px solid #000;'; if (st2.bd.l) s += 'border-left:1px solid #000;'; if (st2.bd.r) s += 'border-right:1px solid #000;'; }
+          if (mg) { s = s.replace(/width:[\d.]+px;/, 'width:' + (colX[mg.c2] - colX[mg.c1 - 1]) + 'px;height:' + ((mg.r2 - mg.r1 + 1) * ROWH) + 'px;z-index:1;display:flex;align-items:center;justify-content:center;white-space:normal;'); if (!fill) s += 'background:#fff;'; skipTo = mg.c2; }
           out.push('<div class="xl-c' + (err ? ' err' : '') + '" style="' + s + '">' + esc(txt) + '</div>');
         }
       }
@@ -128,11 +133,11 @@
       $('.xl-stat').textContent = t;
     }
     function paintSheets() {
-      const sh = $('.xl-sheets'); sh.innerHTML = wb.sheets.map(s => '<button class="xl-st' + (s === cur ? ' on' : '') + '" data-n="' + esc(s.name) + '">' + esc(s.name) + '</button>').join('') + (opts.locked ? '' : '<button class="xl-add" title="Nouvelle feuille">+</button>');
+      const sh = $('.xl-sheets'); sh.innerHTML = '<span class="xl-snav"><i></i><i class="r"></i></span>' + wb.sheets.map(s => '<button class="xl-st' + (s === cur ? ' on' : '') + '" data-n="' + esc(s.name) + '">' + esc(s.name) + '</button>').join('') + (opts.locked ? '' : '<button class="xl-add" title="Nouvelle feuille"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>');
     }
 
     /* ---------- barre de formule ---------- */
-    function syncBars() { nameBox.value = sel.r1 === sel.r2 && sel.c1 === sel.c2 ? XL.addr(act.r, act.c) : XL.addr(sel.r1, sel.c1) + ':' + XL.addr(Math.min(sel.r2, cur.maxR || sel.r1), sel.c2); if (!editing) fInput.value = wb.raw(cur, act.r, act.c); }
+    function syncBars() { nameBox.value = sel.r1 === sel.r2 && sel.c1 === sel.c2 ? XL.addr(act.r, act.c) : XL.addr(sel.r1, sel.c1) + ':' + XL.addr(Math.min(sel.r2, cur.maxR || sel.r1), sel.c2); if (!editing) fInput.value = wb.raw(cur, act.r, act.c); if (typeof ribbonState === 'function' && el.querySelector('.xl-ribbon')) { try { ribbonState(); } catch (e) { } } }
     function setSel(r1, c1, r2, c2, keepAct) { sel = { r1: Math.min(r1, r2), c1: Math.min(c1, c2), r2: Math.max(r1, r2), c2: Math.max(c1, c2) }; if (!keepAct) act = { r: r1, c: c1 }; syncBars(); scrollTo(act.r, act.c); repaint(); }
     function scrollTo(r, c) {
       const R = rect(r, c); const vw = body.clientWidth, vh = body.clientHeight;
@@ -269,6 +274,7 @@
       if (ctrl && k.toLowerCase() === 'z') { e.preventDefault(); doUndo(); return; }
       if (ctrl && k.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
       if (ctrl && k.toLowerCase() === 'b') { e.preventDefault(); toggleStyle('b'); return; }
+      if (ctrl && k.toLowerCase() === 'u') { e.preventDefault(); toggleStyle('u'); return; }
       if (ctrl && k.toLowerCase() === 'i') { e.preventDefault(); toggleStyle('i'); return; }
       if (ctrl && k.toLowerCase() === 'a') { e.preventDefault(); sel = { r1: 1, c1: 1, r2: Math.max(cur.maxR, 1), c2: Math.max(cur.maxC, 1) }; syncBars(); repaint(); return; }
       if (ctrl && k.toLowerCase() === 'd') { e.preventDefault(); fillTo('v'); return; }
@@ -306,10 +312,10 @@
     function styleSel(patch) { if (opts.locked) return; const b = selBounds(); record(regionCells(cur, b.r1, b.c1, b.r2, b.c2), () => { for (let r = b.r1; r <= b.r2; r++) for (let c = b.c1; c <= b.c2; c++) wb.setStyle(cur, r, c, { st: patch }); }); repaint(); }
     function fmtSel(f) { const b = selBounds(); record(regionCells(cur, b.r1, b.c1, b.r2, b.c2), () => { for (let r = b.r1; r <= b.r2; r++) for (let c = b.c1; c <= b.c2; c++) wb.setStyle(cur, r, c, { fmt: f }); }); repaint(); }
     function decimals(d) { const x = wb.cell(cur, act.r, act.c) || {}; const order = [null, 'num0', 'num2']; const map = { null: 0, undefined: 0, num0: 0, num2: 2, sep0: 0, sep2: 2, pct0: 0, pct2: 2 }; const cur0 = map[x.fmt]; const n = Math.max(0, (cur0 === undefined ? 0 : cur0) + d); const pct = /^pct/.test(x.fmt || ''), sep = /^sep/.test(x.fmt || ''); fmtSel(pct ? (n >= 1 ? 'pct2' : 'pct0') : sep ? (n >= 1 ? 'sep2' : 'sep0') : (n >= 1 ? 'num2' : 'num0')); }
-    function autosum() {
+    function autosum(fn) { fn = fn || 'SOMME';
       const b = selBounds(); let r = act.r, c = act.c; let r1 = r - 1; while (r1 >= 1 && typeof wb.value(cur, r1, c) === 'number') r1--; r1++;
-      if (r1 < r) { commit(r, c, '=SOMME(' + XL.addr(r1, c) + ':' + XL.addr(r - 1, c) + ')'); return; }
-      let c1 = c - 1; while (c1 >= 1 && typeof wb.value(cur, r, c1) === 'number') c1--; c1++; if (c1 < c) commit(r, c, '=SOMME(' + XL.addr(r, c1) + ':' + XL.addr(r, c - 1) + ')'); else commit(r, c, '=SOMME()');
+      if (r1 < r) { commit(r, c, '=' + fn + '(' + XL.addr(r1, c) + ':' + XL.addr(r - 1, c) + ')'); return; }
+      let c1 = c - 1; while (c1 >= 1 && typeof wb.value(cur, r, c1) === 'number') c1--; c1++; if (c1 < c) commit(r, c, '=' + fn + '(' + XL.addr(r, c1) + ':' + XL.addr(r, c - 1) + ')'); else commit(r, c, '=' + fn + '()');
     }
     /* recopie incrémentée */
     function nextSeries(vals, k) { // vals: nombres sources; k: indice (>=0) de la cellule générée
@@ -406,10 +412,10 @@
     }
 
     /* ---------- graphiques ---------- */
-    function openChart() {
+    function openChart(pre) {
       const g = region(); modal('Insérer un graphique', '<div class="xl-row"><label>Type</label><select id="ch-t"><option value="col">Histogramme (colonnes)</option><option value="bar">Barres</option><option value="line">Courbes</option><option value="pie">Secteurs</option></select></div><div class="xl-row"><label>Titre</label><input id="ch-ti" size="30"></div><p class="xl-hint">Plage utilisée : ' + XL.addr(g.r1, g.c1) + ':' + XL.addr(g.r2, g.c2) + ' (première colonne : catégories ; première ligne : noms des séries).</p>', () => {
         wb.charts.push({ sheet: cur.name, type: $('#ch-t').value, title: $('#ch-ti').value, r1: g.r1, c1: g.c1, r2: g.r2, c2: g.c2 }); renderCharts(); emit();
-      }, 'Insérer');
+      }, 'Insérer'); if (pre && $('#ch-t')) $('#ch-t').value = pre;
     }
     function chartSVG(ch) {
       const sh = wb.sheet(ch.sheet); const cats = [], series = []; const hdr = typeof wb.value(sh, ch.r1, ch.c1 + 1) === 'string' || wb.value(sh, ch.r1, ch.c1 + 1) === null;
@@ -499,26 +505,106 @@
     function closeModal() { const m = $('.xl-modal'); m.hidden = true; m.innerHTML = ''; body.focus(); }
     let toastT = null; function toast(t) { const x = $('.xl-toast'); x.textContent = t; x.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { x.hidden = true; }, 4200); }
 
-    /* ---------- ruban ---------- */
-    const TABS = [['accueil', 'Accueil'], ['insertion', 'Insertion'], ['donnees', 'Données'], ['formules', 'Formules'], ['dev', 'Développeur']];
-    const btn = (id, label, title, cls) => '<button class="xl-b' + (cls ? ' ' + cls : '') + '" data-a="' + id + '" title="' + esc(title || label) + '">' + label + '</button>';
+    /* ---------- ruban (reproduction de l'interface Excel) ---------- */
+    const TABS = [['fichier', 'Fichier'], ['accueil', 'Accueil'], ['insertion', 'Insertion'], ['dessin', 'Dessin'], ['miseenpage', 'Mise en page'], ['formules', 'Formules'], ['donnees', 'Données'], ['revision', 'Révision'], ['affichage', 'Affichage'], ['aide', 'Aide'], ['dev', 'Développeur']];
+    const IC = {
+      paste: '<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="currentColor"/>', cut: '<circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9 15 17 4M15 15 7 4"/>', copy: '<rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M5 16V5a1 1 0 0 1 1-1h9"/>', brush: '<path d="M14 4l6 6-7 7-6-6z"/><path d="M7 11l-3 8 8-3"/>',
+      up: '<path d="M4 6h16M4 10h10"/>', mid: '<path d="M4 8h16M4 12h10M4 16h16"/>', bot: '<path d="M4 12h10M4 16h16M4 20h16"/>', wrap: '<path d="M4 6h16M4 12h12a3 3 0 0 1 0 6H12M4 18h4"/><path d="M13 15l-2 3 2 3"/>', left: '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>', center: '<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>', right: '<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',
+      indp: '<path d="M10 6h10M10 10h10M10 14h10M4 18h16"/><path d="M4 7l3 3-3 3z" fill="currentColor"/>', indm: '<path d="M10 6h10M10 10h10M10 14h10M4 18h16"/><path d="M7 7l-3 3 3 3z" fill="currentColor"/>', merge: '<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M8 12h8M10 10l-2 2 2 2M14 10l2 2-2 2"/>',
+      border: '<rect x="4" y="4" width="16" height="16"/><path d="M12 4v16M4 12h16" stroke-dasharray="2 2"/>', fill: '<path d="M6 12 12 4l7 7-7 8z"/><path d="M4 21h16" stroke-width="3" stroke="#ffd800"/>', fcolor: '<path d="M6 17 12 4l6 13M8.5 12h7"/><path d="M4 21h16" stroke-width="3" stroke="#d13438"/>',
+      acct: '<circle cx="9" cy="13" r="5"/><circle cx="15" cy="11" r="5"/><path d="M15 9v4"/>', pct: '<path d="M18 5 6 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+      sigma: '<path d="M18 5H6l7 7-7 7h12"/>', down: '<path d="M12 4v14M6 13l6 6 6-6"/>', eraser: '<path d="M4 15 13 5l7 7-6 7H9z"/><path d="M8 11l7 7"/>', sortf: '<path d="M4 6h10M4 12h7M4 18h4M17 5v14M14 16l3 3 3-3"/>', search: '<circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>',
+      cf: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/><rect x="10" y="10" width="5" height="4" fill="#d13438" stroke="none"/><rect x="4.5" y="4.5" width="4.5" height="4.5" fill="#107c41" stroke="none"/>', table: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16M4 14h16M10 9v11"/><rect x="4" y="4" width="16" height="5" fill="#107c41" stroke="none"/>', styles: '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 12h8"/>',
+      ins: '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M12 8v8M8 12h8" stroke="#107c41"/>', del: '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M8 12h8" stroke="#d13438"/>', fmt: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16M9 9v11"/>', addin: '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+      pivot: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 10h16M10 4v16"/><path d="M13 14h5M13 17h5" stroke="#107c41"/>', chcol: '<path d="M5 20V10M11 20V4M17 20v-8M3 20h18"/>', chbar: '<path d="M4 5h10M4 11h15M4 17h7M4 3v16"/>', chline: '<path d="M3 17l5-6 4 3 7-9M3 20h18"/>', chpie: '<circle cx="12" cy="12" r="8"/><path d="M12 12V4M12 12l6 5"/>',
+      fx: '<path d="M7 18c2 0 2-2 3-6s1-6 4-6M6 12h8M12 16l5-5M17 16l-5-5"/>', tag: '<path d="M4 12V5h7l9 9-7 7z"/><circle cx="8" cy="9" r="1.3"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>', macro: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h4"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.5"/>', kbd: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h1M11 10h1M15 10h2M7 14h10"/>',
+      data: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/>', dedup: '<rect x="4" y="4" width="10" height="10"/><rect x="10" y="10" width="10" height="10" fill="#fff"/><path d="M13 15l2 2 4-4" stroke="#107c41"/>', ttc: '<path d="M4 6h6v12H4zM14 6h6v12h-6zM10 12h4M12 10l2 2-2 2"/>', valid: '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M8 12l3 3 5-6" stroke="#107c41"/>', goal: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>', filter: '<path d="M4 5h16l-6 7v6l-4 2v-8z"/>', sortaz: '<path d="M6 4v14M3 15l3 3 3-3M13 6h6l-6 5h6M13 20l3-6 3 6M14 18.5h4"/>', sortza: '<path d="M6 4v14M3 15l3 3 3-3M13 5l3 6 3-6M13 20h6l-6-5h6"/>', refresh: '<path d="M19 8a8 8 0 1 0 1 6M19 3v5h-5"/>', sheet: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 9h14M5 15h14M11 3v18"/>', gen: '<rect x="4" y="4" width="16" height="16" rx="2"/>',
+    };
+    const ic = (n, cls) => '<svg class="xl-ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || IC.gen) + '</svg>';
+    const CAR = '<svg class="xl-car" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+    const T = (s) => esc(s);
+    // bouton grand format : icône au-dessus du libellé ; m = menu déroulant ; dis = non disponible
+    const big = (a, label, icon, o) => { o = o || {}; return '<button class="xl-rb big' + (o.dis ? ' dis' : '') + (o.on ? ' on' : '') + '" ' + (a ? 'data-a="' + a + '" ' : '') + (o.m ? 'data-m="' + o.m + '" ' : '') + (o.dis ? 'data-dis="1" ' : '') + 'title="' + T(o.t || label) + '">' + ic(icon, 'lg') + '<span>' + label + (o.m ? CAR : '') + '</span></button>'; };
+    const sm = (a, icon, title, o) => { o = o || {}; const main = '<button class="xl-rb sm' + (o.dis ? ' dis' : '') + (o.on ? ' on' : '') + '" ' + (a ? 'data-a="' + a + '" ' : '') + (o.dis ? 'data-dis="1" ' : '') + 'title="' + T(title) + '"' + (o.id ? ' data-id="' + o.id + '"' : '') + '>' + (typeof icon === 'string' && icon.charAt(0) === '<' ? icon : ic(icon)) + (o.label ? '<span>' + o.label + '</span>' : '') + (o.m && !a ? CAR : '') + '</button>'; return o.m ? (a ? '<span class="xl-split">' + main + '<button class="xl-rb sm cr" data-m="' + o.m + '" title="' + T(title) + '">' + CAR + '</button></span>' : main.replace('<button class="xl-rb sm', '<button data-m="' + o.m + '" class="xl-rb sm')) : main; };
+    const row = (inner) => '<div class="xl-rw">' + inner + '</div>';
+    const col = (inner) => '<div class="xl-cl">' + inner + '</div>';
     const grp = (name, inner) => '<div class="xl-g"><div class="xl-gi">' + inner + '</div><div class="xl-gn">' + name + '</div></div>';
-    function ribbon() {
-      $('.xl-tabs').innerHTML = TABS.map(t => '<button class="xl-t' + (t[0] === tab ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>').join('');
-      let h = '';
-      if (tab === 'accueil') h = grp('Presse-papiers', btn('paste', 'Coller') + btn('copy', 'Copier') + btn('cut', 'Couper')) +
-        grp('Police', btn('bold', '<b>G</b>', 'Gras (Ctrl+B)') + btn('italic', '<i>I</i>', 'Italique (Ctrl+I)') + '<select class="xl-s" data-a="fill" title="Couleur de remplissage">' + FILLS.map(f => '<option value="' + (f[1] || '') + '">Remplissage : ' + f[0] + '</option>').join('') + '</select><select class="xl-s" data-a="color" title="Couleur du texte">' + TXTC.map(f => '<option value="' + (f[1] || '') + '">Texte : ' + f[0] + '</option>').join('') + '</select>') +
-        grp('Alignement', btn('al-left', 'Gauche') + btn('al-center', 'Centre') + btn('al-right', 'Droite')) +
-        grp('Nombre', '<select class="xl-s" data-a="numfmt" title="Format de nombre">' + FMTS.map(f => '<option value="' + (f[1] || '') + '">' + f[0] + '</option>').join('') + '</select>' + btn('dec-', '.00 &minus;', 'Réduire les décimales') + btn('dec+', '.00 +', 'Ajouter une décimale')) +
-        grp('Édition', btn('autosum', '&Sigma; Somme auto', 'Somme automatique (Alt+=)') + btn('sortasc', 'Trier A &rarr; Z') + btn('sortdesc', 'Trier Z &rarr; A') + btn('filter', 'Filtrer') + btn('unfilter', 'Effacer le filtre')) +
-        grp('Styles', btn('cf', 'Mise en forme conditionnelle') + btn('cfclear', 'Effacer les règles'));
-      else if (tab === 'insertion') h = grp('Tableaux', btn('pivot', 'Tableau croisé dynamique')) + grp('Graphiques', btn('chart', 'Insérer un graphique')) + grp('Feuilles', btn('addsheet', 'Nouvelle feuille'));
-      else if (tab === 'donnees') h = grp('Trier et filtrer', btn('sortasc', 'Trier A &rarr; Z') + btn('sortdesc', 'Trier Z &rarr; A') + btn('sortdlg', 'Trier...') + btn('filter', 'Filtrer') + btn('unfilter', 'Effacer')) + grp('Outils de données', btn('dups', 'Supprimer les doublons') + btn('ttc', 'Convertir (texte en colonnes)') + btn('valid', 'Validation des données')) + grp('Prévisions', btn('goal', 'Valeur cible'));
-      else if (tab === 'formules') h = grp('Bibliothèque', btn('insfn', 'Insérer une fonction') + btn('autosum', '&Sigma; Somme auto')) + grp('Audit', btn('showf', showF ? 'Masquer les formules' : 'Afficher les formules')) + grp('Noms définis', '<span class="xl-hint">Sélectionnez une plage, tapez un nom dans la zone Nom (à gauche de la barre de formule), puis Entrée.</span>');
-      else h = grp('Code', btn('vba', 'Visual Basic', 'Ouvrir l\'éditeur VBA') + btn('macros', 'Macros', 'Exécuter une macro')) + grp('Aide', '<span class="xl-hint">Écrivez une procédure Sub ... End Sub, puis exécutez-la.</span>');
-      $('.xl-ribbon').innerHTML = h;
+    const sel2 = (a, list, title, w) => '<select class="xl-sel2" data-a="' + a + '" title="' + T(title) + '" style="width:' + w + 'px">' + list.map(x => '<option value="' + esc(x[1]) + '">' + esc(x[0]) + '</option>').join('') + '</select>';
+    const FONTS = ['Aptos Narrow', 'Calibri', 'Arial', 'Times New Roman', 'Courier New', 'Verdana', 'Georgia'];
+    const SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28];
+    const SW = ['#ffffff', '#000000', '#e7e6e6', '#44546a', '#4472c4', '#ed7d31', '#a5a5a5', '#ffc000', '#5b9bd5', '#70ad47', '#c00000', '#ff0000', '#ffc000', '#ffff00', '#92d050', '#00b050', '#00b0f0', '#0070c0', '#002060', '#7030a0', '#fff2a8', '#c6efce', '#ffc7ce', '#cfe2f3'];
+    const FNGRP = { fin: ['VPM', 'VA', 'VC', 'TRI', 'VAN', 'NPM', 'TAUX'], log: ['SI', 'SI.CONDITIONS', 'ET', 'OU', 'NON', 'SIERREUR', 'SIERREUR', 'XOR'], txt: ['GAUCHE', 'DROITE', 'STXT', 'NBCAR', 'CONCAT', 'CONCATENER', 'JOINDRE.TEXTE', 'MAJUSCULE', 'MINUSCULE', 'NOMPROPRE', 'SUPPRESPACE', 'SUBSTITUE', 'TROUVE', 'CHERCHE', 'TEXTE', 'CNUM'], dat: ['AUJOURDHUI', 'MAINTENANT', 'DATE', 'ANNEE', 'MOIS', 'JOUR', 'JOURSEM', 'DATEDIF', 'FIN.MOIS', 'NB.JOURS.OUVRES'], rech: ['RECHERCHEV', 'RECHERCHEH', 'RECHERCHEX', 'INDEX', 'EQUIV', 'DECALER', 'INDIRECT', 'LIGNE', 'COLONNE', 'UNIQUE', 'TRIER', 'FILTRE', 'SEQUENCE'], math: ['SOMME', 'SOMME.SI', 'SOMME.SI.ENS', 'SOMMEPROD', 'ARRONDI', 'ARRONDI.SUP', 'ARRONDI.INF', 'ABS', 'RACINE', 'PUISSANCE', 'MOD', 'ENT', 'ALEA', 'ALEA.ENTRE.BORNES'], stat: ['MOYENNE', 'MEDIANE', 'MODE', 'MIN', 'MAX', 'NB', 'NBVAL', 'NB.SI', 'NB.SI.ENS', 'ECARTYPE', 'VAR', 'CORREL', 'PENTE', 'RANG', 'PERCENTILE', 'QUARTILE'], rec: ['SOMME', 'MOYENNE', 'SI', 'NB.SI', 'RECHERCHEV', 'MAX', 'MIN'] };
+    const fnItems = k => FNGRP[k].filter((x, i, a) => a.indexOf(x) === i && FRNAMES.includes(x)).map(n => ({ l: n, a: 'insfnname', v: n }));
+    const MENUS = {
+      paste: [{ l: 'Coller', a: 'paste' }, { l: 'Coller les valeurs', a: 'pastevals' }],
+      borders: [{ l: 'Toutes les bordures', a: 'border', v: 'all' }, { l: 'Bordure extérieure', a: 'border', v: 'outer' }, { l: 'Bordure inférieure', a: 'border', v: 'bottom' }, { l: 'Bordure supérieure', a: 'border', v: 'top' }, { l: 'Aucune bordure', a: 'border', v: 'none' }],
+      fill: [{ l: 'Aucun remplissage', a: 'fill', v: '' }].concat(SW.map(c => ({ sw: c, a: 'fill', v: c }))), color: [{ l: 'Automatique', a: 'color', v: '' }].concat(SW.map(c => ({ sw: c, a: 'color', v: c }))),
+      merge: [{ l: 'Fusionner et centrer', a: 'merge' }, { l: 'Annuler la fusion', a: 'unmerge' }],
+      cfm: [{ l: 'Nouvelle règle / mise en surbrillance...', a: 'cf' }, { l: 'Effacer les règles de la feuille', a: 'cfclear' }],
+      tbl: [{ l: 'Bleu, style de tableau', a: 'tablestyle', v: 'bleu' }, { l: 'Vert, style de tableau', a: 'tablestyle', v: 'vert' }, { l: 'Gris, style de tableau', a: 'tablestyle', v: 'gris' }],
+      cst: [{ l: 'Normal', a: 'cellstyle', v: 'normal' }, { l: 'Titre', a: 'cellstyle', v: 'titre' }, { l: 'Bon', a: 'cellstyle', v: 'bon' }, { l: 'Mauvais', a: 'cellstyle', v: 'mauvais' }, { l: 'Neutre', a: 'cellstyle', v: 'neutre' }, { l: 'Entrée', a: 'cellstyle', v: 'entree' }, { l: 'Total', a: 'cellstyle', v: 'total' }],
+      insm: [{ l: 'Insérer des lignes dans la feuille', a: 'insrow' }, { l: 'Insérer des colonnes dans la feuille', a: 'inscol' }, { l: 'Insérer une feuille', a: 'addsheet' }],
+      delm: [{ l: 'Supprimer des lignes de la feuille', a: 'delrow' }, { l: 'Supprimer des colonnes de la feuille', a: 'delcol' }, { l: 'Supprimer la feuille', a: 'delsheet' }],
+      fmtm: [{ l: 'Largeur de colonne...', a: 'colwidth' }, { l: 'Ajuster la largeur de colonne', a: 'autowidth' }, { l: 'Renommer la feuille', a: 'rensheet' }],
+      sum: [{ l: 'Somme', a: 'autosum', v: 'SOMME' }, { l: 'Moyenne', a: 'autosum', v: 'MOYENNE' }, { l: 'Nb', a: 'autosum', v: 'NB' }, { l: 'Max', a: 'autosum', v: 'MAX' }, { l: 'Min', a: 'autosum', v: 'MIN' }],
+      fillm: [{ l: 'Bas (Ctrl+B)', a: 'filldown' }, { l: 'Droite (Ctrl+D)', a: 'fillright' }],
+      clrm: [{ l: 'Effacer tout', a: 'clearall' }, { l: 'Effacer les formats', a: 'clearfmt' }, { l: 'Effacer le contenu', a: 'clearcont' }],
+      sortm: [{ l: 'Trier de A à Z', a: 'sortasc' }, { l: 'Trier de Z à A', a: 'sortdesc' }, { l: 'Tri personnalisé...', a: 'sortdlg' }, { sep: 1 }, { l: 'Filtrer', a: 'filter' }, { l: 'Effacer le filtre', a: 'unfilter' }],
+      findm: [{ l: 'Rechercher...', a: 'find' }, { l: 'Remplacer...', a: 'find' }, { l: 'Atteindre une cellule...', a: 'goto' }],
+      scen: [{ l: 'Valeur cible...', a: 'goal' }],
+      fin: fnItems('fin'), log: fnItems('log'), txt: fnItems('txt'), dat: fnItems('dat'), rech: fnItems('rech'), math: fnItems('math'), stat: fnItems('stat'), rec: fnItems('rec'),
+      file: [{ l: 'Enregistrer', a: 'save' }, { l: 'Exporter la feuille en CSV', a: 'csv' }, { l: 'Informations sur le classeur', a: 'info' }],
+    };
+    let pop = null;
+    function closePop() { if (pop) { pop.remove(); pop = null; } }
+    function openPop(id, anchor) {
+      const same = pop && pop.getAttribute('data-for') === id + ':' + (anchor.getAttribute('data-k') || ''); closePop(); if (same) return;
+      const items = MENUS[id]; if (!items) return; pop = document.createElement('div'); pop.className = 'xl-pop' + (id === 'fill' || id === 'color' ? ' pal' : ''); pop.setAttribute('data-for', id + ':' + (anchor.getAttribute('data-k') || ''));
+      const sw = items.filter(i => i.sw), oth = items.filter(i => !i.sw);
+      pop.innerHTML = oth.map(i => i.sep ? '<hr>' : '<button class="xl-pi" data-a="' + i.a + '" data-v="' + esc(i.v === undefined ? '' : i.v) + '">' + esc(i.l) + '</button>').join('') + (sw.length ? '<div class="xl-sws">' + sw.map(i => '<button class="xl-swb" data-a="' + i.a + '" data-v="' + i.v + '" style="background:' + i.sw + '" title="' + i.sw + '"></button>').join('') + '</div>' : '');
+      const R = anchor.getBoundingClientRect(), E = el.getBoundingClientRect(); pop.style.left = Math.max(2, Math.min(R.left - E.left, E.width - 230)) + 'px'; pop.style.top = (R.bottom - E.top + 1) + 'px'; el.appendChild(pop);
+      pop.onmousedown = ev => ev.preventDefault();
+      pop.onclick = ev => { const b = ev.target.closest('[data-a]'); if (!b) return; closePop(); runAction2(b.getAttribute('data-a'), b.getAttribute('data-v')); };
     }
-    $('.xl-tabs').addEventListener('click', e => { const t = e.target.closest('[data-t]'); if (t) { tab = t.getAttribute('data-t'); ribbon(); } });
+    document.addEventListener('mousedown', e => { if (pop && !pop.contains(e.target) && !(e.target.closest && e.target.closest('[data-m],.xl-tabs'))) closePop(); });
+    const ck = (a, label, on) => '<label class="xl-ck"><input type="checkbox" data-a="' + a + '"' + (on ? ' checked' : '') + '> ' + label + '</label>';
+    function ribbon() {
+      $('.xl-tabs').innerHTML = TABS.map(t => '<button class="xl-t' + (t[0] === tab ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '<button class="xl-share" data-a="share">Partager</button>';
+      let h = '';
+      const D = { dis: true };
+      if (tab === 'accueil') h =
+        grp('Presse-papiers', big('paste', 'Coller', 'paste', { m: 'paste' }) + col(sm('cut', 'cut', 'Couper (Ctrl+X)') + sm('copy', 'copy', 'Copier (Ctrl+C)') + sm('painter', 'brush', 'Reproduire la mise en forme'))) +
+        grp('Police', col(row(sel2('font', FONTS.map(f => [f, f]), 'Police', 118) + sel2('size', SIZES.map(s => [s, s]), 'Taille de police', 46) + sm('grow', '<b class="xl-tx">A<sup>&and;</sup></b>', 'Agrandir la police') + sm('shrink', '<b class="xl-tx sm">A<sup>&or;</sup></b>', 'Réduire la police')) +
+          row(sm('bold', '<b class="xl-tx">G</b>', 'Gras (Ctrl+B)', { id: 'b' }) + sm('italic', '<i class="xl-tx">I</i>', 'Italique (Ctrl+I)', { id: 'i' }) + sm('underline', '<u class="xl-tx">S</u>', 'Souligné (Ctrl+U)', { id: 'u' }) + '<span class="xl-sep"></span>' + sm('border', 'border', 'Bordures', { m: 'borders' }) + sm('fillm', ic('fill'), 'Couleur de remplissage', { m: 'fill' }) + sm('colorm', ic('fcolor'), 'Couleur de police', { m: 'color' })))) +
+        grp('Alignement', col(row(sm('al-top', 'up', 'Aligner en haut') + sm('al-mid', 'mid', 'Aligner au milieu') + sm('al-bot', 'bot', 'Aligner en bas') + sm('wrap', 'wrap', 'Renvoyer à la ligne automatiquement', { id: 'wrap' })) +
+          row(sm('al-left', 'left', 'Aligner à gauche') + sm('al-center', 'center', 'Centrer') + sm('al-right', 'right', 'Aligner à droite') + sm('ind-', 'indm', 'Réduire le retrait') + sm('ind+', 'indp', 'Augmenter le retrait') + sm('merge', 'merge', 'Fusionner et centrer', { m: 'merge' })))) +
+        grp('Nombre', col(row(sel2('numfmt', FMTS.map(f => [f[0], f[1] || '']), 'Format de nombre', 150)) + row(sm('acct', 'acct', 'Format Comptabilité (F CFA)') + sm('pct', 'pct', 'Style de pourcentage') + sm('thou', '<b class="xl-tx sm">000</b>', 'Séparateur de milliers') + sm('dec-', '<b class="xl-tx sm">,0<span class="ar">&larr;</span></b>', 'Réduire les décimales') + sm('dec+', '<b class="xl-tx sm">,00<span class="ar">&rarr;</span></b>', 'Ajouter une décimale')))) +
+        grp('Styles', col(sm('cf', 'cf', 'Mise en forme conditionnelle', { label: 'Mise en forme conditionnelle', m: 'cfm' }) + sm('tablestyle', 'table', 'Mettre sous forme de tableau', { label: 'Mettre sous forme de tableau', m: 'tbl' }) + sm('cst', 'styles', 'Styles de cellules', { label: 'Styles de cellules', m: 'cst' }))) +
+        grp('Cellules', col(sm('insrow', 'ins', 'Insérer', { label: 'Insérer', m: 'insm' }) + sm('delrow', 'del', 'Supprimer', { label: 'Supprimer', m: 'delm' }) + sm('fmtx', 'fmt', 'Format', { label: 'Format', m: 'fmtm' }))) +
+        grp('Édition', col(row(sm('autosum', 'sigma', 'Somme automatique (Alt+=)', { m: 'sum' }) + sm('fillx', 'down', 'Recopier', { m: 'fillm' })) + row(sm('clearx', 'eraser', 'Effacer', { m: 'clrm' }) + sm('sortx', 'sortf', 'Trier et filtrer', { m: 'sortm' }) + sm('findx', 'search', 'Rechercher et sélectionner', { m: 'findm' })))) +
+        grp('Compléments', big('addins', 'Compléments', 'addin'));
+      else if (tab === 'insertion') h = grp('Tableaux', big('pivot', 'Tableau croisé dynamique', 'pivot') + big('tablestyle', 'Tableau', 'table', { t: 'Tableau (style bleu)' }) ) + grp('Illustrations', big('', 'Images', 'gen', D) + big('', 'Formes', 'gen', D)) + grp('Graphiques', big('chart:col', 'Histogramme', 'chcol') + big('chart:bar', 'Barres', 'chbar') + big('chart:line', 'Courbes', 'chline') + big('chart:pie', 'Secteurs', 'chpie') + big('chart', 'Tous les graphiques', 'chcol')) + grp('Liens', big('', 'Lien', 'gen', D)) + grp('Texte', big('', 'Zone de texte', 'gen', D)) + grp('Feuilles', big('addsheet', 'Nouvelle feuille', 'sheet'));
+      else if (tab === 'dessin') h = grp('Outils de dessin', big('', 'Sélectionner', 'gen', D) + big('', 'Stylo', 'gen', D) + big('', 'Surligneur', 'gen', D) + big('', 'Gomme', 'eraser', D)) + grp('Convertir', big('', 'Encre en forme', 'gen', D));
+      else if (tab === 'miseenpage') h = grp('Thèmes', big('', 'Thèmes', 'gen', D)) + grp('Mise en page', big('', 'Marges', 'gen', D) + big('', 'Orientation', 'gen', D) + big('', 'Taille', 'gen', D) + big('', 'Zone d\'impression', 'gen', D)) + grp('Mise à l\'échelle', big('', 'Ajuster', 'gen', D)) + grp('Options de la feuille', col(row('<b class="xl-lb">Quadrillage</b>') + row(ck('grid', 'Afficher', !el.classList.contains('xl-nogrid'))) ) + col(row('<b class="xl-lb">En-têtes</b>') + row(ck('heads', 'Afficher', !el.classList.contains('xl-nohead')))));
+      else if (tab === 'formules') h = grp('Bibliothèque de fonctions', big('insfn', 'Insérer une fonction', 'fx') + big('autosum', 'Somme automatique', 'sigma', { m: 'sum' }) + big('', 'Utilisées récemment', 'fx', { m: 'rec' }) + big('', 'Financier', 'acct', { m: 'fin' }) + big('', 'Logique', 'valid', { m: 'log' }) + big('', 'Texte', 'wrap', { m: 'txt' }) + big('', 'Date et heure', 'sheet', { m: 'dat' }) + big('', 'Recherche et référence', 'search', { m: 'rech' }) + big('', 'Maths et trigonométrie', 'sigma', { m: 'math' }) + big('', 'Autres fonctions', 'data', { m: 'stat' })) + grp('Noms définis', big('names', 'Gestionnaire de noms', 'tag') + big('defname', 'Définir un nom', 'tag')) + grp('Audit de formules', big('showf', showF ? 'Masquer les formules' : 'Afficher les formules', 'eye', { on: showF })) + grp('Calcul', big('recalc', 'Calculer maintenant', 'refresh') + big('', 'Options de calcul', 'gen', D));
+      else if (tab === 'donnees') h = grp('Récupérer et transformer', big('', 'Obtenir des données', 'data', D) + big('', 'Actualiser tout', 'refresh', D)) + grp('Trier et filtrer', big('sortasc', 'Trier de A à Z', 'sortaz') + big('sortdesc', 'Trier de Z à A', 'sortza') + big('sortdlg', 'Trier', 'sortf') + big('filter', 'Filtrer', 'filter') + big('unfilter', 'Effacer', 'eraser') + big('', 'Avancé', 'filter', D)) + grp('Outils de données', big('ttc', 'Convertir', 'ttc') + big('dups', 'Supprimer les doublons', 'dedup') + big('valid', 'Validation des données', 'valid')) + grp('Prévisions', big('goal', 'Analyse de scénarios', 'goal', { m: 'scen' }) + big('', 'Feuille de prévision', 'chline', D)) + grp('Plan', big('', 'Grouper', 'gen', D) + big('', 'Sous-total', 'gen', D));
+      else if (tab === 'revision') h = grp('Vérification', big('', 'Orthographe', 'help', D) + big('', 'Accessibilité', 'help', D)) + grp('Commentaires', big('', 'Nouveau commentaire', 'gen', D) + big('', 'Nouvelle note', 'gen', D)) + grp('Protéger', big('', 'Protéger la feuille', 'gen', D) + big('', 'Protéger le classeur', 'gen', D));
+      else if (tab === 'affichage') h = grp('Affichage classeur', big('', 'Normal', 'sheet', { on: true }) + big('', 'Mise en page', 'sheet', D) + big('', 'Aperçu des sauts', 'sheet', D)) + grp('Afficher', col(row(ck('grid', 'Quadrillage', !el.classList.contains('xl-nogrid'))) + row(ck('heads', 'En-têtes', !el.classList.contains('xl-nohead'))) + row(ck('fbar', 'Barre de formule', !el.classList.contains('xl-nofbar'))))) + grp('Zoom', big('', 'Zoom', 'search', D) + big('', '100 %', 'search', D)) + grp('Fenêtre', big('', 'Figer les volets', 'gen', D) + big('', 'Nouvelle fenêtre', 'gen', D));
+      else if (tab === 'aide') h = grp('Aide', big('help', 'Aide', 'help') + big('kbd', 'Raccourcis clavier', 'kbd') + big('', 'Contacter le support', 'help', D));
+      else h = grp('Code', big('vba', 'Visual Basic', 'code') + big('macros', 'Macros', 'macro') + big('', 'Enregistrer une macro', 'macro', D) + big('', 'Références relatives', 'gen', D) + big('', 'Sécurité des macros', 'gen', D));
+      $('.xl-ribbon').innerHTML = h; ribbonState();
+    }
+    function ribbonState() {
+      const x = wb.cell(cur, act.r, act.c) || {}, st = x.st || {};
+      el.querySelectorAll('.xl-rb[data-id]').forEach(b => { b.classList.toggle('on', !!st[b.getAttribute('data-id')]); });
+      const f = el.querySelector('select[data-a=font]'); if (f) f.value = st.ff || FONTS[0]; const s = el.querySelector('select[data-a=size]'); if (s) s.value = String(st.size || 11); const n = el.querySelector('select[data-a=numfmt]'); if (n) n.value = x.fmt || '';
+    }
+    $('.xl-tabs').addEventListener('click', e => {
+      if (e.target.closest('.xl-share')) { toast('Le partage n\'est pas disponible dans cet environnement d\'entraînement.'); return; }
+      const t = e.target.closest('[data-t]'); if (!t) return; const id = t.getAttribute('data-t');
+      if (id === 'fichier') { openPop('file', t); return; }
+      closePop(); tab = id; ribbon();
+    });
     function runAction(a, v) {
       if (opts.locked && !['copy', 'showf', 'vba'].includes(a)) { }
       switch (a) {
@@ -539,8 +625,101 @@
         case 'macros': { const ms = VBA.macros(vbaCode); if (!ms.length) { toast('Aucune macro dans l\'éditeur VBA.'); break; } const b = $('.xl-vba'); if (b.hidden) { b.hidden = false; if (!b.firstChild) buildVba(); } runVba(); break; }
       }
     }
-    $('.xl-ribbon').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (b) runAction(b.getAttribute('data-a')); });
-    $('.xl-ribbon').addEventListener('change', e => { const s = e.target.closest('select[data-a]'); if (s) { runAction(s.getAttribute('data-a'), s.value); } });
+    /* ---------- actions de l'interface Excel ---------- */
+    const COLORS_TBL = { bleu: ['#1f4e79', '#ddebf7'], vert: ['#107c41', '#e2efda'], gris: ['#595959', '#ededed'] };
+    const CSTYLES = { normal: {}, titre: { b: true, size: 16, color: '#1f3864' }, bon: { fill: '#c6efce', color: '#006100' }, mauvais: { fill: '#ffc7ce', color: '#9c0006' }, neutre: { fill: '#ffeb9c', color: '#9c5700' }, entree: { fill: '#ffcc99', color: '#3f3f76' }, total: { b: true, bd: { t: 1, b: 1, l: 0, r: 0 } } };
+    let painter = null;
+    function cellsRec(fn) { const b = selBounds(); record(regionCells(cur, b.r1, b.c1, b.r2, b.c2), () => { for (let r = b.r1; r <= b.r2; r++) for (let c = b.c1; c <= b.c2; c++) fn(r, c, b); }); repaint(); }
+    function doBorder(kind) { cellsRec((r, c, b) => { let e = null; if (kind === 'all') e = { t: 1, b: 1, l: 1, r: 1 }; else if (kind === 'outer') e = { t: r === b.r1 ? 1 : 0, b: r === b.r2 ? 1 : 0, l: c === b.c1 ? 1 : 0, r: c === b.c2 ? 1 : 0 }; else if (kind === 'bottom') e = { t: 0, b: r === b.r2 ? 1 : 0, l: 0, r: 0 }; else if (kind === 'top') e = { t: r === b.r1 ? 1 : 0, b: 0, l: 0, r: 0 }; wb.setStyle(cur, r, c, { st: { bd: e } }); }); }
+    function mergeAt(r, c) { const m = cur.merges; if (!m) return null; for (const x of m) if (r >= x.r1 && r <= x.r2 && c >= x.c1 && c <= x.c2) return x; return null; }
+    function doMerge() { const b = selBounds(); if (b.r1 === b.r2 && b.c1 === b.c2) { toast('Sélectionnez plusieurs cellules à fusionner.'); return; } cur.merges = (cur.merges || []).filter(x => x.r2 < b.r1 || x.r1 > b.r2 || x.c2 < b.c1 || x.c1 > b.c2); cur.merges.push({ r1: b.r1, c1: b.c1, r2: b.r2, c2: b.c2 }); styleSel({ al: 'center' }); }
+    function doUnmerge() { const b = selBounds(); if (cur.merges) cur.merges = cur.merges.filter(x => x.r2 < b.r1 || x.r1 > b.r2 || x.c2 < b.c1 || x.c1 > b.c2); repaint(); }
+    function doTable(k) { const g = region(); const [hc, bc] = COLORS_TBL[k] || COLORS_TBL.bleu; record(regionCells(cur, g.r1, g.c1, g.r2, g.c2), () => { for (let r = g.r1; r <= g.r2; r++) for (let c = g.c1; c <= g.c2; c++) wb.setStyle(cur, r, c, { st: r === g.r1 ? { b: true, fill: hc, color: '#ffffff' } : { fill: (r - g.r1) % 2 ? bc : '#ffffff', b: false, color: null } }); }); repaint(); toast('Style de tableau appliqué à ' + XL.addr(g.r1, g.c1) + ':' + XL.addr(g.r2, g.c2) + '.'); }
+    function fillDir(dir) { const b = selBounds(); record(regionCells(cur, b.r1, b.c1, b.r2, b.c2), () => { if (dir === 'v') { for (let c = b.c1; c <= b.c2; c++) { const sn = wb.snap(cur, b.r1, c); for (let r = b.r1 + 1; r <= b.r2; r++) { const k = sn ? Object.assign({}, sn) : null; if (k && k.f) k.f = XL.shiftRefs(k.f, r - b.r1, 0); wb.restore(cur, r, c, k); } } } else { for (let r = b.r1; r <= b.r2; r++) { const sn = wb.snap(cur, r, b.c1); for (let c = b.c1 + 1; c <= b.c2; c++) { const k = sn ? Object.assign({}, sn) : null; if (k && k.f) k.f = XL.shiftRefs(k.f, 0, c - b.c1); wb.restore(cur, r, c, k); } } } }); repaint(); syncBars(); }
+    function clearKind(kind) { if (kind === 'cont') { clearSel(); return; } cellsRec((r, c) => { if (kind === 'all') wb.restore(cur, r, c, null); else { const x = wb.cell(cur, r, c); if (x) { x.st = undefined; x.fmt = null; wb.touch(); } } }); syncBars(); }
+    function fixF(f, s, axis, at, n) {
+      return f.split(/("[^"]*")/).map((seg, i) => i % 2 ? seg : seg.replace(/((?:'[^']+'|[A-Za-zÀ-ÿ_][\w.À-ÿ]*)!)?(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\d(A-Za-z])/g, (m, sp, a1, cc, a2, rr) => {
+        const target = sp ? sp.slice(0, -1).replace(/^'|'$/g, '') : s.name; if (target !== cur.name) return m;
+        let c = XL.colNum(cc), r = +rr;
+        if (axis === 'r') { if (n > 0) { if (r >= at) r += n; } else if (r >= at) r = Math.max(at, r + n); } else { if (n > 0) { if (c >= at) c += n; } else if (c >= at) c = Math.max(at, c + n); }
+        return (sp || '') + a1 + XL.colName(c) + a2 + r;
+      })).join('');
+    }
+    function shiftSheet(axis, at, n) {
+      if (opts.locked) return;
+      for (const s of wb.sheets) { for (const [k, x] of s.cells) if (x.f) { const nf = fixF(x.f, s, axis, at, n); if (nf !== x.f) { x.f = nf; try { x.ast = XL.parse(nf.slice(1)); } catch (e) { } } } }
+      const old = [...cur.cells]; cur.cells.clear(); cur.maxR = 0; cur.maxC = 0;
+      for (const [k, x] of old) { const r = Math.floor(k / 16384), c = k % 16384; let nr = r, nc = c; if (axis === 'r') { if (r >= at) { if (n < 0 && r < at - n) continue; nr = r + n; } } else if (c >= at) { if (n < 0 && c < at - n) continue; nc = c + n; } cur.cells.set(nr * 16384 + nc, x); if (nr > cur.maxR) cur.maxR = nr; if (nc > cur.maxC) cur.maxC = nc; }
+      if (axis === 'c' && cur.colw) { const nw = {}; for (const kk of Object.keys(cur.colw)) { const c = +kk; if (c >= at) { if (n < 0 && c < at - n) continue; nw[c + n] = cur.colw[kk]; } else nw[c] = cur.colw[kk]; } cur.colw = nw; }
+      if (cur.hidden && cur.hidden.size) cur.hidden.clear();
+      undo = []; redo = []; wb.touch(); syncBars(); repaint(); emit();
+    }
+    function insDel(axis, n) { const b = selBounds(); const k = axis === 'r' ? b.r2 - b.r1 + 1 : b.c2 - b.c1 + 1; shiftSheet(axis, axis === 'r' ? b.r1 : b.c1, n * k); toast((n > 0 ? 'Insertion' : 'Suppression') + ' effectuée (l\'historique d\'annulation est réinitialisé).'); }
+    function findDlg() {
+      modal('Rechercher et remplacer', '<div class="xl-row"><label>Rechercher</label><input id="f-q" size="26"></div><div class="xl-row"><label>Remplacer par</label><input id="f-r" size="26"></div><div class="xl-row"><button class="xl-b" id="f-n">Suivant</button> <button class="xl-b" id="f-a">Remplacer tout</button> <span id="f-m" class="xl-hint"></span></div>', () => { }, 'Fermer');
+      $('#f-q').focus(); let pos = { r: act.r, c: act.c };
+      const hit = (r, c, q) => { const raw = wb.raw(cur, r, c), d = wb.display(cur, r, c); return String(raw).toLowerCase().includes(q) || String(d).toLowerCase().includes(q); };
+      $('#f-n').onclick = () => { const q = $('#f-q').value.toLowerCase(); if (!q) return; const R = Math.max(cur.maxR, 1), C = Math.max(cur.maxC, 1); let r = pos.r, c = pos.c; for (let k = 0; k < R * C; k++) { c++; if (c > C) { c = 1; r++; } if (r > R) r = 1; if (hit(r, c, q)) { pos = { r, c }; setSel(r, c, r, c); $('#f-m').textContent = 'Trouvé en ' + XL.addr(r, c); return; } } $('#f-m').textContent = 'Aucune cellule trouvée.'; };
+      $('#f-a').onclick = () => { const q = $('#f-q').value; if (!q) return; const rep = $('#f-r').value; let n = 0; const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'); record(regionCells(cur, 1, 1, Math.max(cur.maxR, 1), Math.max(cur.maxC, 1)), () => { for (let r = 1; r <= cur.maxR; r++) for (let c = 1; c <= cur.maxC; c++) { const raw = wb.raw(cur, r, c); re.lastIndex = 0; if (raw !== '' && re.test(String(raw))) { re.lastIndex = 0; wb.set(cur, r, c, String(raw).replace(re, rep)); n++; } } }); repaint(); syncBars(); $('#f-m').textContent = n + ' remplacement(s).'; };
+    }
+    function csvExport() { const rows = []; for (let r = 1; r <= cur.maxR; r++) { const line = []; for (let c = 1; c <= cur.maxC; c++) { const t = wb.display(cur, r, c); line.push(/[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t); } rows.push(line.join(';')); } const blob = new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = cur.name + '.csv'; document.body.appendChild(a); a.click(); a.remove(); }
+    function namesDlg() { const ks = Object.keys(wb.names); modal('Gestionnaire de noms', ks.length ? '<table class="xl-tb"><tr><th>Nom</th><th>Fait référence à</th></tr>' + ks.map(k => '<tr><td>' + esc(k.toLowerCase()) + '</td><td>' + esc(wb.names[k]) + '</td></tr>').join('') + '</table>' : '<p>Aucun nom défini. Sélectionnez une plage puis utilisez « Définir un nom ».</p>', () => { }, 'Fermer'); }
+    function defNameDlg() { const b = selBounds(); modal('Nouveau nom', '<div class="xl-row"><label>Nom</label><input id="n-n" size="22"></div><p class="xl-hint">Fait référence à la sélection : ' + XL.addr(b.r1, b.c1) + (b.r1 === b.r2 && b.c1 === b.c2 ? '' : ':' + XL.addr(b.r2, b.c2)) + '</p>', () => { const t = $('#n-n').value.trim(); if (!/^[A-Za-zÀ-ÿ_][\w.À-ÿ]*$/.test(t) || XL.parseAddr(t)) { toast('Nom invalide.'); return; } const ab = x => x.replace(/^([A-Z]+)(\d+)$/, '$$$1$$$2'); wb.define(t, cur.name + '!' + ab(XL.addr(b.r1, b.c1)) + (b.r1 === b.r2 && b.c1 === b.c2 ? '' : ':' + ab(XL.addr(b.r2, b.c2)))); emit(); toast('Nom « ' + t + ' » défini.'); }, 'OK'); }
+    function runAction2(a, v) {
+      if (a && a.indexOf('chart:') === 0) { openChart(a.slice(6)); return; }
+      switch (a) {
+        case 'font': styleSel({ ff: v }); break;
+        case 'size': styleSel({ size: +v }); break;
+        case 'grow': case 'shrink': { const s = +(((wb.cell(cur, act.r, act.c) || {}).st || {}).size || 11); let i = SIZES.indexOf(s); if (i < 0) i = SIZES.findIndex(x => x >= s); if (i < 0) i = 3; styleSel({ size: SIZES[Math.max(0, Math.min(SIZES.length - 1, i + (a === 'grow' ? 1 : -1)))] }); ribbonState(); break; }
+        case 'underline': toggleStyle('u'); ribbonState(); break;
+        case 'bold': case 'italic': runAction(a, v); ribbonState(); break;
+        case 'wrap': toggleStyle('wrap'); ribbonState(); break;
+        case 'border': doBorder(v || 'all'); break;
+        case 'fill': case 'color': styleSel(a === 'fill' ? { fill: v || null } : { color: v || null }); break;
+        case 'al-top': styleSel({ va: 'top' }); break; case 'al-mid': styleSel({ va: 'mid' }); break; case 'al-bot': styleSel({ va: 'bot' }); break;
+        case 'ind+': case 'ind-': { const n = +(((wb.cell(cur, act.r, act.c) || {}).st || {}).ind || 0); styleSel({ ind: Math.max(0, Math.min(8, n + (a === 'ind+' ? 1 : -1))), al: 'left' }); break; }
+        case 'merge': doMerge(); break; case 'unmerge': doUnmerge(); break;
+        case 'acct': fmtSel('cfa'); break; case 'pct': fmtSel('pct0'); break; case 'thou': fmtSel('sep0'); break;
+        case 'numfmt': fmtSel(v || null); ribbonState(); break;
+        case 'painter': if (!painter) { const x = wb.cell(cur, act.r, act.c) || {}; painter = { st: Object.assign({}, x.st || {}), fmt: x.fmt || null }; toast('Format copié : sélectionnez la plage de destination, puis cliquez de nouveau sur « Reproduire la mise en forme ».'); } else { const p = painter; painter = null; cellsRec((r, c) => { const x = wb.cell(cur, r, c, true); x.st = Object.assign({}, p.st); x.fmt = p.fmt; wb.touch(); }); } break;
+        case 'tablestyle': doTable(v || 'bleu'); break;
+        case 'cellstyle': { if (v === 'normal') cellsRec((r, c) => { const x = wb.cell(cur, r, c); if (x) { x.st = undefined; wb.touch(); } }); else if (CSTYLES[v]) styleSel(CSTYLES[v]); break; }
+        case 'insrow': insDel('r', 1); break; case 'inscol': insDel('c', 1); break; case 'delrow': insDel('r', -1); break; case 'delcol': insDel('c', -1); break;
+        case 'delsheet': if (wb.sheets.length > 1 && confirm('Supprimer la feuille « ' + cur.name + ' » ?')) { wb.removeSheet(cur.name); cur = wb.sheets[0]; syncBars(); repaint(); emit(); } else toast('Un classeur doit contenir au moins une feuille.'); break;
+        case 'colwidth': { const w = prompt('Largeur de colonne (en pixels) pour la sélection :', cw(act.c)); if (w && +w >= 20) { cur.colw = cur.colw || {}; const b = selBounds(); for (let c = b.c1; c <= b.c2; c++) cur.colw[c] = Math.min(600, +w); repaint(); emit(); } break; }
+        case 'autowidth': { const b = selBounds(); cur.colw = cur.colw || {}; for (let c = b.c1; c <= b.c2; c++) { let m = 6; for (let r = 1; r <= Math.min(cur.maxR, 2000); r++) { const t = wb.display(cur, r, c); if (t.length > m) m = t.length; } cur.colw[c] = Math.min(400, m * 7.5 + 16); } repaint(); emit(); break; }
+        case 'rensheet': { const n = prompt('Nouveau nom de la feuille :', cur.name); if (n && n.trim() && !wb.sheet(n.trim())) { const old = cur.name; cur.name = n.trim(); wb.charts.forEach(c => { if (c.sheet === old) c.sheet = cur.name; }); wb.cf.forEach(c => { if (c.sheet === old) c.sheet = cur.name; }); wb.touch(); paintSheets(); repaint(); emit(); } break; }
+        case 'autosum': autosum(v || 'SOMME'); break;
+        case 'filldown': fillDir('v'); break; case 'fillright': fillDir('h'); break;
+        case 'clearall': clearKind('all'); break; case 'clearfmt': clearKind('fmt'); break; case 'clearcont': clearKind('cont'); break;
+        case 'find': findDlg(); break;
+        case 'goto': { const t = prompt('Atteindre la cellule (ex. B12 ou A1:C9) :', ''); if (t) { nameBox.value = t; nameBox.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); } break; }
+        case 'insfnname': startEdit('=' + v + '('); editEl.focus(); break;
+        case 'names': namesDlg(); break; case 'defname': defNameDlg(); break;
+        case 'recalc': wb.touch(); repaint(); toast('Calcul terminé.'); break;
+        case 'grid': el.classList.toggle('xl-nogrid', !(v === true || v === 'true')); ribbon(); break;
+        case 'heads': el.classList.toggle('xl-nohead', !(v === true || v === 'true')); ribbon(); break;
+        case 'fbar': el.classList.toggle('xl-nofbar', !(v === true || v === 'true')); ribbon(); break;
+        case 'addins': modal('Compléments', '<p>Aucun complément n\'est installé dans cet environnement d\'entraînement. Les fonctionnalités standard d\'Excel sont disponibles dans les onglets du ruban.</p>', () => { }, 'Fermer'); break;
+        case 'help': modal('Aide', '<p><b>Saisie</b> : cliquez sur une cellule et tapez ; Entrée valide, Échap annule, F2 modifie la cellule active.</p><p><b>Formules</b> : commencez par =. Les noms de fonctions peuvent être saisis en français (SOMME, SI, RECHERCHEV...) ; une liste d\'aide apparaît pendant la saisie.</p><p><b>Recopie</b> : glissez la poignée au coin de la cellule pour recopier ou prolonger une série.</p><p><b>VBA</b> : onglet Développeur, bouton Visual Basic.</p>', () => { }, 'Fermer'); break;
+        case 'kbd': modal('Raccourcis clavier', '<table class="xl-tb"><tr><td>Ctrl+C / Ctrl+X / Ctrl+V</td><td>Copier / Couper / Coller</td></tr><tr><td>Ctrl+Z / Ctrl+Y</td><td>Annuler / Rétablir</td></tr><tr><td>Ctrl+B / Ctrl+I / Ctrl+U</td><td>Gras / Italique / Souligné</td></tr><tr><td>Alt+=</td><td>Somme automatique</td></tr><tr><td>F2</td><td>Modifier la cellule</td></tr><tr><td>Ctrl+Flèches</td><td>Aller au bord de la plage</td></tr><tr><td>Ctrl+A</td><td>Tout sélectionner</td></tr></table>', () => { }, 'Fermer'); break;
+        case 'save': toast('Classeur enregistré dans votre session de travail.'); break;
+        case 'csv': csvExport(); break;
+        case 'info': modal('Informations', '<p>Classeur : ' + wb.sheets.length + ' feuille(s) ; feuille active « ' + esc(cur.name) + ' » : ' + cur.maxR + ' ligne(s) et ' + cur.maxC + ' colonne(s) utilisées.</p>', () => { }, 'Fermer'); break;
+        case 'share': case 'fillm': case 'colorm': break;
+        case 'undo': doUndo(); break; case 'redo': doRedo(); break;
+        default: runAction(a, v);
+      }
+    }
+    $('.xl-ribbon').addEventListener('click', e => {
+      const d = e.target.closest('[data-dis]'); if (d) { toast('Cette commande n\'est pas disponible dans cet environnement d\'entraînement.'); return; }
+      const m = e.target.closest('[data-m]'); if (m) { e.preventDefault(); openPop(m.getAttribute('data-m'), m); return; }
+      const b = e.target.closest('button[data-a]'); if (b) { closePop(); runAction2(b.getAttribute('data-a'), b.getAttribute('data-v')); }
+    });
+    $('.xl-ribbon').addEventListener('change', e => { const s = e.target.closest('select[data-a]'); if (s) { runAction2(s.getAttribute('data-a'), s.value); body.focus(); return; } const c = e.target.closest('input[type=checkbox][data-a]'); if (c) runAction2(c.getAttribute('data-a'), c.checked); });
+    $('.xl-tbar').addEventListener('click', e => { if (e.target.closest('.xl-search')) { openFunctions(); return; } const b = e.target.closest('[data-a]'); if (b) runAction2(b.getAttribute('data-a')); });
+    $('.xl-fcancel').addEventListener('click', () => { if (editing) editEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); });
+    $('.xl-fok').addEventListener('click', () => { if (editing) commitIfEditing(); body.focus(); });
 
     /* ---------- API ---------- */
     function load(json) { const w = XL.Workbook.fromJSON(json); wb.sheets = w.sheets; wb.names = w.names; wb.charts = w.charts; wb.cf = w.cf; wb.validations = w.validations; wb.pivots = w.pivots; wb.touch(); cur = wb.sheets[0]; sel = { r1: 1, c1: 1, r2: 1, c2: 1 }; act = { r: 1, c: 1 }; undo = []; redo = []; rowsExtra = 0; body.scrollTop = 0; body.scrollLeft = 0; renderCharts(); syncBars(); repaint(); }
@@ -550,6 +729,7 @@
       undo: doUndo, redo: doRedo, focus: () => body.focus(), toast,
       switchSheet(name) { const s = wb.sheet(name); if (s) { cur = s; renderCharts(); syncBars(); repaint(); } },
     };
+    const fitW = () => el.classList.toggle('xl-narrow', el.clientWidth < 1180); fitW(); if (window.ResizeObserver) new ResizeObserver(fitW).observe(el); window.addEventListener('resize', fitW);
     ribbon(); paintSheets(); renderCharts(); syncBars(); paint(); window.addEventListener('resize', repaint);
     if (opts.vbaOpen) { runAction('vba'); }
     return api;
