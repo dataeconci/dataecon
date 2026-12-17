@@ -145,3 +145,36 @@
 .xl .xl-b.run { background: var(--g); border-color: var(--g); } .xl .xl-b.run:hover { background: #0b6a37; }
 
 .xl.xl-narrow .xl-ribbon { flex-wrap: nowrap; overflow-x: auto; }
+
+/* ===== Mise au point de fidélité : couleurs et disposition Excel 365 ===== */
+.xl { --chrome: #f0f3f9; --ribbon: #ffffff; font-family: 'Segoe UI Variable Text', 'Segoe UI', Inter, Arial, sans-serif; font-size: 14px; }
+.xl .xl-tbar { padding: 8px 12px 4px; gap: 8px; } .xl .xl-dt { font-size: 14px; margin-left: 6px; } .xl .xl-qa { padding: 5px; }
+.xl .xl-search { padding: 7px 14px; font-size: 14px; border-radius: 8px; }
+.xl .xl-warn { display: inline-flex; margin-left: 12px; } .xl .xl-avatar { width: 30px; height: 30px; border-radius: 50%; background: #9a6a00; color: #fff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; margin-left: 10px; }
+.xl .xl-tabs { padding: 4px 12px 0; gap: 4px; } .xl .xl-t { font-size: 15px; padding: 6px 12px 5px; } .xl .xl-t.on { border-bottom: 3px solid #1b1b1b; }
+.xl .xl-share { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; padding: 6px 16px; border-radius: 8px; margin-bottom: 5px; }
+.xl .xl-ribbon { position: relative; margin: 0 8px; padding: 8px 6px 4px; min-height: 108px; border-radius: 10px; border: 1px solid #e0e4ea; align-items: flex-start; }
+.xl .xl-g { padding: 0 10px; min-height: 96px; } .xl .xl-gn { font-size: 13px; color: #3b3b3b; margin-top: 4px; }
+.xl .xl-cl.r3 { height: 84px; display: flex; flex-direction: column; justify-content: space-between; } .xl .xl-cl.r3.sp { justify-content: space-around; } .xl .xl-rw { min-height: 0; height: 26px; gap: 2px; }
+.xl .xl-rb.big { height: 84px; min-width: 62px; font-size: 13px; padding-top: 6px; } .xl .xl-rb.big .xl-ic { width: 36px; height: 36px; }
+.xl .xl-rb.sm { height: 28px; padding: 3px 6px; } .xl .xl-rb.sm .xl-ic { width: 20px; height: 20px; } .xl .xl-rb.sm.wide { min-width: 232px; justify-content: flex-start; font-size: 13.5px; } .xl .xl-rb.sm.wide .xl-car { margin-left: auto; }
+.xl .xl-rb.on { background: #dfe3ea; border-color: #c9cfd9; } .xl .xl-split .xl-rb.cr { padding: 3px 3px; margin-left: -4px; width: 14px; justify-content: center; }
+.xl .xl-sel2 { height: 28px; font-size: 14px; border: 1px solid #b8bec8; border-radius: 4px; }
+.xl .xl-sep { height: 22px; margin: 0 4px; }
+.xl .xl-collapse { position: absolute; right: 6px; bottom: 6px; background: none; border: 0; color: #5f6368; cursor: pointer; padding: 4px 6px; } .xl .xl-car.up { transform: rotate(180deg); width: 10px; height: 6px; }
+.xl.xl-rcol .xl-ribbon { display: none; }
+.xl .xl-fbar { padding: 8px 10px 6px; gap: 6px; } .xl .xl-name, .xl .xl-formula { height: 30px; border-radius: 6px; font-size: 14px; border-color: #b8bec8; }
+.xl .xl-fexp { background: none; border: 0; color: #424242; cursor: pointer; padding: 4px 8px; } .xl.xl-fexpand .xl-formula { height: 74px; align-self: flex-start; }
+.xl .xl-main { grid-template-columns: 40px 1fr; border-top: 1px solid #d0d0d0; background: #fff; margin-top: 0; }
+.xl .xl-corner, .xl .xl-colh, .xl .xl-rowh, .xl .xl-colh-in .xl-h, .xl .xl-rowh-in .xl-h { background: #fff; } .xl .xl-corner { border-color: #d0d0d0; }
+.xl .xl-colh-in .xl-h, .xl .xl-rowh-in .xl-h { color: #444; font-size: 14px; border-color: #d0d0d0; }
+.xl .xl-h.on { background: #e1e1e1; color: #222; font-weight: 400; } .xl .xl-colh-in .xl-h.on { border-bottom: 2px solid #107c41; } .xl .xl-rowh-in .xl-h.on { border-right: 2px solid #107c41; }
+.xl .xl-c { font-size: 14.5px; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; font-family: 'Aptos Narrow', Calibri, 'Segoe UI', Arial, sans-serif; }
+.xl .xl-sel { background: rgba(0, 0, 0, .045); border: 1px solid #107c41; } .xl .xl-act { border: 2px solid #107c41; }
+.xl .xl-bottom { background: var(--chrome); min-height: 36px; border-top: 1px solid #d0d0d0; } .xl .xl-st { font-size: 14px; padding: 7px 16px 5px; }
+.xl .xl-st.on { background: #fff; color: #107c41; font-weight: 700; border-bottom: 3px solid #107c41; box-shadow: none; }
+.xl .xl-status { background: var(--chrome); font-size: 13px; border-top: 0; padding: 4px 14px; }
+
+.xl .xl-rb.sm.wide { min-width: 0; width: 100%; } .xl .xl-rw:has(> .wide) { width: 100%; }
+.xl .xl-cl.r3 { align-items: flex-start; } .xl .xl-cl.r3:has(.wide) { align-items: stretch; }
+.xl .xl-g { padding: 0 8px; }
