@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}Vérification - Atelier R et RStudio - DataEcon.Ci{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/certification.css') }}">{% endblock %}
+{% block content %}
+<div class="cert">
+  <section class="cert-hero"><div class="container"><h1>Vérification de certificat de participation</h1></div></section>
+  <div class="container vf" style="max-width:720px">
+    {% if rec %}
+    <div class="cert-card"><header>Certificat authentique</header><div class="body">
+      <p><span class="cert-badge ok">Valide</span></p>
+      <div class="cert-row"><span>Titulaire</span><strong>{{ rec.titulaire }}</strong></div>
+      <div class="cert-row"><span>Atelier</span><strong>{{ titre }}</strong></div>
+      <div class="cert-row"><span>Session</span><strong>{{ sous_titre }}</strong></div>
+      <div class="cert-row"><span>Délivré le</span><strong>{{ rec.used_at.strftime('%d/%m/%Y') }}</strong></div>
+      <div class="cert-row"><span>Code</span><strong>{{ code }}</strong></div>
+    </div></div>
+    {% else %}
+    <div class="cert-card"><div class="body"><span class="cert-badge bad">Introuvable</span> Aucun certificat ne correspond au code « {{ code }} ».</div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

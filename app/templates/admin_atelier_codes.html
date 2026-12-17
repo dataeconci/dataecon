@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}Codes de l'atelier R - Administration{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h4" style="color:#0b2a4a">Atelier R et RStudio - certificats de participation</h1>
+  <p>{{ utilises|length }} code(s) utilisé(s) sur {{ total }}. Page publique {{ 'ouverte' if actif else 'fermée' }} ; fermeture automatique le {{ fin.strftime('%d/%m/%Y') }}.</p>
+  <div class="table-responsive"><table class="table table-sm align-middle">
+    <thead><tr><th>Titulaire</th><th>Date</th><th>Empreinte du code</th><th></th></tr></thead>
+    <tbody>{% for r in utilises %}<tr><td>{{ r.titulaire }}</td><td>{{ r.used_at.strftime('%d/%m/%Y %H:%M') }}</td><td><code>{{ r.h[:12] }}</code></td>
+      <td><form method="post" onsubmit="return confirm('Réinitialiser ce code (erreur de saisie du nom) ?')"><input type="hidden" name="h" value="{{ r.h }}"><button class="btn btn-sm btn-outline-secondary">Réinitialiser</button></form></td></tr>
+    {% else %}<tr><td colspan="4" class="text-muted">Aucun code utilisé pour le moment.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

@@ -2635,6 +2635,8 @@ from pro import init_pro
 ENT_MODELS = init_enterprise(app, db, User, Course=Course, notify=brevo_send_email)
 init_pro(app, notify=brevo_send_email)
 SecurityEvent = init_security(app, db)
+from atelier import init_atelier
+AtelierCode = init_atelier(app, db)
 from i18n import init_i18n
 init_i18n(app)
 from contract import init_contract

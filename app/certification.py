@@ -272,7 +272,8 @@ def corriger(banque, tirage, reponses):
 
 
 # ---------------------------------------------------------------- PDF
-def generer_pdf(nom_complet, outil_nom, niveau_nom, score, date_emission, code, url_verif):
+def generer_pdf(nom_complet, outil_nom, niveau_nom, score, date_emission, code, url_verif, personnalise=None):
+    """personnalise (optionnel) : dict titre, phrase, intitule, detail pour d'autres types d'attestation."""
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.colors import HexColor, white
     from reportlab.pdfgen import canvas
@@ -312,8 +313,8 @@ def generer_pdf(nom_complet, outil_nom, niveau_nom, score, date_emission, code, 
     c.line(cx - 40, H - 88, cx + 40, H - 88)
 
     c.setFillColor(navy)
-    c.setFont('Times-Bold', 38)
-    c.drawCentredString(cx, H - 142, 'CERTIFICAT DE RÉUSSITE')
+    c.setFont('Times-Bold', 38 if not personnalise else 32)
+    c.drawCentredString(cx, H - 142, (personnalise or {}).get('titre', 'CERTIFICAT DE RÉUSSITE'))
     c.setFont('Helvetica', 12)
     c.setFillColor(HexColor('#475569'))
     c.drawCentredString(cx, H - 172, 'Il est certifié que')
@@ -331,13 +332,13 @@ def generer_pdf(nom_complet, outil_nom, niveau_nom, score, date_emission, code, 
 
     c.setFillColor(HexColor('#475569'))
     c.setFont('Helvetica', 12)
-    c.drawCentredString(cx, H - 258, 'a validé avec succès l\'examen de certification du cours')
+    c.drawCentredString(cx, H - 258, (personnalise or {}).get('phrase', 'a validé avec succès l\'examen de certification du cours'))
     c.setFillColor(navy)
     c.setFont('Helvetica-Bold', 22)
-    c.drawCentredString(cx, H - 292, f'{outil_nom} - niveau {niveau_nom}')
+    c.drawCentredString(cx, H - 292, (personnalise or {}).get('intitule', f'{outil_nom} - niveau {niveau_nom}'))
     c.setFillColor(HexColor('#475569'))
     c.setFont('Helvetica', 12)
-    c.drawCentredString(cx, H - 320, f'avec une note de {score:.0f} % (seuil de réussite : {NOTE_PASSAGE} %)')
+    c.drawCentredString(cx, H - 320, (personnalise or {}).get('detail', f'avec une note de {score:.0f} % (seuil de réussite : {NOTE_PASSAGE} %)'))
 
     # pied : date, code, QR
     c.setFont('Helvetica', 10)

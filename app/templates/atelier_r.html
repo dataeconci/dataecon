@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}Atelier R et RStudio - Certificat de participation - DataEcon.Ci{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/certification.css') }}">{% endblock %}
+{% block content %}
+<div class="cert">
+  <section class="cert-hero"><div class="container">
+    <h1>Atelier de formation R et RStudio</h1>
+    <p>Initiation à la modélisation - session de janvier 2027. Retirez votre certificat de participation.</p>
+  </div></section>
+  <div class="container vf" style="max-width:720px">
+    <div class="cert-card"><header>Retrait du certificat</header><div class="body">
+      {% if etape == 'confirmer' %}
+      <p>Le certificat sera établi au nom de :</p>
+      <p style="font-size:1.4rem;font-weight:700;color:#0b2a4a">{{ apercu }}</p>
+      <p class="text-muted">Vérifiez l'orthographe. Une fois validé, le nom est associé définitivement à votre code et ne peut plus être modifié.</p>
+      <form method="post" class="d-flex gap-2 flex-wrap">
+        <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="nom" value="{{ nom }}"><input type="hidden" name="prenoms" value="{{ prenoms }}">
+        <input type="hidden" name="confirmer" value="1">
+        <button class="cert-btn gold" type="submit">Confirmer et télécharger (PDF)</button>
+        <a class="cert-btn light" href="{{ url_for('atelier_r') }}">Corriger</a>
+      </form>
+      {% else %}
+      <form method="post" autocomplete="off">
+        <label class="form-label fw-bold">Code spécial</label>
+        <input class="form-control mb-3" name="code" placeholder="ATR-XXXX-XXXX" value="{{ code }}" required maxlength="20" style="font-family:monospace;text-transform:uppercase">
+        <label class="form-label fw-bold">Nom</label>
+        <input class="form-control mb-3" name="nom" value="{{ nom }}" maxlength="60" placeholder="Nom de famille tel qu'il doit figurer sur le certificat">
+        <label class="form-label fw-bold">Prénoms</label>
+        <input class="form-control mb-3" name="prenoms" value="{{ prenoms }}" maxlength="60" placeholder="Prénoms tels qu'ils doivent figurer sur le certificat">
+        <button class="cert-btn" type="submit">Continuer</button>
+      </form>
+      <p class="text-muted mt-3 mb-0" style="font-size:.88rem">Si vous avez déjà retiré votre certificat, saisissez uniquement votre code pour le télécharger à nouveau. Cette page est disponible jusqu'au {{ fin.strftime('%d/%m/%Y') }} (exclu).</p>
+      {% endif %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}
