@@ -1,0 +1,179 @@
+{
+ "debutant": [
+  {
+   "id": "xl_d_gras",
+   "enonce": "Feuille « Données » : mettez en gras l'en-tête de la cellule A1.",
+   "verif": [
+    {
+     "feuille": "Données",
+     "cellule": "A1",
+     "style": {
+      "b": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "xl_d_filtre",
+   "enonce": "Feuille « Données » : appliquez un filtre qui masque au moins une partie des lignes (Données > Filtrer).",
+   "verif": [
+    {
+     "feuille": "Données",
+     "type": "filtre"
+    }
+   ]
+  },
+  {
+   "id": "xl_d_graph",
+   "enonce": "Insérez un graphique (colonnes, courbe, barres ou secteurs) à partir d'une plage de la feuille « Réponses » ou « Données ».",
+   "verif": [
+    {
+     "type": "graphique"
+    }
+   ]
+  },
+  {
+   "id": "xl_d_cf",
+   "enonce": "Feuille « Données » : définissez une règle de mise en forme conditionnelle sur une colonne numérique.",
+   "verif": [
+    {
+     "feuille": "Données",
+     "type": "cf"
+    }
+   ]
+  },
+  {
+   "id": "xl_d_feuille",
+   "enonce": "Créez une nouvelle feuille nommée « Synthèse ».",
+   "verif": [
+    {
+     "type": "feuille",
+     "nom": "Synthèse"
+    }
+   ]
+  }
+ ],
+ "intermediaire": [
+  {
+   "id": "xl_i_tcd",
+   "enonce": "Créez un tableau croisé dynamique à partir des données (un champ en lignes, une valeur agrégée).",
+   "verif": [
+    {
+     "type": "tcd"
+    }
+   ]
+  },
+  {
+   "id": "xl_i_graph",
+   "enonce": "Insérez un graphique représentant des résultats de votre analyse.",
+   "verif": [
+    {
+     "type": "graphique"
+    }
+   ]
+  },
+  {
+   "id": "xl_i_nom",
+   "enonce": "Définissez un nom de plage « base » (Formules > Définir un nom) sur les données.",
+   "verif": [
+    {
+     "type": "nom",
+     "nom": "base"
+    }
+   ]
+  },
+  {
+   "id": "xl_i_val",
+   "enonce": "Ajoutez une validation de données (liste déroulante) sur une plage de la feuille « Synthèse » ou « Réponses ».",
+   "verif": [
+    {
+     "type": "validation"
+    }
+   ]
+  },
+  {
+   "id": "xl_i_feuille",
+   "enonce": "Créez une feuille nommée « Synthèse ».",
+   "verif": [
+    {
+     "type": "feuille",
+     "nom": "Synthèse"
+    }
+   ]
+  },
+  {
+   "id": "xl_i_cf",
+   "enonce": "Définissez une règle de mise en forme conditionnelle sur la feuille « Données ».",
+   "verif": [
+    {
+     "feuille": "Données",
+     "type": "cf"
+    }
+   ]
+  }
+ ],
+ "avance": [
+  {
+   "id": "xl_a_tcd",
+   "enonce": "Créez un tableau croisé dynamique croisant un champ en lignes et un champ en colonnes.",
+   "verif": [
+    {
+     "type": "tcd"
+    }
+   ]
+  },
+  {
+   "id": "xl_a_graph",
+   "enonce": "Insérez un graphique de synthèse.",
+   "verif": [
+    {
+     "type": "graphique"
+    }
+   ]
+  },
+  {
+   "id": "xl_a_nom",
+   "enonce": "Définissez un nom de plage « base » sur les données.",
+   "verif": [
+    {
+     "type": "nom",
+     "nom": "base"
+    }
+   ]
+  },
+  {
+   "id": "xl_a_vba",
+   "enonce": "Écrivez et exécutez une macro VBA qui parcourt les lignes de la feuille « Données » avec une boucle (For ou Do) et affiche un résultat avec MsgBox.",
+   "vba": true,
+   "verif": [
+    {
+     "type": "vba",
+     "code_contient": [
+      "Sub",
+      "For|Do",
+      "MsgBox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xl_a_vba2",
+   "enonce": "Écrivez une macro VBA qui écrit une valeur calculée dans une cellule de la feuille « Synthèse » (créée au préalable) avec Range ou Cells.",
+   "vba": true,
+   "verif": [
+    {
+     "type": "feuille",
+     "nom": "Synthèse"
+    },
+    {
+     "type": "vba",
+     "code_contient": [
+      "Sub",
+      "Range|Cells",
+      "Synthèse|Synth"
+     ]
+    }
+   ]
+  }
+ ]
+}

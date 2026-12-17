@@ -34,11 +34,17 @@ s.addEventListener('change',function(){var o=s.options[s.selectedIndex];d.textCo
     {% else %}
     <div class="cert-card"><header>Règles de l'examen</header><div class="body">
       <ul class="cert-list">
+        {% if outil == 'excel' %}
+        <li><strong>Examen entièrement pratique, dans le logiciel :</strong> le classeur s'ouvre sur un jeu de données de plus de 5 000 observations propre au métier choisi. Aucune question théorique.</li>
+        <li><strong>Calculs :</strong> chaque résultat demandé doit être obtenu par une formule dans la feuille « Réponses » ; une valeur tapée à la main n'est pas créditée (pondération 70 %).</li>
+        <li><strong>Ateliers :</strong> opérations à réaliser dans le classeur (tableau croisé, graphique, filtre, mise en forme conditionnelle, macro VBA au niveau avancé) vérifiées automatiquement (pondération 30 %).</li>
+        {% else %}
         <li><strong>Partie A - théorie, choix multiple :</strong> {{ regles.qcm }} questions tirées au hasard, une seule bonne réponse par question (pondération {{ regles.poids.qcm }} %).</li>
         <li><strong>Partie B - théorie, réponses rédigées :</strong> {{ regles.ouvertes }} questions auxquelles vous répondez en quelques phrases ; la correction recherche les notions attendues (pondération {{ regles.poids.ouvertes }} %).</li>
         <li><strong>Partie C - atelier pratique :</strong> un jeu de données de plus de 5 000 observations propre au métier que vous choisissez (data analyst, data scientist, data engineer, analyste risque crédit, modélisateur financier, etc.). Vous le traitez avec l'outil de votre choix et saisissez vos résultats (pondération {{ regles.poids.pratique }} %).</li>
+        {% endif %}
         <li>Durée totale : {{ regles.duree // 60 }} heures. Vos réponses sont enregistrées automatiquement ; une fois le temps écoulé, l'examen est clôturé et corrigé.</li>
-        <li>Réussite : note globale d'au moins {{ regles.seuil }} % et au moins {{ regles.min_partie }} % dans chacune des trois parties.</li>
+        <li>Réussite : {% if outil == 'excel' %}note globale d'au moins {{ regles.seuil }} %.{% else %}note globale d'au moins {{ regles.seuil }} % et au moins {{ regles.min_partie }} % dans chacune des trois parties.{% endif %}</li>
         <li>Vous disposez de {{ regles.essais }} tentatives. Après deux échecs, vous devez attendre {{ regles.jours }} jours avant de recommencer.</li>
         <li>Quitter la page ne suspend pas le chronomètre.</li>
       </ul>

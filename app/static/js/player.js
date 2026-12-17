@@ -5,9 +5,9 @@
   const OUTIL = root.dataset.outil;
   const NIVEAU = root.dataset.niveau;
   const KEY = 'dataecon_player_' + OUTIL + '_' + NIVEAU;
-  const NOMS = { python: 'Python', r: 'R', sql: 'SQL', tableau: 'Tableau', smartpls: 'SmartPLS', powerbi: 'Power BI' };
-  const MODES = { python: 'python', r: 'r', sql: 'text/x-sql', tableau: 'text/plain', smartpls: 'text/plain', powerbi: 'text/plain' };
-  const FICHIERS = { python: 'exercice.py', r: 'exercice.R', sql: 'requete.sql', tableau: 'analyse.txt', smartpls: 'interpretation.txt', powerbi: 'reponse_powerbi.txt' };
+  const NOMS = { python: 'Python', r: 'R', sql: 'SQL', tableau: 'Tableau', smartpls: 'SmartPLS', powerbi: 'Power BI', excel: 'Excel' };
+  const MODES = { python: 'python', r: 'r', sql: 'text/x-sql', tableau: 'text/plain', smartpls: 'text/plain', powerbi: 'text/plain', excel: 'text/plain' };
+  const FICHIERS = { python: 'exercice.py', r: 'exercice.R', sql: 'requete.sql', tableau: 'analyse.txt', smartpls: 'interpretation.txt', powerbi: 'reponse_powerbi.txt', excel: 'Classeur1.xlsm' };
 
   let lecon = null;
   let idx = -1;            // -1 = page d'introduction ; lecon.concepts.length = fin
@@ -36,6 +36,10 @@
     const foot = '</svg>';
     const win = (x, y, w, h) => `<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='12' fill='#0f1b2b'/><circle cx='${x + 18}' cy='${y + 16}' r='5' fill='#c2a15a'/><circle cx='${x + 36}' cy='${y + 16}' r='5' fill='#5b9bd5'/><circle cx='${x + 54}' cy='${y + 16}' r='5' fill='#8aa0b5'/>`;
     const lines = (x, y, arr) => arr.map((l, i) => `<rect x='${x + l[0]}' y='${y + i * 22}' width='${l[1]}' height='9' rx='4' fill='${l[2]}'/>`).join('');
+    if (outil === 'excel') {
+      let g = ''; for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) g += `<rect x='${70 + c * 62}' y='${60 + r * 34}' width='60' height='32' fill='${r === 0 ? "#1f5f99" : (c === 0 ? "#16456f" : "#0f1b2b")}' stroke='#fff' stroke-opacity='.18'/>`;
+      return head + g + `<rect x='132' y='128' width='62' height='34' fill='none' stroke='#c2a15a' stroke-width='3'/><text x='84' y='252' fill='#c2a15a' font-size='22' font-weight='700'>=SOMME.SI.ENS(...)</text><text x='84' y='292' fill='#fff' fill-opacity='.75' font-size='15'>Formules, tableaux croisés, graphiques, VBA</text>` + foot;
+    }
     if (outil === 'python') {
       return head + win(60, 60, 300, 220) + lines(84, 104, [[0, 70, '#c2a15a'], [18, 150, '#5b9bd5'], [18, 110, '#8fd3a7'], [0, 90, '#c2a15a'], [18, 170, '#5b9bd5'], [18, 120, '#e6edf5'], [0, 60, '#c2a15a'], [18, 140, '#8fd3a7']]) +
         "<g transform='translate(410 90)'><rect x='0' y='60' width='28' height='70' rx='4' fill='#c2a15a'/><rect x='44' y='30' width='28' height='100' rx='4' fill='#fff'/><rect x='88' y='0' width='28' height='130' rx='4' fill='#5b9bd5'/><text x='58' y='170' text-anchor='middle' fill='#fff' font-size='20' font-weight='700'>Python</text><text x='58' y='194' text-anchor='middle' fill='#c9d8e8' font-size='12'>pandas · numpy · matplotlib</text></g>" + foot;
@@ -300,6 +304,7 @@
     const dejaOk = !!etat.valides[c.id];
     const studio = OUTIL === 'tableau';
     const pls = OUTIL === 'smartpls' || OUTIL === 'powerbi';
+    const xl = OUTIL === 'excel';
     const texte = studio || pls;
 
     body.innerHTML =
@@ -309,7 +314,7 @@
         '<span class="pl-chip">Concept ' + (idx + 1) + ' / ' + lecon.concepts.length + '</span>' +
         '<h2 class="narr" data-speak="' + esc(plain(speakIntro)) + '">' + esc(c.titre) + '</h2>' +
         '<p class="pl-obj">' + esc(c.objectif) + '</p>' + paras +
-        (c.code_exemple ? '<div class="pl-example"><header><span>Exemple</span><span><button id="cp-ex">Copier dans l\'éditeur</button>' + (texte ? '' : '<button id="run-ex">Exécuter</button>') + '</span></header><pre>' + esc(c.code_exemple) + '</pre></div>' : '') +
+        (c.code_exemple ? '<div class="pl-example"><header><span>Exemple</span><span>' + (xl ? '' : '<button id="cp-ex">Copier dans l\'éditeur</button>') + (texte || xl ? '' : '<button id="run-ex">Exécuter</button>') + '</span></header><pre>' + esc(c.code_exemple) + '</pre></div>' : '') +
         (c.question_reflexion ? '<div class="pl-think narr" data-speak="' + esc('Question de réflexion. ' + plain(c.question_reflexion)) + '"><strong>À réfléchir :</strong> ' + md(c.question_reflexion) + '</div>' : '') +
         '<div class="pl-ex"><h3>Exercice</h3><div class="pl-ex-text" data-speak="' + esc('Exercice. ' + plain(ex.enonce)) + '">' + md(ex.enonce) + '</div>' +
           '<div class="pl-ex-actions"><button class="pl-link" id="b-hint"><i class="fas fa-lightbulb"></i> Indice</button><button class="pl-link" id="b-sol" disabled><i class="fas fa-eye"></i> Voir la solution</button></div>' +
@@ -318,26 +323,41 @@
       '<section class="pl-work">' +
         '<div class="pl-work-head"><span class="file"><i class="fas fa-file-code"></i> ' + FICHIERS[OUTIL] + '</span><span class="pl-actions">' +
           '<button class="pl-btn ghost" id="b-reset"><i class="fas fa-rotate-left"></i> Réinitialiser</button>' +
-          (texte ? '' : '<button class="pl-btn run" id="b-run"><i class="fas fa-play"></i> Exécuter</button>') +
+          (texte || xl ? '' : '<button class="pl-btn run" id="b-run"><i class="fas fa-play"></i> Exécuter</button>') +
           '<button class="pl-btn submit" id="b-submit"><i class="fas fa-check"></i> Valider ma réponse</button></span></div>' +
-        (studio ? studioHTML() : pls ? plsHTML(c) : codeHTML()) +
+        (studio ? studioHTML() : pls ? plsHTML(c) : xl ? '<div class="pl-xl" id="xlhost"></div>' : codeHTML()) +
         '<div class="pl-feedback" id="fb"></div>' +
       '</section></div>' +
       '<div class="pl-nav"><button id="b-prev"><i class="fas fa-arrow-left"></i> Précédent</button><button id="b-next" ' + (dejaOk ? '' : 'disabled') + '>Suivant <i class="fas fa-arrow-right"></i></button></div>';
 
-    if (studio) initStudio(); else if (!pls) initEditor(dejaOk ? ex.solution_attendue : '', c);
+    if (studio) initStudio(); else if (xl) initExcel(c, dejaOk, false); else if (!pls) initEditor(dejaOk ? ex.solution_attendue : '', c);
     $('#b-prev').onclick = () => aller(idx - 1);
     $('#b-next').onclick = () => aller(idx + 1);
     $('#b-hint').onclick = () => { indiceVu = true; $('#hint-box').innerHTML = '<div class="pl-hint"><i class="fas fa-lightbulb"></i> ' + md(ex.indice || 'Relisez l\'explication.') + '</div>'; };
     $('#b-sol').onclick = () => { solutionVue = true; $('#sol-box').innerHTML = '<pre>' + esc(ex.solution_attendue) + '</pre>'; };
-    $('#b-reset').onclick = () => { if (texte) $('#answer').value = ''; else editor.set(starter()); };
+    $('#b-reset').onclick = () => { if (xl) { if (confirm('Réinitialiser le classeur de cet exercice ? Votre travail sera perdu.')) initExcel(c, false, true); } else if (texte) $('#answer').value = ''; else editor.set(starter()); };
     $('#b-submit').onclick = () => soumettre(c);
-    const cp = $('#cp-ex'); if (cp) cp.onclick = () => { if (texte) { $('#answer').value = c.code_exemple; } else editor.set(c.code_exemple); };
-    const rx = $('#run-ex'); if (rx) rx.onclick = () => { editor.set(c.code_exemple); lancer(); };
-    if (!texte) { $('#b-run').onclick = () => lancer(); document.querySelectorAll('.app-run').forEach(b => { b.onclick = () => lancer(); }); }
+    const cp = $('#cp-ex'); if (cp && !xl) cp.onclick = () => { if (texte) { $('#answer').value = c.code_exemple; } else editor.set(c.code_exemple); };
+    const rx = $('#run-ex'); if (rx && !xl) rx.onclick = () => { editor.set(c.code_exemple); lancer(); };
+    if (!texte && !xl) { $('#b-run').onclick = () => lancer(); document.querySelectorAll('.app-run').forEach(b => { b.onclick = () => lancer(); }); }
     majBoutons();
   }
 
+
+  /* ===== Excel : classeur interactif ===== */
+  let xlUI = null; const xlStates = {};
+  async function initExcel(c, dejaOk, reset) {
+    const host = $('#xlhost'); const ex = c.exercice; const def = ex.classeur || {};
+    host.innerHTML = '<div class="pl-loading" style="padding:40px"><i class="fas fa-hourglass-half"></i><br>Chargement du classeur...</div>';
+    let wbJson = !reset && xlStates[c.id] ? xlStates[c.id].wb : null; let vba = !reset && xlStates[c.id] ? xlStates[c.id].vba : null;
+    let csvText = null;
+    if (!wbJson && def.donnees) { try { const r = await fetch('/static/data/' + def.donnees.fichier + '.csv'); csvText = await r.text(); } catch (e) { csvText = null; } }
+    const wb = wbJson ? window.XL.Workbook.fromJSON(wbJson) : window.XLCheck.buildWorkbook(def, () => csvText);
+    const wantVba = !!(def.vba !== undefined || def.vba_ouvert || (ex.solution && ex.solution.vba));
+    let timer = null;
+    xlUI = window.XLUI.mount(host, { wb, height: 430, vba: vba !== null ? vba : (def.vba || 'Sub MaMacro()\n    \nEnd Sub\n'), tab: wantVba ? 'dev' : 'accueil', onChange: () => { clearTimeout(timer); timer = setTimeout(() => { try { xlStates[c.id] = { wb: xlUI.toJSON(), vba: xlUI.getVba() }; } catch (e) { } }, 700); } });
+    if (wantVba) xlUI.openVba();
+  }
 
   function plsHTML(c) {
     return '<div class="pl-pls"><div class="pl-pls-head"><i class="fas fa-table"></i> ' + (OUTIL === 'powerbi' ? 'Données et modèle à analyser' : 'Résultats SmartPLS à interpréter') + ' <a href="/formations/' + OUTIL + '" target="_blank" style="float:right;color:#c2a15a;font-weight:600;text-decoration:none">Pratiquer dans le laboratoire</a></div>' +
@@ -862,12 +882,16 @@
 
   async function soumettre(c) {
     const ex = c.exercice, fb = $('#fb'), btn = $('#b-submit');
-    const code = (OUTIL === 'tableau' || OUTIL === 'smartpls' || OUTIL === 'powerbi') ? $('#answer').value.trim() : editor.get().trim();
+    const code = OUTIL === 'excel' ? 'x' : (OUTIL === 'tableau' || OUTIL === 'smartpls' || OUTIL === 'powerbi') ? $('#answer').value.trim() : editor.get().trim();
     if (!code || /^(#|--)[^\n]*$/.test(code)) { feedback(false, 'Écrivez d\'abord votre réponse.'); return; }
     btn.disabled = true;
     let ok = false, msg = '';
     try {
-      if (OUTIL === 'smartpls' || OUTIL === 'powerbi') {
+      if (OUTIL === 'excel') {
+        if (!xlUI) throw new Error('Le classeur n\'est pas encore chargé.');
+        const r = window.XLCheck.verify(xlUI.wb, ex.verif, { lastVba: xlUI.lastVba, vbaCode: xlUI.getVba() });
+        ok = r.ok; msg = r.messages.slice(0, 4).join(' ');
+      } else if (OUTIL === 'smartpls' || OUTIL === 'powerbi') {
         const t = code.toLowerCase().replace(/\s+/g, ' ');
         const mots = ex.mots_cles || [];
         const test = (m) => m.split('|').some(a => { try { return new RegExp(a.toLowerCase()).test(t); } catch (e) { return t.includes(a.toLowerCase()); } });

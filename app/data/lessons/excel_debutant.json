@@ -1,0 +1,1956 @@
+{
+ "outil": "excel",
+ "niveau": "debutant",
+ "titre": "Excel débutant",
+ "description": "De la saisie aux formules, fonctions SI, SOMME.SI, tri, filtres, graphiques et mise en forme conditionnelle, sur des exemples ivoiriens.",
+ "concepts": [
+  {
+   "id": "xl_deb_1",
+   "titre": "Interface, cellules et saisie",
+   "objectif": "Se repérer dans la fenêtre Excel et saisir du texte et des nombres",
+   "explication": "Un classeur Excel est composé de **feuilles**; chaque feuille est une grille de **colonnes** (A, B, C...) et de **lignes** (1, 2, 3...). Le croisement d'une colonne et d'une ligne est une **cellule**, désignée par son adresse : `B3` est la cellule de la colonne B, ligne 3. La **barre de formule** affiche le contenu de la cellule active.\n\nPour saisir, on clique sur une cellule, on tape, puis on valide avec **Entrée**. Le **texte** s'aligne à gauche et les **nombres** à droite : c'est le premier réflexe pour repérer une erreur de saisie (un nombre aligné à gauche est en fait du texte).",
+   "code_exemple": "A1 : Coopérative | B1 : Tonnes\nA2 : Soubré | B2 : 450",
+   "question_reflexion": "Pourquoi un nombre saisi avec un espace ou une lettre (ex. « 4 50 t ») s'aligne-t-il à gauche ?",
+   "exercice": {
+    "enonce": "Dans la feuille, saisissez en A1 le texte « Coopérative », en B1 « Tonnes », en A2 « Soubré » et en B2 le nombre 450.",
+    "indice": "Cliquez sur la cellule, tapez, puis validez avec Entrée. Ne saisissez pas d'unité dans B2.",
+    "solution_attendue": "A1=Coopérative, B1=Tonnes, A2=Soubré, B2=450",
+    "mots_cles": [
+     "cellule",
+     "saisie",
+     "adresse"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {}
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "A1",
+      "valeur": "Coopérative"
+     },
+     {
+      "cellule": "B1",
+      "valeur": "Tonnes"
+     },
+     {
+      "cellule": "A2",
+      "valeur": "Soubré"
+     },
+     {
+      "cellule": "B2",
+      "valeur": 450
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "A1": "Coopérative",
+       "B1": "Tonnes",
+       "A2": "Soubré",
+       "B2": 450
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_2",
+   "titre": "Formats de nombre",
+   "objectif": "Afficher les montants avec séparateur de milliers et unité monétaire",
+   "explication": "Le **format de nombre** change l'affichage sans changer la valeur : `1850000` peut s'afficher `1 850 000 F CFA`. La valeur réelle reste dans la cellule et sert aux calculs.\n\nOn applique un format par l'onglet **Accueil**, groupe **Nombre** (ou Ctrl+1, *Format de cellule*). Les formats courants : Standard, Nombre (décimales et séparateur de milliers), Monétaire, Comptabilité, Pourcentage, Date.\n\nPour des recettes de marchés ivoiriens, le format monétaire en **F CFA** sans décimale rend un tableau lisible pour la direction ou les partenaires.",
+   "code_exemple": "Accueil > Nombre > Format monétaire (F CFA, 0 décimale)",
+   "question_reflexion": "Si la cellule affiche « 1 850 000 F CFA », que voit-on dans la barre de formule ?",
+   "exercice": {
+    "enonce": "La plage B2:B4 contient les recettes de trois marchés. Appliquez-lui le format monétaire F CFA (sans décimale).",
+    "indice": "Sélectionnez B2:B4 puis choisissez le format F CFA dans le groupe Nombre.",
+    "solution_attendue": "B2:B4 au format F CFA",
+    "mots_cles": [
+     "format",
+     "monétaire",
+     "F CFA"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Marché",
+        "B1": "Recette",
+        "A2": "Daloa",
+        "B2": 1850000,
+        "A3": "Bouaké",
+        "B3": 2430000,
+        "A4": "Man",
+        "B4": 960000
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "B2",
+      "format": "cfa"
+     },
+     {
+      "cellule": "B3",
+      "format": "cfa"
+     },
+     {
+      "cellule": "B4",
+      "format": "cfa"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "format",
+       "plage": "B2:B4",
+       "fmt": "cfa"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_3",
+   "titre": "Formats date et pourcentage",
+   "objectif": "Afficher une date lisible et un taux en pourcentage",
+   "explication": "Excel stocke une **date** comme un numéro de série (le nombre de jours depuis le 1er janvier 1900). Sans format date, `46096` s'affiche comme un simple nombre. Le format **Date courte** le transforme en `15/03/2026`.\n\nLe **pourcentage** fonctionne de la même façon : la valeur `0,075` affichée au format Pourcentage devient `7,5 %`. Attention : on ne tape pas 7,5 puis le format %, sinon on obtient 750 %. Soit on saisit `7,5%` directement, soit on applique le format à la valeur décimale.",
+   "code_exemple": "46096 > format Date courte > 15/03/2026\n0,075 > format Pourcentage > 7,5 %",
+   "question_reflexion": "Pourquoi calcule-t-on sur des dates comme sur des nombres (par exemple date de fin moins date de début) ?",
+   "exercice": {
+    "enonce": "A2 contient le numéro de série d'une date de livraison de cacao, B2 un taux d'humidité de 0,075. Mettez A2 au format date et B2 au format pourcentage.",
+    "indice": "Utilisez les formats Date courte et Pourcentage du groupe Nombre.",
+    "solution_attendue": "A2 en date, B2 en pourcentage (7,5 %)",
+    "mots_cles": [
+     "date",
+     "pourcentage",
+     "format"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Livraison",
+        "B1": "Humidité",
+        "A2": 46096,
+        "B2": 0.075
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "A2",
+      "format": "date"
+     },
+     {
+      "cellule": "B2",
+      "format": "pct"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "format",
+       "plage": "A2",
+       "fmt": "date"
+      },
+      {
+       "type": "format",
+       "plage": "B2",
+       "fmt": "pct2"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_4",
+   "titre": "Mise en forme des cellules",
+   "objectif": "Mettre en valeur l'en-tête d'un tableau",
+   "explication": "La **mise en forme** améliore la lecture : gras, couleur de fond, couleur de police, alignement, bordures. Elle se trouve dans l'onglet **Accueil**, groupes *Police* et *Alignement*.\n\nUn tableau professionnel a un **en-tête distinct** (gras, fond coloré), des colonnes ajustées au contenu (double-clic sur la bordure de l'en-tête de colonne) et des bordures discrètes. La mise en forme n'a aucun effet sur les calculs : elle sert uniquement à communiquer.",
+   "code_exemple": "Accueil > Gras (Ctrl+G) + Couleur de remplissage",
+   "question_reflexion": "Pourquoi vaut-il mieux limiter le nombre de couleurs dans un tableau destiné à une présentation ?",
+   "exercice": {
+    "enonce": "Mettez en forme l'en-tête A1:C1 : texte en gras et fond bleu clair (#cfe2f3).",
+    "indice": "Sélectionnez A1:C1, puis Gras et Couleur de remplissage.",
+    "solution_attendue": "En-tête en gras avec fond bleu clair",
+    "mots_cles": [
+     "gras",
+     "remplissage",
+     "en-tête"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Quantité",
+        "C1": "Prix",
+        "A2": "Cacao",
+        "B2": 100,
+        "C2": 1100,
+        "A3": "Café",
+        "B3": 80,
+        "C3": 900
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "A1",
+      "style": {
+       "b": true
+      }
+     },
+     {
+      "cellule": "C1",
+      "style": {
+       "b": true
+      }
+     },
+     {
+      "cellule": "A1",
+      "style": {
+       "fill": "#cfe2f3"
+      }
+     },
+     {
+      "cellule": "C1",
+      "style": {
+       "fill": "#cfe2f3"
+      }
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "style",
+       "plage": "A1:C1",
+       "style": {
+        "b": true,
+        "fill": "#cfe2f3"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_5",
+   "titre": "Formules et références relatives",
+   "objectif": "Écrire une formule de calcul et la recopier vers le bas",
+   "explication": "Une **formule** commence toujours par `=`. Elle utilise des opérateurs (`+ - * / ^`) et des **références** de cellules : `=B2*C2` multiplie le contenu de B2 par celui de C2.\n\nPar défaut, les références sont **relatives** : quand on recopie la formule d'une ligne vers la ligne suivante, Excel décale les références. `=B2*C2` devient `=B3*C3` en D3. On recopie en double-cliquant sur la **poignée** (le petit carré en bas à droite de la cellule).\n\nPrincipe d'or : on ne tape jamais un résultat à la main, on écrit une formule, pour que le tableau se mette à jour tout seul.",
+   "code_exemple": "D2 : =B2*C2   (recopié jusqu'en D5)",
+   "question_reflexion": "Que devient la formule de D2 lorsqu'on la recopie en D5 ?",
+   "exercice": {
+    "enonce": "En D2, calculez le montant (quantité en B multipliée par prix en C), puis recopiez la formule jusqu'en D5.",
+    "indice": "Tapez =B2*C2 en D2, puis tirez la poignée jusqu'en D5.",
+    "solution_attendue": "D2:D5 = B*C",
+    "mots_cles": [
+     "formule",
+     "référence relative",
+     "recopie"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Quantité (kg)",
+        "C1": "Prix (F/kg)",
+        "D1": "Montant",
+        "A2": "Cacao",
+        "B2": 1200,
+        "C2": 1100,
+        "A3": "Café",
+        "B3": 800,
+        "C3": 900,
+        "A4": "Anacarde",
+        "B4": 1500,
+        "C4": 450,
+        "A5": "Hévéa",
+        "B5": 600,
+        "C5": 700
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "D2:D5",
+      "valeurs": [
+       1320000,
+       720000,
+       675000,
+       420000
+      ]
+     },
+     {
+      "cellule": "D5",
+      "formule": "B5\\*C5"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_6",
+   "titre": "Références absolues ($)",
+   "objectif": "Figer une cellule dans une formule recopiée",
+   "explication": "Une référence **absolue** est précédée de `$` : `$B$1` ne bouge jamais, même recopiée. On l'obtient en tapant `$` ou avec la touche **F4** après avoir sélectionné la référence.\n\nExemple : la TVA (18 %) est saisie une seule fois en B1. Le prix TTC se calcule avec `=B4*(1+$B$1)`. Recopiée vers le bas, la référence B4 devient B5, B6 (relative) mais `$B$1` reste fixe (absolue). Sans le `$`, la formule viserait B2, B3 : des cellules vides ou fausses.\n\nIl existe aussi les références **mixtes** (`$B1`, `B$1`) qui figent seulement la colonne ou la ligne.",
+   "code_exemple": "C4 : =B4*(1+$B$1)",
+   "question_reflexion": "Quelle erreur obtiendrait-on en C6 si on avait écrit =B4*(1+B1) puis recopié ?",
+   "exercice": {
+    "enonce": "B1 contient le taux de TVA. En C4, calculez le prix TTC (=prix HT x (1 + TVA)) avec une référence absolue sur B1, puis recopiez jusqu'en C6.",
+    "indice": "Utilisez F4 sur B1 pour obtenir $B$1.",
+    "solution_attendue": "C4:C6 = 11800, 29500, 47200",
+    "mots_cles": [
+     "absolue",
+     "$",
+     "F4"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "TVA",
+        "B1": 0.18,
+        "A3": "Produit",
+        "B3": "Prix HT",
+        "C3": "Prix TTC",
+        "A4": "Savon",
+        "B4": 10000,
+        "A5": "Huile",
+        "B5": 25000,
+        "A6": "Riz",
+        "B6": 40000
+       },
+       "fmt": {
+        "B1": "pct0"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "C4:C6",
+      "valeurs": [
+       11800,
+       29500,
+       47200
+      ]
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "C4": "=B4*(1+$B$1)",
+       "C5": "=B5*(1+$B$1)",
+       "C6": "=B6*(1+$B$1)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_7",
+   "titre": "Recopie incrémentée",
+   "objectif": "Générer des séries (numéros, mois) avec la poignée de recopie",
+   "explication": "Quand on tire la **poignée de recopie** sur deux cellules contenant le début d'une série, Excel devine la suite : `1, 2` donne `3, 4, 5...`; `Janvier, Février` donne `Mars, Avril...`; `Lundi` donne `Mardi...`.\n\nSi on sélectionne une seule cellule contenant un nombre, la recopie duplique la valeur (on peut choisir *Série incrémentée* dans l'option qui apparaît). Pour le texte comme les mois et les jours, la série est automatique.\n\nCette technique évite de taper des numéros de lots ou des libellés de mois à la main, et supprime les fautes de frappe.",
+   "code_exemple": "A2 : 1 ; A3 : 2 > sélectionner A2:A3 > tirer vers le bas",
+   "question_reflexion": "Que se passe-t-il si on tire la poignée depuis une seule cellule contenant 1 ?",
+   "exercice": {
+    "enonce": "Prolongez la série des numéros de lot jusqu'à 8 (A2:A9) et celle des mois jusqu'à Juin (B2:B7).",
+    "indice": "Sélectionnez les deux premières cellules de chaque série avant de tirer la poignée.",
+    "solution_attendue": "A2:A9 = 1 à 8 ; B2:B7 = Janvier à Juin",
+    "mots_cles": [
+     "poignée",
+     "série",
+     "incrémentée"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "N° lot",
+        "B1": "Mois",
+        "A2": 1,
+        "A3": 2,
+        "B2": "Janvier",
+        "B3": "Février"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "A2:A9",
+      "valeurs": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "plage": "B2:B7",
+      "valeurs": [
+       "Janvier",
+       "Février",
+       "Mars",
+       "Avril",
+       "Mai",
+       "Juin"
+      ]
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "A4": 3,
+       "A5": 4,
+       "A6": 5,
+       "A7": 6,
+       "A8": 7,
+       "B4": "Mars",
+       "B5": "Avril",
+       "B6": "Mai",
+       "B7": "Juin",
+       "A9": 8
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_8",
+   "titre": "SOMME",
+   "objectif": "Additionner une plage de cellules",
+   "explication": "`=SOMME(B2:B6)` additionne toutes les valeurs de la plage B2:B6. Une **plage** s'écrit `première:dernière` ; le deux-points signifie « jusqu'à ».\n\nOn peut aussi additionner plusieurs plages séparées par un point-virgule : `=SOMME(B2:B6;D2:D6)`. Le bouton **Somme automatique** (Σ) de l'onglet Accueil propose la plage automatiquement; vérifiez toujours qu'elle est correcte.\n\nPréférez `SOMME` à une suite de `+` : si on insère une ligne dans la plage, la formule s'adapte.",
+   "code_exemple": "=SOMME(B2:B6)",
+   "question_reflexion": "Quelle différence entre =SOMME(B2:B6) et =B2+B3+B4+B5+B6 quand on insère une ligne ?",
+   "exercice": {
+    "enonce": "Les livraisons mensuelles de cacao d'une coopérative sont en B2:B6. En B7, calculez le total avec SOMME.",
+    "indice": "Tapez =SOMME( puis sélectionnez B2:B6.",
+    "solution_attendue": "B7 = 655",
+    "mots_cles": [
+     "SOMME",
+     "plage",
+     "total"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Mois",
+        "B1": "Tonnes",
+        "A2": "Janvier",
+        "B2": 120,
+        "A3": "Février",
+        "B3": 135,
+        "A4": "Mars",
+        "B4": 98,
+        "A5": "Avril",
+        "B5": 160,
+        "A6": "Mai",
+        "B6": 142,
+        "A7": "Total"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "B7",
+      "valeur": 655,
+      "formule": "SUM\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "B7": "=SOMME(B2:B6)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_9",
+   "titre": "MOYENNE, MIN et MAX",
+   "objectif": "Résumer une série par sa moyenne et ses extrêmes",
+   "explication": "Trois fonctions résument une série de nombres : `=MOYENNE(B2:B7)` donne la moyenne arithmétique, `=MIN(B2:B7)` la plus petite valeur et `=MAX(B2:B7)` la plus grande.\n\nPour des prix relevés sur un marché, la moyenne donne le niveau général, le minimum et le maximum donnent l'amplitude. Ces fonctions **ignorent le texte et les cellules vides**, mais comptent les zéros : un zéro saisi à la place d'une valeur manquante fausse donc la moyenne.",
+   "code_exemple": "=MOYENNE(B2:B7)  =MIN(B2:B7)  =MAX(B2:B7)",
+   "question_reflexion": "Pourquoi une cellule vide et un zéro ne donnent-ils pas la même moyenne ?",
+   "exercice": {
+    "enonce": "B2:B7 contient le prix du kilo de tomate relevé six semaines de suite. Calculez en E2 la moyenne, en E3 le minimum et en E4 le maximum.",
+    "indice": "Trois formules distinctes : MOYENNE, MIN, MAX.",
+    "solution_attendue": "E2 ≈ 386,67 ; E3 = 310 ; E4 = 450",
+    "mots_cles": [
+     "MOYENNE",
+     "MIN",
+     "MAX"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Semaine",
+        "B1": "Prix (F/kg)",
+        "A2": "S1",
+        "B2": 350,
+        "A3": "S2",
+        "B3": 420,
+        "A4": "S3",
+        "B4": 390,
+        "A5": "S4",
+        "B5": 310,
+        "A6": "S5",
+        "B6": 450,
+        "A7": "S6",
+        "B7": 400,
+        "D2": "Moyenne",
+        "D3": "Minimum",
+        "D4": "Maximum"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": 386.6667,
+      "tol": 0.01,
+      "formule": "AVERAGE\\("
+     },
+     {
+      "cellule": "E3",
+      "valeur": 310,
+      "formule": "MIN\\("
+     },
+     {
+      "cellule": "E4",
+      "valeur": 450,
+      "formule": "MAX\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=MOYENNE(B2:B7)",
+       "E3": "=MIN(B2:B7)",
+       "E4": "=MAX(B2:B7)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_10",
+   "titre": "NB et NBVAL",
+   "objectif": "Compter les nombres et les cellules remplies",
+   "explication": "`=NB(B2:B9)` compte uniquement les cellules contenant des **nombres**. `=NBVAL(B2:B9)` compte toutes les cellules **non vides** (nombres, texte, erreurs). Pour compter les cellules vides, on utilise `NB.VIDE`.\n\nDans une enquête auprès de producteurs, `NB` donne le nombre de réponses chiffrées et `NBVAL` le nombre de personnes ayant répondu quoi que ce soit (par exemple « absent »). L'écart révèle les données à nettoyer.",
+   "code_exemple": "=NB(B2:B9)   =NBVAL(B2:B9)",
+   "question_reflexion": "Dans quel cas NB et NBVAL donnent-ils le même résultat ?",
+   "exercice": {
+    "enonce": "B2:B9 contient les tonnages livrés par huit producteurs (certaines cases sont vides, une contient « absent »). Calculez en E2 le nombre de valeurs numériques (NB) et en E3 le nombre de cellules non vides (NBVAL).",
+    "indice": "NB ignore le texte, NBVAL non.",
+    "solution_attendue": "E2 = 5 ; E3 = 6",
+    "mots_cles": [
+     "NB",
+     "NBVAL",
+     "compter"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Producteur",
+        "B1": "Tonnes",
+        "A2": "P1",
+        "B2": 12,
+        "A3": "P2",
+        "B3": 15,
+        "A4": "P3",
+        "A5": "P4",
+        "B5": 8,
+        "A6": "P5",
+        "B6": "absent",
+        "A7": "P6",
+        "B7": 20,
+        "A8": "P7",
+        "A9": "P8",
+        "B9": 11,
+        "D2": "Nombres",
+        "D3": "Non vides"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": 5,
+      "formule": "COUNT\\("
+     },
+     {
+      "cellule": "E3",
+      "valeur": 6,
+      "formule": "COUNTA\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=NB(B2:B9)",
+       "E3": "=NBVAL(B2:B9)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_11",
+   "titre": "La fonction SI",
+   "objectif": "Afficher un résultat selon une condition",
+   "explication": "`=SI(condition; valeur_si_vrai; valeur_si_faux)` teste une condition. Si elle est vraie, Excel renvoie le 2e argument, sinon le 3e. Le texte se met entre guillemets : `\"Bon\"`.\n\nLes opérateurs de comparaison sont `=`, `<>` (différent), `>`, `<`, `>=`, `<=`.\n\nExemple : `=SI(B2>=1000;\"Bon\";\"Faible\")` classe une parcelle de cacao selon son rendement en kg/ha. Recopiée vers le bas, la formule évalue chaque parcelle.",
+   "code_exemple": "=SI(B2>=1000;\"Bon\";\"Faible\")",
+   "question_reflexion": "Que renvoie la formule si le rendement vaut exactement 1000 ?",
+   "exercice": {
+    "enonce": "En C2, écrivez une formule SI qui affiche « Bon » si le rendement (B2) est d'au moins 1000 kg/ha, sinon « Faible ». Recopiez jusqu'en C6.",
+    "indice": "Condition : B2>=1000. Textes entre guillemets.",
+    "solution_attendue": "Bon, Faible, Bon, Faible, Bon",
+    "mots_cles": [
+     "SI",
+     "condition",
+     "comparaison"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Parcelle",
+        "B1": "Rendement (kg/ha)",
+        "C1": "Statut",
+        "A2": "P1",
+        "B2": 1200,
+        "A3": "P2",
+        "B3": 850,
+        "A4": "P3",
+        "B4": 1000,
+        "A5": "P4",
+        "B5": 640,
+        "A6": "P5",
+        "B6": 1500
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "C2:C6",
+      "valeurs": [
+       "Bon",
+       "Faible",
+       "Bon",
+       "Faible",
+       "Bon"
+      ]
+     },
+     {
+      "cellule": "C6",
+      "formule": "IF\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "C2": "=SI(B2>=1000;\"Bon\";\"Faible\")",
+       "C3": "=SI(B3>=1000;\"Bon\";\"Faible\")",
+       "C4": "=SI(B4>=1000;\"Bon\";\"Faible\")",
+       "C5": "=SI(B5>=1000;\"Bon\";\"Faible\")",
+       "C6": "=SI(B6>=1000;\"Bon\";\"Faible\")"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_12",
+   "titre": "ET et OU",
+   "objectif": "Combiner plusieurs conditions",
+   "explication": "`ET(cond1; cond2)` est vrai si **toutes** les conditions sont vraies. `OU(cond1; cond2)` est vrai si **au moins une** est vraie. On les place généralement à l'intérieur d'un `SI`.\n\nExemple : une coopérative est éligible à un programme d'appui si elle livre au moins 50 tonnes **et** si elle est certifiée : `=SI(ET(B2>=50;C2=\"Oui\");\"Oui\";\"Non\")`. Avec `OU`, il suffirait de remplir une seule des deux conditions.",
+   "code_exemple": "=SI(ET(B2>=50;C2=\"Oui\");\"Oui\";\"Non\")",
+   "question_reflexion": "Comment modifier la formule pour qu'une seule condition suffise ?",
+   "exercice": {
+    "enonce": "En D2, écrivez une formule qui affiche « Oui » si la coopérative livre au moins 50 tonnes ET est certifiée, sinon « Non ». Recopiez jusqu'en D6.",
+    "indice": "SI(ET(...);\"Oui\";\"Non\")",
+    "solution_attendue": "Oui, Non, Non, Oui, Non",
+    "mots_cles": [
+     "ET",
+     "OU",
+     "SI"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Coopérative",
+        "B1": "Tonnes",
+        "C1": "Certifiée",
+        "D1": "Éligible",
+        "A2": "COOP-A",
+        "B2": 80,
+        "C2": "Oui",
+        "A3": "COOP-B",
+        "B3": 45,
+        "C3": "Oui",
+        "A4": "COOP-C",
+        "B4": 120,
+        "C4": "Non",
+        "A5": "COOP-D",
+        "B5": 60,
+        "C5": "Oui",
+        "A6": "COOP-E",
+        "B6": 30,
+        "C6": "Non"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "D2:D6",
+      "valeurs": [
+       "Oui",
+       "Non",
+       "Non",
+       "Oui",
+       "Non"
+      ]
+     },
+     {
+      "cellule": "D2",
+      "formule": "AND\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "D2": "=SI(ET(B2>=50;C2=\"Oui\");\"Oui\";\"Non\")",
+       "D3": "=SI(ET(B3>=50;C3=\"Oui\");\"Oui\";\"Non\")",
+       "D4": "=SI(ET(B4>=50;C4=\"Oui\");\"Oui\";\"Non\")",
+       "D5": "=SI(ET(B5>=50;C5=\"Oui\");\"Oui\";\"Non\")",
+       "D6": "=SI(ET(B6>=50;C6=\"Oui\");\"Oui\";\"Non\")"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_13",
+   "titre": "SI imbriqués",
+   "objectif": "Gérer plus de deux cas avec plusieurs SI",
+   "explication": "Quand il y a plus de deux issues, on place un `SI` dans le « faux » d'un autre `SI` : `=SI(B2>=16;\"Très bien\";SI(B2>=14;\"Bien\";SI(B2>=12;\"Assez bien\";\"Insuffisant\")))`.\n\nExcel teste les conditions **dans l'ordre** et s'arrête à la première vraie : il faut donc les classer du plus exigeant au moins exigeant. Chaque `SI` ouvert exige une parenthèse fermante à la fin. Au-delà de trois ou quatre niveaux, la formule devient difficile à lire.",
+   "code_exemple": "=SI(B2>=16;\"Très bien\";SI(B2>=14;\"Bien\";...))",
+   "question_reflexion": "Que se passerait-il si on testait d'abord B2>=12 ?",
+   "exercice": {
+    "enonce": "En C2, attribuez une mention : Très bien (>=16), Bien (>=14), Assez bien (>=12), sinon Insuffisant. Recopiez jusqu'en C5.",
+    "indice": "Trois SI emboîtés, du seuil le plus élevé au plus bas.",
+    "solution_attendue": "Très bien, Bien, Assez bien, Insuffisant",
+    "mots_cles": [
+     "SI imbriqué",
+     "mention"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Étudiant",
+        "B1": "Moyenne",
+        "C1": "Mention",
+        "A2": "E1",
+        "B2": 17,
+        "A3": "E2",
+        "B3": 14.5,
+        "A4": "E3",
+        "B4": 12,
+        "A5": "E4",
+        "B5": 9
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "C2:C5",
+      "valeurs": [
+       "Très bien",
+       "Bien",
+       "Assez bien",
+       "Insuffisant"
+      ]
+     },
+     {
+      "cellule": "C2",
+      "formule": "IF\\(.*IF\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "C2": "=SI(B2>=16;\"Très bien\";SI(B2>=14;\"Bien\";SI(B2>=12;\"Assez bien\";\"Insuffisant\")))",
+       "C3": "=SI(B3>=16;\"Très bien\";SI(B3>=14;\"Bien\";SI(B3>=12;\"Assez bien\";\"Insuffisant\")))",
+       "C4": "=SI(B4>=16;\"Très bien\";SI(B4>=14;\"Bien\";SI(B4>=12;\"Assez bien\";\"Insuffisant\")))",
+       "C5": "=SI(B5>=16;\"Très bien\";SI(B5>=14;\"Bien\";SI(B5>=12;\"Assez bien\";\"Insuffisant\")))"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_14",
+   "titre": "SOMME.SI",
+   "objectif": "Additionner selon un critère",
+   "explication": "`=SOMME.SI(plage_critère; critère; plage_somme)` additionne les valeurs de la plage_somme dont la ligne correspond au critère.\n\nExemple : `=SOMME.SI(A2:A9;\"Daloa\";B2:B9)` totalise les ventes de la ville de Daloa. Le critère peut être un texte, un nombre ou une comparaison entre guillemets (`\">100000\"`). Les deux plages doivent avoir la **même taille**.\n\nC'est l'outil de base pour construire un récapitulatif par ville, par produit ou par coopérative sans tableau croisé.",
+   "code_exemple": "=SOMME.SI(A2:A9;\"Daloa\";B2:B9)",
+   "question_reflexion": "Pourquoi les plages A2:A9 et B2:B9 doivent-elles avoir la même taille ?",
+   "exercice": {
+    "enonce": "En E2, calculez le total des ventes de Daloa et en E3 celui de Bouaké avec SOMME.SI.",
+    "indice": "Plage critère = A2:A9, plage somme = B2:B9.",
+    "solution_attendue": "E2 = 350000 ; E3 = 270000",
+    "mots_cles": [
+     "SOMME.SI",
+     "critère"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Ville",
+        "B1": "Montant",
+        "A2": "Daloa",
+        "B2": 150000,
+        "A3": "Bouaké",
+        "B3": 90000,
+        "A4": "Daloa",
+        "B4": 120000,
+        "A5": "Man",
+        "B5": 60000,
+        "A6": "Bouaké",
+        "B6": 110000,
+        "A7": "Daloa",
+        "B7": 80000,
+        "A8": "Man",
+        "B8": 40000,
+        "A9": "Bouaké",
+        "B9": 70000,
+        "D2": "Daloa",
+        "D3": "Bouaké"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": 350000,
+      "formule": "SUMIF\\("
+     },
+     {
+      "cellule": "E3",
+      "valeur": 270000,
+      "formule": "SUMIF\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=SOMME.SI(A2:A9;D2;B2:B9)",
+       "E3": "=SOMME.SI(A2:A9;D3;B2:B9)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_15",
+   "titre": "NB.SI et MOYENNE.SI",
+   "objectif": "Compter et moyenner selon un critère",
+   "explication": "`=NB.SI(plage; critère)` compte les cellules qui respectent le critère : `=NB.SI(A2:A7;\"Cacao\")` donne le nombre de livraisons de cacao.\n\n`=MOYENNE.SI(plage_critère; critère; plage_moyenne)` calcule la moyenne des valeurs correspondantes : la quantité moyenne par livraison de cacao.\n\nCes fonctions complètent `SOMME.SI` et permettent de construire un petit tableau de bord par catégorie.",
+   "code_exemple": "=NB.SI(A2:A7;\"Cacao\")  =MOYENNE.SI(A2:A7;\"Cacao\";B2:B7)",
+   "question_reflexion": "Quand préférer MOYENNE.SI à une moyenne sur un tableau filtré ?",
+   "exercice": {
+    "enonce": "En E2, comptez les livraisons de Cacao (NB.SI) ; en E3, calculez la quantité moyenne des livraisons de Cacao (MOYENNE.SI).",
+    "indice": "Critère « Cacao » entre guillemets.",
+    "solution_attendue": "E2 = 3 ; E3 = 110",
+    "mots_cles": [
+     "NB.SI",
+     "MOYENNE.SI"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Quantité",
+        "A2": "Cacao",
+        "B2": 100,
+        "A3": "Café",
+        "B3": 50,
+        "A4": "Cacao",
+        "B4": 140,
+        "A5": "Anacarde",
+        "B5": 80,
+        "A6": "Cacao",
+        "B6": 90,
+        "A7": "Café",
+        "B7": 70,
+        "D2": "Nb cacao",
+        "D3": "Moyenne cacao"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": 3,
+      "formule": "COUNTIF\\("
+     },
+     {
+      "cellule": "E3",
+      "valeur": 110,
+      "formule": "AVERAGEIF\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=NB.SI(A2:A7;\"Cacao\")",
+       "E3": "=MOYENNE.SI(A2:A7;\"Cacao\";B2:B7)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_16",
+   "titre": "ARRONDI",
+   "objectif": "Arrondir un résultat à un nombre de décimales",
+   "explication": "`=ARRONDI(nombre; décimales)` arrondit réellement la valeur. À ne pas confondre avec le format de nombre, qui n'arrondit que l'affichage. `=ARRONDI(2,34567;2)` donne `2,35`.\n\nAvec un nombre de décimales négatif, on arrondit à la dizaine ou à la centaine : `=ARRONDI(1234;-2)` donne `1200`. Il existe aussi `ARRONDI.SUP` (vers le haut) et `ARRONDI.INF` (vers le bas).\n\nOn arrondit les montants pour éviter des écarts de centimes dans les totaux.",
+   "code_exemple": "=ARRONDI(B2;2)",
+   "question_reflexion": "Quelle différence entre arrondir avec la fonction et réduire les décimales par le format ?",
+   "exercice": {
+    "enonce": "Les poids en B2:B4 ont plusieurs décimales. En C2:C4, arrondissez-les à 2 décimales avec ARRONDI.",
+    "indice": "=ARRONDI(B2;2) puis recopie.",
+    "solution_attendue": "C2:C4 = 2,35 ; 10,99 ; 7,55",
+    "mots_cles": [
+     "ARRONDI",
+     "décimales"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Lot",
+        "B1": "Poids (kg)",
+        "C1": "Arrondi",
+        "A2": "L1",
+        "B2": 2.34567,
+        "A3": "L2",
+        "B3": 10.98765,
+        "A4": "L3",
+        "B4": 7.5549
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "C2:C4",
+      "valeurs": [
+       2.35,
+       10.99,
+       7.55
+      ],
+      "tol": 0.0001
+     },
+     {
+      "cellule": "C4",
+      "formule": "ROUND\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "C2": "=ARRONDI(B2;2)",
+       "C3": "=ARRONDI(B3;2)",
+       "C4": "=ARRONDI(B4;2)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_17",
+   "titre": "GAUCHE et DROITE",
+   "objectif": "Extraire une partie d'un texte",
+   "explication": "`=GAUCHE(texte; n)` renvoie les `n` premiers caractères, `=DROITE(texte; n)` les `n` derniers. Elles servent à décomposer des codes : `DAL2024` contient le code ville (3 premières lettres) et l'année (4 derniers caractères).\n\nLe résultat est du **texte**, même si les caractères sont des chiffres : `\"2024\"`. Pour l'utiliser dans un calcul, on peut le multiplier par 1 ou utiliser `CNUM`.",
+   "code_exemple": "=GAUCHE(A2;3)   =DROITE(A2;4)",
+   "question_reflexion": "Pourquoi le résultat de DROITE(A2;4) est-il aligné à gauche ?",
+   "exercice": {
+    "enonce": "En B2:B4, extrayez le code ville (3 premiers caractères) avec GAUCHE ; en C2:C4, l'année (4 derniers caractères) avec DROITE.",
+    "indice": "Les deux formules se recopient vers le bas.",
+    "solution_attendue": "B = DAL, BOU, MAN ; C = 2024, 2023, 2025",
+    "mots_cles": [
+     "GAUCHE",
+     "DROITE",
+     "texte"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Code",
+        "B1": "Ville",
+        "C1": "Année",
+        "A2": "DAL2024",
+        "A3": "BOU2023",
+        "A4": "MAN2025"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "B2:B4",
+      "valeurs": [
+       "DAL",
+       "BOU",
+       "MAN"
+      ]
+     },
+     {
+      "plage": "C2:C4",
+      "valeurs": [
+       "2024",
+       "2023",
+       "2025"
+      ]
+     },
+     {
+      "cellule": "B2",
+      "formule": "LEFT\\("
+     },
+     {
+      "cellule": "C2",
+      "formule": "RIGHT\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "B2": "=GAUCHE(A2;3)",
+       "B3": "=GAUCHE(A3;3)",
+       "B4": "=GAUCHE(A4;3)",
+       "C2": "=DROITE(A2;4)",
+       "C3": "=DROITE(A3;4)",
+       "C4": "=DROITE(A4;4)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_18",
+   "titre": "CONCAT, MAJUSCULE, NOMPROPRE, SUPPRESPACE",
+   "objectif": "Nettoyer et assembler des textes",
+   "explication": "`SUPPRESPACE` retire les espaces superflus, `NOMPROPRE` met une majuscule à chaque mot, `MAJUSCULE` met tout en capitales (et `MINUSCULE` tout en minuscules). `CONCAT` assemble plusieurs textes : `=CONCAT(A2;\" - \";B2)`.\n\nCes fonctions s'imbriquent : `=NOMPROPRE(SUPPRESPACE(A2))` nettoie d'abord les espaces puis corrige la casse. C'est indispensable après un export ou une saisie manuelle de listes de producteurs ou de clients.",
+   "code_exemple": "=CONCAT(NOMPROPRE(SUPPRESPACE(A2));\" - \";MAJUSCULE(B2))",
+   "question_reflexion": "Pourquoi nettoyer les espaces avant de chercher des doublons ?",
+   "exercice": {
+    "enonce": "En C2:C3, construisez un libellé de la forme « Kouassi Amani - DALOA » : nom nettoyé (SUPPRESPACE) en casse NOMPROPRE, suivi de « - », puis la ville en MAJUSCULE.",
+    "indice": "=CONCAT(NOMPROPRE(SUPPRESPACE(A2));\" - \";MAJUSCULE(B2))",
+    "solution_attendue": "C2 = Kouassi Amani - DALOA ; C3 = Traoré Fatou - BOUAKÉ",
+    "mots_cles": [
+     "CONCAT",
+     "MAJUSCULE",
+     "NOMPROPRE",
+     "SUPPRESPACE"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Nom brut",
+        "B1": "Ville",
+        "C1": "Libellé",
+        "A2": "  kouassi   AMANI ",
+        "B2": "daloa",
+        "A3": " traoré  fatou",
+        "B3": "bouaké"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "C2:C3",
+      "valeurs": [
+       "Kouassi Amani - DALOA",
+       "Traoré Fatou - BOUAKÉ"
+      ]
+     },
+     {
+      "cellule": "C2",
+      "formule": "(?=.*PROPER)(?=.*TRIM)(?=.*UPPER)(?=.*CONCAT)"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "C2": "=CONCAT(NOMPROPRE(SUPPRESPACE(A2));\" - \";MAJUSCULE(B2))",
+       "C3": "=CONCAT(NOMPROPRE(SUPPRESPACE(A3));\" - \";MAJUSCULE(B3))"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_19",
+   "titre": "Dates : AUJOURDHUI, ANNEE, MOIS",
+   "objectif": "Extraire l'année et le mois d'une date et obtenir la date du jour",
+   "explication": "`=AUJOURDHUI()` renvoie la date du jour et se met à jour à chaque ouverture du classeur. `=ANNEE(date)` extrait l'année, `=MOIS(date)` le numéro du mois (1 à 12), `=JOUR(date)` le jour.\n\nCes fonctions permettent de regrouper des campagnes de récolte par année ou par mois. Comme les dates sont des nombres, `=AUJOURDHUI()-A2` donne le nombre de jours écoulés depuis A2.",
+   "code_exemple": "=ANNEE(A2)   =MOIS(A2)   =AUJOURDHUI()",
+   "question_reflexion": "Pourquoi AUJOURDHUI() ne convient-il pas pour figer la date d'un rapport ?",
+   "exercice": {
+    "enonce": "En B2:B3, extrayez l'année des dates de récolte ; en C2:C3, le numéro du mois ; en E1, affichez la date du jour avec AUJOURDHUI().",
+    "indice": "AUJOURDHUI() s'écrit avec des parenthèses vides.",
+    "solution_attendue": "B = 2026, 2025 ; C = 3, 11",
+    "mots_cles": [
+     "ANNEE",
+     "MOIS",
+     "AUJOURDHUI"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Récolte",
+        "B1": "Année",
+        "C1": "Mois",
+        "A2": "2026-03-15",
+        "A3": "2025-11-02",
+        "D1": "Aujourd'hui"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "B2:B3",
+      "valeurs": [
+       2026,
+       2025
+      ]
+     },
+     {
+      "plage": "C2:C3",
+      "valeurs": [
+       3,
+       11
+      ]
+     },
+     {
+      "cellule": "E1",
+      "formule": "TODAY\\(",
+      "non_vide": true
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "B2": "=ANNEE(A2)",
+       "B3": "=ANNEE(A3)",
+       "C2": "=MOIS(A2)",
+       "C3": "=MOIS(A3)",
+       "E1": "=AUJOURDHUI()"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_20",
+   "titre": "Trier des données",
+   "objectif": "Classer un tableau selon une colonne",
+   "explication": "Le **tri** réorganise les lignes d'un tableau selon les valeurs d'une colonne : croissant (A à Z, du plus petit au plus grand) ou décroissant. Onglet **Données > Trier**.\n\nPoint essentiel : il faut trier **tout le tableau** et pas une seule colonne, sinon les valeurs ne correspondent plus à leur ligne d'origine (le prix d'un produit se retrouverait attaché à un autre). Cochez « Mes données ont des en-têtes » pour ne pas trier la ligne de titres.",
+   "code_exemple": "Données > Trier > colonne Quantité > Du plus grand au plus petit",
+   "question_reflexion": "Quel risque court-on en triant seulement la colonne B ?",
+   "exercice": {
+    "enonce": "Triez le tableau A1:B7 par quantité, de la plus grande à la plus petite.",
+    "indice": "Gardez les produits associés à leurs quantités.",
+    "solution_attendue": "Anacarde (480) en premier, Coton (90) en dernier",
+    "mots_cles": [
+     "tri",
+     "décroissant"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Quantité",
+        "A2": "Cacao",
+        "B2": 320,
+        "A3": "Café",
+        "B3": 150,
+        "A4": "Anacarde",
+        "B4": 480,
+        "A5": "Hévéa",
+        "B5": 210,
+        "A6": "Coton",
+        "B6": 90,
+        "A7": "Riz",
+        "B7": 260
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "tri",
+      "plage": "B2:B7",
+      "ordre": "desc"
+     },
+     {
+      "cellule": "A2",
+      "valeur": "Anacarde"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "tri",
+       "plage": "A1:B7",
+       "colonne": "B",
+       "ordre": "desc"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_21",
+   "titre": "Filtrer des données",
+   "objectif": "N'afficher que les lignes qui répondent à un critère",
+   "explication": "Le **filtre** masque temporairement les lignes qui ne correspondent pas au critère choisi, sans rien supprimer. Onglet **Données > Filtrer** : des flèches apparaissent dans l'en-tête, on décoche les valeurs à masquer.\n\nLes lignes masquées gardent leurs données et réapparaissent quand on efface le filtre. Les numéros de ligne en bleu signalent un filtre actif. Les fonctions SOMME ordinaires comptent aussi les lignes masquées; pour ne totaliser que le visible, il existe `SOUS.TOTAL`.",
+   "code_exemple": "Données > Filtrer > Ville > cocher Daloa",
+   "question_reflexion": "Les lignes masquées par un filtre sont-elles supprimées ?",
+   "exercice": {
+    "enonce": "Filtrez le tableau A1:B9 pour n'afficher que les ventes de la ville de Daloa.",
+    "indice": "Ne gardez cochée que la valeur Daloa.",
+    "solution_attendue": "5 lignes masquées, 3 lignes Daloa visibles",
+    "mots_cles": [
+     "filtre",
+     "critère"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Ville",
+        "B1": "Montant",
+        "A2": "Daloa",
+        "B2": 150000,
+        "A3": "Bouaké",
+        "B3": 90000,
+        "A4": "Daloa",
+        "B4": 120000,
+        "A5": "Man",
+        "B5": 60000,
+        "A6": "Bouaké",
+        "B6": 110000,
+        "A7": "Daloa",
+        "B7": 80000,
+        "A8": "Man",
+        "B8": 40000,
+        "A9": "Bouaké",
+        "B9": 70000
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "filtre",
+      "masquees": 5
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "filtre",
+       "plage": "A1:B9",
+       "colonne": "A",
+       "valeurs": [
+        "Daloa"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_22",
+   "titre": "Supprimer les doublons",
+   "objectif": "Éliminer les lignes identiques d'une liste",
+   "explication": "Les **doublons** (lignes en double) faussent les comptages : un client saisi trois fois sera compté trois fois. Onglet **Données > Supprimer les doublons** : on choisit les colonnes à comparer et Excel conserve la première occurrence.\n\nAvant de supprimer, il est prudent de copier la liste ou d'utiliser la mise en forme conditionnelle « Valeurs en double » pour les repérer. Pensez à nettoyer les espaces et la casse : `Koffi` et `koffi ` ne seront pas reconnus comme identiques si l'un a un espace en plus.",
+   "code_exemple": "Données > Supprimer les doublons",
+   "question_reflexion": "Pourquoi vaut-il mieux repérer les doublons avant de les supprimer ?",
+   "exercice": {
+    "enonce": "Supprimez les doublons de la liste A1:B7 pour ne garder que les clients uniques.",
+    "indice": "Comparez les deux colonnes.",
+    "solution_attendue": "Koffi, Aya, Yao puis cellules vides",
+    "mots_cles": [
+     "doublons",
+     "unique"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Client",
+        "B1": "Ville",
+        "A2": "Koffi",
+        "B2": "Daloa",
+        "A3": "Aya",
+        "B3": "Man",
+        "A4": "Koffi",
+        "B4": "Daloa",
+        "A5": "Yao",
+        "B5": "Bouaké",
+        "A6": "Aya",
+        "B6": "Man",
+        "A7": "Koffi",
+        "B7": "Daloa"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "A2:A7",
+      "valeurs": [
+       "Koffi",
+       "Aya",
+       "Yao",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "supprimer_doublons",
+       "plage": "A1:B7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_23",
+   "titre": "Graphique en colonnes et en barres",
+   "objectif": "Représenter des quantités par catégorie",
+   "explication": "Un graphique en **colonnes** (histogramme) ou en **barres** (horizontal) compare des valeurs entre catégories. On sélectionne les données **avec leurs en-têtes**, puis **Insertion > Graphiques**.\n\nLes barres horizontales conviennent aux libellés longs. Un bon graphique a un **titre clair**, des axes lisibles et une seule idée. Évitez les effets 3D, qui déforment la lecture.",
+   "code_exemple": "Sélection A1:B6 > Insertion > Histogramme",
+   "question_reflexion": "Quand préférer des barres horizontales à des colonnes ?",
+   "exercice": {
+    "enonce": "Insérez un histogramme (colonnes) des exportations de la plage A1:B6.",
+    "indice": "Sélectionnez A1:B6 avant d'insérer.",
+    "solution_attendue": "Un graphique en colonnes",
+    "mots_cles": [
+     "graphique",
+     "colonnes",
+     "barres"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Exportations (kt)",
+        "A2": "Cacao",
+        "B2": 950,
+        "A3": "Café",
+        "B3": 90,
+        "A4": "Anacarde",
+        "B4": 800,
+        "A5": "Caoutchouc",
+        "B5": 700,
+        "A6": "Huile de palme",
+        "B6": 300
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "graphique",
+      "genre": "col"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "graphique",
+       "plage": "A1:B6",
+       "genre": "col",
+       "titre": "Exportations"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_24",
+   "titre": "Graphiques en courbe et en secteurs",
+   "objectif": "Montrer une évolution et une répartition",
+   "explication": "La **courbe** montre une évolution dans le temps (prix mensuels, production annuelle). Le graphique en **secteurs** (camembert) montre la part de chaque catégorie dans un total; il ne convient qu'avec peu de catégories (5 au maximum) et des valeurs positives.\n\nRègle : temps = courbe, parts d'un tout = secteurs, comparaison de catégories = colonnes.",
+   "code_exemple": "Insertion > Courbe ; Insertion > Secteurs",
+   "question_reflexion": "Pourquoi un camembert est-il inadapté à une évolution dans le temps ?",
+   "exercice": {
+    "enonce": "Insérez une courbe pour le tableau des prix A1:B7, puis un graphique en secteurs pour la répartition D1:E4.",
+    "indice": "Deux graphiques distincts, un par tableau.",
+    "solution_attendue": "Un graphique courbe et un graphique secteurs",
+    "mots_cles": [
+     "courbe",
+     "secteurs"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Mois",
+        "B1": "Prix cacao",
+        "A2": "Jan",
+        "B2": 1100,
+        "A3": "Fév",
+        "B3": 1150,
+        "A4": "Mar",
+        "B4": 1200,
+        "A5": "Avr",
+        "B5": 1180,
+        "A6": "Mai",
+        "B6": 1250,
+        "A7": "Juin",
+        "B7": 1300,
+        "D1": "Région",
+        "E1": "Part",
+        "D2": "Sud",
+        "E2": 45,
+        "D3": "Ouest",
+        "E3": 35,
+        "D4": "Centre",
+        "E4": 20
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "graphique",
+      "genre": "line"
+     },
+     {
+      "type": "graphique",
+      "genre": "pie"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "graphique",
+       "plage": "A1:B7",
+       "genre": "line",
+       "titre": "Prix du cacao"
+      },
+      {
+       "type": "graphique",
+       "plage": "D1:E4",
+       "genre": "pie",
+       "titre": "Répartition"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_25",
+   "titre": "Mise en forme conditionnelle",
+   "objectif": "Faire ressortir automatiquement les valeurs importantes",
+   "explication": "La **mise en forme conditionnelle** applique une couleur automatiquement selon la valeur : onglet **Accueil > Mise en forme conditionnelle**. Règles courantes : supérieur à, inférieur à, entre, texte contenant, valeurs en double, 10 premières valeurs.\n\nElle reste liée aux données : si une valeur change, la couleur change. C'est idéal pour surveiller des stocks bas ou des rendements faibles d'un seul coup d'œil.",
+   "code_exemple": "Accueil > Mise en forme conditionnelle > Inférieure à 50",
+   "question_reflexion": "Quel avantage par rapport à un coloriage manuel ?",
+   "exercice": {
+    "enonce": "Mettez en évidence les stocks inférieurs à 50 dans la plage B2:B8 avec une règle « Inférieure à ».",
+    "indice": "Règle de type Inférieur à, valeur 50.",
+    "solution_attendue": "Règle « inférieure à 50 » sur B2:B8",
+    "mots_cles": [
+     "mise en forme conditionnelle",
+     "règle"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Magasin",
+        "B1": "Stock (sacs)",
+        "A2": "M1",
+        "B2": 120,
+        "A3": "M2",
+        "B3": 35,
+        "A4": "M3",
+        "B4": 80,
+        "A5": "M4",
+        "B5": 20,
+        "A6": "M5",
+        "B6": 60,
+        "A7": "M6",
+        "B7": 45,
+        "A8": "M7",
+        "B8": 150
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "cf",
+      "regle": "lt"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "cf",
+       "plage": "B2:B8",
+       "regle": "lt",
+       "v1": "50"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_26",
+   "titre": "Validation de données (liste déroulante)",
+   "objectif": "Limiter la saisie à une liste de choix",
+   "explication": "La **validation de données** contrôle ce qu'on peut saisir : onglet **Données > Validation des données**, type **Liste**, avec les choix séparés par des virgules ou une plage source. La cellule affiche alors une flèche déroulante.\n\nElle évite les fautes de frappe (« Oui », « oui », « OUI ») qui compliquent ensuite les filtres et les formules comme `NB.SI`. C'est la base d'un formulaire de saisie fiable pour les enquêteurs.",
+   "code_exemple": "Données > Validation > Autoriser : Liste > Oui,Non",
+   "question_reflexion": "Pourquoi les listes déroulantes améliorent-elles la qualité des statistiques ?",
+   "exercice": {
+    "enonce": "Créez dans C2:C6 une liste déroulante autorisant seulement « Oui » et « Non ».",
+    "indice": "Type Liste, source Oui,Non.",
+    "solution_attendue": "Validation liste sur C2:C6",
+    "mots_cles": [
+     "validation",
+     "liste déroulante"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Producteur",
+        "B1": "Tonnes",
+        "C1": "Certifié",
+        "A2": "P1",
+        "A3": "P2",
+        "A4": "P3",
+        "A5": "P4",
+        "A6": "P5"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "validation"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "validation",
+       "plage": "C2:C6",
+       "liste": [
+        "Oui",
+        "Non"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_27",
+   "titre": "Noms de plages",
+   "objectif": "Donner un nom explicite à une plage",
+   "explication": "Un **nom** remplace une référence par un mot : `Ventes` au lieu de `B2:B7`. On le définit via la **zone Nom** (à gauche de la barre de formule) ou **Formules > Définir un nom**.\n\nLes formules deviennent lisibles : `=SOMME(Ventes)`. Un nom est **absolu** par défaut, ce qui évite les erreurs de recopie. Un nom ne contient ni espace ni accent, et ne commence pas par un chiffre.",
+   "code_exemple": "=SOMME(Ventes)",
+   "question_reflexion": "Quel est l'intérêt d'un nom quand le classeur contient des dizaines de formules ?",
+   "exercice": {
+    "enonce": "Définissez le nom « Ventes » pour la plage B2:B7, puis calculez en D2 le total avec =SOMME(Ventes).",
+    "indice": "Zone Nom puis formule avec le nom.",
+    "solution_attendue": "Nom Ventes ; D2 = 585000",
+    "mots_cles": [
+     "nom",
+     "plage nommée"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Mois",
+        "B1": "Ventes",
+        "A2": "Jan",
+        "B2": 80000,
+        "A3": "Fév",
+        "B3": 95000,
+        "A4": "Mar",
+        "B4": 110000,
+        "A5": "Avr",
+        "B5": 90000,
+        "A6": "Mai",
+        "B6": 100000,
+        "A7": "Juin",
+        "B7": 110000
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "nom",
+      "nom": "Ventes"
+     },
+     {
+      "cellule": "D2",
+      "valeur": 585000,
+      "formule": "SUM\\("
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "nom",
+       "nom": "Ventes",
+       "ref": "Feuil1!$B$2:$B$7"
+      }
+     ],
+     "cellules": {
+      "Feuil1": {
+       "D2": "=SOMME(Ventes)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_28",
+   "titre": "Plusieurs feuilles et références entre feuilles",
+   "objectif": "Consolider des données de plusieurs feuilles",
+   "explication": "Un classeur peut contenir plusieurs feuilles (onglets en bas). Pour utiliser une cellule d'une autre feuille on écrit `Feuille!Cellule` : `=Janvier!B2`. Si le nom contient un espace, on l'entoure d'apostrophes : `='Mois 1'!B2`.\n\nPrincipe courant : une feuille par mois et une feuille **Bilan** qui additionne les autres : `=Janvier!B2+Février!B2+Mars!B2`. Excel propose aussi des références **3D** (`=SOMME(Janvier:Mars!B2)`) pour additionner la même cellule sur plusieurs feuilles consécutives.",
+   "code_exemple": "=Janvier!B2+Février!B2+Mars!B2",
+   "question_reflexion": "Quel est l'avantage d'une feuille Bilan par rapport à tout saisir dans une même feuille ?",
+   "exercice": {
+    "enonce": "Créez une feuille « Bilan » et calculez en B2 le total des ventes de B2 des feuilles Janvier, Février et Mars (150 + 180 + 210).",
+    "indice": "Ajoutez la feuille Bilan, puis référencez chaque feuille.",
+    "solution_attendue": "Bilan!B2 = 540",
+    "mots_cles": [
+     "feuille",
+     "référence externe"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Janvier",
+       "cellules": {
+        "A2": "Ventes",
+        "B2": 150
+       }
+      },
+      {
+       "nom": "Février",
+       "cellules": {
+        "A2": "Ventes",
+        "B2": 180
+       }
+      },
+      {
+       "nom": "Mars",
+       "cellules": {
+        "A2": "Ventes",
+        "B2": 210
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "feuille",
+      "nom": "Bilan"
+     },
+     {
+      "feuille": "Bilan",
+      "cellule": "B2",
+      "valeur": 540,
+      "formule": "SUM|\\+"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "feuille",
+       "nom": "Bilan"
+      }
+     ],
+     "cellules": {
+      "Bilan": {
+       "B2": "=Janvier!B2+Février!B2+Mars!B2"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_deb_29",
+   "titre": "Pourcentages et évolutions",
+   "objectif": "Calculer une part et un taux de variation",
+   "explication": "Une **part** se calcule `=partie/total` (au format %). Un **taux d'évolution** se calcule `=(valeur_finale - valeur_initiale) / valeur_initiale`. Si la production passe de 2 000 à 2 200 tonnes : `(2200-2000)/2000 = 0,10`, soit +10 %.\n\nAprès le calcul, on applique le format Pourcentage. Une valeur négative indique une baisse. Attention aux parenthèses : sans elles, la division est faite avant la soustraction.",
+   "code_exemple": "=(B3-B2)/B2",
+   "question_reflexion": "Pourquoi divise-t-on par la valeur initiale et non par la finale ?",
+   "exercice": {
+    "enonce": "En C3 et C4, calculez l'évolution annuelle de la production par rapport à l'année précédente, et affichez-la en pourcentage.",
+    "indice": "=(B3-B2)/B2 puis format %.",
+    "solution_attendue": "C3 = +10 % ; C4 = -5 %",
+    "mots_cles": [
+     "évolution",
+     "taux",
+     "pourcentage"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Année",
+        "B1": "Production (t)",
+        "C1": "Évolution",
+        "A2": 2021,
+        "B2": 2000,
+        "A3": 2022,
+        "B3": 2200,
+        "A4": 2023,
+        "B4": 2090
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "C3",
+      "valeur": 0.1,
+      "format": "pct",
+      "tol": 0.0001
+     },
+     {
+      "cellule": "C4",
+      "valeur": -0.05,
+      "format": "pct",
+      "tol": 0.0001
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "C3": "=(B3-B2)/B2",
+       "C4": "=(B4-B3)/B3"
+      }
+     },
+     "actions": [
+      {
+       "type": "format",
+       "plage": "C3:C4",
+       "fmt": "pct0"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_deb_30",
+   "titre": "Projet récapitulatif : bilan de vente d'une coopérative",
+   "objectif": "Combiner formules, formats, mise en forme et graphique",
+   "explication": "Ce projet rassemble les acquis : on construit un petit bilan de vente. Étapes : calculer les montants (`=B2*C2`), le total (`=SOMME`), la part de chaque produit avec une référence absolue sur le total (`=D2/$D$7`) au format pourcentage, mettre l'en-tête en forme, puis insérer un graphique.\n\nUn bon livrable est **lisible** (formats cohérents), **calculé** (aucune valeur tapée à la main) et **illustré** (un graphique adapté).",
+   "code_exemple": "D2 : =B2*C2 ; D7 : =SOMME(D2:D6) ; E2 : =D2/$D$7",
+   "question_reflexion": "Quelle partie de ce bilan serait à refaire si un prix changeait ?",
+   "exercice": {
+    "enonce": "Calculez les montants D2:D6 (quantité x prix), le total en D7 (SOMME), les parts E2:E6 (=D2/$D$7, format %), mettez A1:E1 en gras puis insérez un graphique en colonnes de la plage D1:D6.",
+    "indice": "Commencez par D2, puis le total, puis les parts.",
+    "solution_attendue": "D7 = 3 435 000 ; parts : 38 %, 21 %, 20 %, 12 %, 9 %",
+    "mots_cles": [
+     "projet",
+     "bilan"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Quantité (kg)",
+        "C1": "Prix (F/kg)",
+        "D1": "Montant",
+        "E1": "Part",
+        "A2": "Cacao",
+        "B2": 1200,
+        "C2": 1100,
+        "A3": "Café",
+        "B3": 800,
+        "C3": 900,
+        "A4": "Anacarde",
+        "B4": 1500,
+        "C4": 450,
+        "A5": "Hévéa",
+        "B5": 600,
+        "C5": 700,
+        "A6": "Karité",
+        "B6": 500,
+        "C6": 600,
+        "A7": "Total"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "D7",
+      "valeur": 3435000,
+      "formule": "SUM\\("
+     },
+     {
+      "cellule": "E2",
+      "valeur": 0.384279,
+      "tol": 0.001,
+      "format": "pct",
+      "formule": "D2/D7"
+     },
+     {
+      "cellule": "A1",
+      "style": {
+       "b": true
+      }
+     },
+     {
+      "cellule": "E1",
+      "style": {
+       "b": true
+      }
+     },
+     {
+      "type": "graphique",
+      "genre": "col"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5",
+       "D6": "=B6*C6",
+       "D7": "=SOMME(D2:D6)",
+       "E2": "=D2/$D$7",
+       "E3": "=D3/$D$7",
+       "E4": "=D4/$D$7",
+       "E5": "=D5/$D$7",
+       "E6": "=D6/$D$7"
+      }
+     },
+     "actions": [
+      {
+       "type": "format",
+       "plage": "E2:E6",
+       "fmt": "pct0"
+      },
+      {
+       "type": "style",
+       "plage": "A1:E1",
+       "style": {
+        "b": true
+       }
+      },
+      {
+       "type": "graphique",
+       "plage": "D1:D6",
+       "genre": "col",
+       "titre": "Montants"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

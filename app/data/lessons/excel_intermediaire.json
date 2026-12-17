@@ -1,0 +1,1969 @@
+{
+ "outil": "excel",
+ "niveau": "intermediaire",
+ "titre": "Excel intermédiaire",
+ "description": "Fonctions à critères multiples, recherches, texte, dates, tableaux croisés dynamiques, statistiques, finance, matrices dynamiques et projet de synthèse, sur des données ivoiriennes.",
+ "concepts": [
+  {
+   "id": "xl_int_1",
+   "titre": "SOMME.SI.ENS : totaux à plusieurs conditions",
+   "objectif": "Calculer un total en combinant plusieurs critères (catégorie et ville)",
+   "explication": "**SOMME.SI.ENS** additionne les valeurs d'une plage qui respectent **plusieurs conditions à la fois** (ET logique). Syntaxe : `=SOMME.SI.ENS(plage_somme; plage_critère1; critère1; plage_critère2; critère2; ...)`. Contrairement à SOMME.SI, la **plage à additionner vient en premier**.\n\nToutes les plages doivent avoir **exactement la même taille**. Les critères peuvent être du texte (`\"Abidjan\"`), une référence de cellule (`A2`) ou un opérateur (`\">=5000\"`). Pour une coopérative, on obtient par exemple le total des ventes alimentaires réalisées à Abidjan, sans filtrer ni trier le tableau.",
+   "code_exemple": "=SOMME.SI.ENS(Ventes!K2:K501; Ventes!D2:D501; \"Alimentaire\"; Ventes!F2:F501; \"Abidjan\")",
+   "question_reflexion": "Pourquoi la plage à additionner est-elle placée en premier dans SOMME.SI.ENS alors qu'elle est en deuxième position dans SOMME.SI ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient 500 ventes (montant en colonne K, catégorie en D, ville en F). Dans la feuille Synthèse, en C2, calculez avec SOMME.SI.ENS le total des montants de la catégorie écrite en A2 et de la ville écrite en B2 (référencez A2 et B2, ne retapez pas les mots).",
+    "indice": "Utilisez Ventes!K2:K501 comme plage somme, puis les couples plage/critère Ventes!D2:D501 avec A2 et Ventes!F2:F501 avec B2.",
+    "solution_attendue": "=SOMME.SI.ENS(Ventes!K2:K501;Ventes!D2:D501;A2;Ventes!F2:F501;B2) donne 704 186",
+    "mots_cles": [
+     "SOMME.SI.ENS",
+     "critères multiples",
+     "plage somme"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Catégorie",
+        "B1": "Ville",
+        "C1": "Total montant",
+        "A2": "Alimentaire",
+        "B2": "Abidjan"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 500
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "cellule": "C2",
+      "valeur": 704186,
+      "formule": "SUMIFS\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Synthèse": {
+       "C2": "=SOMME.SI.ENS(Ventes!K2:K501;Ventes!D2:D501;A2;Ventes!F2:F501;B2)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_2",
+   "titre": "NB.SI.ENS et MOYENNE.SI.ENS",
+   "objectif": "Compter et moyenner les lignes qui respectent plusieurs conditions",
+   "explication": "**NB.SI.ENS** compte les lignes qui remplissent plusieurs critères : `=NB.SI.ENS(plage1; critère1; plage2; critère2)`. **MOYENNE.SI.ENS** calcule la moyenne d'une plage sur les seules lignes retenues : `=MOYENNE.SI.ENS(plage_moyenne; plage1; critère1; plage2; critère2)`.\n\nCes deux fonctions suffisent à produire des indicateurs de pilotage : combien de ventes ont eu lieu sur le marché de Bouaké, et quel est le panier moyen ? Si aucune ligne ne correspond, MOYENNE.SI.ENS renvoie `#DIV/0!` : on l'encapsule alors dans SIERREUR (voir plus loin).",
+   "code_exemple": "=NB.SI.ENS(Ventes!F2:F501; \"Bouaké\"; Ventes!G2:G501; \"Marché\")\n=MOYENNE.SI.ENS(Ventes!K2:K501; Ventes!F2:F501; \"Bouaké\"; Ventes!G2:G501; \"Marché\")",
+   "question_reflexion": "Dans quel cas la moyenne par critères est-elle plus informative que la moyenne générale d'une colonne ?",
+   "exercice": {
+    "enonce": "Dans la feuille Synthèse, A2 contient la ville et B2 le canal de vente. En C2, comptez les ventes correspondantes avec NB.SI.ENS ; en D2, calculez leur montant moyen avec MOYENNE.SI.ENS (colonnes F ville, G canal, K montant de la feuille Ventes, lignes 2 à 501).",
+    "indice": "NB.SI.ENS ne prend que des couples plage/critère ; MOYENNE.SI.ENS commence par la plage à moyenner.",
+    "solution_attendue": "C2 = 13 ventes ; D2 = 13 537,85 environ",
+    "mots_cles": [
+     "NB.SI.ENS",
+     "MOYENNE.SI.ENS"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Ville",
+        "B1": "Canal",
+        "C1": "Nb ventes",
+        "D1": "Montant moyen",
+        "A2": "Bouaké",
+        "B2": "Marché"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 500
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "cellule": "C2",
+      "valeur": 13,
+      "formule": "COUNTIFS\\("
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "D2",
+      "valeur": 13537.8462,
+      "tol": 0.01,
+      "formule": "AVERAGEIFS\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Synthèse": {
+       "C2": "=NB.SI.ENS(Ventes!F2:F501;A2;Ventes!G2:G501;B2)",
+       "D2": "=MOYENNE.SI.ENS(Ventes!K2:K501;Ventes!F2:F501;A2;Ventes!G2:G501;B2)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_3",
+   "titre": "RECHERCHEV : correspondance exacte",
+   "objectif": "Rapatrier une information d'un tableau de référence avec RECHERCHEV",
+   "explication": "**RECHERCHEV** cherche une valeur dans la **première colonne** d'un tableau et renvoie la valeur d'une autre colonne de la même ligne : `=RECHERCHEV(valeur_cherchée; tableau; n°_colonne; faux)`.\n\nLe dernier argument est capital : **FAUX** (ou 0) impose une correspondance **exacte**, ce qui est ce qu'on veut pour un code produit ou un nom. Si la valeur n'existe pas, Excel renvoie `#N/A`. La valeur cherchée doit toujours se trouver dans la colonne la plus à gauche du tableau, et on fige le tableau avec des `$` quand on recopie la formule.",
+   "code_exemple": "=RECHERCHEV(D2; $A$2:$B$6; 2; FAUX)",
+   "question_reflexion": "Que se passe-t-il si, par erreur, on laisse le dernier argument vide ou égal à VRAI sur une liste de noms non triée ?",
+   "exercice": {
+    "enonce": "Le tableau A1:B6 donne le prix indicatif au kilo de cinq produits agricoles. En D2 figure le produit « Anacarde ». Saisissez en E2 une formule RECHERCHEV qui renvoie son prix avec une correspondance exacte.",
+    "indice": "Tableau $A$2:$B$6, colonne n°2, dernier argument FAUX.",
+    "solution_attendue": "=RECHERCHEV(D2;$A$2:$B$6;2;FAUX) donne 425",
+    "mots_cles": [
+     "RECHERCHEV",
+     "correspondance exacte",
+     "FAUX"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Prix au kg",
+        "A2": "Cacao",
+        "B2": 1500,
+        "A3": "Anacarde",
+        "B3": 425,
+        "A4": "Café",
+        "B4": 1100,
+        "A5": "Hévéa",
+        "B5": 380,
+        "A6": "Karité",
+        "B6": 300,
+        "D1": "Produit cherché",
+        "E1": "Prix",
+        "D2": "Anacarde"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": 425,
+      "formule": "VLOOKUP\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=RECHERCHEV(D2;$A$2:$B$6;2;FAUX)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_4",
+   "titre": "RECHERCHEV : correspondance approchée",
+   "objectif": "Appliquer un barème par tranches avec la recherche approchée",
+   "explication": "Avec le dernier argument à **VRAI** (ou omis), RECHERCHEV effectue une recherche **approchée** : elle renvoie la ligne dont la valeur est **la plus grande inférieure ou égale** à la valeur cherchée. C'est l'outil idéal pour les **barèmes** : primes de livraison, tranches d'impôt, taux de remise.\n\nCondition impérative : la première colonne du barème doit être **triée par ordre croissant** et contenir les **bornes basses** des tranches (0, 50, 100, 200...). Sans cela, le résultat est faux sans qu'Excel ne signale d'erreur.",
+   "code_exemple": "=RECHERCHEV(D2; $A$2:$B$5; 2; VRAI)",
+   "question_reflexion": "Pourquoi une recherche approchée sur une colonne non triée peut-elle renvoyer un résultat faux sans message d'erreur ?",
+   "exercice": {
+    "enonce": "Une coopérative verse une prime selon le tonnage livré : le barème A2:B5 donne le taux par tranche (borne basse en colonne A). Les tonnages livrés par deux planteurs sont en D2 (135) et D3 (49). Calculez en E2 et E3 le taux de prime applicable avec RECHERCHEV en recherche approchée.",
+    "indice": "Dernier argument VRAI ; recopiez la formule de E2 vers E3 en figeant le barème avec des $.",
+    "solution_attendue": "E2 = 3 % (tranche 100), E3 = 1 % (tranche 0)",
+    "mots_cles": [
+     "RECHERCHEV",
+     "correspondance approchée",
+     "barème"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Tonnes dès",
+        "B1": "Taux prime",
+        "A2": 0,
+        "B2": 0.01,
+        "A3": 50,
+        "B3": 0.02,
+        "A4": 100,
+        "B4": 0.03,
+        "A5": 200,
+        "B5": 0.05,
+        "D1": "Tonnes livrées",
+        "E1": "Taux",
+        "D2": 135,
+        "D3": 49
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": 0.03,
+      "formule": "VLOOKUP\\("
+     },
+     {
+      "cellule": "E3",
+      "valeur": 0.01,
+      "formule": "VLOOKUP\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=RECHERCHEV(D2;$A$2:$B$5;2;VRAI)",
+       "E3": "=RECHERCHEV(D3;$A$2:$B$5;2;VRAI)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_5",
+   "titre": "RECHERCHEX : la recherche moderne",
+   "objectif": "Remplacer RECHERCHEV par RECHERCHEX, plus souple et plus sûre",
+   "explication": "**RECHERCHEX** (XLOOKUP) corrige les limites de RECHERCHEV : `=RECHERCHEX(valeur; plage_recherche; plage_résultat; [si_non_trouvé]; [mode])`. La recherche se fait sur **n'importe quelle colonne**, y compris à droite de la colonne renvoyée, et la correspondance est **exacte par défaut**.\n\nLe quatrième argument remplace avantageusement SIERREUR : `\"Introuvable\"` s'affiche si le code n'existe pas. Comme on désigne directement les colonnes plutôt qu'un numéro, la formule ne casse pas quand on insère une colonne dans le tableau.",
+   "code_exemple": "=RECHERCHEX(D2; B2:B5; A2:A5; \"Introuvable\")",
+   "question_reflexion": "Qu'est-ce qui rend RECHERCHEX plus robuste que RECHERCHEV quand on insère une colonne dans le tableau source ?",
+   "exercice": {
+    "enonce": "Le tableau A1:B5 associe chaque coopérative à son code (colonne B, à droite du nom). En E2 et E3, recherchez avec RECHERCHEX le nom de la coopérative correspondant aux codes D2 (« DLA ») et D3 (« XYZ »). Si le code n'existe pas, la cellule doit afficher « Introuvable ».",
+    "indice": "Plage de recherche B2:B5, plage résultat A2:A5, 4e argument \"Introuvable\".",
+    "solution_attendue": "E2 = Coopérative Daloa ; E3 = Introuvable",
+    "mots_cles": [
+     "RECHERCHEX",
+     "si_non_trouvé"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Coopérative",
+        "B1": "Code",
+        "A2": "Coopérative Soubré",
+        "B2": "SBR",
+        "A3": "Coopérative Daloa",
+        "B3": "DLA",
+        "A4": "Coopérative Man",
+        "B4": "MAN",
+        "A5": "Coopérative Bouaké",
+        "B5": "BKE",
+        "D1": "Code",
+        "E1": "Coopérative",
+        "D2": "DLA",
+        "D3": "XYZ"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": "Coopérative Daloa",
+      "formule": "XLOOKUP\\("
+     },
+     {
+      "cellule": "E3",
+      "valeur": "Introuvable",
+      "formule": "XLOOKUP\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=RECHERCHEX(D2;B2:B5;A2:A5;\"Introuvable\")",
+       "E3": "=RECHERCHEX(D3;B2:B5;A2:A5;\"Introuvable\")"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_6",
+   "titre": "INDEX + EQUIV : recherche à double entrée",
+   "objectif": "Lire une valeur à l'intersection d'une ligne et d'une colonne",
+   "explication": "**EQUIV** donne la **position** d'une valeur dans une plage (`=EQUIV(\"Daloa\"; A2:A5; 0)` renvoie 2) et **INDEX** renvoie le contenu de la cellule située à une position donnée dans un tableau : `=INDEX(tableau; n°_ligne; n°_colonne)`.\n\nCombinés, ils permettent une recherche à **double entrée** : `=INDEX(B2:D5; EQUIV(marché; A2:A5; 0); EQUIV(produit; B1:D1; 0))`. Cette paire fonctionne vers la gauche comme vers la droite, ne dépend pas du nombre de colonnes et reste la référence des modèles professionnels.",
+   "code_exemple": "=INDEX(B2:D5; EQUIV(F2; A2:A5; 0); EQUIV(G2; B1:D1; 0))",
+   "question_reflexion": "Pourquoi utiliser 0 comme troisième argument d'EQUIV dans ce type de recherche ?",
+   "exercice": {
+    "enonce": "Le tableau A1:D5 donne le prix au kilo de trois denrées sur quatre marchés. En F2 se trouve le marché (« Bouaké »), en G2 le produit (« Igname »). En H2, retrouvez le prix avec INDEX et deux fonctions EQUIV.",
+    "indice": "INDEX sur B2:D5 ; premier EQUIV sur les marchés A2:A5, second EQUIV sur les produits B1:D1, type 0.",
+    "solution_attendue": "=INDEX(B2:D5;EQUIV(F2;A2:A5;0);EQUIV(G2;B1:D1;0)) donne 360",
+    "mots_cles": [
+     "INDEX",
+     "EQUIV",
+     "double entrée"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Marché",
+        "B1": "Riz local",
+        "C1": "Igname",
+        "D1": "Banane plantain",
+        "A2": "Adjamé",
+        "B2": 520,
+        "C2": 400,
+        "D2": 350,
+        "A3": "Daloa",
+        "B3": 540,
+        "C3": 380,
+        "D3": 300,
+        "A4": "Bouaké",
+        "B4": 510,
+        "C4": 360,
+        "D4": 320,
+        "A5": "Korhogo",
+        "B5": 560,
+        "C5": 330,
+        "D5": 290,
+        "F1": "Marché",
+        "G1": "Produit",
+        "H1": "Prix",
+        "F2": "Bouaké",
+        "G2": "Igname"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "H2",
+      "valeur": 360,
+      "formule": "INDEX\\(.*MATCH\\(.*MATCH\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "H2": "=INDEX(B2:D5;EQUIV(F2;A2:A5;0);EQUIV(G2;B1:D1;0))"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_7",
+   "titre": "SIERREUR : maîtriser les erreurs",
+   "objectif": "Remplacer une erreur par une valeur de substitution maîtrisée",
+   "explication": "**SIERREUR(valeur; valeur_si_erreur)** évalue une formule et, si elle produit une erreur (`#N/A`, `#DIV/0!`, `#VALEUR!`...), affiche à la place la valeur de votre choix. Exemple classique : `=SIERREUR(RECHERCHEV(A2; tableau; 2; FAUX); 0)`.\n\nAttention à ne pas **masquer** les vraies anomalies : remplacer toutes les erreurs par 0 peut fausser une somme sans que personne ne s'en aperçoive. On réserve SIERREUR aux cas où l'absence de résultat est normale (produit non coté ce mois-ci) et on préfère SI.NON.DISP pour ne traiter que `#N/A`.",
+   "code_exemple": "=SIERREUR(RECHERCHEV(A2; $E$2:$F$4; 2; FAUX); 0)",
+   "question_reflexion": "Dans quelle situation vaut-il mieux laisser l'erreur visible plutôt que la remplacer par 0 ?",
+   "exercice": {
+    "enonce": "En B2:B5 figure une première recherche du prix des produits de A2:A5 dans le tableau E1:F4 ; le karité n'est pas coté. Écrivez en C2:C5 la formule RECHERCHEV entourée de SIERREUR pour afficher 0 lorsque le produit est absent (recopiez vers le bas).",
+    "indice": "=SIERREUR(RECHERCHEV(A2;$E$2:$F$4;2;FAUX);0) puis recopie jusqu'à C5.",
+    "solution_attendue": "C2:C5 = 1500 ; 425 ; 0 ; 1100",
+    "mots_cles": [
+     "SIERREUR",
+     "#N/A",
+     "RECHERCHEV"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Prix brut",
+        "C1": "Prix net",
+        "A2": "Cacao",
+        "A3": "Anacarde",
+        "A4": "Karité",
+        "A5": "Café",
+        "B2": "=RECHERCHEV(A2;$E$2:$F$4;2;FAUX)",
+        "B3": "=RECHERCHEV(A3;$E$2:$F$4;2;FAUX)",
+        "B4": "=RECHERCHEV(A4;$E$2:$F$4;2;FAUX)",
+        "B5": "=RECHERCHEV(A5;$E$2:$F$4;2;FAUX)",
+        "E1": "Produit",
+        "F1": "Prix",
+        "E2": "Cacao",
+        "F2": 1500,
+        "E3": "Anacarde",
+        "F3": 425,
+        "E4": "Café",
+        "F4": 1100
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "C2:C5",
+      "valeurs": [
+       1500,
+       425,
+       0,
+       1100
+      ]
+     },
+     {
+      "cellule": "C4",
+      "formule": "IFERROR\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "C2": "=SIERREUR(RECHERCHEV(A2;$E$2:$F$4;2;FAUX);0)",
+       "C3": "=SIERREUR(RECHERCHEV(A3;$E$2:$F$4;2;FAUX);0)",
+       "C4": "=SIERREUR(RECHERCHEV(A4;$E$2:$F$4;2;FAUX);0)",
+       "C5": "=SIERREUR(RECHERCHEV(A5;$E$2:$F$4;2;FAUX);0)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_8",
+   "titre": "TROUVE et STXT : extraire un morceau de texte",
+   "objectif": "Découper un code composite avec TROUVE et STXT",
+   "explication": "**TROUVE(texte_cherché; texte; [début])** renvoie la **position** d'un caractère ou d'un mot dans un texte (sensible à la casse). **STXT(texte; position; nb_caractères)** extrait un morceau au milieu d'un texte.\n\nOn les associe pour isoler une partie d'un code de longueur variable : dans `CI-DAL-045`, le premier tiret est en position 3, donc `=STXT(A2; TROUVE(\"-\"; A2)+1; 3)` renvoie `DAL`. Cette technique évite de découper à la main des centaines de références de lots ou de coopératives.",
+   "code_exemple": "=STXT(A2; TROUVE(\"-\"; A2)+1; 3)",
+   "question_reflexion": "Quelle fonction choisir si l'on veut ignorer la casse dans la recherche de position : TROUVE ou CHERCHE ?",
+   "exercice": {
+    "enonce": "Les codes de lots A2:A4 ont la forme PAYS-VILLE-NUMÉRO. Extrayez dans B2:B4 le code ville de trois lettres (la partie entre les deux tirets) avec STXT et TROUVE.",
+    "indice": "Le code ville commence juste après le premier tiret : STXT(A2; TROUVE(\"-\";A2)+1; 3).",
+    "solution_attendue": "B2:B4 = DAL ; BKE ; SPY",
+    "mots_cles": [
+     "TROUVE",
+     "STXT",
+     "extraction"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Code lot",
+        "B1": "Ville",
+        "A2": "CI-DAL-045",
+        "A3": "CI-BKE-112",
+        "A4": "CI-SPY-007"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "B2:B4",
+      "valeurs": [
+       "DAL",
+       "BKE",
+       "SPY"
+      ]
+     },
+     {
+      "cellule": "B2",
+      "formule": "MID\\(.*FIND\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "B2": "=STXT(A2;TROUVE(\"-\";A2)+1;3)",
+       "B3": "=STXT(A3;TROUVE(\"-\";A3)+1;3)",
+       "B4": "=STXT(A4;TROUVE(\"-\";A4)+1;3)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_9",
+   "titre": "SUBSTITUE et CNUM : convertir du texte en nombres",
+   "objectif": "Nettoyer des montants saisis comme du texte et les transformer en nombres",
+   "explication": "Les données importées contiennent souvent des **nombres écrits comme du texte** (« 1 250 FCFA »). Excel ne peut pas les additionner. **SUBSTITUE(texte; ancien; nouveau)** remplace une partie du texte, et **CNUM(texte)** convertit un texte en nombre.\n\nOn imbrique les deux : `=CNUM(SUBSTITUE(SUBSTITUE(A2; \" FCFA\"; \"\"); \" \"; \"\"))` retire l'unité puis les espaces de milliers et renvoie `1250`. Vérifiez toujours le résultat : un nombre converti s'aligne à droite, un texte reste à gauche.",
+   "code_exemple": "=CNUM(SUBSTITUE(SUBSTITUE(A2; \" FCFA\"; \"\"); \" \"; \"\"))",
+   "question_reflexion": "Pourquoi SUBSTITUE doit-il être appliqué avant CNUM et non après ?",
+   "exercice": {
+    "enonce": "Les montants de collecte A2:A4 sont du texte (« 1 250 FCFA », « 980 FCFA », « 12 400 FCFA »). Convertissez-les en nombres dans B2:B4 avec CNUM et SUBSTITUE, puis calculez en B5 leur somme avec SOMME.",
+    "indice": "Retirez d'abord « FCFA » puis les espaces, enfin CNUM ; B5 = SOMME(B2:B4).",
+    "solution_attendue": "B2:B4 = 1250 ; 980 ; 12400 ; B5 = 14630",
+    "mots_cles": [
+     "SUBSTITUE",
+     "CNUM",
+     "nettoyage"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Montant texte",
+        "B1": "Montant nombre",
+        "A2": "1 250 FCFA",
+        "A3": "980 FCFA",
+        "A4": "12 400 FCFA",
+        "A5": "Total"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "B2:B4",
+      "valeurs": [
+       1250,
+       980,
+       12400
+      ]
+     },
+     {
+      "cellule": "B2",
+      "formule": "VALUE\\(.*SUBSTITUTE\\("
+     },
+     {
+      "cellule": "B5",
+      "valeur": 14630,
+      "formule": "SUM\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "B2": "=CNUM(SUBSTITUE(SUBSTITUE(A2;\" FCFA\";\"\");\" \";\"\"))",
+       "B3": "=CNUM(SUBSTITUE(SUBSTITUE(A3;\" FCFA\";\"\");\" \";\"\"))",
+       "B4": "=CNUM(SUBSTITUE(SUBSTITUE(A4;\" FCFA\";\"\");\" \";\"\"))",
+       "B5": "=SOMME(B2:B4)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_10",
+   "titre": "TEXTE : formater un nombre ou une date dans une phrase",
+   "objectif": "Intégrer une date ou un montant mis en forme dans un libellé",
+   "explication": "Quand on concatène une date avec du texte, Excel affiche son **numéro de série** (46096). **TEXTE(valeur; format)** convertit la valeur en texte selon le format voulu : `=TEXTE(A2; \"jj/mm/aaaa\")` donne `15/03/2026` et `=TEXTE(A2; \"mmmm aaaa\")` donne `mars 2026`.\n\nAvec l'opérateur `&`, on construit ainsi des libellés dynamiques pour des rapports : « Livraison du 15/03/2026 ». Le résultat est du **texte** : on ne peut plus calculer dessus. On garde donc la date d'origine dans une autre colonne.",
+   "code_exemple": "=\"Livraison du \"&TEXTE(A2; \"jj/mm/aaaa\")",
+   "question_reflexion": "Pourquoi le résultat de TEXTE ne peut-il pas servir directement à calculer un nombre de jours ?",
+   "exercice": {
+    "enonce": "A2 contient la date de livraison d'un lot de cacao (numéro de série 46096, déjà au format date). En B2, composez la phrase « Livraison du 15/03/2026 » avec l'opérateur & et la fonction TEXTE appliquée à A2 au format jj/mm/aaaa.",
+    "indice": "=\"Livraison du \"&TEXTE(A2;\"jj/mm/aaaa\")",
+    "solution_attendue": "B2 = Livraison du 15/03/2026",
+    "mots_cles": [
+     "TEXTE",
+     "date",
+     "concaténation"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Date",
+        "B1": "Libellé",
+        "A2": 46096
+       },
+       "fmt": {
+        "A2": "date"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "B2",
+      "valeur": "Livraison du 15/03/2026",
+      "formule": "TEXT\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "B2": "=\"Livraison du \"&TEXTE(A2;\"jj/mm/aaaa\")"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_11",
+   "titre": "DATE et DATEDIF : calculer des durées",
+   "objectif": "Construire une date et mesurer un écart en années ou en mois",
+   "explication": "**DATE(année; mois; jour)** fabrique une date valide à partir de trois nombres, ce qui évite les erreurs de saisie. **DATEDIF(début; fin; unité)** mesure l'écart entre deux dates : `\"Y\"` pour les années complètes, `\"M\"` pour les mois complets, `\"D\"` pour les jours.\n\nDATEDIF est une fonction « cachée » : elle n'apparaît pas dans l'assistant mais fonctionne bien. On l'utilise pour l'**ancienneté** d'un agent ou l'âge d'un contrat. Elle renvoie `#NOMBRE!` si la date de début est postérieure à la date de fin.",
+   "code_exemple": "=DATEDIF(B2; DATE(2026;12;31); \"Y\")",
+   "question_reflexion": "Quelle différence y a-t-il entre DATEDIF(...;\"Y\") et la division du nombre de jours par 365 ?",
+   "exercice": {
+    "enonce": "La colonne B donne la date d'embauche de trois agents d'une coopérative. En C2:C4, calculez leur ancienneté en années complètes au 31/12/2026 avec DATEDIF et la fonction DATE.",
+    "indice": "Début B2, fin DATE(2026;12;31), unité \"Y\".",
+    "solution_attendue": "C2:C4 = 7 ; 4 ; 2",
+    "mots_cles": [
+     "DATEDIF",
+     "DATE",
+     "ancienneté"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Agent",
+        "B1": "Embauche",
+        "C1": "Ancienneté",
+        "A2": "Kouassi",
+        "B2": 43597,
+        "A3": "Traoré",
+        "B3": 44805,
+        "A4": "Koné",
+        "B4": 45306
+       },
+       "fmt": {
+        "B2": "date",
+        "B3": "date",
+        "B4": "date"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "C2:C4",
+      "valeurs": [
+       7,
+       4,
+       2
+      ]
+     },
+     {
+      "cellule": "C2",
+      "formule": "DATEDIF\\(.*DATE\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "C2": "=DATEDIF(B2;DATE(2026;12;31);\"Y\")",
+       "C3": "=DATEDIF(B3;DATE(2026;12;31);\"Y\")",
+       "C4": "=DATEDIF(B4;DATE(2026;12;31);\"Y\")"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_12",
+   "titre": "NB.JOURS.OUVRES et FIN.MOIS",
+   "objectif": "Compter les jours ouvrés et trouver la fin d'un mois",
+   "explication": "**NB.JOURS.OUVRES(début; fin; [jours_fériés])** compte les jours de travail (du lundi au vendredi) entre deux dates incluses. Avec une plage de jours fériés (1er mai, Fête de l'indépendance du 7 août...), le calcul exclut ces jours.\n\n**FIN.MOIS(date; décalage)** renvoie le dernier jour du mois, décalé de n mois : `=FIN.MOIS(A2; 0)` pour le mois en cours, `=FIN.MOIS(A2; 1)` pour le suivant. On s'en sert pour calculer des échéances de paiement « fin de mois » ou des délais de livraison réalistes.",
+   "code_exemple": "=NB.JOURS.OUVRES(A2; B2)\n=FIN.MOIS(A2; 0)",
+   "question_reflexion": "Pourquoi un délai de livraison calculé en jours ouvrés est-il plus réaliste qu'un délai en jours calendaires ?",
+   "exercice": {
+    "enonce": "A2 contient la date de départ d'un camion (02/03/2026) et B2 sa date d'arrivée (13/03/2026). En C2, calculez le nombre de jours ouvrés ; en D2, la date de fin de mois de la date de départ (appliquez ensuite le format date à D2).",
+    "indice": "NB.JOURS.OUVRES(A2;B2) et FIN.MOIS(A2;0).",
+    "solution_attendue": "C2 = 10 jours ouvrés ; D2 = 31/03/2026",
+    "mots_cles": [
+     "NB.JOURS.OUVRES",
+     "FIN.MOIS",
+     "jours ouvrés"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Départ",
+        "B1": "Arrivée",
+        "C1": "Jours ouvrés",
+        "D1": "Fin de mois",
+        "A2": 46083,
+        "B2": 46094
+       },
+       "fmt": {
+        "A2": "date",
+        "B2": "date"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "C2",
+      "valeur": 10,
+      "formule": "NETWORKDAYS\\("
+     },
+     {
+      "cellule": "D2",
+      "valeur": 46112,
+      "formule": "EOMONTH\\(",
+      "format": "date"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "C2": "=NB.JOURS.OUVRES(A2;B2)",
+       "D2": "=FIN.MOIS(A2;0)"
+      }
+     },
+     "actions": [
+      {
+       "type": "format",
+       "plage": "D2",
+       "fmt": "date"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_int_13",
+   "titre": "Noms de plages",
+   "objectif": "Donner un nom explicite à une cellule ou une plage",
+   "explication": "Un **nom** remplace une référence cryptique (`$B$1`) par un mot parlant (`TauxTVA`). On le crée via **Formules > Définir un nom** ou en tapant dans la **zone Nom** à gauche de la barre de formule. Il peut désigner une cellule, une plage ou une constante.\n\nAvantages : formules lisibles (`=B2*(1+TauxTVA)`), références **absolues par nature** (plus besoin de `$`), et modification en un seul endroit. Les noms ne contiennent ni espace ni caractère spécial ; on utilise des majuscules ou le tiret bas.",
+   "code_exemple": "=B4*(1+TauxTVA)",
+   "question_reflexion": "Quel avantage un nom de plage apporte-t-il lorsqu'un taux change et que vingt formules l'utilisent ?",
+   "exercice": {
+    "enonce": "B1 contient le taux de TVA (18 %). Définissez le nom « TauxTVA » pour la cellule B1 (Feuil1!$B$1), puis écrivez en C4 le prix TTC du prix hors taxe B4 en utilisant ce nom.",
+    "indice": "Zone Nom ou Définir un nom ; formule =B4*(1+TauxTVA).",
+    "solution_attendue": "Nom TauxTVA défini ; C4 = 1 180",
+    "mots_cles": [
+     "nom",
+     "TauxTVA",
+     "référence absolue"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Taux TVA",
+        "B1": 0.18,
+        "A4": "Prix HT",
+        "B4": 1000,
+        "C3": "Prix TTC"
+       },
+       "fmt": {
+        "B1": "pct0"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "nom",
+      "nom": "TauxTVA"
+     },
+     {
+      "cellule": "C4",
+      "valeur": 1180,
+      "formule": "TAUXTVA"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "nom",
+       "nom": "TauxTVA",
+       "ref": "Feuil1!$B$1"
+      }
+     ],
+     "cellules": {
+      "Feuil1": {
+       "C4": "=B4*(1+TauxTVA)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_14",
+   "titre": "Références entre feuilles",
+   "objectif": "Consolider des données réparties sur plusieurs feuilles",
+   "explication": "Une formule peut lire une autre feuille : `=T1!B2` ou, si le nom contient un espace, `='Ventes T1'!B2`. On construit la référence en cliquant sur la feuille voulue pendant la saisie de la formule.\n\nPour consolider des périodes, on combine ce principe avec SOMME.SI : `=SOMME.SI(T1!A2:A5; A2; T1!B2:B5)+SOMME.SI(T2!A2:A5; A2; T2!B2:B5)`. Les **tableaux structurés** (Ctrl+T) permettent aussi des références du type `Tableau1[Montant]` : plus lisibles, ils s'étendent automatiquement avec les nouvelles lignes (notion présentée ici sans exercice).",
+   "code_exemple": "=SOMME.SI(T1!A2:A5; A2; T1!B2:B5) + SOMME.SI(T2!A2:A5; A2; T2!B2:B5)",
+   "question_reflexion": "Pourquoi cette consolidation reste-t-elle fiable même si les produits ne sont pas dans le même ordre dans les deux feuilles ?",
+   "exercice": {
+    "enonce": "Les feuilles T1 et T2 listent les tonnes livrées par produit au 1er et au 2e trimestre (lignes 2 à 5). Dans Synthèse, A2:A4 contient les produits. Calculez en B2:B4 le total annuel de chaque produit en additionnant un SOMME.SI sur T1 et un SOMME.SI sur T2.",
+    "indice": "=SOMME.SI(T1!$A$2:$A$5;A2;T1!$B$2:$B$5)+SOMME.SI(T2!...) puis recopie vers le bas.",
+    "solution_attendue": "B2:B4 = 270 (Cacao) ; 90 (Café) ; 150 (Anacarde)",
+    "mots_cles": [
+     "feuilles",
+     "consolidation",
+     "SOMME.SI"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "T1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Tonnes",
+        "A2": "Cacao",
+        "B2": 120,
+        "A3": "Café",
+        "B3": 45,
+        "A4": "Anacarde",
+        "B4": 80,
+        "A5": "Cacao",
+        "B5": 60
+       }
+      },
+      {
+       "nom": "T2",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Tonnes",
+        "A2": "Anacarde",
+        "B2": 70,
+        "A3": "Cacao",
+        "B3": 90,
+        "A4": "Café",
+        "B4": 30,
+        "A5": "Café",
+        "B5": 15
+       }
+      },
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Total annuel",
+        "A2": "Cacao",
+        "A3": "Café",
+        "A4": "Anacarde"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "plage": "B2:B4",
+      "valeurs": [
+       270,
+       90,
+       150
+      ]
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B2",
+      "formule": "SUMIF\\(T1!.*SUMIF\\(T2!"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Synthèse": {
+       "B2": "=SOMME.SI(T1!$A$2:$A$5;A2;T1!$B$2:$B$5)+SOMME.SI(T2!$A$2:$A$5;A2;T2!$B$2:$B$5)",
+       "B3": "=SOMME.SI(T1!$A$2:$A$5;A3;T1!$B$2:$B$5)+SOMME.SI(T2!$A$2:$A$5;A3;T2!$B$2:$B$5)",
+       "B4": "=SOMME.SI(T1!$A$2:$A$5;A4;T1!$B$2:$B$5)+SOMME.SI(T2!$A$2:$A$5;A4;T2!$B$2:$B$5)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_15",
+   "titre": "Tableau croisé dynamique : lignes et valeurs",
+   "objectif": "Résumer une grande table avec un TCD simple",
+   "explication": "Un **tableau croisé dynamique (TCD)** résume des milliers de lignes en quelques secondes, sans formule. On le crée par **Insertion > Tableau croisé dynamique** après avoir sélectionné la source (en-têtes compris). Les champs se répartissent en quatre zones : **Lignes**, **Colonnes**, **Valeurs** et **Filtres**.\n\nPour un TCD simple, on place un champ catégoriel en **Lignes** (la catégorie de produit) et un champ numérique en **Valeurs** (le montant), avec la fonction **Somme**. Le TCD n'est pas recalculé automatiquement : après modification des données, on clique sur **Actualiser**.",
+   "code_exemple": "Lignes : categorie | Valeurs : Somme de montant",
+   "question_reflexion": "Quelle différence y a-t-il entre un TCD et une formule SOMME.SI.ENS pour obtenir un total par catégorie ?",
+   "exercice": {
+    "enonce": "Dans la feuille Ventes (500 lignes), créez un tableau croisé dynamique qui donne la somme des montants par catégorie : champ categorie en lignes, champ montant en valeurs (Somme).",
+    "indice": "Sélectionnez une cellule du tableau, Insertion > Tableau croisé dynamique, lignes = categorie, valeur = montant, fonction Somme.",
+    "solution_attendue": "TCD : lignes categorie, valeur montant, somme",
+    "mots_cles": [
+     "tableau croisé dynamique",
+     "lignes",
+     "valeurs"
+    ],
+    "classeur": {
+     "feuilles": [],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 500
+     }
+    },
+    "verif": [
+     {
+      "type": "tcd",
+      "lignes": "categorie",
+      "valeur": "montant",
+      "agg": "sum"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "tcd",
+       "feuille": "Ventes",
+       "plage": "A1:K501",
+       "lignes": "categorie",
+       "valeur": "montant",
+       "agg": "sum"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_int_16",
+   "titre": "Tableau croisé dynamique : colonnes et agrégations",
+   "objectif": "Croiser deux dimensions et choisir une autre fonction de synthèse",
+   "explication": "En ajoutant un second champ dans la zone **Colonnes**, le TCD devient un **tableau à double entrée** : les régions en lignes et le milieu (urbain, rural) en colonnes. Chaque cellule résume les lignes qui se trouvent à l'intersection.\n\nPar défaut les nombres sont additionnés, mais on peut changer la **fonction de synthèse** (clic droit sur la valeur > *Synthétiser les valeurs par*) : Somme, Nombre, **Moyenne**, Max, Min. Pour des revenus de ménages, la moyenne est plus parlante que la somme. Les valeurs peuvent aussi s'afficher en pourcentage du total.",
+   "code_exemple": "Lignes : region | Colonnes : milieu | Valeurs : Moyenne de revenu_mensuel",
+   "question_reflexion": "Pourquoi la moyenne est-elle préférable à la somme pour comparer le revenu des ménages entre régions ?",
+   "exercice": {
+    "enonce": "La feuille Ménages contient 600 ménages enquêtés. Créez un TCD donnant, par région (lignes) et par milieu de résidence (colonnes), le revenu mensuel moyen : valeurs = revenu_mensuel avec la fonction Moyenne.",
+    "indice": "Champs : region en lignes, milieu en colonnes, revenu_mensuel en valeurs, fonction Moyenne.",
+    "solution_attendue": "TCD : lignes region, colonnes milieu, valeur revenu_mensuel, moyenne",
+    "mots_cles": [
+     "TCD",
+     "colonnes",
+     "moyenne"
+    ],
+    "classeur": {
+     "feuilles": [],
+     "donnees": {
+      "fichier": "menages",
+      "feuille": "Ménages",
+      "lignes": 600
+     }
+    },
+    "verif": [
+     {
+      "type": "tcd",
+      "lignes": "region",
+      "colonnes": "milieu",
+      "valeur": "revenu_mensuel",
+      "agg": "avg"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "tcd",
+       "feuille": "Ménages",
+       "plage": "A1:O601",
+       "lignes": "region",
+       "colonnes": "milieu",
+       "valeur": "revenu_mensuel",
+       "agg": "avg"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_int_17",
+   "titre": "Graphiques avancés et analyse de tendance",
+   "objectif": "Représenter une série dans le temps et mesurer sa tendance",
+   "explication": "Pour une série chronologique (prix mensuels), le **graphique en courbes** met en évidence l'évolution. Un bon graphique comporte un **titre explicite**, des axes lisibles et une seule idée. Un histogramme compare des catégories ; un secteur montre une répartition ; la courbe montre un temps.\n\nPour quantifier la tendance, on ajoute une **courbe de tendance** (clic droit sur la série) ou on calcule la **pente** de la droite d'ajustement avec `=PENTE(valeurs_y; valeurs_x)`. Une pente de +12 signifie que le prix augmente en moyenne de 12 F CFA par mois.",
+   "code_exemple": "=PENTE(B2:B13; A2:A13)",
+   "question_reflexion": "Pourquoi la pente d'une droite de tendance ne suffit-elle pas à prévoir les prix en période de forte saisonnalité ?",
+   "exercice": {
+    "enonce": "A1:B13 donne le prix mensuel du kg de riz local sur douze mois (mois numérotés de 1 à 12). Insérez un graphique en courbes de cette plage, puis calculez en D2 la pente de la tendance avec la fonction PENTE (prix en fonction du numéro du mois).",
+    "indice": "Insertion > Courbes pour le graphique ; PENTE(B2:B13;A2:A13) pour la tendance.",
+    "solution_attendue": "Graphique en courbes ; D2 = 13.304 F CFA par mois",
+    "mots_cles": [
+     "graphique",
+     "courbes",
+     "PENTE",
+     "tendance"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Mois",
+        "B1": "Prix du riz (F/kg)",
+        "A2": 1,
+        "B2": 510,
+        "A3": 2,
+        "B3": 520,
+        "A4": 3,
+        "B4": 515,
+        "A5": 4,
+        "B5": 540,
+        "A6": 5,
+        "B6": 560,
+        "A7": 6,
+        "B7": 555,
+        "A8": 7,
+        "B8": 580,
+        "A9": 8,
+        "B9": 600,
+        "A10": 9,
+        "B10": 590,
+        "A11": 10,
+        "B11": 620,
+        "A12": 11,
+        "B12": 640,
+        "A13": 12,
+        "B13": 655,
+        "D1": "Pente"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "graphique",
+      "genre": "line"
+     },
+     {
+      "cellule": "D2",
+      "valeur": 13.304196,
+      "tol": 0.001,
+      "formule": "SLOPE\\("
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "graphique",
+       "plage": "A1:B13",
+       "genre": "line",
+       "titre": "Prix du riz local"
+      }
+     ],
+     "cellules": {
+      "Feuil1": {
+       "D2": "=PENTE(B2:B13;A2:A13)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_18",
+   "titre": "Mise en forme conditionnelle par formule",
+   "objectif": "Mettre en évidence automatiquement les lignes qui dépassent un seuil",
+   "explication": "La mise en forme conditionnelle **par formule** applique un format quand une formule renvoie VRAI. Dans **Accueil > Mise en forme conditionnelle > Nouvelle règle > Utiliser une formule**, on saisit par exemple `=$C2>$B2` : la ligne se colore dès que le réalisé dépasse l'objectif. Le `$` devant la colonne fige la comparaison pour toute la ligne.\n\nUne astuce robuste consiste à calculer d'abord un **indicateur** dans une colonne (par exemple « Dépassement ») puis à colorer les cellules contenant ce mot. La règle est alors simple, visible et facile à auditer.",
+   "code_exemple": "=SI(C2>B2; \"Dépassement\"; \"\")  puis règle Texte contenant \"Dépassement\"",
+   "question_reflexion": "Pourquoi place-t-on le signe $ devant la lettre de colonne dans une règle de mise en forme conditionnelle par formule ?",
+   "exercice": {
+    "enonce": "B contient l'objectif et C le réalisé de quatre produits. Écrivez en D2:D5 une formule SI qui affiche « Dépassement » quand C > B (sinon un texte vide), puis appliquez à D2:D5 une règle de mise en forme conditionnelle de type texte contenant « Dépassement ».",
+    "indice": "=SI(C2>B2;\"Dépassement\";\"\") puis Mise en forme conditionnelle > Texte qui contient.",
+    "solution_attendue": "D2 = Dépassement ; D3 = vide ; D4 = Dépassement ; D5 = vide ; règle de texte sur D2:D5",
+    "mots_cles": [
+     "mise en forme conditionnelle",
+     "formule",
+     "SI"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Objectif",
+        "C1": "Réalisé",
+        "D1": "Statut",
+        "A2": "Cacao",
+        "B2": 600,
+        "C2": 720,
+        "A3": "Café",
+        "B3": 450,
+        "C3": 380,
+        "A4": "Anacarde",
+        "B4": 500,
+        "C4": 520,
+        "A5": "Karité",
+        "B5": 300,
+        "C5": 210
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "D2:D5",
+      "valeurs": [
+       "Dépassement",
+       "",
+       "Dépassement",
+       ""
+      ]
+     },
+     {
+      "cellule": "D2",
+      "formule": "IF\\("
+     },
+     {
+      "type": "cf",
+      "regle": "text"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "D2": "=SI(C2>B2;\"Dépassement\";\"\")",
+       "D3": "=SI(C3>B3;\"Dépassement\";\"\")",
+       "D4": "=SI(C4>B4;\"Dépassement\";\"\")",
+       "D5": "=SI(C5>B5;\"Dépassement\";\"\")"
+      }
+     },
+     "actions": [
+      {
+       "type": "cf",
+       "plage": "D2:D5",
+       "regle": "text",
+       "v1": "Dépassement"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_int_19",
+   "titre": "Validation de données avancée",
+   "objectif": "Restreindre la saisie à une liste et contrôler la qualité des données",
+   "explication": "La **validation de données** (Données > Validation des données) limite ce qu'un utilisateur peut saisir : nombre entier entre deux bornes, date dans une période, longueur de texte, ou **liste déroulante**. Une liste évite les variantes d'orthographe (« Gbêkê », « Gbeke », « gbêkê ») qui faussent les TCD.\n\nLa source de la liste peut être saisie à la main (séparée par des points-virgules) ou pointer vers une plage nommée, ce qui la rend évolutive. On configure aussi un **message de saisie** et un **message d'erreur** précis. Associée à NBVAL ou NB.SI, la validation permet de suivre la complétude d'un formulaire de collecte.",
+   "code_exemple": "Données > Validation des données > Liste : Gbêkê;Haut-Sassandra;Poro;Tonkpi",
+   "question_reflexion": "Pourquoi une liste déroulante améliore-t-elle la qualité d'un tableau croisé dynamique construit plus tard ?",
+   "exercice": {
+    "enonce": "Les régions de collecte sont saisies en B2:B4 ; la colonne B2:B8 doit accueillir ensuite d'autres saisies. Appliquez à B2:B8 une validation de type liste (Gbêkê, Haut-Sassandra, Poro, Tonkpi) et calculez en D2 le nombre de régions déjà saisies avec NBVAL.",
+    "indice": "Données > Validation des données > Liste ; D2 =NBVAL(B2:B8).",
+    "solution_attendue": "Validation liste sur B2:B8 ; D2 = 3",
+    "mots_cles": [
+     "validation",
+     "liste",
+     "NBVAL"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Enquêteur",
+        "B1": "Région",
+        "A2": "E01",
+        "B2": "Gbêkê",
+        "A3": "E02",
+        "B3": "Poro",
+        "A4": "E03",
+        "B4": "Tonkpi",
+        "D1": "Saisies"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "type": "validation"
+     },
+     {
+      "cellule": "D2",
+      "valeur": 3,
+      "formule": "COUNTA\\("
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "validation",
+       "plage": "B2:B8",
+       "liste": [
+        "Gbêkê",
+        "Haut-Sassandra",
+        "Poro",
+        "Tonkpi"
+       ]
+      }
+     ],
+     "cellules": {
+      "Feuil1": {
+       "D2": "=NBVAL(B2:B8)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_20",
+   "titre": "SOMMEPROD : produits et sommes en une formule",
+   "objectif": "Calculer des sommes de produits avec ou sans condition",
+   "explication": "**SOMMEPROD(plage1; plage2; ...)** multiplie les valeurs correspondantes de plusieurs plages puis additionne les résultats. Pour calculer un chiffre d'affaires, on évite la colonne intermédiaire quantité × prix : `=SOMMEPROD(B2:B5; C2:C5)`.\n\nAvec un **test logique**, SOMMEPROD sait aussi filtrer : `=SOMMEPROD((A2:A5=\"Cacao\")*B2:B5*C2:C5)` ne retient que les lignes de cacao (VRAI vaut 1, FAUX vaut 0). C'est la méthode universelle quand SOMME.SI.ENS ne suffit pas (critères sur des calculs, pondérations).",
+   "code_exemple": "=SOMMEPROD((A2:A5=\"Cacao\")*B2:B5*C2:C5)",
+   "question_reflexion": "Pourquoi le résultat d'une comparaison comme (A2:A5=\"Cacao\") peut-il être multiplié à des nombres ?",
+   "exercice": {
+    "enonce": "Le tableau A1:C5 liste des livraisons (produit, tonnes, prix par tonne en milliers de F CFA). En E2, calculez la valeur totale des livraisons avec SOMMEPROD ; en E3, la valeur des seules livraisons de cacao avec SOMMEPROD et un test logique.",
+    "indice": "E2 =SOMMEPROD(B2:B5;C2:C5) ; E3 =SOMMEPROD((A2:A5=\"Cacao\")*B2:B5*C2:C5).",
+    "solution_attendue": "E2 = 350500 ; E3 = 267000",
+    "mots_cles": [
+     "SOMMEPROD",
+     "test logique",
+     "pondération"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Tonnes",
+        "C1": "Prix/t",
+        "A2": "Cacao",
+        "B2": 120,
+        "C2": 1500,
+        "A3": "Café",
+        "B3": 45,
+        "C3": 1100,
+        "A4": "Anacarde",
+        "B4": 80,
+        "C4": 425,
+        "A5": "Cacao",
+        "B5": 60,
+        "C5": 1450,
+        "D2": "Valeur totale",
+        "D3": "Valeur cacao"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": 350500,
+      "formule": "SUMPRODUCT\\("
+     },
+     {
+      "cellule": "E3",
+      "valeur": 267000,
+      "formule": "SUMPRODUCT\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=SOMMEPROD(B2:B5;C2:C5)",
+       "E3": "=SOMMEPROD((A2:A5=\"Cacao\")*B2:B5*C2:C5)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_21",
+   "titre": "MEDIANE et ECARTYPE : tendance centrale et dispersion",
+   "objectif": "Décrire une distribution de revenus avec la médiane et l'écart-type",
+   "explication": "La **moyenne** est sensible aux valeurs extrêmes : un seul ménage très riche tire le revenu moyen vers le haut. La **médiane** (`=MEDIANE(plage)`) sépare les données en deux moitiés égales et reflète mieux le ménage « typique ».\n\nL'**écart-type** (`=ECARTYPE(plage)`) mesure la dispersion autour de la moyenne : plus il est grand, plus les revenus sont inégaux. Comparer moyenne et médiane révèle l'asymétrie d'une distribution. Excel ignore les cellules vides, ce qui est utile pour des enquêtes comportant des non-réponses.",
+   "code_exemple": "=MEDIANE(Ménages!I2:I601)\n=ECARTYPE(Ménages!I2:I601)",
+   "question_reflexion": "Si la moyenne est très supérieure à la médiane, que peut-on en conclure sur la distribution des revenus ?",
+   "exercice": {
+    "enonce": "La feuille Ménages contient 600 ménages (revenu mensuel en colonne I, certaines cellules sont vides). Dans la feuille Synthèse, calculez en B1 la médiane et en B2 l'écart-type de ce revenu avec MEDIANE et ECARTYPE.",
+    "indice": "Plage Ménages!I2:I601 pour les deux fonctions.",
+    "solution_attendue": "B1 = 160500 ; B2 = 117347.01",
+    "mots_cles": [
+     "MEDIANE",
+     "ECARTYPE",
+     "dispersion"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Médiane du revenu",
+        "A2": "Écart-type du revenu"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "menages",
+      "feuille": "Ménages",
+      "lignes": 600
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "cellule": "B1",
+      "valeur": 160500.0,
+      "tol": 0.01,
+      "formule": "MEDIAN\\("
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B2",
+      "valeur": 117347.0051,
+      "tol": 0.01,
+      "formule": "STDEV"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Synthèse": {
+       "B1": "=MEDIANE(Ménages!I2:I601)",
+       "B2": "=ECARTYPE(Ménages!I2:I601)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_22",
+   "titre": "CORREL, RANG et PERCENTILE",
+   "objectif": "Mesurer un lien entre deux séries, classer des valeurs et situer un seuil",
+   "explication": "**CORREL(plage1; plage2)** renvoie le coefficient de corrélation de Pearson, entre -1 et +1. Proche de -1, les deux séries évoluent en sens inverse : quand le prix monte, les volumes vendus baissent. **Corrélation n'est pas causalité** : elle décrit une association, pas une cause.\n\n**RANG(valeur; plage; ordre)** donne la position d'une valeur (0 ou omis : du plus grand au plus petit). **PERCENTILE(plage; k)** renvoie la valeur sous laquelle se trouve la proportion k des données : `=PERCENTILE(B2:B9; 0,9)` est le seuil des 10 % de prix les plus élevés.",
+   "code_exemple": "=CORREL(B2:B9; C2:C9)\n=RANG(B2; $B$2:$B$9)\n=PERCENTILE(B2:B9; 0,9)",
+   "question_reflexion": "Une corrélation de -0,98 entre prix et volumes prouve-t-elle que la hausse des prix cause la baisse des ventes ?",
+   "exercice": {
+    "enonce": "A2:C9 donne, sur huit mois, le prix (B) et les volumes vendus (C). Calculez en E2 la corrélation entre prix et volumes, en D2:D9 le rang de chaque prix (1 = prix le plus élevé, plage figée avec $) et en E3 le 90e percentile des prix.",
+    "indice": "CORREL(B2:B9;C2:C9) ; RANG(B2;$B$2:$B$9) recopié vers le bas ; PERCENTILE(B2:B9;0,9).",
+    "solution_attendue": "E2 = -0.9952 ; D2:D9 = [8, 7, 6, 4, 5, 3, 2, 1] ; E3 = 629.0",
+    "mots_cles": [
+     "CORREL",
+     "RANG",
+     "PERCENTILE"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Mois",
+        "B1": "Prix",
+        "C1": "Volume",
+        "D1": "Rang",
+        "A2": 1,
+        "B2": 510,
+        "C2": 900,
+        "A3": 2,
+        "B3": 520,
+        "C3": 880,
+        "A4": 3,
+        "B4": 540,
+        "C4": 820,
+        "A5": 4,
+        "B5": 560,
+        "C5": 780,
+        "A6": 5,
+        "B6": 555,
+        "C6": 790,
+        "A7": 6,
+        "B7": 600,
+        "C7": 700,
+        "A8": 7,
+        "B8": 620,
+        "C8": 680,
+        "A9": 8,
+        "B9": 650,
+        "C9": 610,
+        "E1": "Indicateur"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": -0.995172,
+      "tol": 0.0001,
+      "formule": "CORREL\\("
+     },
+     {
+      "plage": "D2:D9",
+      "valeurs": [
+       8,
+       7,
+       6,
+       4,
+       5,
+       3,
+       2,
+       1
+      ]
+     },
+     {
+      "cellule": "D2",
+      "formule": "RANK\\("
+     },
+     {
+      "cellule": "E3",
+      "valeur": 629.0,
+      "tol": 0.001,
+      "formule": "PERCENTILE\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=CORREL(B2:B9;C2:C9)",
+       "E3": "=PERCENTILE(B2:B9;0,9)",
+       "D2": "=RANG(B2;$B$2:$B$9)",
+       "D3": "=RANG(B3;$B$2:$B$9)",
+       "D4": "=RANG(B4;$B$2:$B$9)",
+       "D5": "=RANG(B5;$B$2:$B$9)",
+       "D6": "=RANG(B6;$B$2:$B$9)",
+       "D7": "=RANG(B7;$B$2:$B$9)",
+       "D8": "=RANG(B8;$B$2:$B$9)",
+       "D9": "=RANG(B9;$B$2:$B$9)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_23",
+   "titre": "VPM : mensualité d'un prêt",
+   "objectif": "Calculer la mensualité constante d'un crédit",
+   "explication": "**VPM(taux; nper; va)** calcule le versement périodique constant d'un prêt : `=VPM(taux_annuel/12; durée_en_mois; montant)`. Le taux doit être exprimé **par période** : un taux annuel de 9 % pour des mensualités devient `9%/12`.\n\nPar convention de signe, Excel renvoie un **montant négatif** (une sortie de trésorerie) quand le capital emprunté est positif. On le précède souvent d'un signe moins pour l'afficher positif. Cette fonction sert à comparer des offres de microcrédit ou à évaluer la capacité de remboursement d'une coopérative.",
+   "code_exemple": "=-VPM(B2/12; B3; B1)",
+   "question_reflexion": "Pourquoi faut-il diviser le taux annuel par 12 et exprimer la durée en mois dans VPM ?",
+   "exercice": {
+    "enonce": "Une coopérative emprunte 5 000 000 F CFA (B1) à 9 % l'an (B2) sur 24 mois (B3). Calculez en B4 la mensualité à rembourser, affichée comme un nombre positif, avec VPM.",
+    "indice": "=-VPM(B2/12;B3;B1)",
+    "solution_attendue": "B4 = 228423.71",
+    "mots_cles": [
+     "VPM",
+     "mensualité",
+     "taux périodique"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Capital",
+        "B1": 5000000,
+        "A2": "Taux annuel",
+        "B2": 0.09,
+        "A3": "Durée (mois)",
+        "B3": 24,
+        "A4": "Mensualité"
+       },
+       "fmt": {
+        "B2": "pct0"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "B4",
+      "valeur": 228423.7114,
+      "tol": 0.01,
+      "formule": "PMT\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "B4": "=-VPM(B2/12;B3;B1)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_24",
+   "titre": "VA, VC et TRI : valeur actuelle, valeur future, rentabilité",
+   "objectif": "Actualiser, capitaliser et mesurer la rentabilité d'un projet",
+   "explication": "**VA(taux; nper; vpm)** donne la valeur actuelle d'une suite de versements réguliers ; **VC(taux; nper; vpm)** donne leur valeur future (capitalisation). Les versements sont des **sorties** (signe négatif) et les valeurs obtenues des **entrées** (signe positif), d'où les signes moins.\n\n**TRI(flux)** calcule le **taux de rentabilité interne** d'un projet : le taux qui annule la valeur actuelle nette de la suite de flux (investissement négatif au départ, encaissements positifs ensuite). Un projet est intéressant si son TRI dépasse le coût du capital.",
+   "code_exemple": "=VA(0,06; 5; -200000)\n=VC(0,05; 10; -100000)\n=TRI(B2:B6)",
+   "question_reflexion": "Pourquoi le premier flux d'un TRI doit-il être négatif ?",
+   "exercice": {
+    "enonce": "En E2, calculez la valeur actuelle de 5 annuités de 200 000 F CFA à 6 % ; en E3, la valeur future de 10 versements annuels de 100 000 F CFA à 5 % ; en E4, le TRI des flux du projet listés en B2:B6.",
+    "indice": "=VA(0,06;5;-200000) ; =VC(0,05;10;-100000) ; =TRI(B2:B6).",
+    "solution_attendue": "E2 = 842472.76 ; E3 = 1257789.25 ; E4 = 21.6558%",
+    "mots_cles": [
+     "VA",
+     "VC",
+     "TRI",
+     "actualisation"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Année",
+        "B1": "Flux",
+        "A2": 0,
+        "B2": -1000000,
+        "A3": 1,
+        "B3": 300000,
+        "A4": 2,
+        "B4": 400000,
+        "A5": 3,
+        "B5": 500000,
+        "A6": 4,
+        "B6": 450000,
+        "D2": "Valeur actuelle",
+        "D3": "Valeur future",
+        "D4": "TRI"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "E2",
+      "valeur": 842472.7571,
+      "tol": 0.01,
+      "formule": "PV\\("
+     },
+     {
+      "cellule": "E3",
+      "valeur": 1257789.2536,
+      "tol": 0.01,
+      "formule": "FV\\("
+     },
+     {
+      "cellule": "E4",
+      "valeur": 0.21655832,
+      "tol": 1e-05,
+      "formule": "IRR\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "E2": "=VA(0,06;5;-200000)",
+       "E3": "=VC(0,05;10;-100000)",
+       "E4": "=TRI(B2:B6)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_25",
+   "titre": "Valeur cible",
+   "objectif": "Trouver la valeur d'entrée qui produit un résultat voulu",
+   "explication": "La **valeur cible** (Données > Analyse de scénarios > Valeur cible) fait l'inverse d'un calcul : on fixe le **résultat** voulu et Excel cherche la valeur de la **cellule variable** qui permet de l'atteindre. Trois paramètres : la cellule à définir (contenant une formule), la valeur à atteindre, la cellule à modifier (une constante).\n\nExemple : quel prix de vente fixer pour qu'un bénéfice de 100 000 F CFA soit atteint avec 120 unités vendues et 50 000 F de charges fixes ? Le **Solveur** généralise l'outil à plusieurs variables et contraintes (notion présentée ici sans exercice).",
+   "code_exemple": "Données > Analyse de scénarios > Valeur cible : cellule B4 ; valeur 100000 ; en modifiant B2",
+   "question_reflexion": "Pourquoi la cellule à modifier doit-elle contenir une valeur saisie et non une formule ?",
+   "exercice": {
+    "enonce": "B2 contient le prix de vente (1 000 F), B3 les quantités (120) et B4 le bénéfice =B2*B3-50000. Utilisez la valeur cible pour que B4 atteigne 100 000 en modifiant B2 ; B4 doit rester une formule.",
+    "indice": "Données > Analyse de scénarios > Valeur cible : définir B4, valeur 100000, cellule variable B2. Prix attendu : (100000+50000)/120.",
+    "solution_attendue": "B2 = 1250 et B4 = 100 000",
+    "mots_cles": [
+     "valeur cible",
+     "analyse de scénarios",
+     "bénéfice"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Simulation",
+        "A2": "Prix de vente",
+        "B2": 1000,
+        "A3": "Quantité",
+        "B3": 120,
+        "A4": "Bénéfice",
+        "B4": "=B2*B3-50000"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "cellule": "B2",
+      "valeur": 1250,
+      "tol": 0.01
+     },
+     {
+      "cellule": "B4",
+      "valeur": 100000,
+      "tol": 0.01,
+      "formule": "B2\\*B3"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Feuil1": {
+       "B2": 1250
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_26",
+   "titre": "PREVISION.LINEAIRE : prévoir une valeur",
+   "objectif": "Extrapoler une série avec la régression linéaire",
+   "explication": "**PREVISION.LINEAIRE(x; y_connus; x_connus)** (ou PREVISION) prolonge une droite de régression pour estimer la valeur de y correspondant à un nouveau x. Pour des séries temporelles, x est la date et y la grandeur étudiée.\n\nOn peut compléter par **PENTE** et **ORDONNEE.ORIGINE** pour interpréter la droite, et par **COEFFICIENT.DETERMINATION** pour juger sa qualité. Une prévision linéaire reste une **extrapolation** : elle est fiable à court terme et sur des séries régulières, beaucoup moins pour des produits agricoles soumis aux aléas climatiques.",
+   "code_exemple": "=PREVISION.LINEAIRE(DATE(2021;1;1); D2:D25; A2:A25)",
+   "question_reflexion": "Pourquoi une prévision linéaire devient-elle de moins en moins fiable à mesure que l'on s'éloigne dans le temps ?",
+   "exercice": {
+    "enonce": "La feuille Prix contient 24 prix mensuels du riz local au marché d'Adjamé (dates en colonne A, prix en colonne E). Dans la feuille Résultat, en B1, estimez avec PREVISION.LINEAIRE le prix au 1er janvier 2021 (référencez Prix!E2:E25 et Prix!A2:A25 ; utilisez DATE(2021;1;1) comme x).",
+    "indice": "PREVISION.LINEAIRE(DATE(2021;1;1);Prix!E2:E25;Prix!A2:A25).",
+    "solution_attendue": "B1 = 633.24 F CFA/kg environ",
+    "mots_cles": [
+     "PREVISION",
+     "régression",
+     "extrapolation"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Résultat",
+       "cellules": {
+        "A1": "Prix prévu au 01/01/2021"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "prix_marches",
+      "feuille": "Prix",
+      "lignes": 24
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Résultat",
+      "cellule": "B1",
+      "valeur": 633.2425,
+      "tol": 0.05,
+      "formule": "FORECAST"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Résultat": {
+       "B1": "=PREVISION.LINEAIRE(DATE(2021;1;1);Prix!E2:E25;Prix!A2:A25)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_27",
+   "titre": "Matrices dynamiques : UNIQUE, TRIER, FILTRE, SEQUENCE",
+   "objectif": "Produire des listes qui se déploient automatiquement",
+   "explication": "Les **matrices dynamiques** renvoient plusieurs valeurs qui se **déversent** dans les cellules voisines à partir d'une seule formule. **UNIQUE(plage)** extrait les valeurs distinctes, **TRIER(plage)** les classe, **FILTRE(plage; condition)** ne garde que les lignes voulues, **SEQUENCE(n)** génère la suite 1, 2, ..., n.\n\nElles se combinent : `=TRIER(UNIQUE(Ventes!F2:F201))` produit la liste alphabétique des villes sans doublon, qui s'actualise seule. Si une cellule du déversement est occupée, Excel affiche `#DEVERSEMENT!`. Ces fonctions remplacent de nombreuses manipulations manuelles de copie et de suppression des doublons.",
+   "code_exemple": "=TRIER(UNIQUE(Ventes!F2:F201))\n=SEQUENCE(5)",
+   "question_reflexion": "Que se passe-t-il si une cellule située dans la zone de déversement d'une formule matricielle contient déjà une valeur ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient 200 ventes (ville en colonne F). Dans la feuille Liste, saisissez en A2 une formule unique qui affiche toutes les villes sans doublon dans l'ordre alphabétique (TRIER et UNIQUE), puis en C2 une formule SEQUENCE qui numérote de 1 à 5.",
+    "indice": "=TRIER(UNIQUE(Ventes!F2:F201)) en A2 ; =SEQUENCE(5) en C2.",
+    "solution_attendue": "A2:A11 = Abengourou, Abidjan, Bouaké, Daloa, Divo, Gagnoa, Korhogo, Man, San-Pédro, Yamoussoukro ; C2:C6 = 1 à 5",
+    "mots_cles": [
+     "UNIQUE",
+     "TRIER",
+     "FILTRE",
+     "SEQUENCE",
+     "déversement"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Liste",
+       "cellules": {
+        "A1": "Villes",
+        "C1": "N°"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 200
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Liste",
+      "plage": "A2:A11",
+      "valeurs": [
+       "Abengourou",
+       "Abidjan",
+       "Bouaké",
+       "Daloa",
+       "Divo",
+       "Gagnoa",
+       "Korhogo",
+       "Man",
+       "San-Pédro",
+       "Yamoussoukro"
+      ]
+     },
+     {
+      "feuille": "Liste",
+      "cellule": "A2",
+      "formule": "SORT\\(.*UNIQUE\\("
+     },
+     {
+      "feuille": "Liste",
+      "plage": "C2:C6",
+      "valeurs": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Liste": {
+       "A2": "=TRIER(UNIQUE(Ventes!F2:F201))",
+       "C2": "=SEQUENCE(5)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_28",
+   "titre": "Nettoyage de données : doublons et texte en colonnes",
+   "objectif": "Supprimer les doublons d'une liste et découper un champ composite",
+   "explication": "Deux outils de l'onglet **Données** préparent un fichier avant analyse. **Supprimer les doublons** retire les lignes identiques (ou identiques sur certaines colonnes seulement) : on garde la première occurrence. Il faut toujours **travailler sur une copie** : l'opération est définitive.\n\n**Convertir** (texte en colonnes) découpe une colonne selon un séparateur (point-virgule, virgule, tiret) ou une largeur fixe. Pour des cellules du type `Daloa;Haut-Sassandra`, on obtient deux colonnes propres. Les formules TROUVE, GAUCHE et STXT permettent de faire la même chose sans toucher aux données d'origine (voir plus haut). L'assistant Convertir est présenté ici sans exercice.",
+   "code_exemple": "Données > Supprimer les doublons > colonnes A et B",
+   "question_reflexion": "Pourquoi faut-il examiner les doublons avant de les supprimer, notamment sur un fichier d'enquête ?",
+   "exercice": {
+    "enonce": "La plage A1:B8 liste des producteurs avec leur village et contient des lignes en double. Supprimez les doublons sur les colonnes A et B pour ne garder que les lignes distinctes (en-têtes en ligne 1).",
+    "indice": "Sélectionnez A1:B8 puis Données > Supprimer les doublons, avec « Mes données ont des en-têtes » coché.",
+    "solution_attendue": "A2:B5 = quatre producteurs distincts ; lignes 6 à 8 vides",
+    "mots_cles": [
+     "doublons",
+     "nettoyage",
+     "texte en colonnes"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {
+        "A1": "Producteur",
+        "B1": "Village",
+        "A2": "Kouassi",
+        "B2": "Soubré",
+        "A3": "Traoré",
+        "B3": "Daloa",
+        "A4": "Kouassi",
+        "B4": "Soubré",
+        "A5": "Koné",
+        "B5": "Man",
+        "A6": "Traoré",
+        "B6": "Daloa",
+        "A7": "Yao",
+        "B7": "Bouaflé",
+        "A8": "Koné",
+        "B8": "Man"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "plage": "A2:B8",
+      "valeurs": [
+       "Kouassi",
+       "Soubré",
+       "Traoré",
+       "Daloa",
+       "Koné",
+       "Man",
+       "Yao",
+       "Bouaflé",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "supprimer_doublons",
+       "plage": "A1:B8"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_int_29",
+   "titre": "SOUS.TOTAL : calculs sur données filtrées",
+   "objectif": "Totaliser uniquement les lignes visibles après un filtre",
+   "explication": "**SOUS.TOTAL(code; plage)** calcule une agrégation sur la plage en **ignorant les lignes masquées par un filtre** (codes 101 à 111 : ignorent aussi les lignes masquées manuellement). Les codes courants : 9 ou 109 pour la somme, 1 pour la moyenne, 2 pour le nombre de nombres, 3 pour le nombre de valeurs.\n\nUne simple SOMME continue d'additionner toutes les lignes, même invisibles, ce qui piège beaucoup d'utilisateurs. On place le SOUS.TOTAL en haut de la feuille ou dans une ligne de totaux : en changeant de filtre (une autre ville), le total se met à jour tout seul.",
+   "code_exemple": "=SOUS.TOTAL(109; Ventes!K2:K201)",
+   "question_reflexion": "Pourquoi SOMME donne-t-elle un total différent de SOUS.TOTAL(109; ...) lorsqu'un filtre est actif ?",
+   "exercice": {
+    "enonce": "Dans la feuille Ventes (200 lignes), filtrez les ventes de la ville d'Abidjan (colonne F), puis écrivez dans la feuille Synthèse, en B1, une formule SOUS.TOTAL de code 109 qui additionne les montants (colonne K) visibles.",
+    "indice": "Données > Filtrer sur la colonne F = Abidjan ; =SOUS.TOTAL(109;Ventes!K2:K201).",
+    "solution_attendue": "B1 = 1115611 (somme des 68 ventes d'Abidjan)",
+    "mots_cles": [
+     "SOUS.TOTAL",
+     "filtre",
+     "lignes visibles"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Total visible"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 200
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Ventes",
+      "type": "filtre"
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B1",
+      "valeur": 1115611,
+      "formule": "SUBTOTAL\\("
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "filtre",
+       "feuille": "Ventes",
+       "plage": "A1:K201",
+       "colonne": "F",
+       "valeurs": [
+        "Abidjan"
+       ]
+      }
+     ],
+     "cellules": {
+      "Synthèse": {
+       "B1": "=SOUS.TOTAL(109;Ventes!K2:K201)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_int_30",
+   "titre": "Projet récapitulatif : tableau de bord des ventes",
+   "objectif": "Assembler formules, TCD et graphique dans un mini tableau de bord",
+   "explication": "Ce projet réunit les techniques du niveau. Vous partez d'un fichier de ventes (500 lignes) et construisez une **synthèse** exploitable par la direction : totaux par ville avec SOMME.SI.ENS, part de chaque ville avec une référence absolue, un **TCD** par catégorie et un **graphique** de comparaison.\n\nLa même démarche s'applique aux autres jeux de données de la plateforme : **menages** (revenu moyen par région en TCD, médiane et écart-type), **exportations** (volumes et valeurs par produit et destination, évolution annuelle avec une courbe de tendance) et **prix_marches** (prix par marché, corrélation entre produits, prévision). Documentez vos hypothèses et nommez les plages clés.",
+   "code_exemple": "Synthèse : SOMME.SI.ENS par ville + part du total + TCD + graphique en colonnes",
+   "question_reflexion": "Quels éléments d'un tableau de bord faut-il vérifier avant de le transmettre à un décideur (cohérence des totaux, titres, unités) ?",
+   "exercice": {
+    "enonce": "Dans la feuille Synthèse, A2:A4 contient trois villes. Calculez en B2:B4 le total des montants de chaque ville avec SOMME.SI.ENS (feuille Ventes, 500 lignes), en B5 le total des trois villes avec SOMME, en C2:C4 la part de chaque ville dans ce total (référence absolue sur B5), puis insérez un graphique en colonnes de A1:B4. Créez enfin dans Ventes un TCD du montant par ville (lignes = ville).",
+    "indice": "B2:B4 en SOMME.SI.ENS ; C2 =B2/$B$5 recopié ; graphique Insertion > Histogramme ; TCD lignes ville, valeur montant.",
+    "solution_attendue": "B2:B4 = 3352348 ; 1328568 ; 1895727",
+    "mots_cles": [
+     "synthèse",
+     "SOMME.SI.ENS",
+     "TCD",
+     "graphique"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Ville",
+        "B1": "Total montant",
+        "C1": "Part",
+        "A2": "Abidjan",
+        "A3": "Bouaké",
+        "A4": "Daloa",
+        "A5": "Total"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 500
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "plage": "B2:B4",
+      "valeurs": [
+       3352348,
+       1328568,
+       1895727
+      ]
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B2",
+      "formule": "SUMIFS\\("
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B5",
+      "valeur": 6576643,
+      "formule": "SUM\\("
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "C2",
+      "valeur": 0.5097354379734463,
+      "tol": 0.0001,
+      "formule": "B2/B5"
+     },
+     {
+      "type": "graphique",
+      "genre": "col",
+      "feuille": "Synthèse"
+     },
+     {
+      "type": "tcd",
+      "lignes": "ville",
+      "valeur": "montant"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Synthèse": {
+       "B2": "=SOMME.SI.ENS(Ventes!$K$2:$K$501;Ventes!$F$2:$F$501;A2)",
+       "B3": "=SOMME.SI.ENS(Ventes!$K$2:$K$501;Ventes!$F$2:$F$501;A3)",
+       "B4": "=SOMME.SI.ENS(Ventes!$K$2:$K$501;Ventes!$F$2:$F$501;A4)",
+       "B5": "=SOMME(B2:B4)",
+       "C2": "=B2/$B$5",
+       "C3": "=B3/$B$5",
+       "C4": "=B4/$B$5"
+      }
+     },
+     "actions": [
+      {
+       "type": "graphique",
+       "feuille": "Synthèse",
+       "plage": "A1:B4",
+       "genre": "col",
+       "titre": "Ventes par ville"
+      },
+      {
+       "type": "tcd",
+       "feuille": "Ventes",
+       "plage": "A1:K501",
+       "lignes": "ville",
+       "valeur": "montant",
+       "agg": "sum"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

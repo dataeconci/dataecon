@@ -1,0 +1,2532 @@
+{
+ "outil": "excel",
+ "niveau": "avance",
+ "titre": "Excel avancé",
+ "description": "Formules avancées et analyse (SOMMEPROD, matrices dynamiques, recherches combinées, TCD, tableaux de bord, scénarios, modélisation financière, nettoyage de données), puis programmation VBA complète jusqu'à une mini-application de bulletin de notes.",
+ "concepts": [
+  {
+   "id": "xl_av_1",
+   "titre": "SOMMEPROD multicritères : conditions ET/OU sans SOMME.SI.ENS",
+   "objectif": "Totaliser et compter avec plusieurs conditions, y compris des comparaisons, grâce à SOMMEPROD",
+   "explication": "**SOMMEPROD** multiplie des tableaux terme à terme puis additionne les produits. Avec des tests logiques entre parenthèses, chaque condition devient un tableau de 1 (vrai) et de 0 (faux) : `=SOMMEPROD((plage1=critère1)*(plage2=critère2)*(plage3>=seuil)*plage_valeurs)`. Le signe `*` joue le rôle du **ET**, le signe `+` celui du **OU**.\n\nContrairement à SOMME.SI.ENS, SOMMEPROD accepte des comparaisons calculées et des opérations sur les colonnes. Pour un négociant d'anacarde, on obtient en une formule le chiffre d'affaires des ventes d'une ville, d'une catégorie, avec au moins 5 unités vendues. Toutes les plages doivent avoir la même taille.",
+   "code_exemple": "=SOMMEPROD((Ventes!F2:F501=A2)*(Ventes!D2:D501=B2)*(Ventes!H2:H501>=C2)*Ventes!K2:K501)",
+   "question_reflexion": "Pourquoi faut-il multiplier les tests logiques (et non les séparer par des points-virgules) pour obtenir un ET dans SOMMEPROD ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient 500 ventes (ville en F, catégorie en D, quantité en H, montant en K). Dans Synthèse, A2 contient la ville, B2 la catégorie et C2 la quantité minimale. En D2, calculez avec SOMMEPROD le total des montants des ventes de cette ville et de cette catégorie dont la quantité est supérieure ou égale à C2. En E2, comptez ces mêmes ventes avec SOMMEPROD (sans la colonne des montants).",
+    "indice": "Multipliez trois tests entre parenthèses, puis la colonne K pour D2. Pour E2, gardez uniquement les trois tests multipliés.",
+    "solution_attendue": "D2 = 648 402 ; E2 = nombre de ventes concernées",
+    "mots_cles": [
+     "SOMMEPROD",
+     "tests logiques",
+     "ET"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Ville",
+        "B1": "Catégorie",
+        "C1": "Quantité min",
+        "D1": "Total montant",
+        "E1": "Nb ventes",
+        "A2": "Abidjan",
+        "B2": "Alimentaire",
+        "C2": 5
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 500
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "cellule": "D2",
+      "valeur": 648402,
+      "formule": "SUMPRODUCT\\("
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "E2",
+      "valeur": 55,
+      "formule": "SUMPRODUCT\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Synthèse": {
+       "D2": "=SOMMEPROD((Ventes!F2:F501=A2)*(Ventes!D2:D501=B2)*(Ventes!H2:H501>=C2)*Ventes!K2:K501)",
+       "E2": "=SOMMEPROD((Ventes!F2:F501=A2)*(Ventes!D2:D501=B2)*(Ventes!H2:H501>=C2))"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_2",
+   "titre": "FILTRE : extraire dynamiquement les lignes qui répondent à des critères",
+   "objectif": "Produire une liste qui se met à jour seule à partir de plusieurs conditions",
+   "explication": "**FILTRE(tableau; condition; [si_vide])** renvoie toutes les lignes (ou valeurs) qui respectent la condition et les **déverse** automatiquement dans les cellules voisines. Les conditions se combinent comme dans SOMMEPROD : `*` pour ET, `+` pour OU. Le troisième argument évite l'erreur `#VALEUR!` quand aucune ligne ne correspond.\n\nFILTRE s'emboîte dans d'autres fonctions : `=SOMME(FILTRE(...))` totalise la sélection sans colonne intermédiaire. Dans une coopérative, on affiche ainsi en direct les grosses ventes d'une ville. La plage de déversement doit rester libre, sinon Excel signale l'erreur `#DEVERSER!`.",
+   "code_exemple": "=FILTRE(Ventes!K2:K201; (Ventes!F2:F201=\"Bouaké\")*(Ventes!K2:K201>=15000); \"Aucun\")",
+   "question_reflexion": "Que se passe-t-il si une cellule située dans la zone de déversement d'une formule FILTRE n'est pas vide ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient 200 ventes (ville en F, montant en K). Dans la feuille Liste, saisissez en A2 une formule FILTRE qui affiche les montants (colonne K) des ventes de Bouaké dont le montant est supérieur ou égal à 15000 (valeur de remplacement « Aucun »). En C2, calculez le total de cette sélection avec SOMME et FILTRE.",
+    "indice": "Condition : (Ventes!F2:F201=\"Bouaké\")*(Ventes!K2:K201>=15000). Pour C2, reprenez la même formule dans SOMME(...).",
+    "solution_attendue": "A2 déverse les montants retenus ; C2 donne leur somme",
+    "mots_cles": [
+     "FILTRE",
+     "déversement",
+     "matrice dynamique"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Liste",
+       "cellules": {
+        "A1": "Montants retenus",
+        "C1": "Total"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 200
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Liste",
+      "plage": "A2:A12",
+      "valeurs": [
+       142004,
+       17138,
+       22488,
+       24545,
+       298886,
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     },
+     {
+      "feuille": "Liste",
+      "cellule": "A2",
+      "formule": "FILTER\\("
+     },
+     {
+      "feuille": "Liste",
+      "cellule": "C2",
+      "valeur": 505061,
+      "formule": "SUM\\(.*FILTER\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Liste": {
+       "A2": "=FILTRE(Ventes!K2:K201;(Ventes!F2:F201=\"Bouaké\")*(Ventes!K2:K201>=15000);\"Aucun\")",
+       "C2": "=SOMME(FILTRE(Ventes!K2:K201;(Ventes!F2:F201=\"Bouaké\")*(Ventes!K2:K201>=15000);\"Aucun\"))"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_3",
+   "titre": "UNIQUE, TRIERPAR et PRENDRE : classements dynamiques",
+   "objectif": "Construire un classement des meilleurs éléments avec des matrices dynamiques",
+   "explication": "**TRIERPAR(tableau; critère; ordre)** trie une liste d'après les valeurs d'une autre colonne (ordre `-1` pour décroissant). **PRENDRE(tableau; n)** garde les n premières lignes. **UNIQUE** dédoublonne. Ensemble, ces fonctions fabriquent un « top N » qui se recalcule dès que les données changent : `=PRENDRE(TRIERPAR(A2:A7; B2:B7; -1); 3)`.\n\nContrairement à un tri manuel, la liste reste vivante et ne détruit pas les données sources. Pour les exportations ivoiriennes, on obtient ainsi les trois premières filières par tonnage. Ces fonctions nécessitent Excel 365 ou Excel 2021.",
+   "code_exemple": "=PRENDRE(TRIERPAR(A2:A7; B2:B7; -1); 3)",
+   "question_reflexion": "Quel avantage un top 3 construit par formule présente-t-il sur un tri manuel suivi d'une sélection des trois premières lignes ?",
+   "exercice": {
+    "enonce": "A2:A7 liste six produits d'exportation et B2:B7 leurs tonnages. En D2, saisissez une seule formule qui affiche les trois produits ayant les plus gros tonnages, du plus grand au plus petit (TRIERPAR puis PRENDRE).",
+    "indice": "TRIERPAR(A2:A7;B2:B7;-1) trie les produits par tonnage décroissant ; enveloppez-le dans PRENDRE(...;3).",
+    "solution_attendue": "D2:D4 = Cacao, Anacarde, Hévéa",
+    "mots_cles": [
+     "TRIERPAR",
+     "PRENDRE",
+     "top N"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Tonnes",
+        "D1": "Top 3",
+        "A2": "Café",
+        "B2": 98000,
+        "A3": "Cacao",
+        "B3": 2100000,
+        "A4": "Anacarde",
+        "B4": 850000,
+        "A5": "Hévéa",
+        "B5": 720000,
+        "A6": "Coton",
+        "B6": 310000,
+        "A7": "Banane",
+        "B7": 380000
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "plage": "D2:D4",
+      "valeurs": [
+       "Cacao",
+       "Anacarde",
+       "Hévéa"
+      ]
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "D2",
+      "formule": "TAKE\\(.*SORTBY\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Synthèse": {
+       "D2": "=PRENDRE(TRIERPAR(A2:A7;B2:B7;-1);3)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_4",
+   "titre": "Formules imbriquées : SI, ET, RECHERCHEX et SIERREUR",
+   "objectif": "Combiner plusieurs fonctions dans une même formule lisible et robuste",
+   "explication": "Une formule imbriquée place une fonction à l'intérieur d'une autre. La méthode : décomposer le problème, écrire chaque brique dans une cellule d'essai, puis les assembler de l'intérieur vers l'extérieur. Ici : **RECHERCHEX** retrouve le prix du grade, **SI(ET(...))** applique une prime, **SIERREUR** attrape un grade inconnu.\n\nExemple : `=SIERREUR(SI(ET(B2>=50;C2=\"A\");1,1;1)*B2*RECHERCHEX(C2;$F$2:$F$4;$G$2:$G$4);\"Grade inconnu\")`. Une prime de 10 % est accordée aux producteurs de grade A livrant au moins 50 tonnes. Les références absolues protègent la grille lors de la recopie. Évitez plus de trois niveaux : au-delà, utilisez des colonnes intermédiaires.",
+   "code_exemple": "=SIERREUR(SI(ET(B2>=50;C2=\"A\");1,1;1)*B2*RECHERCHEX(C2;$F$2:$F$4;$G$2:$G$4);\"Grade inconnu\")",
+   "question_reflexion": "À partir de quel niveau d'imbrication vaut-il mieux découper une formule en colonnes intermédiaires, et pourquoi ?",
+   "exercice": {
+    "enonce": "A2:C6 liste cinq producteurs (nom, tonnes livrées, grade). La grille des prix par grade est en F2:G4. En D2, écrivez une formule (à recopier jusqu'en D6) qui calcule tonnes x prix du grade (RECHERCHEX), majoré de 10 % si le grade est A et les tonnes supérieures ou égales à 50, et qui affiche « Grade inconnu » si le grade n'existe pas dans la grille (SIERREUR). Utilisez des références absolues pour la grille.",
+    "indice": "SIERREUR( SI(ET(...);1,1;1) * B2 * RECHERCHEX(C2;$F$2:$F$4;$G$2:$G$4) ; \"Grade inconnu\" ), puis recopiez vers le bas.",
+    "solution_attendue": "D2 = 66 000 (60 x 1000 x 1,1) ; le grade D donne « Grade inconnu »",
+    "mots_cles": [
+     "SI",
+     "ET",
+     "RECHERCHEX",
+     "SIERREUR"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Producteur",
+        "B1": "Tonnes",
+        "C1": "Grade",
+        "D1": "Montant",
+        "F1": "Grade",
+        "G1": "Prix (F/kg)",
+        "A2": "Kouassi",
+        "B2": 60,
+        "C2": "A",
+        "A3": "Traoré",
+        "B3": 30,
+        "C3": "A",
+        "A4": "Koné",
+        "B4": 80,
+        "C4": "B",
+        "A5": "Yao",
+        "B5": 45,
+        "C5": "D",
+        "A6": "Bamba",
+        "B6": 55,
+        "C6": "C",
+        "F2": "A",
+        "G2": 1000,
+        "F3": "B",
+        "G3": 900,
+        "F4": "C",
+        "G4": 800
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "plage": "D2:D6",
+      "valeurs": [
+       66000,
+       30000,
+       72000,
+       "Grade inconnu",
+       44000
+      ]
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "D2",
+      "formule": "IFERROR\\(.*IF\\(.*AND\\(.*XLOOKUP\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Synthèse": {
+       "D2": "=SIERREUR(SI(ET(B2>=50;C2=\"A\");1,1;1)*B2*RECHERCHEX(C2;$F$2:$F$4;$G$2:$G$4);\"Grade inconnu\")",
+       "D3": "=SIERREUR(SI(ET(B3>=50;C3=\"A\");1,1;1)*B3*RECHERCHEX(C3;$F$2:$F$4;$G$2:$G$4);\"Grade inconnu\")",
+       "D4": "=SIERREUR(SI(ET(B4>=50;C4=\"A\");1,1;1)*B4*RECHERCHEX(C4;$F$2:$F$4;$G$2:$G$4);\"Grade inconnu\")",
+       "D5": "=SIERREUR(SI(ET(B5>=50;C5=\"A\");1,1;1)*B5*RECHERCHEX(C5;$F$2:$F$4;$G$2:$G$4);\"Grade inconnu\")",
+       "D6": "=SIERREUR(SI(ET(B6>=50;C6=\"A\");1,1;1)*B6*RECHERCHEX(C6;$F$2:$F$4;$G$2:$G$4);\"Grade inconnu\")"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_5",
+   "titre": "INDIRECT et DECALER : références construites et plages dynamiques",
+   "objectif": "Construire une référence à partir de texte et définir une plage de taille variable",
+   "explication": "**INDIRECT(texte)** transforme un texte en référence : `=INDIRECT(\"'\"&A2&\"'!B2\")` lit la cellule B2 de la feuille dont le nom figure en A2. Idéal pour consolider des feuilles mensuelles identiques. **DECALER(départ; lignes; colonnes; hauteur; largeur)** renvoie une plage décalée et redimensionnable : `=SOMME(DECALER(B1;1;0;E2;1))` additionne les E2 premières valeurs sous B1.\n\nCes deux fonctions sont dites **volatiles** : elles se recalculent à chaque modification du classeur et ralentissent les gros fichiers. Préférez INDEX quand une référence fixe suffit. Les noms de feuilles contenant des espaces ou des accents doivent être entourés d'apostrophes.",
+   "code_exemple": "=INDIRECT(\"'\"&A2&\"'!B2\")\n=SOMME(DECALER(B1;1;0;E2;1))",
+   "question_reflexion": "Pourquoi INDIRECT et DECALER peuvent-elles ralentir un classeur volumineux, et par quelle fonction les remplace-t-on souvent ?",
+   "exercice": {
+    "enonce": "Les feuilles Janvier, Février et Mars contiennent chacune le chiffre d'affaires du mois en B2. Dans la feuille Bilan, A2:A4 donne les noms des trois feuilles. En B2:B4, récupérez le chiffre d'affaires de chaque mois avec INDIRECT (à partir du nom en colonne A). En E2 se trouve un nombre de mois n ; en F2, calculez avec DECALER et SOMME le cumul des n premiers mois de B2:B4.",
+    "indice": "B2 : =INDIRECT(\"'\"&A2&\"'!B2\"). F2 : =SOMME(DECALER(B1;1;0;E2;1)).",
+    "solution_attendue": "B2:B4 = 1 200 000 ; 1 350 000 ; 1 500 000 ; F2 = 2 550 000",
+    "mots_cles": [
+     "INDIRECT",
+     "DECALER",
+     "volatile"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Bilan",
+       "cellules": {
+        "A1": "Mois",
+        "B1": "CA",
+        "E1": "n mois",
+        "F1": "Cumul",
+        "A2": "Janvier",
+        "A3": "Février",
+        "A4": "Mars",
+        "E2": 2
+       }
+      },
+      {
+       "nom": "Janvier",
+       "cellules": {
+        "A2": "CA",
+        "B2": 1200000
+       }
+      },
+      {
+       "nom": "Février",
+       "cellules": {
+        "A2": "CA",
+        "B2": 1350000
+       }
+      },
+      {
+       "nom": "Mars",
+       "cellules": {
+        "A2": "CA",
+        "B2": 1500000
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "feuille": "Bilan",
+      "plage": "B2:B4",
+      "valeurs": [
+       1200000,
+       1350000,
+       1500000
+      ]
+     },
+     {
+      "feuille": "Bilan",
+      "cellule": "B2",
+      "formule": "INDIRECT\\("
+     },
+     {
+      "feuille": "Bilan",
+      "cellule": "F2",
+      "valeur": 2550000,
+      "formule": "OFFSET\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Bilan": {
+       "B2": "=INDIRECT(\"'\"&A2&\"'!B2\")",
+       "B3": "=INDIRECT(\"'\"&A3&\"'!B2\")",
+       "B4": "=INDIRECT(\"'\"&A4&\"'!B2\")",
+       "F2": "=SOMME(DECALER(B1;1;0;E2;1))"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_6",
+   "titre": "Recherches combinées : INDEX/EQUIV à plusieurs critères",
+   "objectif": "Retrouver une valeur à partir de deux critères simultanés",
+   "explication": "RECHERCHEV ne gère qu'un seul critère. Pour en utiliser deux, on construit un tableau de 1 et de 0 : `=INDEX(plage_résultat; EQUIV(1; (plage1=critère1)*(plage2=critère2); 0))`. EQUIV cherche la première ligne où les deux conditions sont vraies à la fois. Dans les versions récentes d'Excel, la formule fonctionne sans validation matricielle.\n\nVariante moderne : **concaténer** les colonnes avec `&` dans RECHERCHEX : `=RECHERCHEX(A2&B2; plage1&plage2; plage_résultat)`. Pour un registre de ventes, on retrouve ainsi le montant de la première vente d'un produit donné dans une ville donnée, ce que ni RECHERCHEV ni RECHERCHEX simple ne permettent.",
+   "code_exemple": "=INDEX(Ventes!K2:K501; EQUIV(1; (Ventes!C2:C501=A2)*(Ventes!F2:F501=B2); 0))",
+   "question_reflexion": "Que renvoie EQUIV quand plusieurs lignes satisfont les deux critères, et comment obtenir la dernière correspondance ?",
+   "exercice": {
+    "enonce": "Dans Synthèse, A2 contient un produit et B2 une ville. En C2, retrouvez avec INDEX et EQUIV (critères multiples) le montant (colonne K de Ventes, 500 lignes) de la première vente de ce produit dans cette ville. En D2, obtenez le même résultat avec RECHERCHEX en concaténant les colonnes C et F.",
+    "indice": "Pour C2, le deuxième argument de EQUIV est le produit de deux comparaisons. Pour D2, A2&B2 est la valeur cherchée et Ventes!C2:C501&Ventes!F2:F501 la plage de recherche.",
+    "solution_attendue": "C2 = D2 = montant de la première ligne qui correspond",
+    "mots_cles": [
+     "INDEX",
+     "EQUIV",
+     "RECHERCHEX",
+     "critères multiples"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Ville",
+        "C1": "INDEX/EQUIV",
+        "D1": "RECHERCHEX",
+        "A2": "Riz importé",
+        "B2": "Daloa"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 500
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "cellule": "C2",
+      "valeur": 6566,
+      "formule": "INDEX\\(.*MATCH\\("
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "D2",
+      "valeur": 6566,
+      "formule": "XLOOKUP\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Synthèse": {
+       "C2": "=INDEX(Ventes!K2:K501;EQUIV(1;(Ventes!C2:C501=A2)*(Ventes!F2:F501=B2);0))",
+       "D2": "=RECHERCHEX(A2&B2;Ventes!C2:C501&Ventes!F2:F501;Ventes!K2:K501)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_7",
+   "titre": "Tableau croisé dynamique multi-niveaux",
+   "objectif": "Croiser deux dimensions dans un TCD et comprendre la hiérarchie de champs",
+   "explication": "Un TCD peut empiler **plusieurs champs en lignes** (par exemple Ville puis Catégorie) : Excel crée alors des niveaux repliables avec sous-totaux. On peut aussi placer un champ en **colonnes** pour croiser deux dimensions. Les options clés : fonction de synthèse (somme, moyenne, nombre), « afficher les valeurs en % du total », regroupement des dates par mois ou année, segments et chronologies pour filtrer visuellement.\n\nLes niveaux multiples s'obtiennent en glissant deux champs dans la zone Lignes ; l'éditeur de cette plateforme gère un champ en lignes et un champ en colonnes, ce qui suffit à croiser le montant des ventes par ville et par canal. Pensez à actualiser le TCD après toute modification de la source.",
+   "code_exemple": "TCD : Lignes = ville ; Colonnes = canal ; Valeurs = Somme de montant",
+   "question_reflexion": "Quand faut-il préférer un TCD à une formule SOMME.SI.ENS pour produire un tableau de synthèse ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient 500 lignes (A1:K501). Créez un tableau croisé dynamique qui affiche en lignes la ville, en colonnes le canal de vente et, en valeurs, la somme des montants.",
+    "indice": "Insertion > Tableau croisé dynamique, plage A1:K501 ; ville dans Lignes, canal dans Colonnes, montant dans Valeurs.",
+    "solution_attendue": "TCD ville x canal avec somme des montants",
+    "mots_cles": [
+     "TCD",
+     "lignes",
+     "colonnes",
+     "niveaux"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Résumé",
+       "cellules": {
+        "A1": "Analyse des ventes"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 500
+     }
+    },
+    "verif": [
+     {
+      "type": "tcd",
+      "lignes": "ville",
+      "colonnes": "canal",
+      "valeur": "montant"
+     }
+    ],
+    "solution": {
+     "actions": [
+      {
+       "type": "tcd",
+       "feuille": "Ventes",
+       "plage": "A1:K501",
+       "lignes": "ville",
+       "colonnes": "canal",
+       "valeur": "montant",
+       "agg": "sum"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_av_8",
+   "titre": "Tableau de bord : indicateurs, tableau de synthèse et graphique",
+   "objectif": "Assembler des indicateurs clés, un tableau par canal, un graphique et une alerte visuelle",
+   "explication": "Un bon tableau de bord tient sur un écran : **3 à 5 indicateurs** (chiffre d'affaires, nombre de ventes, panier moyen), un **tableau** de répartition et un **graphique** adapté (secteurs pour des parts, colonnes pour comparer, courbe pour une évolution). Tous les chiffres sont des formules liées aux données sources, jamais des valeurs tapées.\n\nAjoutez une **mise en forme conditionnelle** pour signaler les valeurs critiques. Titres explicites, unités, couleurs sobres : le lecteur doit comprendre en cinq secondes. Dans la pratique, on place le tableau de bord sur sa propre feuille, alimentée par un TCD ou des SOMME.SI.ENS, et on masque les calculs intermédiaires.",
+   "code_exemple": "=SOMME(Ventes!K2:K501)\n=B1/B2\n=SOMME.SI(Ventes!G2:G501;A6;Ventes!K2:K501)",
+   "question_reflexion": "Quels indicateurs retiendriez-vous pour le directeur commercial d'une société de distribution, et pourquoi pas davantage ?",
+   "exercice": {
+    "enonce": "Dans la feuille Tableau, calculez en B1 le chiffre d'affaires total (somme de Ventes!K2:K501), en B2 le nombre de ventes (NBVAL des identifiants A2:A501) et en B3 le panier moyen (B1/B2). Complétez B6:B9 avec SOMME.SI : montant par canal (canal en A6:A9, colonne G de Ventes). Insérez un graphique en secteurs de A5:B9 et appliquez une mise en forme conditionnelle « supérieur à » sur B6:B9.",
+    "indice": "B2 : =NBVAL(Ventes!A2:A501) ; B6 : =SOMME.SI(Ventes!$G$2:$G$501;A6;Ventes!$K$2:$K$501). Graphique : Insertion > Secteurs ; Accueil > Mise en forme conditionnelle.",
+    "solution_attendue": "B1 = 12 566 038 ; B2 = 500 ; B3 = 25 132,08",
+    "mots_cles": [
+     "tableau de bord",
+     "indicateurs",
+     "graphique",
+     "mise en forme conditionnelle"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Tableau",
+       "cellules": {
+        "A1": "CA total",
+        "A2": "Nb ventes",
+        "A3": "Panier moyen",
+        "A5": "Canal",
+        "B5": "Montant",
+        "A6": "Boutique",
+        "A7": "En ligne",
+        "A8": "Grossiste",
+        "A9": "Marché"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 500
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Tableau",
+      "cellule": "B1",
+      "valeur": 12566038,
+      "formule": "SUM\\("
+     },
+     {
+      "feuille": "Tableau",
+      "cellule": "B2",
+      "valeur": 500,
+      "formule": "COUNTA\\("
+     },
+     {
+      "feuille": "Tableau",
+      "cellule": "B3",
+      "valeur": 25132.076,
+      "tol": 0.01,
+      "formule": "B1/B2"
+     },
+     {
+      "feuille": "Tableau",
+      "plage": "B6:B9",
+      "valeurs": [
+       5103875,
+       1282304,
+       3088869,
+       3090990
+      ]
+     },
+     {
+      "feuille": "Tableau",
+      "cellule": "B6",
+      "formule": "SUMIF\\("
+     },
+     {
+      "type": "graphique",
+      "genre": "pie",
+      "feuille": "Tableau"
+     },
+     {
+      "type": "cf",
+      "regle": "gt",
+      "feuille": "Tableau"
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Tableau": {
+       "B1": "=SOMME(Ventes!K2:K501)",
+       "B2": "=NBVAL(Ventes!A2:A501)",
+       "B3": "=B1/B2",
+       "B6": "=SOMME.SI(Ventes!$G$2:$G$501;A6;Ventes!$K$2:$K$501)",
+       "B7": "=SOMME.SI(Ventes!$G$2:$G$501;A7;Ventes!$K$2:$K$501)",
+       "B8": "=SOMME.SI(Ventes!$G$2:$G$501;A8;Ventes!$K$2:$K$501)",
+       "B9": "=SOMME.SI(Ventes!$G$2:$G$501;A9;Ventes!$K$2:$K$501)"
+      }
+     },
+     "actions": [
+      {
+       "type": "graphique",
+       "feuille": "Tableau",
+       "plage": "A5:B9",
+       "genre": "pie",
+       "titre": "Ventes par canal"
+      },
+      {
+       "type": "cf",
+       "feuille": "Tableau",
+       "plage": "B6:B9",
+       "regle": "gt",
+       "v1": 1500000
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_av_9",
+   "titre": "Scénarios et analyse de sensibilité",
+   "objectif": "Faire varier les hypothèses d'un modèle et mesurer leur effet sur le résultat",
+   "explication": "Un **scénario** regroupe un jeu d'hypothèses (pessimiste, base, optimiste). On les stocke dans un tableau et on sélectionne le scénario actif avec une liste déroulante et `=INDEX(plage; EQUIV(choix; en-têtes; 0))` : tout le modèle suit automatiquement. Le Gestionnaire de scénarios d'Excel produit des rapports comparatifs mais l'approche par formules est plus transparente.\n\nL'**analyse de sensibilité** croise deux hypothèses dans une grille : `=($A14-$B$7)*B$13` utilise des **références mixtes** (colonne ou ligne figée) pour recopier une seule formule sur toute la grille. On voit alors comment le bénéfice d'un exportateur varie quand le prix et le volume changent ensemble. La commande Table de données d'Excel fait la même chose.",
+   "code_exemple": "=INDEX(B4:D4; EQUIV(B1; B3:D3; 0))\n=($A14-$B$7)*B$13",
+   "question_reflexion": "Quelle différence faites-vous entre une analyse de scénarios et une analyse de sensibilité ?",
+   "exercice": {
+    "enonce": "Dans Modèle, B1 contient le scénario choisi (Optimiste), B3:D3 les noms des scénarios et B4:D4 le prix du kilo. En B9, retrouvez le prix du scénario choisi avec INDEX et EQUIV. En B10, calculez le résultat (prix retenu - coût unitaire B7) x volume B6. Dans la grille B14:D16 (volumes en B13:D13, prix en A14:A16), saisissez en B14 une formule à références mixtes qui calcule le résultat pour chaque couple prix/volume, puis recopiez-la sur toute la grille.",
+    "indice": "B14 : =($A14-$B$7)*B$13, à recopier vers la droite et vers le bas.",
+    "solution_attendue": "B9 = 1150 ; B10 = 22 500 000",
+    "mots_cles": [
+     "scénarios",
+     "sensibilité",
+     "références mixtes",
+     "INDEX"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Modèle",
+       "cellules": {
+        "A1": "Scénario choisi",
+        "B1": "Optimiste",
+        "A3": "Scénario",
+        "B3": "Pessimiste",
+        "C3": "Base",
+        "D3": "Optimiste",
+        "A4": "Prix du kg",
+        "B4": 900,
+        "C4": 1000,
+        "D4": 1150,
+        "A6": "Volume (kg)",
+        "B6": 50000,
+        "A7": "Coût unitaire",
+        "B7": 700,
+        "A9": "Prix retenu",
+        "A10": "Résultat",
+        "A13": "Prix \\ Volume",
+        "B13": 40000,
+        "C13": 50000,
+        "D13": 60000,
+        "A14": 900,
+        "A15": 1000,
+        "A16": 1100
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "feuille": "Modèle",
+      "cellule": "B9",
+      "valeur": 1150,
+      "formule": "INDEX\\(.*MATCH\\("
+     },
+     {
+      "feuille": "Modèle",
+      "cellule": "B10",
+      "valeur": 22500000
+     },
+     {
+      "feuille": "Modèle",
+      "cellule": "B14",
+      "formule": "A14-B7\\)\\*B13"
+     },
+     {
+      "feuille": "Modèle",
+      "plage": "B14:D16",
+      "valeurs": [
+       8000000,
+       10000000,
+       12000000,
+       12000000,
+       15000000,
+       18000000,
+       16000000,
+       20000000,
+       24000000
+      ]
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Modèle": {
+       "B9": "=INDEX(B4:D4;EQUIV(B1;B3:D3;0))",
+       "B10": "=(B9-B7)*B6",
+       "B14": "=($A14-$B$7)*B$13",
+       "C14": "=($A14-$B$7)*C$13",
+       "D14": "=($A14-$B$7)*D$13",
+       "B15": "=($A15-$B$7)*B$13",
+       "C15": "=($A15-$B$7)*C$13",
+       "D15": "=($A15-$B$7)*D$13",
+       "B16": "=($A16-$B$7)*B$13",
+       "C16": "=($A16-$B$7)*C$13",
+       "D16": "=($A16-$B$7)*D$13"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_10",
+   "titre": "Modélisation financière : VAN, TRI et délai de récupération",
+   "objectif": "Évaluer la rentabilité d'un projet d'investissement avec des flux actualisés",
+   "explication": "Évaluer un projet, c'est comparer un investissement initial à des flux futurs **actualisés**. **VAN(taux; flux1:fluxN)** actualise les flux de la période 1 à N : on y ajoute l'investissement initial (négatif, période 0) car Excel suppose que le premier flux arrive à la fin de la première période. **TRI(plage)** renvoie le taux qui annule la VAN. Un projet est acceptable si VAN > 0 ou si TRI > coût du capital.\n\nLe **délai de récupération** se lit sur le cumul des flux : on compte le nombre d'années où le cumul reste négatif. Exemple : une unité de transformation d'anacarde à Korhogo nécessite 60 millions de FCFA et rapporte cinq flux annuels croissants. Isolez toujours les hypothèses (taux, montants) dans des cellules à part.",
+   "code_exemple": "=VAN(B1; B3:B7) + B2\n=TRI(B2:B7)\n=NB.SI(C2:C7; \"<0\")",
+   "question_reflexion": "Pourquoi un projet peut-il avoir une VAN positive à 8 % mais négative à 15 % ?",
+   "exercice": {
+    "enonce": "Dans la feuille Projet, B1 = taux d'actualisation (10 %), B2 = investissement initial (-60 000 000) et B3:B7 = flux des années 1 à 5. En B9, calculez la VAN avec la fonction VAN en y ajoutant l'investissement. En B10, calculez le TRI de B2:B7. En C2:C7, calculez le cumul des flux (C2 = B2, puis C3 = C2+B3 ...). En B11, calculez le délai de récupération en années en comptant les cumuls négatifs avec NB.SI.",
+    "indice": "VAN : =VAN(B1;B3:B7)+B2 ; TRI : =TRI(B2:B7) ; cumul : =C2+B3 ; délai : =NB.SI(C2:C7;\"<0\").",
+    "solution_attendue": "Projet rentable : VAN positive, TRI supérieur à 10 %",
+    "mots_cles": [
+     "VAN",
+     "TRI",
+     "flux actualisés",
+     "cumul"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Projet",
+       "cellules": {
+        "A1": "Taux",
+        "B1": 0.1,
+        "A2": "Année 0",
+        "B2": -60000000,
+        "A3": "Année 1",
+        "B3": 12000000,
+        "A4": "Année 2",
+        "B4": 18000000,
+        "A5": "Année 3",
+        "B5": 22000000,
+        "A6": "Année 4",
+        "B6": 25000000,
+        "A7": "Année 5",
+        "B7": 28000000,
+        "A9": "VAN",
+        "A10": "TRI",
+        "A11": "Délai (années)",
+        "C1": "Cumul"
+       },
+       "fmt": {
+        "B1": "pct"
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "feuille": "Projet",
+      "cellule": "B9",
+      "valeur": 16775183.01655996,
+      "tol": 1,
+      "formule": "NPV\\("
+     },
+     {
+      "feuille": "Projet",
+      "cellule": "B10",
+      "valeur": 0.1903266,
+      "tol": 0.0001,
+      "formule": "IRR\\("
+     },
+     {
+      "feuille": "Projet",
+      "plage": "C2:C7",
+      "valeurs": [
+       -60000000,
+       -48000000,
+       -30000000,
+       -8000000,
+       17000000,
+       45000000
+      ]
+     },
+     {
+      "feuille": "Projet",
+      "cellule": "B11",
+      "valeur": 4,
+      "formule": "COUNTIF\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Projet": {
+       "B9": "=VAN(B1;B3:B7)+B2",
+       "B10": "=TRI(B2:B7)",
+       "C2": "=B2",
+       "C3": "=C2+B3",
+       "C4": "=C3+B4",
+       "C5": "=C4+B5",
+       "C6": "=C5+B6",
+       "C7": "=C6+B7",
+       "B11": "=NB.SI(C2:C7;\"<0\")"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_11",
+   "titre": "Nettoyer et contrôler une grande base (plusieurs milliers de lignes)",
+   "objectif": "Auditer une base volumineuse : valeurs manquantes, modalités distinctes, statistiques robustes",
+   "explication": "Avant toute analyse, on **audite** la base. Pour 3 000 ménages enquêtés : combien de cellules vides (`NB.VIDE`) ? combien de modalités distinctes (`NBVAL(UNIQUE(...))`) pour repérer des variantes d'écriture ? quelle médiane, moins sensible aux valeurs extrêmes que la moyenne ? Les fonctions statistiques ignorent les cellules vides, mais un texte tapé à la place d'un nombre fausse silencieusement les calculs.\n\nBonnes pratiques : travailler sur une copie, nettoyer le texte avec SUPPRESPACE et NOMPROPRE, convertir avec CNUM, supprimer les doublons, ne jamais effacer une ligne sans trace. Les critères `\"<>\"` (non vide) et `\"\"` (vide) de MOYENNE.SI.ENS permettent d'écarter les lignes incomplètes. Pour de très gros volumes (plus de 100 000 lignes), Power Query est plus adapté.",
+   "code_exemple": "=NB.VIDE(Menages!E2:E3001)\n=NBVAL(UNIQUE(Menages!B2:B3001))\n=MOYENNE.SI.ENS(Menages!I2:I3001; Menages!C2:C3001; \"Urbain\"; Menages!E2:E3001; \"<>\")",
+   "question_reflexion": "Pourquoi la médiane est-elle préférable à la moyenne pour résumer un revenu mensuel ?",
+   "exercice": {
+    "enonce": "La feuille Menages contient 3 000 ménages (région en B, milieu en C, âge du chef en E, revenu mensuel en I). Dans Contrôle, calculez : B1 le nombre de cellules vides de la colonne E (NB.VIDE), B2 la médiane de l'âge du chef (MEDIANE), B3 le nombre de régions distinctes (NBVAL et UNIQUE) et B4 le revenu mensuel moyen des ménages urbains dont l'âge est renseigné (MOYENNE.SI.ENS).",
+    "indice": "Plage E2:E3001 pour l'âge ; critère de non-vide : \"<>\". Pour B3, NBVAL(UNIQUE(Menages!B2:B3001)).",
+    "solution_attendue": "B1 = 74 valeurs manquantes",
+    "mots_cles": [
+     "NB.VIDE",
+     "MEDIANE",
+     "UNIQUE",
+     "qualité des données"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Contrôle",
+       "cellules": {
+        "A1": "Âges manquants",
+        "A2": "Âge médian",
+        "A3": "Nombre de régions",
+        "A4": "Revenu moyen urbain"
+       }
+      }
+     ],
+     "donnees": {
+      "fichier": "menages",
+      "feuille": "Menages",
+      "lignes": 3000
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Contrôle",
+      "cellule": "B1",
+      "valeur": 74,
+      "formule": "COUNTBLANK\\("
+     },
+     {
+      "feuille": "Contrôle",
+      "cellule": "B2",
+      "valeur": 44,
+      "formule": "MEDIAN\\("
+     },
+     {
+      "feuille": "Contrôle",
+      "cellule": "B3",
+      "valeur": 12,
+      "formule": "COUNTA\\(.*UNIQUE\\("
+     },
+     {
+      "feuille": "Contrôle",
+      "cellule": "B4",
+      "valeur": 240618.98470097,
+      "tol": 0.01,
+      "formule": "AVERAGEIFS\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Contrôle": {
+       "B1": "=NB.VIDE(Menages!E2:E3001)",
+       "B2": "=MEDIANE(Menages!E2:E3001)",
+       "B3": "=NBVAL(UNIQUE(Menages!B2:B3001))",
+       "B4": "=MOYENNE.SI.ENS(Menages!I2:I3001;Menages!C2:C3001;\"Urbain\";Menages!E2:E3001;\"<>\")"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_12",
+   "titre": "Power Query et Power Pivot : importer, transformer, modéliser",
+   "objectif": "Comprendre le rôle de Power Query et Power Pivot et reproduire leur logique de jointure avec des formules",
+   "explication": "**Power Query** (Données > Obtenir des données) importe des fichiers CSV, bases SQL ou pages web, puis applique des **étapes de transformation enregistrées** : filtrer, scinder une colonne, changer les types, fusionner deux tables, dépivoter. Un clic sur Actualiser rejoue toutes les étapes sur les nouvelles données. **Power Pivot** charge plusieurs tables dans un **modèle de données**, les relie (clé produit, clé client) et calcule des mesures en langage **DAX**, comme `Marge := SUM(Ventes[Montant]) - SUM(Ventes[Coût])`.\n\nCes deux outils ne sont pas disponibles dans l'éditeur de cette plateforme ; vous les utiliserez dans Excel de bureau. Le principe de jointure se reproduit toutefois avec une recherche : on rapatrie le coût unitaire d'une table Produits vers une table Commandes, comme le ferait une relation dans le modèle.",
+   "code_exemple": "Power Query : Source > Filtrer les lignes > Fusionner les requêtes > Charger\nPower Pivot : mesure DAX Marge := SUM(Commandes[Marge])\nSimulation : =RECHERCHEX(A2; Produits!A2:A5; Produits!B2:B5)",
+   "question_reflexion": "Dans quels cas préférez-vous Power Query à une série de formules et de copier-coller manuels ?",
+   "exercice": {
+    "enonce": "La feuille Commandes liste des commandes (produit en A, quantité en B, prix de vente unitaire en C) et la feuille Produits donne le coût unitaire de chaque produit (A2:B5). Dans Commandes, calculez en D2:D5 la marge de chaque ligne = quantité x (prix - coût unitaire), en retrouvant le coût avec RECHERCHEX (jointure), puis en D6 la marge totale avec SOMME.",
+    "indice": "D2 : =B2*(C2-RECHERCHEX(A2;Produits!$A$2:$A$5;Produits!$B$2:$B$5)), à recopier ; D6 : =SOMME(D2:D5).",
+    "solution_attendue": "D2:D5 = 90 000 ; 100 000 ; 105 000 ; 45 000 ; D6 = 340 000",
+    "mots_cles": [
+     "Power Query",
+     "Power Pivot",
+     "jointure",
+     "modèle de données"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Commandes",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Quantité",
+        "C1": "Prix unitaire",
+        "D1": "Marge",
+        "A2": "Cacao",
+        "B2": 300,
+        "C2": 1500,
+        "A3": "Anacarde",
+        "B3": 200,
+        "C3": 1000,
+        "A4": "Café",
+        "B4": 150,
+        "C4": 1800,
+        "A5": "Karité",
+        "B5": 100,
+        "C5": 700,
+        "A6": "Total"
+       }
+      },
+      {
+       "nom": "Produits",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Coût unitaire",
+        "A2": "Cacao",
+        "B2": 1200,
+        "A3": "Anacarde",
+        "B3": 500,
+        "A4": "Café",
+        "B4": 1100,
+        "A5": "Karité",
+        "B5": 250
+       }
+      }
+     ]
+    },
+    "verif": [
+     {
+      "feuille": "Commandes",
+      "plage": "D2:D5",
+      "valeurs": [
+       90000,
+       100000,
+       105000,
+       45000
+      ]
+     },
+     {
+      "feuille": "Commandes",
+      "cellule": "D2",
+      "formule": "XLOOKUP\\("
+     },
+     {
+      "feuille": "Commandes",
+      "cellule": "D6",
+      "valeur": 340000,
+      "formule": "SUM\\("
+     }
+    ],
+    "solution": {
+     "cellules": {
+      "Commandes": {
+       "D2": "=B2*(C2-RECHERCHEX(A2;Produits!$A$2:$A$5;Produits!$B$2:$B$5))",
+       "D3": "=B3*(C3-RECHERCHEX(A3;Produits!$A$2:$A$5;Produits!$B$2:$B$5))",
+       "D4": "=B4*(C4-RECHERCHEX(A4;Produits!$A$2:$A$5;Produits!$B$2:$B$5))",
+       "D5": "=B5*(C5-RECHERCHEX(A5;Produits!$A$2:$A$5;Produits!$B$2:$B$5))",
+       "D6": "=SOMME(D2:D5)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "xl_av_13",
+   "titre": "L'éditeur VBA et votre première macro",
+   "objectif": "Ouvrir l'éditeur, créer une procédure Sub et l'exécuter",
+   "explication": "**VBA** (Visual Basic for Applications) est le langage d'automatisation d'Excel. On ouvre l'éditeur avec `Alt + F11` (onglet Développeur), on insère un **module** et on y écrit des procédures. Une **macro** est une procédure `Sub nom()` ... `End Sub`, exécutée avec F5 ou depuis un bouton. Les lignes commençant par une apostrophe sont des **commentaires**.\n\nLe classeur doit être enregistré au format **.xlsm** pour conserver les macros, et Excel demande d'activer le contenu à l'ouverture : n'activez que des fichiers de confiance. Le code `Range(\"A1\").Value = \"texte\"` écrit dans une cellule ; `MsgBox` affiche une fenêtre de message.",
+   "code_exemple": "Sub Bienvenue()\n    Range(\"A1\").Value = \"DataEcon.Ci\"\n    MsgBox \"Bienvenue dans VBA\"\nEnd Sub",
+   "question_reflexion": "Pourquoi un fichier contenant des macros doit-il être enregistré au format .xlsm et pas .xlsx ?",
+   "exercice": {
+    "enonce": "Dans l'éditeur, écrivez une macro nommée Bienvenue qui inscrit « DataEcon.Ci » en A1, « Ma première macro » en A2, puis affiche la fenêtre de message « Bienvenue dans VBA ». Exécutez-la.",
+    "indice": "Sub Bienvenue() ... End Sub ; Range(\"A1\").Value = \"DataEcon.Ci\" ; MsgBox \"...\".",
+    "solution_attendue": "A1 = DataEcon.Ci ; A2 = Ma première macro ; message affiché",
+    "mots_cles": [
+     "VBA",
+     "Sub",
+     "MsgBox",
+     "Range"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Feuil1",
+       "cellules": {}
+      }
+     ],
+     "vba": "Sub Bienvenue()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Feuil1",
+      "cellule": "A1",
+      "valeur": "DataEcon.Ci"
+     },
+     {
+      "feuille": "Feuil1",
+      "cellule": "A2",
+      "valeur": "Ma première macro"
+     },
+     {
+      "type": "vba",
+      "sortie_contient": "Bienvenue dans VBA",
+      "code_contient": [
+       "Sub\\s+Bienvenue",
+       "End Sub",
+       "MsgBox"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Bienvenue()\n    Range(\"A1\").Value = \"DataEcon.Ci\"\n    Range(\"A2\").Value = \"Ma première macro\"\n    MsgBox \"Bienvenue dans VBA\"\nEnd Sub",
+     "executer": "Bienvenue"
+    }
+   }
+  },
+  {
+   "id": "xl_av_14",
+   "titre": "Variables, Dim et types de données",
+   "objectif": "Déclarer des variables typées et les utiliser dans un calcul",
+   "explication": "Une **variable** stocke une valeur en mémoire. On la déclare avec `Dim nom As Type`. Types courants : `Integer` et `Long` (entiers), `Double` (décimaux), `String` (texte), `Boolean` (vrai/faux), `Date`, `Variant` (type libre). Placez `Option Explicit` en tête de module : VBA refuse alors toute variable non déclarée, ce qui évite les fautes de frappe silencieuses.\n\nL'affectation utilise `=` : `tonnes = Range(\"B2\").Value`. Pour un montant en FCFA, préférez `Long` ou `Double` : `Integer` plafonne à 32 767. Choisissez des noms explicites (`prixKg`, `totalLot`) en minuscules-majuscules. Une variable de type objet (`Range`, `Worksheet`) s'affecte avec `Set`.",
+   "code_exemple": "Option Explicit\nSub CalculerLot()\n    Dim tonnes As Double\n    Dim prix As Long\n    tonnes = Range(\"B2\").Value\n    prix = Range(\"B3\").Value\n    Range(\"B4\").Value = tonnes * 1000 * prix\nEnd Sub",
+   "question_reflexion": "Pourquoi la déclaration `Dim n As Integer` provoque-t-elle une erreur quand on y range 40 000 ?",
+   "exercice": {
+    "enonce": "La feuille Lot contient en B2 un tonnage (12,5) et en B3 un prix au kilo (1100 FCFA). Écrivez la macro CalculerLot, avec Option Explicit, qui déclare tonnes (Double), prix (Long), total (Double) et libelle (String), calcule total = tonnes x 1000 x prix en B4 et écrit le libellé « Lot de cacao » en B5.",
+    "indice": "Dim tonnes As Double, etc. ; lisez B2 et B3 avec Range(\"B2\").Value ; écrivez dans B4 et B5.",
+    "solution_attendue": "B4 = 13 750 000 ; B5 = Lot de cacao",
+    "mots_cles": [
+     "Dim",
+     "types",
+     "Option Explicit",
+     "variables"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Lot",
+       "cellules": {
+        "A2": "Tonnes",
+        "B2": 12.5,
+        "A3": "Prix (F/kg)",
+        "B3": 1100,
+        "A4": "Total",
+        "A5": "Libellé"
+       }
+      }
+     ],
+     "vba": "Option Explicit\nSub CalculerLot()\n    ' Déclarez vos variables puis calculez\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Lot",
+      "cellule": "B4",
+      "valeur": 13750000
+     },
+     {
+      "feuille": "Lot",
+      "cellule": "B5",
+      "valeur": "Lot de cacao"
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "Option Explicit",
+       "Dim\\s+tonnes\\s+As\\s+Double",
+       "Dim\\s+prix\\s+As\\s+Long",
+       "Dim\\s+libelle\\s+As\\s+String"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Option Explicit\nSub CalculerLot()\n    Dim tonnes As Double\n    Dim prix As Long\n    Dim total As Double\n    Dim libelle As String\n    tonnes = Range(\"B2\").Value\n    prix = Range(\"B3\").Value\n    total = tonnes * 1000 * prix\n    libelle = \"Lot de cacao\"\n    Range(\"B4\").Value = total\n    Range(\"B5\").Value = libelle\nEnd Sub",
+     "executer": "CalculerLot"
+    }
+   }
+  },
+  {
+   "id": "xl_av_15",
+   "titre": "InputBox et MsgBox : dialoguer avec l'utilisateur",
+   "objectif": "Demander des valeurs à l'utilisateur et lui présenter un résultat",
+   "explication": "**InputBox(invite)** affiche une boîte de saisie et renvoie le texte tapé (une chaîne, même pour un nombre). On convertit avec `Val()`, `CLng()` ou `CDbl()`. **MsgBox(message)** affiche un message ; on concatène texte et variables avec `&`. Si l'utilisateur annule, InputBox renvoie une chaîne vide : prévoyez ce cas.\n\nCes deux fonctions suffisent à fabriquer de petits assistants de saisie : enregistrer une livraison de cacao, demander un seuil, confirmer une opération. Dans cet éditeur, les réponses de la boîte de saisie sont fournies d'avance par l'exercice ; dans Excel, c'est l'utilisateur qui les tape.",
+   "code_exemple": "nom = InputBox(\"Nom du producteur ?\")\nkilos = Val(InputBox(\"Kilos livrés ?\"))\nMsgBox \"Producteur \" & nom & \" : \" & kilos * 1100 & \" FCFA\"",
+   "question_reflexion": "Que renvoie InputBox quand l'utilisateur clique sur Annuler, et comment éviter une erreur dans la suite du code ?",
+   "exercice": {
+    "enonce": "Écrivez la macro Livraison qui demande le nom du producteur puis les kilos livrés (InputBox, avec Val pour le nombre). Elle écrit le nom en A2, les kilos en B2 et le montant à payer en C2 (kilos x 1100), puis affiche « Producteur ... : ... FCFA » avec MsgBox. Les réponses prévues sont « Kouassi » et « 250 ».",
+    "indice": "nom = InputBox(...) ; kilos = Val(InputBox(...)) ; Range(\"C2\").Value = kilos * 1100.",
+    "solution_attendue": "A2 = Kouassi ; B2 = 250 ; C2 = 275 000",
+    "mots_cles": [
+     "InputBox",
+     "MsgBox",
+     "Val",
+     "concaténation"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Livraisons",
+       "cellules": {
+        "A1": "Producteur",
+        "B1": "Kilos",
+        "C1": "Montant"
+       }
+      }
+     ],
+     "vba": "Sub Livraison()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Livraisons",
+      "cellule": "A2",
+      "valeur": "Kouassi"
+     },
+     {
+      "feuille": "Livraisons",
+      "cellule": "B2",
+      "valeur": 250
+     },
+     {
+      "feuille": "Livraisons",
+      "cellule": "C2",
+      "valeur": 275000
+     },
+     {
+      "type": "vba",
+      "sortie_contient": "Producteur Kouassi",
+      "code_contient": [
+       "InputBox",
+       "MsgBox",
+       "Val\\("
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Livraison()\n    Dim nom As String\n    Dim kilos As Double\n    nom = InputBox(\"Nom du producteur ?\")\n    kilos = Val(InputBox(\"Kilos livrés ?\"))\n    Range(\"A2\").Value = nom\n    Range(\"B2\").Value = kilos\n    Range(\"C2\").Value = kilos * 1100\n    MsgBox \"Producteur \" & nom & \" : \" & kilos * 1100 & \" FCFA\"\nEnd Sub",
+     "executer": "Livraison",
+     "entrees": [
+      "Kouassi",
+      "250"
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_av_16",
+   "titre": "If, ElseIf, Else : décider dans le code",
+   "objectif": "Choisir une branche d'exécution selon une ou plusieurs conditions",
+   "explication": "La structure `If condition Then ... ElseIf condition Then ... Else ... End If` exécute le premier bloc dont la condition est vraie. Les conditions utilisent les opérateurs `=`, `<>`, `<`, `>=` et se combinent avec `And`, `Or`, `Not`. L'ordre compte : on teste d'abord le cas le plus exigeant.\n\nExemple : attribuer une mention selon la moyenne d'un étudiant de l'UJLoG. Une forme sur une seule ligne existe (`If x > 0 Then y = 1`) mais le bloc complet est plus lisible. N'oubliez jamais le `End If` du bloc multi-lignes.",
+   "code_exemple": "If note >= 16 Then\n    mention = \"Très bien\"\nElseIf note >= 14 Then\n    mention = \"Bien\"\nElse\n    mention = \"Ajourné\"\nEnd If",
+   "question_reflexion": "Que se passerait-il si l'on testait d'abord `note >= 10` avant `note >= 16` dans la cascade de ElseIf ?",
+   "exercice": {
+    "enonce": "B2 contient la moyenne d'un étudiant. Écrivez la macro Mention qui lit B2 et inscrit en C2 : « Très bien » (16 ou plus), « Bien » (14 ou plus), « Assez bien » (12 ou plus), « Passable » (10 ou plus), « Ajourné » sinon, avec If / ElseIf / Else.",
+    "indice": "Testez du plus grand seuil au plus petit : If note >= 16 Then ... ElseIf note >= 14 Then ... Else ... End If.",
+    "solution_attendue": "B2 = 13,5 donne C2 = Assez bien",
+    "mots_cles": [
+     "If",
+     "ElseIf",
+     "conditions",
+     "mention"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Notes",
+       "cellules": {
+        "A1": "Étudiant",
+        "B1": "Moyenne",
+        "C1": "Mention",
+        "A2": "Aka",
+        "B2": 13.5
+       }
+      }
+     ],
+     "vba": "Sub Mention()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Notes",
+      "cellule": "C2",
+      "valeur": "Assez bien"
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "If\\s+.*Then",
+       "ElseIf",
+       "Else\\b",
+       "End If"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Mention()\n    Dim note As Double\n    Dim m As String\n    note = Range(\"B2\").Value\n    If note >= 16 Then\n        m = \"Très bien\"\n    ElseIf note >= 14 Then\n        m = \"Bien\"\n    ElseIf note >= 12 Then\n        m = \"Assez bien\"\n    ElseIf note >= 10 Then\n        m = \"Passable\"\n    Else\n        m = \"Ajourné\"\n    End If\n    Range(\"C2\").Value = m\nEnd Sub",
+     "executer": "Mention"
+    }
+   }
+  },
+  {
+   "id": "xl_av_17",
+   "titre": "Select Case : aiguiller selon plusieurs valeurs",
+   "objectif": "Remplacer une longue cascade de If par un Select Case lisible",
+   "explication": "**Select Case expression** compare une valeur à une série de cas : `Case \"Abidjan\"`, `Case \"Bouaké\", \"Yamoussoukro\"` (liste), `Case 10 To 19` (intervalle), `Case Is >= 20` (comparaison), `Case Else` (tous les autres). Le premier cas vérifié est exécuté, puis le contrôle sort du bloc.\n\nC'est idéal pour associer un taux ou un libellé à une catégorie : frais de transport selon la ville de livraison, tranche d'imposition selon le revenu. Terminez toujours par `End Select` et prévoyez `Case Else` pour les valeurs imprévues.",
+   "code_exemple": "Select Case ville\n    Case \"Abidjan\"\n        taux = 0.05\n    Case \"Bouaké\", \"Yamoussoukro\"\n        taux = 0.08\n    Case Else\n        taux = 0.15\nEnd Select",
+   "question_reflexion": "Dans quels cas Select Case est-il plus lisible qu'une cascade de ElseIf, et quand ne convient-il pas ?",
+   "exercice": {
+    "enonce": "Écrivez la macro Transport qui demande la ville (InputBox, réponse prévue « Daloa ») et fixe le taux de transport : 5 % pour Abidjan, 8 % pour Bouaké ou Yamoussoukro, 10 % pour Daloa, Man ou Korhogo, 15 % pour toute autre ville (Select Case avec Case Else). Inscrivez la ville en A2, le taux en B2 et les frais en C2 pour une commande de 200 000 FCFA.",
+    "indice": "Case \"Bouaké\", \"Yamoussoukro\" regroupe plusieurs valeurs ; frais = 200000 * taux.",
+    "solution_attendue": "A2 = Daloa ; B2 = 0,1 ; C2 = 20 000",
+    "mots_cles": [
+     "Select Case",
+     "Case Else",
+     "InputBox"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Transport",
+       "cellules": {
+        "A1": "Ville",
+        "B1": "Taux",
+        "C1": "Frais (commande de 200 000 F)"
+       }
+      }
+     ],
+     "vba": "Sub Transport()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Transport",
+      "cellule": "A2",
+      "valeur": "Daloa"
+     },
+     {
+      "feuille": "Transport",
+      "cellule": "B2",
+      "valeur": 0.1
+     },
+     {
+      "feuille": "Transport",
+      "cellule": "C2",
+      "valeur": 20000
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "Select\\s+Case",
+       "Case\\s+Else",
+       "End\\s+Select"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Transport()\n    Dim ville As String\n    Dim taux As Double\n    ville = InputBox(\"Ville de livraison ?\")\n    Select Case ville\n        Case \"Abidjan\"\n            taux = 0.05\n        Case \"Bouaké\", \"Yamoussoukro\"\n            taux = 0.08\n        Case \"Daloa\", \"Man\", \"Korhogo\"\n            taux = 0.1\n        Case Else\n            taux = 0.15\n    End Select\n    Range(\"A2\").Value = ville\n    Range(\"B2\").Value = taux\n    Range(\"C2\").Value = 200000 * taux\nEnd Sub",
+     "executer": "Transport",
+     "entrees": [
+      "Daloa"
+     ]
+    }
+   }
+  },
+  {
+   "id": "xl_av_18",
+   "titre": "Boucle For...Next : répéter un nombre connu de fois",
+   "objectif": "Parcourir un compteur pour remplir un tableau de calculs",
+   "explication": "`For i = début To fin [Step pas] ... Next i` répète un bloc avec un compteur. Combinée à `Cells(ligne, colonne)`, la boucle remplit ou lit un tableau ligne par ligne : `Cells(i + 1, 2).Value = ...`. `Step -1` décompte ; `Exit For` sort prématurément de la boucle.\n\nExemple financier : l'évolution d'un capital placé à taux fixe. À chaque tour, on calcule `capital * (1 + taux) ^ an`. Utilisez `Long` pour les compteurs. Une boucle est la base de toute automatisation : traiter 10 ou 100 000 lignes demande le même code.",
+   "code_exemple": "For an = 1 To 10\n    Cells(4 + an, 1).Value = an\n    Cells(4 + an, 2).Value = Round(capital * (1 + taux) ^ an, 0)\nNext an",
+   "question_reflexion": "Quelle différence y a-t-il entre `For i = 1 To 10 Step 2` et `For i = 10 To 1 Step -1` ?",
+   "exercice": {
+    "enonce": "B1 contient un capital de 1 000 000 FCFA et B2 un taux annuel de 7 %. Écrivez la macro Capitalisation qui remplit, à partir de la ligne 5, l'année (colonne A, de 1 à 10) et le capital acquis arrondi à l'unité (colonne B) avec une boucle For...Next.",
+    "indice": "Cells(4 + an, 1) pour la colonne A ; Round(capital * (1 + taux) ^ an, 0) pour la colonne B.",
+    "solution_attendue": "A5:A14 = 1 à 10 ; B14 = 1 967 151",
+    "mots_cles": [
+     "For",
+     "Next",
+     "Cells",
+     "boucle"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Placement",
+       "cellules": {
+        "A1": "Capital",
+        "B1": 1000000,
+        "A2": "Taux",
+        "B2": 0.07,
+        "A4": "Année",
+        "B4": "Capital acquis"
+       }
+      }
+     ],
+     "vba": "Sub Capitalisation()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Placement",
+      "plage": "A5:A14",
+      "valeurs": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     },
+     {
+      "feuille": "Placement",
+      "cellule": "B14",
+      "valeur": 1967151
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "For\\s+\\w+\\s*=.*To",
+       "Next"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Capitalisation()\n    Dim an As Long\n    Dim capital As Double\n    Dim taux As Double\n    capital = Range(\"B1\").Value\n    taux = Range(\"B2\").Value\n    For an = 1 To 10\n        Cells(4 + an, 1).Value = an\n        Cells(4 + an, 2).Value = Round(capital * (1 + taux) ^ an, 0)\n    Next an\nEnd Sub",
+     "executer": "Capitalisation"
+    }
+   }
+  },
+  {
+   "id": "xl_av_19",
+   "titre": "For Each : parcourir les cellules d'une plage",
+   "objectif": "Examiner chaque cellule d'une plage, la mettre en forme et compter",
+   "explication": "**For Each cellule In plage ... Next** parcourt tous les éléments d'une collection, ici les cellules d'une plage. On déclare la variable `Dim c As Range`. Dans la boucle, `c.Value` donne la valeur, `c.Offset(0, 1)` la cellule voisine de droite, `c.Interior.Color` sa couleur de fond.\n\nC'est la boucle la plus naturelle pour contrôler une colonne : repérer les parcelles de riz dont le rendement est inférieur à un seuil, signaler les doublons, compter les anomalies. On utilise un compteur (`n = n + 1`) pour résumer le résultat. La couleur se définit avec `RGB(rouge, vert, bleu)`.",
+   "code_exemple": "For Each c In Range(\"B2:B9\")\n    If c.Value < seuil Then\n        c.Offset(0, 1).Value = \"Faible\"\n        n = n + 1\n    End If\nNext c",
+   "question_reflexion": "Pourquoi For Each est-il souvent plus lisible que For...Next avec Cells(i, 2) pour parcourir une colonne ?",
+   "exercice": {
+    "enonce": "B2:B9 donne le rendement (kg/ha) de huit parcelles ; le seuil est en E2 (600). Écrivez la macro Controle qui parcourt B2:B9 avec For Each : si le rendement est inférieur au seuil, écrivez « Faible » dans la cellule voisine de droite (colonne C), colorez la cellule de rendement en rose (RGB(255, 199, 206)) et comptez les cas. Inscrivez le nombre de parcelles faibles en E4.",
+    "indice": "Dim c As Range ; c.Offset(0, 1).Value ; c.Interior.Color = RGB(255, 199, 206).",
+    "solution_attendue": "4 parcelles faibles ; C3, C5, C7, C9 = Faible",
+    "mots_cles": [
+     "For Each",
+     "Offset",
+     "Interior",
+     "RGB"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Rendements",
+       "cellules": {
+        "A1": "Parcelle",
+        "B1": "Rendement",
+        "C1": "Alerte",
+        "A2": "P1",
+        "B2": 720,
+        "A3": "P2",
+        "B3": 540,
+        "A4": "P3",
+        "B4": 610,
+        "A5": "P4",
+        "B5": 480,
+        "A6": "P5",
+        "B6": 800,
+        "A7": "P6",
+        "B7": 590,
+        "A8": "P7",
+        "B8": 650,
+        "A9": "P8",
+        "B9": 520,
+        "D2": "Seuil",
+        "E2": 600,
+        "D4": "Nb faibles"
+       }
+      }
+     ],
+     "vba": "Sub Controle()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Rendements",
+      "plage": "C2:C9",
+      "valeurs": [
+       "",
+       "Faible",
+       "",
+       "Faible",
+       "",
+       "Faible",
+       "",
+       "Faible"
+      ]
+     },
+     {
+      "feuille": "Rendements",
+      "cellule": "E4",
+      "valeur": 4
+     },
+     {
+      "feuille": "Rendements",
+      "cellule": "B3",
+      "style": {
+       "fill": "#ffc7ce"
+      }
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "For\\s+Each\\s+\\w+\\s+In",
+       "Next"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Controle()\n    Dim c As Range\n    Dim seuil As Double\n    Dim n As Long\n    seuil = Range(\"E2\").Value\n    For Each c In Range(\"B2:B9\")\n        If c.Value < seuil Then\n            c.Offset(0, 1).Value = \"Faible\"\n            c.Interior.Color = RGB(255, 199, 206)\n            n = n + 1\n        End If\n    Next c\n    Range(\"E4\").Value = n\nEnd Sub",
+     "executer": "Controle"
+    }
+   }
+  },
+  {
+   "id": "xl_av_20",
+   "titre": "Do While et Do Until : boucler jusqu'à une condition",
+   "objectif": "Répéter un traitement tant qu'une condition est vraie ou jusqu'à ce qu'elle le devienne",
+   "explication": "`Do While condition ... Loop` répète tant que la condition est vraie ; `Do Until condition ... Loop` répète jusqu'à ce qu'elle devienne vraie. On les emploie quand le nombre de tours est inconnu : parcourir une colonne jusqu'à la première cellule vide (`Do Until IsEmpty(Cells(i, 1))`) ou calculer combien d'années sont nécessaires pour doubler un capital.\n\nAttention à la **boucle infinie** : modifiez toujours dans le bloc la variable testée (`i = i + 1`). Cet éditeur interrompt une boucle qui dépasse plusieurs millions de tours. `Exit Do` permet de sortir plus tôt. Choisissez While quand on pense « tant que », Until quand on pense « jusqu'à ».",
+   "code_exemple": "Do Until IsEmpty(Cells(i, 1))\n    total = total + Cells(i, 2).Value\n    i = i + 1\nLoop\nDo While capital < 2000000\n    capital = capital * 1.07\n    annees = annees + 1\nLoop",
+   "question_reflexion": "Dans quel cas Do While et Do Until donnent-elles exactement le même comportement ?",
+   "exercice": {
+    "enonce": "A2:B7 liste des lots livrés (nom, kilos) suivis d'une ligne vide. Écrivez la macro Boucles qui : (1) additionne les kilos avec Do Until IsEmpty(Cells(i, 1)) et écrit le total en E1 ; (2) part d'un capital de 1 000 000 FCFA placé à 7 % par an et compte avec Do While le nombre d'années nécessaires pour atteindre 2 000 000, écrit en E2.",
+    "indice": "Initialisez i = 2 et total = 0 ; dans la seconde boucle multipliez le capital par 1,07 et incrémentez le compteur d'années.",
+    "solution_attendue": "E1 = 1 060 ; E2 = 11",
+    "mots_cles": [
+     "Do While",
+     "Do Until",
+     "IsEmpty",
+     "boucle"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Lots",
+       "cellules": {
+        "A1": "Lot",
+        "B1": "Kilos",
+        "A2": "L1",
+        "B2": 120,
+        "A3": "L2",
+        "B3": 200,
+        "A4": "L3",
+        "B4": 150,
+        "A5": "L4",
+        "B5": 310,
+        "A6": "L5",
+        "B6": 90,
+        "A7": "L6",
+        "B7": 190,
+        "D1": "Total kilos",
+        "D2": "Années pour doubler"
+       }
+      }
+     ],
+     "vba": "Sub Boucles()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Lots",
+      "cellule": "E1",
+      "valeur": 1060
+     },
+     {
+      "feuille": "Lots",
+      "cellule": "E2",
+      "valeur": 11
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "Do\\s+Until",
+       "Do\\s+While",
+       "Loop"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Boucles()\n    Dim i As Long\n    Dim total As Double\n    Dim capital As Double\n    Dim annees As Long\n    i = 2\n    Do Until IsEmpty(Cells(i, 1))\n        total = total + Cells(i, 2).Value\n        i = i + 1\n    Loop\n    Range(\"E1\").Value = total\n    capital = 1000000\n    Do While capital < 2000000\n        capital = capital * 1.07\n        annees = annees + 1\n    Loop\n    Range(\"E2\").Value = annees\nEnd Sub",
+     "executer": "Boucles"
+    }
+   }
+  },
+  {
+   "id": "xl_av_21",
+   "titre": "Objets Range, Cells, Worksheets et ActiveSheet",
+   "objectif": "Manipuler des cellules et des feuilles par leur nom depuis le code",
+   "explication": "VBA est orienté objet : `Application` contient les classeurs, un classeur contient des **Worksheets**, une feuille contient des **Range**. On désigne une feuille par son nom `Worksheets(\"Données\")` ou par la feuille active `ActiveSheet`. Une plage s'écrit `Range(\"A1:B4\")` ou `Cells(ligne, colonne)`. Les propriétés courantes : `.Value`, `.Formula`, `.Name`, `.Count`.\n\nQualifiez toujours vos objets (`Worksheets(\"Données\").Range(\"B2\")`) pour éviter d'écrire dans la mauvaise feuille. Une variable objet se déclare `Dim ws As Worksheet` et s'affecte avec `Set ws = Worksheets(\"Données\")`. Pour lire la valeur d'une cellule d'une autre feuille, on n'a pas besoin de l'activer.",
+   "code_exemple": "Set src = Worksheets(\"Données\")\nSet dst = Worksheets(\"Rapport\")\ndst.Range(\"B2\").Value = src.Range(\"B2\").Value + src.Range(\"B3\").Value",
+   "question_reflexion": "Quel risque court-on en écrivant Range(\"A1\") sans préciser la feuille, quand plusieurs feuilles sont ouvertes ?",
+   "exercice": {
+    "enonce": "La feuille Données contient trois ventes en B2:B4. Écrivez la macro Bilan : avec deux variables Worksheet (src sur « Données », dst sur « Rapport »), écrivez dans Rapport le libellé « Total » en A2 et la somme des trois ventes en B2 ; écrivez « Feuille active » en A3 et, en B3, le nom de la feuille active (ActiveSheet.Name).",
+    "indice": "Set src = Worksheets(\"Données\") ; dst.Range(\"B2\").Value = src.Range(\"B2\").Value + ... ; ActiveSheet.Name.",
+    "solution_attendue": "Rapport!B2 = 450 000 ; B3 = Données",
+    "mots_cles": [
+     "Worksheets",
+     "Range",
+     "Cells",
+     "ActiveSheet"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Données",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Ventes",
+        "A2": "Cacao",
+        "B2": 250000,
+        "A3": "Café",
+        "B3": 120000,
+        "A4": "Anacarde",
+        "B4": 80000
+       }
+      },
+      {
+       "nom": "Rapport",
+       "cellules": {}
+      }
+     ],
+     "vba": "Sub Bilan()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Rapport",
+      "cellule": "A2",
+      "valeur": "Total"
+     },
+     {
+      "feuille": "Rapport",
+      "cellule": "B2",
+      "valeur": 450000
+     },
+     {
+      "feuille": "Rapport",
+      "cellule": "B3",
+      "valeur": "Données"
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "Worksheets\\(",
+       "Set\\s+src",
+       "ActiveSheet"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Bilan()\n    Dim src As Worksheet\n    Dim dst As Worksheet\n    Set src = Worksheets(\"Données\")\n    Set dst = Worksheets(\"Rapport\")\n    dst.Range(\"A2\").Value = \"Total\"\n    dst.Range(\"B2\").Value = src.Range(\"B2\").Value + src.Range(\"B3\").Value + src.Range(\"B4\").Value\n    dst.Range(\"A3\").Value = \"Feuille active\"\n    dst.Range(\"B3\").Value = ActiveSheet.Name\nEnd Sub",
+     "executer": "Bilan"
+    }
+   }
+  },
+  {
+   "id": "xl_av_22",
+   "titre": "Dernière ligne avec End(xlUp) et CurrentRegion",
+   "objectif": "Trouver la fin d'un tableau et y ajouter des données, quelle que soit sa taille",
+   "explication": "Une macro robuste ne fixe jamais `A10` en dur. Pour trouver la **dernière ligne remplie** d'une colonne : `derniere = Cells(Rows.Count, 1).End(xlUp).Row` (équivalent de Ctrl + flèche haut depuis le bas de la feuille). La nouvelle ligne se situe à `derniere + 1`. **CurrentRegion** renvoie le bloc de cellules contigu autour d'une cellule (équivalent de Ctrl + A) : `Range(\"A1\").CurrentRegion.Rows.Count` compte les lignes du tableau en-tête compris.\n\nCes deux techniques servent à ajouter un enregistrement, à boucler sur toutes les lignes ou à appliquer un format sur tout le tableau. End(xlUp) ignore les cellules vides en bas de colonne ; CurrentRegion s'arrête à la première ligne ou colonne entièrement vide.",
+   "code_exemple": "derniere = Cells(Rows.Count, 1).End(xlUp).Row\nCells(derniere + 1, 1).Value = \"Karité\"\nnb = Range(\"A1\").CurrentRegion.Rows.Count",
+   "question_reflexion": "Pourquoi End(xlUp) depuis le bas de la feuille est-il plus fiable qu'End(xlDown) depuis A1 quand le tableau contient des cellules vides ?",
+   "exercice": {
+    "enonce": "La feuille Stock contient un tableau A1:C6 (produit, quantité, prix). Écrivez la macro AjouterLigne qui trouve la dernière ligne remplie de la colonne A avec End(xlUp), ajoute juste dessous le produit « Karité » (40 unités à 800 F), écrit en F1 le nombre de lignes du tableau obtenu avec CurrentRegion (en-tête compris) et en F2 le numéro de la dernière ligne avant l'ajout.",
+    "indice": "derniere = Cells(Rows.Count, 1).End(xlUp).Row ; Range(\"A1\").CurrentRegion.Rows.Count après l'ajout.",
+    "solution_attendue": "A7 = Karité ; F1 = 7 ; F2 = 6",
+    "mots_cles": [
+     "End(xlUp)",
+     "CurrentRegion",
+     "Rows.Count",
+     "dernière ligne"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Stock",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Quantité",
+        "C1": "Prix",
+        "A2": "Cacao",
+        "B2": 120,
+        "C2": 1500,
+        "A3": "Café",
+        "B3": 80,
+        "C3": 1800,
+        "A4": "Anacarde",
+        "B4": 200,
+        "C4": 1000,
+        "A5": "Hévéa",
+        "B5": 60,
+        "C5": 900,
+        "A6": "Coton",
+        "B6": 90,
+        "C6": 600,
+        "E1": "Nb lignes",
+        "E2": "Dernière avant ajout"
+       }
+      }
+     ],
+     "vba": "Sub AjouterLigne()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Stock",
+      "cellule": "A7",
+      "valeur": "Karité"
+     },
+     {
+      "feuille": "Stock",
+      "cellule": "B7",
+      "valeur": 40
+     },
+     {
+      "feuille": "Stock",
+      "cellule": "C7",
+      "valeur": 800
+     },
+     {
+      "feuille": "Stock",
+      "cellule": "F1",
+      "valeur": 7
+     },
+     {
+      "feuille": "Stock",
+      "cellule": "F2",
+      "valeur": 6
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "End\\(xlUp\\)",
+       "CurrentRegion"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub AjouterLigne()\n    Dim derniere As Long\n    derniere = Cells(Rows.Count, 1).End(xlUp).Row\n    Cells(derniere + 1, 1).Value = \"Karité\"\n    Cells(derniere + 1, 2).Value = 40\n    Cells(derniere + 1, 3).Value = 800\n    Range(\"F1\").Value = Range(\"A1\").CurrentRegion.Rows.Count\n    Range(\"F2\").Value = derniere\nEnd Sub",
+     "executer": "AjouterLigne"
+    }
+   }
+  },
+  {
+   "id": "xl_av_23",
+   "titre": "Offset et Resize : se déplacer et redimensionner une plage",
+   "objectif": "Atteindre des cellules relatives et étendre une sélection par code",
+   "explication": "**Offset(lignes; colonnes)** décale une plage : `Range(\"A4\").Offset(1, 0)` désigne A5 ; `Offset(0, 1)` la cellule de droite. **Resize(lignes; colonnes)** change la taille d'une plage à partir de sa première cellule : `Range(\"A1\").Resize(1, 2)` désigne A1:B1. Associées à `End(xlDown)`, ces propriétés permettent d'écrire du code qui s'adapte au tableau sans adresses fixes.\n\nExemple : ajouter une ligne de total sous un tableau : on se place sur la dernière cellule remplie, on descend d'une ligne avec Offset, on écrit « Total » puis la formule dans la cellule voisine. Cette approche relative est la base d'un code réutilisable sur n'importe quel tableau.",
+   "code_exemple": "Set d = Range(\"A1\").End(xlDown)\nd.Offset(1, 0).Value = \"Total\"\nd.Offset(1, 1).Formula = \"=SUM(B2:B4)\"\nRange(\"A1\").Resize(1, 2).Font.Bold = True",
+   "question_reflexion": "Quelle différence entre Offset et Resize sur la plage Range(\"A1\") ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient un tableau A1:B4 (produit, montant). Écrivez la macro AjouterTotal : mettez l'en-tête A1:B1 en gras avec Resize, repérez la dernière cellule de la colonne A avec End(xlDown), puis avec Offset écrivez « Total » en dessous (A5), la formule =SUM(B2:B4) dans la cellule voisine (B5) et mettez cette ligne de total en gras.",
+    "indice": "Set d = Range(\"A1\").End(xlDown) ; d.Offset(1, 0).Value = \"Total\" ; d.Offset(1, 0).Resize(1, 2).Font.Bold = True.",
+    "solution_attendue": "A5 = Total ; B5 = 450 000 (formule SOMME)",
+    "mots_cles": [
+     "Offset",
+     "Resize",
+     "End(xlDown)",
+     "plage relative"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Ventes",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Montant",
+        "A2": "Cacao",
+        "B2": 250000,
+        "A3": "Café",
+        "B3": 120000,
+        "A4": "Anacarde",
+        "B4": 80000
+       }
+      }
+     ],
+     "vba": "Sub AjouterTotal()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Ventes",
+      "cellule": "A5",
+      "valeur": "Total",
+      "style": {
+       "b": true
+      }
+     },
+     {
+      "feuille": "Ventes",
+      "cellule": "B5",
+      "valeur": 450000,
+      "formule": "SUM\\(",
+      "style": {
+       "b": true
+      }
+     },
+     {
+      "feuille": "Ventes",
+      "cellule": "A1",
+      "style": {
+       "b": true
+      }
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "Offset\\(",
+       "Resize\\(",
+       "End\\(xlDown\\)"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub AjouterTotal()\n    Dim d As Range\n    Range(\"A1\").Resize(1, 2).Font.Bold = True\n    Set d = Range(\"A1\").End(xlDown)\n    d.Offset(1, 0).Value = \"Total\"\n    d.Offset(1, 1).Formula = \"=SUM(B2:B4)\"\n    d.Offset(1, 0).Resize(1, 2).Font.Bold = True\nEnd Sub",
+     "executer": "AjouterTotal"
+    }
+   }
+  },
+  {
+   "id": "xl_av_24",
+   "titre": "Mise en forme par code : Font, Interior et NumberFormat",
+   "objectif": "Appliquer polices, couleurs et formats de nombre depuis une macro",
+   "explication": "Les objets **Font** et **Interior** d'une plage contrôlent l'apparence : `.Font.Bold = True`, `.Font.Color = vbWhite`, `.Font.Size = 12`, `.Interior.Color = RGB(0, 102, 0)`. **NumberFormat** définit le format des nombres : `\"#,##0\"` pour séparer les milliers, `\"0.0%\"` pour un pourcentage, `\"dd/mm/yyyy\"` pour une date.\n\nLe bloc **With ... End With** évite de répéter l'objet : `With Range(\"A1:B1\") ... .Font.Bold = True ... End With`. Une macro de mise en forme garantit une présentation homogène d'un rapport à l'autre, ce qu'une mise en forme manuelle ne fait pas. Pour une mise en forme qui dépend de la valeur, préférez la mise en forme conditionnelle d'Excel ; ici on la simule avec un If.",
+   "code_exemple": "With Range(\"A1:B1\")\n    .Font.Bold = True\n    .Font.Color = vbWhite\n    .Interior.Color = RGB(0, 102, 0)\nEnd With\nCells(i, 2).NumberFormat = \"#,##0\"",
+   "question_reflexion": "Quel avantage présente With ... End With, au-delà de la brièveté du code ?",
+   "exercice": {
+    "enonce": "La feuille Revenus donne en B2:B7 le revenu de six régions. Écrivez la macro Presenter qui met l'en-tête A1:B1 en gras, texte blanc sur fond vert RGB(0, 102, 0) (bloc With), applique à B2:B7 le format #,##0 et colore en jaune clair RGB(255, 230, 153) les revenus supérieurs ou égaux à 300 000.",
+    "indice": "With Range(\"A1:B1\") ... End With ; boucle For i = 2 To 7 ; If Cells(i, 2).Value >= 300000 Then Cells(i, 2).Interior.Color = RGB(255, 230, 153).",
+    "solution_attendue": "A1:B1 en gras blanc sur vert ; B2 et B5 en jaune clair",
+    "mots_cles": [
+     "Font",
+     "Interior",
+     "NumberFormat",
+     "With"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Revenus",
+       "cellules": {
+        "A1": "Région",
+        "B1": "Revenu",
+        "A2": "Abidjan",
+        "B2": 410000,
+        "A3": "Bouaké",
+        "B3": 250000,
+        "A4": "Daloa",
+        "B4": 180000,
+        "A5": "Korhogo",
+        "B5": 320000,
+        "A6": "Man",
+        "B6": 150000,
+        "A7": "San-Pédro",
+        "B7": 275000
+       }
+      }
+     ],
+     "vba": "Sub Presenter()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Revenus",
+      "cellule": "A1",
+      "style": {
+       "b": true,
+       "fill": "#006600",
+       "color": "#ffffff"
+      }
+     },
+     {
+      "feuille": "Revenus",
+      "cellule": "B1",
+      "style": {
+       "b": true,
+       "fill": "#006600"
+      }
+     },
+     {
+      "feuille": "Revenus",
+      "cellule": "B2",
+      "format": "sep",
+      "style": {
+       "fill": "#ffe699"
+      }
+     },
+     {
+      "feuille": "Revenus",
+      "cellule": "B5",
+      "style": {
+       "fill": "#ffe699"
+      }
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "With\\s+Range",
+       "End With",
+       "NumberFormat",
+       "Interior\\.Color"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Presenter()\n    Dim i As Long\n    With Range(\"A1:B1\")\n        .Font.Bold = True\n        .Font.Color = vbWhite\n        .Interior.Color = RGB(0, 102, 0)\n    End With\n    For i = 2 To 7\n        Cells(i, 2).NumberFormat = \"#,##0\"\n        If Cells(i, 2).Value >= 300000 Then\n            Cells(i, 2).Interior.Color = RGB(255, 230, 153)\n        End If\n    Next i\nEnd Sub",
+     "executer": "Presenter"
+    }
+   }
+  },
+  {
+   "id": "xl_av_25",
+   "titre": "Procédures Function personnalisées",
+   "objectif": "Créer des fonctions réutilisables qui renvoient un résultat",
+   "explication": "Une **Function** est une procédure qui renvoie une valeur : on affecte le résultat au nom de la fonction. `Function TauxMarge(cout As Double, prix As Double) As Double ... TauxMarge = (prix - cout) / prix ... End Function`. Un paramètre `Optional taux As Double = 0.18` reçoit une valeur par défaut. Dans Excel, une Function publique placée dans un module est utilisable directement dans une cellule (`=TauxMarge(B2;C2)`) comme une fonction native.\n\nDans l'éditeur de cette plateforme, la fonction n'est pas appelable depuis une cellule : on l'appelle depuis une macro Sub, qui écrit le résultat dans la feuille. Le code de la fonction est identique dans Excel. Isoler un calcul dans une Function le rend testable, réutilisable et plus lisible.",
+   "code_exemple": "Function TauxMarge(cout As Double, prix As Double) As Double\n    If prix = 0 Then\n        TauxMarge = 0\n    Else\n        TauxMarge = (prix - cout) / prix\n    End If\nEnd Function",
+   "question_reflexion": "Quelle différence entre une Sub et une Function, et pourquoi une Sub ne peut-elle pas être utilisée dans une formule de cellule ?",
+   "exercice": {
+    "enonce": "Dans la feuille Prix, B2:B4 donne les coûts et C2:C4 les prix de vente. Écrivez la fonction TauxMarge(cout, prix) = (prix - cout) / prix (0 si prix = 0) et la fonction TTC(montant, Optional taux = 0,18). Puis la macro RemplirMarges, qui écrit en D2:D4 le taux de marge et en E2:E4 le prix TTC de chaque produit en appelant vos fonctions.",
+    "indice": "Function TTC(montant As Double, Optional taux As Double = 0.18) As Double ; appelez-les dans une boucle For i = 2 To 4.",
+    "solution_attendue": "D2 = 0,2 ; D3 = 0,5 ; D4 = 0,3889 ; E2 = 1 770",
+    "mots_cles": [
+     "Function",
+     "Optional",
+     "paramètres",
+     "réutilisation"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Prix",
+       "cellules": {
+        "A1": "Produit",
+        "B1": "Coût",
+        "C1": "Prix de vente",
+        "D1": "Taux de marge",
+        "E1": "Prix TTC",
+        "A2": "Cacao",
+        "B2": 1200,
+        "C2": 1500,
+        "A3": "Anacarde",
+        "B3": 500,
+        "C3": 1000,
+        "A4": "Café",
+        "B4": 1100,
+        "C4": 1800
+       }
+      }
+     ],
+     "vba": "Function TauxMarge(cout As Double, prix As Double) As Double\n    ' à compléter\nEnd Function\n\nSub RemplirMarges()\n    ' à compléter\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Prix",
+      "cellule": "D2",
+      "valeur": 0.2,
+      "tol": 0.0001
+     },
+     {
+      "feuille": "Prix",
+      "cellule": "D4",
+      "valeur": 0.388889,
+      "tol": 0.0001
+     },
+     {
+      "feuille": "Prix",
+      "cellule": "E2",
+      "valeur": 1770,
+      "tol": 0.01
+     },
+     {
+      "feuille": "Prix",
+      "cellule": "E4",
+      "valeur": 2124,
+      "tol": 0.01
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "Function\\s+TauxMarge",
+       "Function\\s+TTC",
+       "Optional"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Function TauxMarge(cout As Double, prix As Double) As Double\n    If prix = 0 Then\n        TauxMarge = 0\n    Else\n        TauxMarge = (prix - cout) / prix\n    End If\nEnd Function\n\nFunction TTC(montant As Double, Optional taux As Double = 0.18) As Double\n    TTC = montant * (1 + taux)\nEnd Function\n\nSub RemplirMarges()\n    Dim i As Long\n    For i = 2 To 4\n        Cells(i, 4).Value = TauxMarge(Cells(i, 2).Value, Cells(i, 3).Value)\n        Cells(i, 5).Value = TTC(Cells(i, 3).Value)\n    Next i\nEnd Sub",
+     "executer": "RemplirMarges"
+    }
+   }
+  },
+  {
+   "id": "xl_av_26",
+   "titre": "Tableaux (arrays), ReDim et ReDim Preserve",
+   "objectif": "Stocker une série de valeurs en mémoire et redimensionner un tableau",
+   "explication": "Un **tableau** regroupe plusieurs valeurs sous un même nom : `Dim t(1 To 8) As Double`. Quand la taille n'est pas connue à l'avance, on déclare `Dim t() As Double` puis on dimensionne avec **ReDim** ; **ReDim Preserve** change la taille en **conservant** les valeurs déjà stockées. `UBound(t)` donne l'indice maximal, `LBound(t)` le minimal.\n\nTravailler sur un tableau en mémoire est bien plus rapide que lire des cellules une à une dans de gros fichiers. Exemple : isoler les mois pluvieux d'une station météo de Daloa, calculer leur moyenne, puis la restituer dans la feuille. Attention à `ReDim` sans `Preserve` : il efface le contenu.",
+   "code_exemple": "ReDim t(1 To 8)\nn = 0\nFor i = 2 To 9\n    If Cells(i, 2).Value > 0 Then n = n + 1: t(n) = Cells(i, 2).Value\nNext i\nReDim Preserve t(1 To n)",
+   "question_reflexion": "Pourquoi ReDim Preserve est-il coûteux et à éviter dans une boucle de grande taille ?",
+   "exercice": {
+    "enonce": "B2:B9 donne la pluviométrie mensuelle (mm), certains mois valant 0. Écrivez la macro Pluies : stockez dans un tableau t les seules valeurs positives (ReDim puis ReDim Preserve), puis écrivez en E1 leur nombre (UBound), en E2 leur moyenne calculée par une boucle sur le tableau et en E3 la plus grande valeur.",
+    "indice": "Dim t() As Double ; ReDim t(1 To 8) ; ReDim Preserve t(1 To n) ; boucle For k = 1 To UBound(t).",
+    "solution_attendue": "E1 = 5 ; E2 = 100 ; E3 = 140",
+    "mots_cles": [
+     "Array",
+     "ReDim",
+     "Preserve",
+     "UBound"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Pluies",
+       "cellules": {
+        "A1": "Mois",
+        "B1": "Pluie (mm)",
+        "A2": "Mars",
+        "B2": 120,
+        "A3": "Avril",
+        "B3": 0,
+        "A4": "Mai",
+        "B4": 85,
+        "A5": "Juin",
+        "B5": 0,
+        "A6": "Juillet",
+        "B6": 60,
+        "A7": "Août",
+        "B7": 140,
+        "A8": "Sept.",
+        "B8": 0,
+        "A9": "Oct.",
+        "B9": 95,
+        "D1": "Nb mois > 0",
+        "D2": "Moyenne",
+        "D3": "Maximum"
+       }
+      }
+     ],
+     "vba": "Sub Pluies()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Pluies",
+      "cellule": "E1",
+      "valeur": 5
+     },
+     {
+      "feuille": "Pluies",
+      "cellule": "E2",
+      "valeur": 100,
+      "tol": 0.001
+     },
+     {
+      "feuille": "Pluies",
+      "cellule": "E3",
+      "valeur": 140
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "ReDim\\s+Preserve",
+       "UBound\\("
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Pluies()\n    Dim t() As Double\n    Dim i As Long\n    Dim n As Long\n    Dim k As Long\n    Dim somme As Double\n    Dim maxi As Double\n    ReDim t(1 To 8)\n    For i = 2 To 9\n        If Cells(i, 2).Value > 0 Then\n            n = n + 1\n            t(n) = Cells(i, 2).Value\n        End If\n    Next i\n    ReDim Preserve t(1 To n)\n    For k = 1 To UBound(t)\n        somme = somme + t(k)\n        If t(k) > maxi Then maxi = t(k)\n    Next k\n    Range(\"E1\").Value = UBound(t)\n    Range(\"E2\").Value = somme / UBound(t)\n    Range(\"E3\").Value = maxi\nEnd Sub",
+     "executer": "Pluies"
+    }
+   }
+  },
+  {
+   "id": "xl_av_27",
+   "titre": "Dictionary et Collection : regrouper et cumuler",
+   "objectif": "Cumuler des valeurs par clé avec un Dictionary et stocker une liste dans une Collection",
+   "explication": "Un **Dictionary** associe une **clé** à une valeur : `Set d = CreateObject(\"Scripting.Dictionary\")`, `d(\"Abidjan\") = 100`. Méthodes : `.Exists(clé)`, `.Count`, `.Keys`, `.Items`, `.Remove`. Il sert à regrouper et cumuler (l'équivalent d'un tableau croisé) en une seule passe sur les données : `d(ville) = d(ville) + montant`.\n\nUne **Collection** est une liste ordonnée : `Set c = New Collection`, `c.Add valeur`, `c.Count`, `c(1)`. Elle convient pour garder les éléments qui remplissent un critère. Les deux se parcourent avec For Each. Dans cet éditeur, déclarez la variable puis créez l'objet avec Set (pas de `As New`).",
+   "code_exemple": "Set d = CreateObject(\"Scripting.Dictionary\")\nFor i = 2 To 201\n    v = Cells(i, 6).Value\n    d(v) = d(v) + Cells(i, 11).Value\nNext i\nFor Each k In d.Keys\n    Debug.Print k, d(k)\nNext k",
+   "question_reflexion": "Quel avantage un Dictionary a-t-il sur un tableau classique pour cumuler des montants par ville ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient 200 ventes (ville en F, montant en K). Écrivez la macro CumulParVille : un Dictionary cumule le montant par ville ; écrivez dans Synthèse, à partir de A2, chaque ville (colonne A) et son total (colonne B) dans l'ordre d'apparition. Utilisez aussi une Collection pour ranger les villes dont le total dépasse 1 000 000 F, et écrivez leur nombre en D2.",
+    "indice": "For Each k In d.Keys ; d(k) donne le total ; grosses.Add k ; grosses.Count.",
+    "solution_attendue": "Abidjan = 1 115 611 ; D2 = nombre de villes au-dessus du million",
+    "mots_cles": [
+     "Dictionary",
+     "Collection",
+     "Keys",
+     "cumul par clé"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Ville",
+        "B1": "Total montant",
+        "D1": "Villes > 1 M"
+       }
+      }
+     ],
+     "vba": "Sub CumulParVille()\n    ' Dictionary et Collection\nEnd Sub",
+     "vba_ouvert": true,
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 200
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "plage": "A2:B11",
+      "valeurs": [
+       "Abidjan",
+       1115611,
+       "Bouaké",
+       562605,
+       "Gagnoa",
+       392218,
+       "Divo",
+       756136,
+       "Daloa",
+       515452,
+       "Korhogo",
+       290941,
+       "Man",
+       232316,
+       "San-Pédro",
+       169255,
+       "Yamoussoukro",
+       79541,
+       "Abengourou",
+       510115
+      ]
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "D2",
+      "valeur": 1
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "CreateObject\\(\"Scripting\\.Dictionary\"\\)",
+       "New\\s+Collection",
+       "\\.Keys"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub CumulParVille()\n    Dim d As Object\n    Dim grosses As Collection\n    Dim i As Long\n    Dim v As String\n    Dim k As Variant\n    Dim ligne As Long\n    Set d = CreateObject(\"Scripting.Dictionary\")\n    Set grosses = New Collection\n    For i = 2 To 201\n        v = Worksheets(\"Ventes\").Cells(i, 6).Value\n        d(v) = d(v) + Worksheets(\"Ventes\").Cells(i, 11).Value\n    Next i\n    ligne = 2\n    For Each k In d.Keys\n        Worksheets(\"Synthèse\").Cells(ligne, 1).Value = k\n        Worksheets(\"Synthèse\").Cells(ligne, 2).Value = d(k)\n        If d(k) > 1000000 Then grosses.Add k\n        ligne = ligne + 1\n    Next k\n    Worksheets(\"Synthèse\").Range(\"D2\").Value = grosses.Count\nEnd Sub",
+     "executer": "CumulParVille"
+    }
+   }
+  },
+  {
+   "id": "xl_av_28",
+   "titre": "WorksheetFunction : utiliser les fonctions Excel dans VBA",
+   "objectif": "Appeler SOMME.SI, MOYENNE, NB.SI, MAX... depuis une macro",
+   "explication": "L'objet **WorksheetFunction** donne accès aux fonctions de la feuille de calcul, avec leurs noms anglais : `WorksheetFunction.Sum(plage)`, `.Average`, `.CountIf(plage; critère)`, `.SumIf(plage; critère; plage_somme)`, `.Max`, `.Large(plage; k)`, `.VLookup`. Les arguments sont des objets Range séparés par des virgules.\n\nPlutôt que d'écrire une boucle de 50 lignes, on réutilise des fonctions éprouvées et rapides. Une erreur dans la fonction (valeur introuvable) déclenche une erreur d'exécution VBA : on la traite avec `On Error`. Le résultat se place dans une cellule ou une variable. Les fonctions récentes (FILTRE, RECHERCHEX) sont aussi accessibles via `Application.Evaluate` dans Excel.",
+   "code_exemple": "Set rg = Worksheets(\"Ventes\").Range(\"K2:K201\")\nRange(\"B1\").Value = WorksheetFunction.SumIf(Worksheets(\"Ventes\").Range(\"F2:F201\"), \"Abidjan\", rg)\nRange(\"B2\").Value = WorksheetFunction.Average(rg)",
+   "question_reflexion": "Pourquoi les noms de WorksheetFunction sont-ils en anglais alors que la feuille Excel affiche des noms français ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient 200 ventes (ville en F, montant en K). Dans la feuille Synthèse, écrivez la macro Statistiques qui place avec WorksheetFunction : en B1 le total des montants d'Abidjan (SumIf), en B2 le montant moyen de toutes les ventes (Average), en B3 le nombre de ventes de Bouaké (CountIf), en B4 le plus gros montant (Max) et en B5 le troisième plus gros montant (Large).",
+    "indice": "Utilisez une variable Range pour les montants et une pour les villes : WorksheetFunction.SumIf(villes, \"Abidjan\", montants).",
+    "solution_attendue": "B1 = 1 115 611",
+    "mots_cles": [
+     "WorksheetFunction",
+     "SumIf",
+     "CountIf",
+     "Large"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Total Abidjan",
+        "A2": "Moyenne",
+        "A3": "Ventes à Bouaké",
+        "A4": "Maximum",
+        "A5": "3e montant"
+       }
+      }
+     ],
+     "vba": "Sub Statistiques()\n    ' WorksheetFunction\nEnd Sub",
+     "vba_ouvert": true,
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 200
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "cellule": "B1",
+      "valeur": 1115611
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B2",
+      "valeur": 23120.95,
+      "tol": 0.01
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B3",
+      "valeur": 16
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B4",
+      "valeur": 298886
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B5",
+      "valeur": 231647
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "WorksheetFunction\\.SumIf",
+       "WorksheetFunction\\.CountIf",
+       "WorksheetFunction\\.Large"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Statistiques()\n    Dim villes As Range\n    Dim montants As Range\n    Set villes = Worksheets(\"Ventes\").Range(\"F2:F201\")\n    Set montants = Worksheets(\"Ventes\").Range(\"K2:K201\")\n    With Worksheets(\"Synthèse\")\n        .Range(\"B1\").Value = WorksheetFunction.SumIf(villes, \"Abidjan\", montants)\n        .Range(\"B2\").Value = WorksheetFunction.Average(montants)\n        .Range(\"B3\").Value = WorksheetFunction.CountIf(villes, \"Bouaké\")\n        .Range(\"B4\").Value = WorksheetFunction.Max(montants)\n        .Range(\"B5\").Value = WorksheetFunction.Large(montants, 3)\n    End With\nEnd Sub",
+     "executer": "Statistiques"
+    }
+   }
+  },
+  {
+   "id": "xl_av_29",
+   "titre": "Gestion des erreurs : On Error et l'objet Err",
+   "objectif": "Empêcher une macro de s'arrêter sur une erreur et consigner le problème",
+   "explication": "Une erreur d'exécution (division par zéro, texte à la place d'un nombre) arrête la macro. `On Error Resume Next` ordonne d'ignorer l'instruction fautive et de continuer ; l'objet **Err** conserve alors `Err.Number` et `Err.Description` que l'on teste avec `If Err.Number <> 0 Then`. On remet à zéro avec `Err.Clear` et on rétablit le comportement normal avec `On Error GoTo 0`.\n\nUne autre forme, `On Error GoTo étiquette`, saute vers un bloc de traitement. Limitez la portée de `Resume Next` aux lignes risquées : l'utiliser partout masque de vrais bogues. Codes fréquents : 11 (division par zéro), 13 (type incompatible), 9 (indice hors limites), 91 (objet non défini).",
+   "code_exemple": "On Error Resume Next\nCells(i, 3).Value = Cells(i, 1).Value / Cells(i, 2).Value\nIf Err.Number <> 0 Then\n    Cells(i, 3).Value = \"Erreur \" & Err.Number\n    Err.Clear\nEnd If\nOn Error GoTo 0",
+   "question_reflexion": "Pourquoi est-il dangereux de placer On Error Resume Next en tête d'une longue macro sans jamais tester Err ?",
+   "exercice": {
+    "enonce": "A2:A6 contient des dépenses et B2:B6 des quantités (un zéro et un texte « n/d » s'y sont glissés). Écrivez la macro Ratios : pour chaque ligne, calculez A/B en colonne C avec On Error Resume Next ; si une erreur survient, écrivez « Erreur » suivi du numéro de l'erreur (Err.Number), videz l'erreur avec Err.Clear, et rétablissez On Error GoTo 0 en fin de macro.",
+    "indice": "For i = 2 To 6 ; If Err.Number <> 0 Then Cells(i, 3).Value = \"Erreur \" & Err.Number : Err.Clear.",
+    "solution_attendue": "C2 = 300 ; C3 = Erreur 11 ; C4 = Erreur 13 ; C5 = 300 ; C6 = Erreur 11",
+    "mots_cles": [
+     "On Error",
+     "Err.Number",
+     "Resume Next",
+     "Err.Clear"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Ratios",
+       "cellules": {
+        "A1": "Dépenses",
+        "B1": "Quantité",
+        "C1": "Prix unitaire",
+        "A2": 1200,
+        "B2": 4,
+        "A3": 500,
+        "B3": 0,
+        "A4": "n/d",
+        "B4": 2,
+        "A5": 900,
+        "B5": 3,
+        "A6": 300,
+        "B6": 0
+       }
+      }
+     ],
+     "vba": "Sub Ratios()\n    ' Écrivez votre code ici\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Ratios",
+      "plage": "C2:C6",
+      "valeurs": [
+       300,
+       "Erreur 11",
+       "Erreur 13",
+       300,
+       "Erreur 11"
+      ]
+     },
+     {
+      "type": "vba",
+      "code_contient": [
+       "On\\s+Error\\s+Resume\\s+Next",
+       "Err\\.Number",
+       "Err\\.Clear",
+       "On\\s+Error\\s+GoTo\\s+0"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub Ratios()\n    Dim i As Long\n    For i = 2 To 6\n        On Error Resume Next\n        Cells(i, 3).Value = Cells(i, 1).Value / Cells(i, 2).Value\n        If Err.Number <> 0 Then\n            Cells(i, 3).Value = \"Erreur \" & Err.Number\n            Err.Clear\n        End If\n    Next i\n    On Error GoTo 0\nEnd Sub",
+     "executer": "Ratios"
+    }
+   }
+  },
+  {
+   "id": "xl_av_30",
+   "titre": "Procédures avec arguments et débogage (Debug.Print)",
+   "objectif": "Découper le code en procédures paramétrées et tracer l'exécution",
+   "explication": "Les **arguments** rendent une procédure générique : `Sub Rapport(ByVal ville As String, ByVal seuil As Double, ByVal ligne As Long)`. On l'appelle avec `Rapport \"Abidjan\", 15000, 2` (sans parenthèses) ou `Call Rapport(\"Abidjan\", 15000, 2)`. `ByVal` transmet une copie ; `ByRef` (par défaut dans Excel) transmet la variable elle-même, qui peut alors être modifiée par la procédure appelée. Une Function renvoie en plus une valeur.\n\nPour **déboguer** : `Debug.Print` écrit dans la fenêtre Exécution (Ctrl + G), F8 exécute pas à pas, F9 pose un point d'arrêt, la fenêtre Variables espions affiche les valeurs. Tracez les valeurs intermédiaires plutôt que de deviner. Remarque : dans cet éditeur, ByRef ne modifie pas la variable de l'appelant ; utilisez une Function pour renvoyer un résultat.",
+   "code_exemple": "Function CompterVentes(ByVal ville As String, ByVal seuil As Double) As Long\n    ...\nEnd Function\nSub Rapport(ByVal ville As String, ByVal seuil As Double, ByVal ligne As Long)\n    n = CompterVentes(ville, seuil)\n    Debug.Print ville & \" : \" & n & \" ventes\"\nEnd Sub",
+   "question_reflexion": "Quelle est la différence pratique entre ByVal et ByRef, et lequel choisir par défaut ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient 200 ventes (ville en F, montant en K). Écrivez la fonction CompterVentes(ville, seuil) qui renvoie le nombre de ventes de la ville dont le montant est supérieur ou égal au seuil, la procédure Rapport(ville, seuil, ligne) qui écrit la ville en colonne A et le résultat en colonne B de la feuille Synthèse à la ligne indiquée et trace « ville : n ventes » avec Debug.Print, et la macro Principal qui appelle Rapport pour Abidjan (ligne 2) et Bouaké (ligne 3) avec un seuil de 15 000.",
+    "indice": "Rapport \"Abidjan\", 15000, 2 ; utilisez Debug.Print ville & \" : \" & n & \" ventes\".",
+    "solution_attendue": "Synthèse A2 = Abidjan, B2 = nombre de ventes d'Abidjan >= 15 000",
+    "mots_cles": [
+     "arguments",
+     "ByVal",
+     "Debug.Print",
+     "débogage"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Synthèse",
+       "cellules": {
+        "A1": "Ville",
+        "B1": "Ventes >= 15 000"
+       }
+      }
+     ],
+     "vba": "Sub Principal()\n    ' Appelez Rapport pour Abidjan et Bouaké\nEnd Sub",
+     "vba_ouvert": true,
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 200
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Synthèse",
+      "cellule": "A2",
+      "valeur": "Abidjan"
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B2",
+      "valeur": 22
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "A3",
+      "valeur": "Bouaké"
+     },
+     {
+      "feuille": "Synthèse",
+      "cellule": "B3",
+      "valeur": 5
+     },
+     {
+      "type": "vba",
+      "sortie_contient": "Abidjan : ",
+      "code_contient": [
+       "ByVal",
+       "Debug\\.Print",
+       "Function\\s+CompterVentes"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Function CompterVentes(ByVal ville As String, ByVal seuil As Double) As Long\n    Dim i As Long\n    Dim n As Long\n    For i = 2 To 201\n        If Worksheets(\"Ventes\").Cells(i, 6).Value = ville And Worksheets(\"Ventes\").Cells(i, 11).Value >= seuil Then\n            n = n + 1\n        End If\n    Next i\n    CompterVentes = n\nEnd Function\n\nSub Rapport(ByVal ville As String, ByVal seuil As Double, ByVal ligne As Long)\n    Dim n As Long\n    n = CompterVentes(ville, seuil)\n    Debug.Print ville & \" : \" & n & \" ventes\"\n    Worksheets(\"Synthèse\").Cells(ligne, 1).Value = ville\n    Worksheets(\"Synthèse\").Cells(ligne, 2).Value = n\nEnd Sub\n\nSub Principal()\n    Rapport \"Abidjan\", 15000, 2\n    Rapport \"Bouaké\", 15000, 3\nEnd Sub",
+     "executer": "Principal"
+    }
+   }
+  },
+  {
+   "id": "xl_av_31",
+   "titre": "Automatiser un rapport complet",
+   "objectif": "Générer, calculer et mettre en forme un rapport en une seule macro",
+   "explication": "Une macro de rapport enchaîne plusieurs étapes : **lire** les données sources, **calculer** (WorksheetFunction ou formules écrites avec `.Formula`), **présenter** (en-têtes, formats, largeur de colonnes avec `.Columns(\"A\").AutoFit`) et **informer** (MsgBox). Écrire des formules plutôt que des valeurs garde le rapport vivant : `Range(\"B5\").Formula = \"=SUM(B2:B4)\"`.\n\nUn bon rapport automatisé est **reproductible** : on le relance chaque mois sur de nouvelles données et le résultat garde la même forme. Séparez si possible la collecte, le calcul et la mise en forme en procédures distinctes appelées par une procédure principale. Ajoutez un message de fin qui récapitule ce qui a été produit.",
+   "code_exemple": "ws.Cells(i, 2).Value = WorksheetFunction.SumIf(villes, ws.Cells(i, 1).Value, montants)\nws.Range(\"B5\").Formula = \"=SUM(B2:B4)\"\nws.Columns(\"A\").AutoFit\nMsgBox \"Rapport généré\"",
+   "question_reflexion": "Quels éléments d'un rapport mensuel faut-il automatiser en priorité, et lesquels laisser à l'analyste ?",
+   "exercice": {
+    "enonce": "La feuille Ventes contient 500 ventes. La feuille Rapport liste en A2:A4 trois villes. Écrivez la macro GenererRapport : pour chaque ville, écrivez en B le total des montants (SumIf, colonnes F et K) et en C le nombre de ventes (CountIf). En ligne 5 : « Total » en A5 et les formules SOMME en B5 et C5. Mettez l'en-tête A1:C1 en gras, blanc sur fond vert RGB(0, 102, 0), formatez B2:B5 en #,##0 et affichez « Rapport généré : ... ventes ».",
+    "indice": "Boucle For i = 2 To 4 ; .Formula pour les totaux ; With Range(\"A1:C1\") pour l'en-tête.",
+    "solution_attendue": "B2:B4 = 3 352 348 ; 1 328 568 ; 1 895 727 ; B5 = 6 576 643 ; C5 = nombre total de ventes des trois villes",
+    "mots_cles": [
+     "rapport",
+     "automatisation",
+     "Formula",
+     "AutoFit"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Rapport",
+       "cellules": {
+        "A1": "Ville",
+        "B1": "Montant",
+        "C1": "Nb ventes",
+        "A2": "Abidjan",
+        "A3": "Bouaké",
+        "A4": "Daloa"
+       }
+      }
+     ],
+     "vba": "Sub GenererRapport()\n    ' Collecte, calcul, mise en forme\nEnd Sub",
+     "vba_ouvert": true,
+     "donnees": {
+      "fichier": "ventes",
+      "feuille": "Ventes",
+      "lignes": 500
+     }
+    },
+    "verif": [
+     {
+      "feuille": "Rapport",
+      "plage": "B2:B4",
+      "valeurs": [
+       3352348,
+       1328568,
+       1895727
+      ]
+     },
+     {
+      "feuille": "Rapport",
+      "cellule": "B5",
+      "valeur": 6576643,
+      "formule": "SUM\\("
+     },
+     {
+      "feuille": "Rapport",
+      "cellule": "C5",
+      "valeur": 254,
+      "formule": "SUM\\("
+     },
+     {
+      "feuille": "Rapport",
+      "cellule": "A1",
+      "style": {
+       "b": true,
+       "fill": "#006600",
+       "color": "#ffffff"
+      }
+     },
+     {
+      "feuille": "Rapport",
+      "cellule": "B2",
+      "format": "sep"
+     },
+     {
+      "type": "vba",
+      "sortie_contient": "Rapport généré",
+      "code_contient": [
+       "\\.Formula",
+       "WorksheetFunction",
+       "MsgBox"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Sub GenererRapport()\n    Dim ws As Worksheet\n    Dim villes As Range\n    Dim montants As Range\n    Dim i As Long\n    Set ws = Worksheets(\"Rapport\")\n    Set villes = Worksheets(\"Ventes\").Range(\"F2:F501\")\n    Set montants = Worksheets(\"Ventes\").Range(\"K2:K501\")\n    For i = 2 To 4\n        ws.Cells(i, 2).Value = WorksheetFunction.SumIf(villes, ws.Cells(i, 1).Value, montants)\n        ws.Cells(i, 3).Value = WorksheetFunction.CountIf(villes, ws.Cells(i, 1).Value)\n    Next i\n    ws.Range(\"A5\").Value = \"Total\"\n    ws.Range(\"B5\").Formula = \"=SUM(B2:B4)\"\n    ws.Range(\"C5\").Formula = \"=SUM(C2:C4)\"\n    With ws.Range(\"A1:C1\")\n        .Font.Bold = True\n        .Font.Color = vbWhite\n        .Interior.Color = RGB(0, 102, 0)\n    End With\n    ws.Range(\"B2:B5\").NumberFormat = \"#,##0\"\n    ws.Columns(\"A\").AutoFit\n    MsgBox \"Rapport généré : \" & ws.Range(\"C5\").Value & \" ventes\"\nEnd Sub",
+     "executer": "GenererRapport"
+    }
+   }
+  },
+  {
+   "id": "xl_av_32",
+   "titre": "Projet final : mini-application de bulletin de notes",
+   "objectif": "Assembler variables, boucles, Select Case, Function et mise en forme dans une application complète",
+   "explication": "Ce projet réunit tout le niveau. Une macro **Bulletin** parcourt les étudiants (dernière ligne trouvée par `End(xlUp)`), calcule la **moyenne pondérée** avec les coefficients de la ligne 2, attribue la **mention** par une Function à Select Case, calcule le **rang** avec `WorksheetFunction.Rank`, colore en rose les moyennes inférieures à 10 et produit un récapitulatif (nombre d'admis, meilleure moyenne).\n\nLa même architecture s'applique à un rapport de ventes : parcourir les lignes, classer, signaler les anomalies, synthétiser. Structurez le code en procédures courtes (une Function pour la mention, une Sub principale), commentez les étapes et testez sur peu de lignes avant de passer à l'échelle. Pensez à gérer le cas d'une feuille vide.",
+   "code_exemple": "Function Mention(m As Double) As String\n    Select Case m\n        Case Is >= 16: Mention = \"Très bien\"\n        Case Is >= 14: Mention = \"Bien\"\n        Case Is >= 12: Mention = \"Assez bien\"\n        Case Is >= 10: Mention = \"Passable\"\n        Case Else: Mention = \"Ajourné\"\n    End Select\nEnd Function",
+   "question_reflexion": "Comment adapteriez-vous cette application pour traiter plusieurs classes (une feuille par classe) ?",
+   "exercice": {
+    "enonce": "La feuille Bulletin contient en ligne 2 les coefficients (B2:D2 = 4, 3, 3) et, à partir de la ligne 3, six étudiants avec leurs notes en B:D. Écrivez la fonction Mention (Select Case) et la macro Bulletin qui : trouve la dernière ligne avec End(xlUp) ; écrit en E la moyenne pondérée arrondie à 2 décimales, en F la mention, en G le rang (WorksheetFunction.Rank sur E3:E8) ; colore en rose RGB(255, 199, 206) la moyenne si elle est inférieure à 10 ; écrit en B10 le nombre d'admis (moyenne >= 10) et en B11 la meilleure moyenne (WorksheetFunction.Max) ; affiche « Bulletin calculé : n admis sur m ».",
+    "indice": "moy = (B*B$2 + C*C$2 + D*D$2) / (somme des coefficients) ; Rank(Cells(i, 5).Value, Range(\"E3:E8\")).",
+    "solution_attendue": "Aka 12 ; Bamba 9,2 ; Coulibaly 15,7 ; Diallo 10 ; Ettien 16,8 ; Fofana 9,1 ; 4 admis sur 6",
+    "mots_cles": [
+     "projet",
+     "Function",
+     "Select Case",
+     "Rank",
+     "application"
+    ],
+    "classeur": {
+     "feuilles": [
+      {
+       "nom": "Bulletin",
+       "cellules": {
+        "A1": "Étudiant",
+        "B1": "Maths",
+        "C1": "Statistiques",
+        "D1": "Économie",
+        "E1": "Moyenne",
+        "F1": "Mention",
+        "G1": "Rang",
+        "A2": "Coefficient",
+        "B2": 4,
+        "C2": 3,
+        "D2": 3,
+        "A3": "Aka",
+        "B3": 12,
+        "C3": 14,
+        "D3": 10,
+        "A4": "Bamba",
+        "B4": 8,
+        "C4": 9,
+        "D4": 11,
+        "A5": "Coulibaly",
+        "B5": 16,
+        "C5": 17,
+        "D5": 14,
+        "A6": "Diallo",
+        "B6": 10,
+        "C6": 10,
+        "D6": 10,
+        "A7": "Ettien",
+        "B7": 18,
+        "C7": 15,
+        "D7": 17,
+        "A8": "Fofana",
+        "B8": 7,
+        "C8": 12,
+        "D8": 9,
+        "A10": "Admis",
+        "A11": "Meilleure moyenne"
+       }
+      }
+     ],
+     "vba": "Function Mention(m As Double) As String\n    ' Select Case sur la moyenne\nEnd Function\n\nSub Bulletin()\n    ' Parcourez les étudiants, calculez, classez, colorez\nEnd Sub",
+     "vba_ouvert": true
+    },
+    "verif": [
+     {
+      "feuille": "Bulletin",
+      "plage": "E3:E8",
+      "valeurs": [
+       12,
+       9.2,
+       15.7,
+       10,
+       16.8,
+       9.1
+      ]
+     },
+     {
+      "feuille": "Bulletin",
+      "plage": "F3:F8",
+      "valeurs": [
+       "Assez bien",
+       "Ajourné",
+       "Bien",
+       "Passable",
+       "Très bien",
+       "Ajourné"
+      ]
+     },
+     {
+      "feuille": "Bulletin",
+      "plage": "G3:G8",
+      "valeurs": [
+       3,
+       5,
+       2,
+       4,
+       1,
+       6
+      ]
+     },
+     {
+      "feuille": "Bulletin",
+      "cellule": "B10",
+      "valeur": 4
+     },
+     {
+      "feuille": "Bulletin",
+      "cellule": "B11",
+      "valeur": 16.8,
+      "tol": 0.001
+     },
+     {
+      "feuille": "Bulletin",
+      "cellule": "E4",
+      "style": {
+       "fill": "#ffc7ce"
+      }
+     },
+     {
+      "type": "vba",
+      "sortie_contient": "4 admis sur 6",
+      "code_contient": [
+       "Function\\s+Mention",
+       "Select\\s+Case",
+       "WorksheetFunction\\.Rank",
+       "End\\(xlUp\\)"
+      ]
+     }
+    ],
+    "solution": {
+     "vba": "Function Mention(m As Double) As String\n    Select Case m\n        Case Is >= 16\n            Mention = \"Très bien\"\n        Case Is >= 14\n            Mention = \"Bien\"\n        Case Is >= 12\n            Mention = \"Assez bien\"\n        Case Is >= 10\n            Mention = \"Passable\"\n        Case Else\n            Mention = \"Ajourné\"\n    End Select\nEnd Function\n\nSub Bulletin()\n    Dim derniere As Long\n    Dim i As Long\n    Dim moy As Double\n    Dim admis As Long\n    derniere = Cells(Rows.Count, 1).End(xlUp).Row\n    If derniere > 8 Then derniere = 8\n    For i = 3 To derniere\n        moy = (Cells(i, 2).Value * Cells(2, 2).Value + Cells(i, 3).Value * Cells(2, 3).Value + Cells(i, 4).Value * Cells(2, 4).Value) / (Cells(2, 2).Value + Cells(2, 3).Value + Cells(2, 4).Value)\n        Cells(i, 5).Value = Round(moy, 2)\n        Cells(i, 6).Value = Mention(Round(moy, 2))\n        If moy < 10 Then\n            Cells(i, 5).Interior.Color = RGB(255, 199, 206)\n        Else\n            admis = admis + 1\n        End If\n    Next i\n    For i = 3 To derniere\n        Cells(i, 7).Value = WorksheetFunction.Rank(Cells(i, 5).Value, Range(\"E3:E8\"))\n    Next i\n    Range(\"B10\").Value = admis\n    Range(\"B11\").Value = WorksheetFunction.Max(Range(\"E3:E8\"))\n    MsgBox \"Bulletin calculé : \" & admis & \" admis sur \" & (derniere - 2)\nEnd Sub",
+     "executer": "Bulletin"
+    }
+   }
+  }
+ ]
+}

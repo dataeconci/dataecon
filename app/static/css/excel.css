@@ -1,0 +1,87 @@
+/* DataEcon.Ci - tableur intégré */
+.xl { --navy: #0b2a4a; --steel: #1f5f99; --gold: #c2a15a; --line: #d3dae3; --bg: #fff; --muted: #5b6b7c; font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #1b2733; border: 1px solid var(--line); border-radius: 8px; background: #fff; display: flex; flex-direction: column; position: relative; min-width: 0; }
+.xl button { font-family: inherit; }
+.xl-tabs { display: flex; background: var(--navy); padding: 0 8px; border-radius: 8px 8px 0 0; }
+.xl-t { background: none; border: 0; color: #c9d8e8; padding: 8px 14px; cursor: pointer; font-size: 13px; border-bottom: 3px solid transparent; }
+.xl-t.on { color: #fff; border-bottom-color: var(--gold); font-weight: 600; }
+.xl-ribbon { display: flex; flex-wrap: wrap; gap: 0; padding: 6px 8px; background: #f3f6fa; border-bottom: 1px solid var(--line); min-height: 64px; }
+.xl-g { padding: 0 10px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; }
+.xl-g:last-child { border-right: 0; }
+.xl-gi { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; max-width: 560px; }
+.xl-gn { font-size: 10.5px; color: var(--muted); text-align: center; margin-top: 4px; text-transform: uppercase; letter-spacing: .04em; }
+.xl-b { background: #fff; border: 1px solid #c3ccd8; border-radius: 4px; padding: 4px 9px; cursor: pointer; font-size: 12px; color: var(--navy); }
+.xl-b:hover { background: #e8eff7; border-color: var(--steel); }
+.xl-b.run { background: var(--navy); color: #fff; border-color: var(--navy); }
+.xl-b.run:hover { background: var(--steel); }
+.xl-s { border: 1px solid #c3ccd8; border-radius: 4px; padding: 3px 4px; font-size: 12px; background: #fff; max-width: 170px; }
+.xl-hint { color: var(--muted); font-size: 11.5px; max-width: 320px; margin: 0; }
+.xl-fbar { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--line); background: #fff; }
+.xl-name { width: 96px; border: 1px solid #c3ccd8; border-radius: 3px; padding: 3px 6px; font-size: 12.5px; text-align: center; }
+.xl-fx { font-style: italic; color: var(--steel); font-weight: 700; padding: 0 4px; }
+.xl-formula { flex: 1; border: 1px solid #c3ccd8; border-radius: 3px; padding: 3px 8px; font-size: 13px; font-family: Consolas, 'Courier New', monospace; min-width: 0; }
+.xl-main { display: grid; grid-template-columns: 46px 1fr; grid-template-rows: 22px var(--xlh, 460px); position: relative; }
+.xl-corner { background: #eef2f7; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; }
+.xl-colh, .xl-rowh { overflow: hidden; background: #eef2f7; position: relative; }
+.xl-colh { border-bottom: 1px solid var(--line); }
+.xl-rowh { border-right: 1px solid var(--line); }
+.xl-colh-in, .xl-rowh-in { position: absolute; top: 0; left: 0; }
+.xl-colh-in .xl-h { position: absolute; top: 0; height: 22px; line-height: 22px; text-align: center; border-right: 1px solid var(--line); color: #3d4c5c; font-size: 12px; cursor: pointer; user-select: none; box-sizing: border-box; }
+.xl-rowh-in .xl-h { position: absolute; left: 0; width: 46px; height: 22px; line-height: 22px; text-align: center; border-bottom: 1px solid var(--line); color: #3d4c5c; font-size: 12px; user-select: none; box-sizing: border-box; cursor: pointer; }
+.xl-h.on { background: #cfe2f3; color: var(--navy); font-weight: 700; }
+.xl-body { overflow: auto; position: relative; outline: none; background: #fff; }
+.xl-sizer { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.xl-cells, .xl-over { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+.xl-c { position: absolute; height: 22px; line-height: 21px; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: clip; box-sizing: border-box; font-size: 13px; border-right: 1px solid #e6ebf1; border-bottom: 1px solid #e6ebf1; background-clip: padding-box; pointer-events: none; }
+.xl-c.err { color: #b3261e; }
+.xl-sel { position: absolute; background: rgba(31, 95, 153, .12); border: 2px solid var(--steel); box-sizing: border-box; pointer-events: none; }
+.xl-act { position: absolute; border: 2px solid var(--navy); box-sizing: border-box; background: rgba(255, 255, 255, .0); pointer-events: none; }
+.xl-fill { position: absolute; width: 8px; height: 8px; background: var(--navy); border: 1px solid #fff; cursor: crosshair; pointer-events: auto; z-index: 3; }
+.xl-marq { position: absolute; border: 2px dashed var(--navy); box-sizing: border-box; pointer-events: none; }
+.xl-edit { position: absolute; z-index: 5; border: 2px solid var(--navy); padding: 0 4px; font-size: 13px; font-family: inherit; box-sizing: border-box; outline: none; background: #fff; }
+.xl-sug { position: absolute; z-index: 6; background: #fff; border: 1px solid #aebbc9; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); min-width: 220px; }
+.xl-sug div { padding: 3px 8px; cursor: pointer; font-family: Consolas, monospace; font-size: 12px; }
+.xl-sug div:hover { background: #e8eff7; }
+.xl-sug small { color: var(--muted); font-family: Inter, sans-serif; }
+.xl-dd { position: absolute; width: 16px; height: 18px; background: #eef2f7; border: 1px solid #aebbc9; text-align: center; font-size: 11px; line-height: 17px; cursor: pointer; z-index: 4; }
+.xl-menu { position: absolute; background: #fff; border: 1px solid #aebbc9; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); z-index: 6; min-width: 120px; }
+.xl-menu div { padding: 4px 10px; cursor: pointer; }
+.xl-menu div:hover { background: #e8eff7; }
+.xl-charts { display: flex; flex-wrap: wrap; gap: 12px; padding: 10px; border-top: 1px solid var(--line); background: #f8fafc; max-height: 300px; overflow: auto; }
+.xl-chh { width: 100%; font-weight: 600; color: var(--navy); font-size: 12px; }
+.xl-chart { margin: 0; position: relative; background: #fff; border: 1px solid var(--line); border-radius: 6px; width: 460px; max-width: 100%; }
+.xl-chart svg { display: block; width: 100%; height: auto; }
+.xl-chx { position: absolute; top: 2px; right: 4px; background: none; border: 0; font-size: 18px; cursor: pointer; color: #8a97a5; }
+.xl-vba { border-top: 2px solid var(--navy); background: #fff; }
+.xl-vh { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: #eef2f7; gap: 8px; flex-wrap: wrap; }
+.xl-vh span { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.xl-vb { display: grid; grid-template-columns: 1fr 300px; min-height: 230px; }
+.xl-ve { min-width: 0; border-right: 1px solid var(--line); }
+.xl-ve .CodeMirror { height: 260px; font-size: 13px; font-family: Consolas, 'Courier New', monospace; }
+.xl-vta { width: 100%; height: 260px; border: 0; padding: 8px; font-family: Consolas, monospace; font-size: 13px; box-sizing: border-box; resize: vertical; }
+.xl-vo { margin: 0; padding: 10px; background: #0f1b2a; color: #d7e3f1; font-size: 12.5px; overflow: auto; max-height: 260px; white-space: pre-wrap; font-family: Consolas, monospace; }
+.xl-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); background: #eef2f7; border-radius: 0 0 8px 8px; padding: 0 8px; min-height: 30px; }
+.xl-sheets { display: flex; gap: 2px; overflow-x: auto; }
+.xl-st, .xl-add { border: 1px solid transparent; background: none; padding: 6px 14px; cursor: pointer; font-size: 12.5px; color: #3d4c5c; }
+.xl-st.on { background: #fff; color: var(--navy); font-weight: 700; border-bottom: 3px solid var(--navy); }
+.xl-stat { font-size: 12px; color: var(--navy); white-space: nowrap; }
+.xl-modal { position: absolute; inset: 0; background: rgba(11, 42, 74, .35); display: flex; align-items: center; justify-content: center; z-index: 20; border-radius: 8px; }
+.xl-modal[hidden], .xl-toast[hidden], .xl-charts[hidden], .xl-vba[hidden] { display: none; }
+.xl-dlg { background: #fff; border-radius: 8px; width: min(520px, 94%); max-height: 86%; display: flex; flex-direction: column; box-shadow: 0 16px 40px rgba(0, 0, 0, .3); }
+.xl-dlg header { background: var(--navy); color: #fff; padding: 10px 14px; font-weight: 600; border-radius: 8px 8px 0 0; display: flex; justify-content: space-between; }
+.xl-x { background: none; border: 0; color: #fff; font-size: 20px; cursor: pointer; line-height: 1; }
+.xl-dbody { padding: 14px; overflow: auto; }
+.xl-dlg footer { padding: 10px 14px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); }
+.xl-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.xl-row label { color: #3d4c5c; min-width: 90px; }
+.xl-row input, .xl-row select, .xl-fq { border: 1px solid #c3ccd8; border-radius: 4px; padding: 5px 8px; font-size: 13px; font-family: inherit; }
+.xl-fq { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+.xl-fl { max-height: 220px; overflow: auto; border: 1px solid var(--line); padding: 6px; margin-bottom: 10px; }
+.xl-fl label { display: block; padding: 2px 0; }
+.xl-fl small { color: var(--muted); }
+.xl-fl2 { max-height: 300px; overflow: auto; }
+.xl-fn { padding: 5px 8px; border-bottom: 1px solid #eef2f7; cursor: pointer; }
+.xl-fn:hover { background: #e8eff7; }
+.xl-fn b { font-family: Consolas, monospace; color: var(--navy); margin-right: 8px; }
+.xl-fn small { color: var(--muted); }
+.xl-toast { position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 8px 16px; border-radius: 6px; z-index: 30; max-width: 80%; font-size: 12.5px; }
+@media (max-width: 720px) { .xl-vb { grid-template-columns: 1fr; } .xl-ribbon { min-height: 0; } .xl-g { border-right: 0; padding: 0 4px 6px; } }

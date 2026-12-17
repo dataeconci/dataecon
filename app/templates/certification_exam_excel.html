@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+{% block title %}Examen {{ outil_nom }} {{ niveau_nom }} - DataEcon.Ci{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/certification.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/excel.css') }}">
+<style>
+.xe{display:grid;grid-template-columns:360px 1fr;gap:14px;padding:14px;align-items:start}
+.xe-side{background:#fff;border:1px solid #e3e8ef;border-radius:10px;max-height:calc(100vh - 90px);overflow:auto;position:sticky;top:60px}
+.xe-side h3{font-size:.95rem;color:#0b2a4a;margin:0;padding:12px 14px;border-bottom:1px solid #e3e8ef}
+.xe-t{padding:10px 14px;border-bottom:1px solid #eef1f5;font-size:.88rem;line-height:1.4}
+.xe-t b{color:#0b2a4a}.xe-t small{color:#5b6b7d;display:block;margin-top:4px}
+.xe-t .st{font-weight:700;font-size:.78rem}.xe-t .st.ok{color:#1b7a46}.xe-t .st.no{color:#9a6b00}
+.xe-note{padding:10px 14px;background:#f6f1e4;font-size:.84rem;border-bottom:1px solid #e3e8ef}
+.xe-main{min-width:0}
+@media(max-width:1000px){.xe{grid-template-columns:1fr}.xe-side{position:static;max-height:none}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="cert">
+  <div class="ex-bar"><div class="container in" style="max-width:none;padding:0 18px">
+    <strong>{{ outil_nom }} - {{ niveau_nom }} - examen pratique</strong>
+    <span id="answered">0 / {{ taches|length + ateliers|length }}</span>
+    <button type="button" class="cert-btn light" id="xe-check" style="padding:4px 12px">Vérifier les ateliers</button>
+    <button type="button" class="cert-btn gold" id="xe-end" style="padding:4px 14px">Terminer l'examen</button>
+    <span class="ex-timer" id="timer" data-left="{{ reste }}">--:--</span>
+  </div></div>
+  <form method="post" id="exform" action="{{ url_for('certification_submit', attempt_id=att.id) }}" autocomplete="off">
+    <div id="hid">
+      {% for t in taches %}<input type="hidden" name="p_{{ t.i }}" value="{{ saved.p.get(t.i|string, '') }}"><input type="hidden" name="f_{{ t.i }}" value="{{ saved.f.get(t.i|string, '') }}">{% endfor %}
+      {% for a in ateliers %}<input type="hidden" name="x_{{ a.id }}" value="{{ '1' if saved.x.get(a.id) else '' }}">{% endfor %}
+      <input type="hidden" name="vba" value="{{ saved.vba }}">
+    </div>
+  </form>
+  <div class="xe">
+    <aside class="xe-side">
+      {% if metier %}<h3>Profil : {{ metier.nom }}</h3>
+      <div class="xe-note">{{ metier.description }} Jeu de données de {{ '{:,}'.format(metier.lignes).replace(',', ' ') }} observations dans la feuille « Données ».</div>{% endif %}
+      {% if regle_pratique %}<div class="xe-note">{{ regle_pratique }}</div>{% endif %}
+      <div class="xe-note">Pour chaque tâche numérotée, saisissez une <strong>formule</strong> dans la colonne B de la feuille « Réponses » (ligne de même numéro + 1). Une valeur tapée à la main n'est pas créditée. Ne rechargez pas la page : vos formules sont conservées, mais les ateliers (tableau croisé, graphique, macro) devraient être refaits.</div>
+      <h3>Calculs ({{ taches|length }})</h3>
+      {% for t in taches %}
+      <div class="xe-t"><b>Tâche {{ loop.index }}</b> - cellule <code>Réponses!B{{ loop.index + 1 }}</code><br>{{ t.enonce }}</div>
+      {% endfor %}
+      <h3>Ateliers dans le logiciel ({{ ateliers|length }})</h3>
+      {% for a in ateliers %}
+      <div class="xe-t" data-a="{{ a.id }}"><b>Atelier {{ loop.index }}</b> <span class="st no">à réaliser</span><br>{{ a.enonce }}</div>
+      {% endfor %}
+    </aside>
+    <div class="xe-main"><div id="xlhost"></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/vbscript/vbscript.min.js"></script>
+<script src="{{ url_for('static', filename='js/xl_engine.js') }}"></script>
+<script src="{{ url_for('static', filename='js/xl_vba.js') }}"></script>
+<script src="{{ url_for('static', filename='js/xl_check.js') }}"></script>
+<script src="{{ url_for('static', filename='js/xl_ui.js') }}"></script>
+<script>
+(function(){
+  var TACHES = {{ taches|tojson }}, ATELIERS = {{ ateliers|tojson }}, SAVED_F = {{ saved.f|tojson }}, SAVED_VBA = {{ saved.vba|tojson }};
+  var f = document.getElementById('exform'), tm = document.getElementById('timer'), left = parseInt(tm.dataset.left, 10);
+  var ui = null, wb = null, sending = false, doneX = {};
+  {% for a in ateliers %}{% if saved.x.get(a.id) %}doneX[{{ a.id|tojson }}] = true;{% endif %}{% endfor %}
+  function fmt(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), r=s%60; return h+':'+(m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
+  function tick(){ tm.textContent = fmt(Math.max(left,0)); if(left<=300) tm.classList.add('low'); if(left<=0){ collect(); sending=true; f.submit(); return; } left--; setTimeout(tick,1000); }
+  tick();
+
+  function fld(n){ return f.elements[n]; }
+  function collect(){
+    if(!wb) return;
+    var sh = wb.sheet('Réponses'); if(!sh) return;
+    TACHES.forEach(function(t, k){
+      var r = k + 2, v = wb.value(sh, r, 2), c = wb.cell(sh, r, 2);
+      var txt = (v === null || v === undefined || (typeof v === 'object')) ? '' : String(v);
+      fld('p_' + t.i).value = txt.slice(0, 80);
+      fld('f_' + t.i).value = (c && c.f) ? '=' + String(c.f).replace(/^=/, '') : '';
+    });
+    verifier(false);
+    fld('vba').value = (ui && ui.getVba && ui.getVba()) || SAVED_VBA || '';
+  }
+  function verifier(show){
+    if(!wb) return;
+    ATELIERS.forEach(function(a){
+      var ctx = { lastVba: ui && ui.lastVba, vbaCode: ui && ui.getVba && ui.getVba() };
+      var ok = false; try { ok = XLCheck.verify(wb, a.verif, ctx).ok; } catch(e){}
+      if (ok) doneX[a.id] = true;
+      fld('x_' + a.id).value = doneX[a.id] ? '1' : '';
+      var el = document.querySelector('[data-a="' + a.id + '"] .st');
+      if (el) { el.textContent = doneX[a.id] ? 'validé' : 'à réaliser'; el.className = 'st ' + (doneX[a.id] ? 'ok' : 'no'); }
+    });
+    var n = TACHES.filter(function(t){ return fld('f_' + t.i).value; }).length + Object.keys(doneX).length;
+    document.getElementById('answered').textContent = n + ' / ' + (TACHES.length + ATELIERS.length);
+  }
+  function save(){ if(sending) return; collect(); try{ fetch('{{ url_for("certification_save", attempt_id=att.id) }}',{method:'POST',body:new FormData(f),credentials:'same-origin'}); }catch(e){} }
+  setInterval(save, 45000);
+  document.getElementById('xe-check').onclick = function(){ verifier(true); save(); };
+  document.getElementById('xe-end').onclick = function(){ if(!confirm('Terminer l\'examen et lancer la correction ?')) return; collect(); sending = true; f.submit(); };
+
+  var cells = {'A1': 'Tâche', 'B1': 'Votre formule'};
+  TACHES.forEach(function(t, k){ cells['A' + (k + 2)] = 'Tâche ' + (k + 1); });
+  var host = document.getElementById('xlhost');
+  host.innerHTML = '<div style="padding:40px;text-align:center">Chargement du classeur...</div>';
+  fetch('{{ url_for("static", filename="data/" ~ metier.fichier) }}').then(function(r){ return r.text(); }).then(function(csv){
+    var def = { feuilles: [{ nom: 'Réponses', cellules: cells, largeurs: { A: 90, B: 300 } }], donnees: { fichier: 'x', feuille: 'Données', lignes: 20000 } };
+    wb = XLCheck.buildWorkbook(def, function(){ return csv; });
+    var sr = wb.sheet('Réponses');
+    TACHES.forEach(function(t, k){ var fm = SAVED_F[String(t.i)]; if (fm) { var p = XL.parseAddr('B' + (k + 2)); wb.set(sr, p.r, p.c, fm); } });
+    ui = XLUI.mount(host, { wb: wb, height: Math.max(480, window.innerHeight - 150), vba: SAVED_VBA || 'Sub MaMacro()\n    \nEnd Sub\n', tab: 'accueil', onChange: function(){ collect(); } });
+    if (ATELIERS.some(function(a){ return a.vba; })) ui.openVba();
+    collect();
+  }).catch(function(){ host.innerHTML = '<div style="padding:40px;color:#9b1c1c">Impossible de charger le jeu de données. Rechargez la page.</div>'; });
+})();
+</script>
+{% endblock %}

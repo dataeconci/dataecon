@@ -24,7 +24,7 @@ from flask import (render_template, redirect, url_for, flash, request, send_file
                    abort)
 from flask_login import login_required, current_user
 
-OUTILS = {'python': 'Python', 'r': 'R', 'sql': 'SQL', 'tableau': 'Tableau', 'smartpls': 'SmartPLS', 'powerbi': 'Power BI'}
+OUTILS = {'python': 'Python', 'r': 'R', 'sql': 'SQL', 'tableau': 'Tableau', 'smartpls': 'SmartPLS', 'powerbi': 'Power BI', 'excel': 'Excel'}
 NIVEAUX = {'debutant': 'Débutant', 'intermediaire': 'Intermédiaire', 'avance': 'Avancé'}
 
 NB_QCM = 40
@@ -121,7 +121,19 @@ def taches_niveau(metier, niveau):
     return [(i, t) for i, t in enumerate(charger_pratique(metier)['taches']) if t['niveau'] == niveau]
 
 
+def charger_taches_xl(niveau):
+    """Épreuves d'atelier propres à Excel (vérifiées dans le classeur) : liste de dicts {id, enonce, verif, poids}."""
+    chemin = os.path.join(EXAM_DIR, 'excel_ateliers.json')
+    try:
+        with open(chemin, 'r', encoding='utf-8') as f:
+            return json.load(f).get(niveau, [])
+    except Exception:
+        return []
+
+
 def examen_disponible(outil, niveau):
+    if outil == 'excel':
+        return bool(charger_metiers()) and len(taches_niveau(next(iter(charger_metiers()), ''), niveau)) >= 8
     return len(charger_banque(outil, niveau)) >= 30 and bool(charger_metiers())
 
 
@@ -140,6 +152,9 @@ def tirer_examen(outil, niveau, metier):
     """Tirage complet des trois parties (stocké en base)."""
     banque_o = charger_ouvertes(outil, niveau)
     ouv = random.sample(banque_o, NB_OUVERTES) if len(banque_o) >= NB_OUVERTES else []
+    if outil == 'excel':
+        return {'qcm': [], 'ouvertes': [], 'pratique': [i for i, _ in taches_niveau(metier, niveau)],
+                'xl': [t['id'] for t in charger_taches_xl(niveau)]}
     return {'qcm': tirer_questions(charger_banque(outil, niveau)), 'ouvertes': [q['id'] for q in ouv],
             'pratique': [i for i, _ in taches_niveau(metier, niveau)]}
 
@@ -183,7 +198,7 @@ def _nombre(v):
         return None
 
 
-def corriger_pratique(metier, indices, reponses):
+def corriger_pratique(metier, indices, reponses, formules=None):
     taches = charger_pratique(metier)['taches']
     ok_n, details = 0, []
     for i in indices:
@@ -202,9 +217,30 @@ def corriger_pratique(metier, indices, reponses):
                 ok = abs(v - att) < 0.5
             else:
                 ok = abs(v - att) <= max(t['tol'] * abs(att), 0.0051)
+        note = ''
+        if ok and formules is not None:
+            f = (formules.get(str(i)) or '').strip()
+            if not f.startswith('='):
+                ok, note = False, 'Réponse exacte, mais elle doit être obtenue par une formule dans le classeur.'
         ok_n += 1 if ok else 0
-        details.append({'enonce': t['enonce'], 'reponse': rep, 'ok': ok})
+        details.append({'enonce': t['enonce'], 'reponse': rep, 'ok': ok, 'note': note})
     return round(100.0 * ok_n / max(1, len(details)), 1), details
+
+
+def corriger_ateliers_xl(niveau, ids, declares, code_vba=''):
+    """Ateliers vérifiés par le classeur côté navigateur ; le serveur contrôle la cohérence (macro présente si exigée)."""
+    par_id = {t['id']: t for t in charger_taches_xl(niveau)}
+    ok_n, details = 0, []
+    for tid in ids:
+        t = par_id.get(tid)
+        if not t:
+            continue
+        ok = bool(declares.get(tid))
+        if ok and t.get('vba') and len((code_vba or '').strip()) < 20:
+            ok = False
+        ok_n += 1 if ok else 0
+        details.append({'enonce': t['enonce'], 'reponse': 'Vérifié dans le classeur' if ok else '', 'ok': ok, 'note': ''})
+    return round(100.0 * ok_n / max(1, len(details)), 1) if details else None, details
 
 
 def corriger(banque, tirage, reponses):
@@ -435,9 +471,9 @@ def init_certification(app, db, User, notify=None):
             d = json.loads(att.reponses) if att.reponses else {}
         except Exception:
             d = {}
-        if not isinstance(d, dict) or not ({'q', 'o', 'p'} & set(d)):
+        if not isinstance(d, dict) or not ({'q', 'o', 'p', 'f', 'x'} & set(d)):
             d = {'q': d if isinstance(d, dict) else {}}
-        return {'q': d.get('q', {}), 'o': d.get('o', {}), 'p': d.get('p', {})}
+        return {'q': d.get('q', {}), 'o': d.get('o', {}), 'p': d.get('p', {}), 'f': d.get('f', {}), 'x': d.get('x', {}), 'vba': d.get('vba', '')}
 
     def _tirage(att):
         t = json.loads(att.tirage)
@@ -448,11 +484,22 @@ def init_certification(app, db, User, notify=None):
     def _finaliser(att, reponses):
         tirage = _tirage(att)
         banque = charger_banque(att.outil, att.niveau)
-        sq, bonnes, det_q = corriger(banque, tirage['qcm'], reponses.get('q', {}))
-        so, det_o = (corriger_ouvertes(charger_ouvertes(att.outil, att.niveau), tirage['ouvertes'], reponses.get('o', {}))
-                     if tirage['ouvertes'] else (None, []))
-        sp, det_p = (corriger_pratique(att.metier, tirage['pratique'], reponses.get('p', {}))
-                     if tirage['pratique'] and att.metier else (None, []))
+        if att.outil == 'excel':
+            sq, det_q, so, det_o = None, [], None, []
+            sv, det_v = (corriger_pratique(att.metier, tirage['pratique'], reponses.get('p', {}), reponses.get('f', {}))
+                         if tirage['pratique'] and att.metier else (None, []))
+            sx, det_x = corriger_ateliers_xl(att.niveau, tirage.get('xl', []), reponses.get('x', {}), reponses.get('vba', ''))
+            if sv is not None and sx is not None:
+                sp = round(0.7 * sv + 0.3 * sx, 1)
+            else:
+                sp = sv if sv is not None else sx
+            det_p = det_v + det_x
+        else:
+            sq, bonnes, det_q = corriger(banque, tirage['qcm'], reponses.get('q', {}))
+            so, det_o = (corriger_ouvertes(charger_ouvertes(att.outil, att.niveau), tirage['ouvertes'], reponses.get('o', {}))
+                         if tirage['ouvertes'] else (None, []))
+            sp, det_p = (corriger_pratique(att.metier, tirage['pratique'], reponses.get('p', {}))
+                         if tirage['pratique'] and att.metier else (None, []))
         parts = {'qcm': sq, 'ouvertes': so, 'pratique': sp}
         actifs = {k: v for k, v in parts.items() if v is not None}
         score = round(sum(v * POIDS[k] for k, v in actifs.items()) / sum(POIDS[k] for k in actifs), 1)
@@ -584,6 +631,17 @@ def init_certification(app, db, User, notify=None):
             flash('Le temps imparti est écoulé : l\'examen a été clôturé.', 'warning')
             return redirect(url_for('certification_result', attempt_id=att.id))
         tirage = _tirage(att)
+        if att.outil == 'excel':
+            metier = charger_metiers().get(att.metier)
+            prat = charger_pratique(att.metier) if metier else {'regle': '', 'taches': []}
+            taches = [{'i': i, 'enonce': prat['taches'][i]['enonce'], 'type': prat['taches'][i]['type']}
+                      for i in tirage['pratique'] if i < len(prat['taches'])]
+            par_id = {t['id']: t for t in charger_taches_xl(att.niveau)}
+            ateliers = [{'id': i, 'enonce': par_id[i]['enonce'], 'verif': par_id[i]['verif'], 'vba': bool(par_id[i].get('vba'))}
+                        for i in tirage.get('xl', []) if i in par_id]
+            return render_template('certification_exam_excel.html', att=att, taches=taches, ateliers=ateliers,
+                                   metier=metier, regle_pratique=prat.get('regle', ''), saved=_repons(att), reste=reste,
+                                   outil_nom=OUTILS[att.outil], niveau_nom=NIVEAUX[att.niveau], regles=_regles())
         banque = {q['id']: q for q in charger_banque(att.outil, att.niveau)}
         questions = []
         for t in tirage['qcm']:
@@ -603,7 +661,7 @@ def init_certification(app, db, User, notify=None):
 
     def _lire_reponses(att, form):
         t = _tirage(att)
-        rep = {'q': {}, 'o': {}, 'p': {}}
+        rep = {'q': {}, 'o': {}, 'p': {}, 'f': {}, 'x': {}, 'vba': ''}
         for x in t['qcm']:
             v = form.get('q_' + x['id'])
             if v is not None and v.isdigit() and int(v) < len(x['ordre']):
@@ -616,6 +674,13 @@ def init_certification(app, db, User, notify=None):
             v = (form.get('p_%d' % i) or '').strip()
             if v:
                 rep['p'][str(i)] = v[:80]
+            fm = (form.get('f_%d' % i) or '').strip()
+            if fm:
+                rep['f'][str(i)] = fm[:300]
+        for tid in t.get('xl', []):
+            if form.get('x_' + tid) == '1':
+                rep['x'][tid] = True
+        rep['vba'] = (form.get('vba') or '')[:6000]
         return rep
 
     @app.route('/certification/examen/<int:attempt_id>/sauvegarder', methods=['POST'])
