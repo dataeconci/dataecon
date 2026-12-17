@@ -52,6 +52,18 @@ def titre_prenoms(p):
     return ' '.join('-'.join(m.capitalize() for m in w.split('-')) for w in p.split(' '))
 
 
+def _version_statique():
+    """Numéro de version des fichiers du tableur et du lecteur (évite l'ancienne version en cache)."""
+    base = os.path.join(os.path.dirname(__file__), 'static')
+    m = 0
+    for f in ('js/xl_engine.js', 'js/xl_vba.js', 'js/xl_check.js', 'js/xl_ui.js', 'js/player.js', 'css/excel.css'):
+        try:
+            m = max(m, int(os.path.getmtime(os.path.join(base, f))))
+        except OSError:
+            pass
+    return m
+
+
 def init_atelier(app, db):
     class AtelierCode(db.Model):
         __tablename__ = 'atelier_code'
@@ -80,7 +92,7 @@ def init_atelier(app, db):
 
     @app.context_processor
     def _ctx_atelier():
-        return {'atelier_actif': actif()}
+        return {'atelier_actif': actif(), 'xlv': _version_statique()}
 
     def _pdf(rec, code_c):
         from certification import generer_pdf

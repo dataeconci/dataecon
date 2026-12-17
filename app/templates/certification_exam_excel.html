@@ -3,7 +3,7 @@
 {% block extra_css %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/certification.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/excel.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/excel.css', v=xlv) }}">
 <style>
 .xe{display:grid;grid-template-columns:360px 1fr;gap:14px;padding:14px;align-items:start}
 .xe-side{background:#fff;border:1px solid #e3e8ef;border-radius:10px;max-height:calc(100vh - 90px);overflow:auto;position:sticky;top:60px}
@@ -54,10 +54,10 @@
 {% block extra_js %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/vbscript/vbscript.min.js"></script>
-<script src="{{ url_for('static', filename='js/xl_engine.js') }}"></script>
-<script src="{{ url_for('static', filename='js/xl_vba.js') }}"></script>
-<script src="{{ url_for('static', filename='js/xl_check.js') }}"></script>
-<script src="{{ url_for('static', filename='js/xl_ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/xl_engine.js', v=xlv) }}"></script>
+<script src="{{ url_for('static', filename='js/xl_vba.js', v=xlv) }}"></script>
+<script src="{{ url_for('static', filename='js/xl_check.js', v=xlv) }}"></script>
+<script src="{{ url_for('static', filename='js/xl_ui.js', v=xlv) }}"></script>
 <script>
 (function(){
   var TACHES = {{ taches|tojson }}, ATELIERS = {{ ateliers|tojson }}, SAVED_F = {{ saved.f|tojson }}, SAVED_VBA = {{ saved.vba|tojson }};

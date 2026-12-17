@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/appchrome.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/player.css') }}">
-{% if outil == 'excel' %}<link rel="stylesheet" href="{{ url_for('static', filename='css/excel.css') }}">{% endif %}
+{% if outil == 'excel' %}<link rel="stylesheet" href="{{ url_for('static', filename='css/excel.css', v=xlv) }}">{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -58,10 +58,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/r/r.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
 {% if outil == 'excel' %}<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/vbscript/vbscript.min.js"></script>
-<script src="{{ url_for('static', filename='js/xl_engine.js') }}"></script>
-<script src="{{ url_for('static', filename='js/xl_vba.js') }}"></script>
-<script src="{{ url_for('static', filename='js/xl_check.js') }}"></script>
-<script src="{{ url_for('static', filename='js/xl_ui.js') }}"></script>{% endif %}
+<script src="{{ url_for('static', filename='js/xl_engine.js', v=xlv) }}"></script>
+<script src="{{ url_for('static', filename='js/xl_vba.js', v=xlv) }}"></script>
+<script src="{{ url_for('static', filename='js/xl_check.js', v=xlv) }}"></script>
+<script src="{{ url_for('static', filename='js/xl_ui.js', v=xlv) }}"></script>{% endif %}
 <script src="{{ url_for('static', filename='js/appchrome.js') }}"></script>
-<script src="{{ url_for('static', filename='js/player.js') }}"></script>
+<script src="{{ url_for('static', filename='js/player.js', v=xlv) }}"></script>
 {% endblock %}
