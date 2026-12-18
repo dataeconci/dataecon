@@ -1,131 +1,152 @@
 {% extends "layout.html" %}
+{% from "_home_macros.html" import photo %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css', v=xlv) }}">
+{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-8 mx-auto text-center">
-                <h1 class="fade-in">
-                    {{ _("Formez-vous à l'") }}<span>{{ _("Économétrie") }}</span>
-                </h1>
-                <p class="subtitle fade-in" style="animation-delay: 0.2s;">
-                    {{ _("Maîtrisez les outils statistiques et économétriques pour analyser les données comme un expert") }}
-                </p>
-                <div class="d-flex gap-3 flex-wrap justify-content-center fade-in" style="animation-delay: 0.4s;">
-                    {% if current_user.is_authenticated %}
-                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary-custom">
-                            <i class="fas fa-tachometer-alt"></i> {{ _("Accéder au tableau de bord") }}
-                        </a>
-                    {% else %}
-                        <a href="{{ url_for('register') }}" class="btn btn-primary-custom">
-                            <i class="fas fa-user-plus"></i> {{ _("Commencer gratuitement") }}
-                        </a>
-                        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg rounded-pill px-4">
-                            <i class="fas fa-sign-in-alt"></i> {{ _("Se connecter") }}
-                        </a>
-                    {% endif %}
-                </div>
-                               <div class="mt-5 d-flex justify-content-center gap-5 fade-in" style="animation-delay: 0.6s;">
-                    <div>
-                        <strong class="d-block text-accent" style="font-size: 2rem;">{{ total_courses }}+</strong>
-                        <span class="text-light opacity-75">{{ _("Cours") }}</span>
-                    </div>
-                    <div>
-                        <strong class="d-block text-accent" style="font-size: 2rem;">{{ total_users }}+</strong>
-                        <span class="text-light opacity-75">{{ _("Étudiants") }}</span>
-                    </div>
-                    <div>
-                        <strong class="d-block text-accent" style="font-size: 2rem;">{{ total_datasets }}+</strong>
-                        <span class="text-light opacity-75">{{ _("Jeux de données") }}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<div class="hp">
 
-<section class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5" style="color: var(--primary); font-weight: 700;">
-            <i class="fas fa-star text-accent"></i> {{ _("Pourquoi DataEcon.Ci ?") }}
-        </h2>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card h-100 text-center shadow-hover">
-                    <div class="card-body">
-                        <div class="feature-icon"><i class="fas fa-book-open"></i></div>
-                        <h5 class="card-title">{{ _("Cours structurés") }}</h5>
-                        <p class="card-text text-muted">
-                            {{ _("Des cours progressifs, du débutant à l'avancé, avec des exercices pratiques.") }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 text-center shadow-hover">
-                    <div class="card-body">
-                        <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
-                        <h5 class="card-title">{{ _("Données réelles") }}</h5>
-                        <p class="card-text text-muted">
-                            {{ _("Téléchargez et analysez de vrais jeux de données économiques.") }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 text-center shadow-hover">
-                    <div class="card-body">
-                        <div class="feature-icon"><i class="fas fa-calculator"></i></div>
-                        <h5 class="card-title">{{ _("Modèles économétriques") }}</h5>
-                        <p class="card-text text-muted">
-                            {{ _("Lancez des régressions, séries temporelles et visualisations en un clic.") }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-4" style="color: var(--primary); font-weight: 700;">
-            <i class="fas fa-graduation-cap"></i> {{ _("Derniers cours") }}
-        </h2>
-              <div class="row g-4">
-            {% if latest_courses %}
-                {% for course in latest_courses %}
-                <div class="col-md-4">
-                    <div class="card shadow-hover">
-                        <div class="card-body">
-                            <span class="badge 
-                                {% if course.level == 'Débutant' %}badge-debutant
-                                {% elif course.level == 'Intermédiaire' %}badge-intermediaire
-                                {% else %}badge-avance{% endif %}">
-                                {{ course.level }}
-                            </span>
-                            <h5 class="card-title mt-2">{{ course.title }}</h5>
-                            <p class="card-text text-muted small">
-                                {{ course.description|truncate(100) if course.description else 'Aucune description' }}
-                            </p>
-                            <a href="{{ url_for('course_detail', course_id=course.id) }}" class="btn btn-primary btn-sm rounded-pill">
-                                {{ _("Voir le cours") }} <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
+<section class="hp-hero">
+    <div class="ph" style="background-image:url('{{ url_for('static', filename='images/accueil/hero.jpg') }}')"></div>
+    <canvas id="hpNet" aria-hidden="true"></canvas>
+    <div class="hp-wrap">
+        <p class="hp-eyebrow light rv">DataEcon.Ci</p>
+        <h1 class="rv d1">{{ _("Votre passerelle vers la") }} <mark class="hp-hl" style="color:#fff;background:linear-gradient(transparent 62%,rgba(194,161,90,.7) 62%)">{{ _("maîtrise des données") }}</mark> {{ _("et de l'économétrie.") }}</h1>
+        <p class="hp-lead rv d2">{{ _("La plateforme de formation, de pratique et de certification qui transforme étudiants, chercheurs et professionnels en analystes capables de décider avec rigueur, en Côte d'Ivoire et en Afrique.") }}</p>
+        <div class="cta rv d3">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="hp-btn gold">{{ _("Accéder au tableau de bord") }} <span class="arr">&rarr;</span></a>
+                <a href="{{ url_for('courses') }}" class="hp-btn ghost">{{ _("Voir les cours") }}</a>
             {% else %}
-                <div class="col-12 text-center">
-                    <p class="text-muted">{{ _("Aucun cours disponible pour le moment.") }}</p>
-                </div>
+                <a href="{{ url_for('register') }}" class="hp-btn gold">{{ _("Commencer gratuitement") }} <span class="arr">&rarr;</span></a>
+                <a href="{{ url_for('about') }}" class="hp-btn ghost">{{ _("Découvrir DataEcon.Ci") }}</a>
             {% endif %}
         </div>
-        <div class="text-center mt-4">
-            <a href="{{ url_for('courses') }}" class="btn btn-outline-primary rounded-pill px-4">
-                {{ _("Voir tous les cours") }} <i class="fas fa-arrow-right"></i>
-            </a>
+        <div class="hp-kpis rv d3">
+            <div><b data-n="{{ total_courses }}" data-s="+">0</b><span>{{ _("Cours") }}</span></div>
+            <div><b data-n="{{ total_users }}" data-s="+">0</b><span>{{ _("Apprenants") }}</span></div>
+            <div><b data-n="{{ total_datasets }}" data-s="+">0</b><span>{{ _("Jeux de données") }}</span></div>
+        </div>
+    </div>
+    <span class="scroll" aria-hidden="true"></span>
+</section>
+
+<div class="hp-marq" aria-label="Outils enseignés">
+    <div class="track">
+        {% for k in range(2) %}
+        <span>Python</span><span>R et RStudio</span><span>SQL</span><span>Excel et VBA</span><span>Tableau</span><span>Power BI</span><span>SmartPLS</span><span>Séries temporelles</span><span>Données de panel</span><span>Machine learning</span>
+        {% endfor %}
+    </div>
+</div>
+
+{% if atelier_actif %}
+<div class="hp-ribbon">
+    <div class="hp-wrap">
+        <p>{{ _("Atelier de formation R et RStudio : retirez votre certificat de participation.") }}</p>
+        <a class="hp-btn dark" href="{{ url_for('atelier_r') }}">{{ _("Accéder à l'atelier") }} <span class="arr">&rarr;</span></a>
+    </div>
+</div>
+{% endif %}
+
+<section class="hp-sec sky">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">{{ _("Découvrez") }}</p>
+        <h2 class="rv d1">{{ _("DataEcon.Ci en") }} <mark class="hp-hl">{{ _("images") }}</mark>.</h2>
+        <p class="hp-lead rv d2">{{ _("Des apprenants, des ateliers et des certificats : la formation à la donnée comme elle se vit.") }}</p>
+        <div class="hp-mosaic rv d2">
+            {{ photo('formation.jpg', 'people', _("Apprendre ensemble, devant l'écran"), _("Formation")) }}
+            {{ photo('atelier.jpg', 'scatter', _("Pratiquer sur de vrais jeux de données"), _("Atelier")) }}
+            {{ photo('equipe.jpg', 'line', _("Certifier les compétences acquises"), _("Certification")) }}
         </div>
     </div>
 </section>
+
+<section class="hp-sec">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">{{ _("Impact") }}</p>
+        <h2 class="rv d1">{{ _("Une méthode,") }} <mark class="hp-hl">{{ _("des résultats mesurables") }}</mark>.</h2>
+        <div class="hp-stats">
+            <div class="hp-stat rv"><b data-n="6">0</b><span>{{ _("outils enseignés") }}</span></div>
+            <div class="hp-stat dk rv d1"><b data-n="3">0</b><span>{{ _("niveaux par outil : débutant, intermédiaire, avancé") }}</span></div>
+            <div class="hp-stat rv d2"><b data-n="18">0</b><span>{{ _("examens avec banque de questions") }}</span></div>
+            <div class="hp-stat rv d3"><b data-n="70" data-s=" %">0</b><span>{{ _("de réussite requis pour certifier") }}</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec sky">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">{{ _("Nos garanties") }}</p>
+        <h2 class="rv d1">{{ _("Cinq engagements.") }}<br>{{ _("Une promesse tenue.") }}</h2>
+        <div class="hp-eng">
+            <div class="it rv"><span class="n">I</span><h3>{{ _("Apprendre en pratiquant") }}</h3><p>{{ _("Chaque notion est expliquée, illustrée par un schéma, puis mise en application dans un exercice corrigé immédiatement.") }}</p></div>
+            <div class="it rv"><span class="n">II</span><h3>{{ _("Des données du terrain") }}</h3><p>{{ _("Agriculture, commerce, finance, indicateurs macroéconomiques : des contextes que rencontrent les apprenants de Côte d'Ivoire et de l'espace UEMOA.") }}</p></div>
+            <div class="it rv"><span class="n">III</span><h3>{{ _("Des outils professionnels") }}</h3><p>{{ _("Python, R, SQL, Excel, Tableau, Power BI et SmartPLS, avec des laboratoires qui reproduisent les logiciels réels, sans installation.") }}</p></div>
+            <div class="it rv"><span class="n">IV</span><h3>{{ _("Une certification vérifiable") }}</h3><p>{{ _("Un certificat nominatif, signé, contrôlable en ligne grâce à son code unique et obtenu à partir de 70 % de bonnes réponses.") }}</p></div>
+            <div class="it rv"><span class="n">V</span><h3>{{ _("Vos données protégées") }}</h3><p>{{ _("Vos bases ne sont visibles que de vous et sont supprimées après le téléchargement de votre rapport, manuellement ou au bout de vingt-quatre heures.") }}</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">{{ _("Écosystème") }}</p>
+        <h2 class="rv d1">{{ _("Tout pour passer de la donnée à la décision.") }}</h2>
+        <div class="hp-cards">
+            <div class="hp-card rv"><span class="hp-ico"><i class="fas fa-graduation-cap"></i></span><div><h3>{{ _("Formations interactives") }}</h3><p>{{ _("Des cours progressifs en trois niveaux, avec un assistant pédagogique.") }}</p></div></div>
+            <div class="hp-card rv d1"><span class="hp-ico"><i class="fas fa-flask"></i></span><div><h3>{{ _("Laboratoires de pratique") }}</h3><p>{{ _("Éditeurs de code, studio de visualisation, Excel complet et Power BI.") }}</p></div></div>
+            <div class="hp-card rv d2"><span class="hp-ico"><i class="fas fa-chart-line"></i></span><div><h3>{{ _("Modélisation et prévision") }}</h3><p>{{ _("ARIMA, GARCH, panel, régressions, machine learning et PLS-SEM.") }}</p></div></div>
+            <div class="hp-card rv"><span class="hp-ico"><i class="fas fa-database"></i></span><div><h3>{{ _("Bibliothèque de données") }}</h3><p>{{ _("Jeux de données publics et indicateurs de la Banque mondiale.") }}</p></div></div>
+            <div class="hp-card rv d1"><span class="hp-ico"><i class="fas fa-file-lines"></i></span><div><h3>{{ _("Rapports d'analyse") }}</h3><p>{{ _("Un rapport Word complet et les scripts pour reproduire l'analyse.") }}</p></div></div>
+            <div class="hp-card rv d2"><span class="hp-ico"><i class="fas fa-briefcase"></i></span><div><h3>{{ _("Accompagnement") }}</h3><p>{{ _("Appui aux organisations : traitement des données, tableaux de bord, formation.") }}</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec sky">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">{{ _("Formations") }}</p>
+        <h2 class="rv d1">{{ _("Derniers cours") }} <mark class="hp-hl">{{ _("publiés") }}</mark>.</h2>
+        <div class="hp-courses">
+            {% if latest_courses %}
+                {% for course in latest_courses %}
+                <a class="hp-course rv d{{ loop.index0 }}" href="{{ url_for('course_detail', course_id=course.id) }}">
+                    <span class="lv">{{ course.level }}</span>
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description|truncate(110) if course.description else '' }}</p>
+                    <span class="go">{{ _("Voir le cours") }} &rarr;</span>
+                </a>
+                {% endfor %}
+            {% else %}
+                <p class="hp-lead">{{ _("Aucun cours disponible pour le moment.") }}</p>
+            {% endif %}
+        </div>
+        <p class="rv" style="margin-top:2rem"><a href="{{ url_for('courses') }}" class="hp-btn line">{{ _("Voir tous les cours") }} <span class="arr">&rarr;</span></a></p>
+    </div>
+</section>
+
+<section class="hp-sec navy hp-cta">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow light rv">{{ _("Rejoignez-nous") }}</p>
+        <h2 class="rv d1">{{ _("Prêt à faire la différence ?") }}</h2>
+        <p class="hp-lead rv d2">{{ _("Rejoignez une communauté d'apprenants qui fait de la donnée un levier de développement. Votre premier cours est gratuit.") }}</p>
+        <div class="row-btn rv d3">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('courses') }}" class="hp-btn gold">{{ _("Continuer à apprendre") }} <span class="arr">&rarr;</span></a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="hp-btn gold">{{ _("Inscrivez-vous maintenant") }} <span class="arr">&rarr;</span></a>
+                <a href="{{ url_for('login') }}" class="hp-btn ghost">{{ _("Se connecter") }}</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js', v=xlv) }}"></script>
 {% endblock %}

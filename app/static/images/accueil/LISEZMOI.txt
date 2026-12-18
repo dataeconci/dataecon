@@ -1,0 +1,16 @@
+PHOTOS DE L'ACCUEIL ET DE LA PAGE A PROPOS
+==========================================
+Deposez ici vos propres photos (formations, ateliers, etudiants au travail), avec ces noms exacts.
+Tant qu'un fichier est absent, une scene animee aux couleurs du site s'affiche a sa place.
+
+  hero.jpg       1920 x 1080   Bandeau principal de l'accueil (groupe en formation, salle, ecrans)
+  formation.jpg  1200 x 1400   Grande image de la mosaique (apprenants devant un ecran)
+  atelier.jpg    1200 x 800    Atelier pratique (travail en binome sur ordinateur)
+  equipe.jpg     1200 x 800    Remise de certificats, groupe, echanges
+  apropos.jpg    1400 x 1000   Image de la section "Identite" de la page A propos
+  hero_apropos.jpg 1920 x 900  Bandeau de la page A propos
+  cta.jpg        1600 x 900    Image de l'appel a l'action final (optionnel)
+
+Conseils : format JPG, moins de 400 Ko chacune (compresser avec squoosh.app),
+sujets de preference de face avec un fond sobre, et uniquement des personnes
+ayant donne leur accord pour l'utilisation de leur image.

@@ -1,0 +1,35 @@
+{% macro scene(kind) %}
+<svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sg{{ kind }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a4a"/><stop offset="1" stop-color="#1f5f99"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#sg{{ kind }})"/>
+  {% for y in range(60,500,70) %}<line class="gl" x1="0" x2="800" y1="{{ y }}" y2="{{ y }}"/>{% endfor %}
+  {% if kind == 'bars' %}
+    {% for i in range(9) %}<rect class="bar {{ 'b' if i % 2 else '' }}" x="{{ 70 + i*78 }}" y="{{ 150 + (i*37) % 110 }}" width="46" height="{{ 330 - (150 + (i*37) % 110) }}" style="animation-delay:{{ i*0.35 }}s"/>{% endfor %}
+    <path class="ln" d="M60 360 C160 300 220 330 320 250 S520 200 740 90"/>
+  {% elif kind == 'line' %}
+    <path class="ln" d="M40 400 C120 360 160 380 240 300 S380 330 470 220 S640 160 760 80"/>
+    <path class="ln2" d="M40 430 C150 400 260 380 380 350 S620 300 760 250"/>
+    {% for p in [(240,300),(470,220),(620,170),(760,80)] %}<circle class="pt g" cx="{{ p[0] }}" cy="{{ p[1] }}" r="7"/>{% endfor %}
+  {% elif kind == 'scatter' %}
+    {% for i in range(46) %}<circle class="pt {{ 'g' if i % 5 == 0 else '' }}" cx="{{ 60 + (i*53) % 700 }}" cy="{{ 420 - ((i*53) % 700)*0.45 - ((i*97) % 90) + 20 }}" r="{{ 3 + i % 4 }}" style="animation-delay:{{ (i % 7)*0.4 }}s"/>{% endfor %}
+    <path class="ln2" d="M50 430 L770 90"/>
+  {% else %}
+    <path class="ln" d="M40 330 C140 300 220 320 320 250 S520 230 760 150"/>
+    <g>
+      <circle class="pers h" cx="250" cy="300" r="34"/><path class="pers h" d="M190 420 q60 -90 120 0 v80 h-120z"/>
+      <circle class="pers" cx="400" cy="270" r="40"/><path class="pers" d="M330 410 q70 -105 140 0 v90 h-140z"/>
+      <circle class="pers h" cx="550" cy="300" r="34"/><path class="pers h" d="M490 420 q60 -90 120 0 v80 h-120z"/>
+    </g>
+  {% endif %}
+</svg>
+{% endmacro %}
+
+{# Emplacement photo : déposer le fichier dans static/images/accueil/ ; sinon la scène animée reste affichée #}
+{% macro photo(file, kind, cap='', sub='', cls='') %}
+<figure class="hp-photo {{ cls }}" role="img" aria-label="{{ cap or 'Illustration DataEcon.Ci' }}">
+  {{ scene(kind) }}
+  <div class="ph" style="background-image:url('{{ url_for('static', filename='images/accueil/' ~ file) }}')"></div>
+  <div class="veil"></div>
+  {% if cap %}<figcaption>{% if sub %}<small>{{ sub }}</small>{% endif %}{{ cap }}</figcaption>{% endif %}
+</figure>
+{% endmacro %}

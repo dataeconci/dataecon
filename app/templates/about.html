@@ -1,222 +1,167 @@
 {% extends "layout.html" %}
+{% from "_home_macros.html" import photo %}
 
 {% block title %}À Propos - DataEcon.Ci{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css', v=xlv) }}">
 {% endblock %}
 
 {% block content %}
-<div class="about-page">
-    
-    <section class="about-hero">
-        <div class="container text-center">
-            <h1>À propos de <span>DataEcon.Ci</span></h1>
-            <p>La data compréhensible pour tous : former, analyser et décider avec rigueur en Côte d'Ivoire et en Afrique.</p>
+<div class="hp">
+
+<section class="hp-hero small">
+    <div class="ph" style="background-image:url('{{ url_for('static', filename='images/accueil/hero_apropos.jpg') }}')"></div>
+    <canvas id="hpNet" aria-hidden="true"></canvas>
+    <div class="hp-wrap">
+        <p class="hp-eyebrow light rv">À propos</p>
+        <h1 class="rv d1">La donnée compréhensible <mark class="hp-hl" style="color:#fff;background:linear-gradient(transparent 62%,rgba(194,161,90,.7) 62%)">pour tous</mark>.</h1>
+        <p class="hp-lead rv d2">Former, analyser et décider avec rigueur, en Côte d'Ivoire et en Afrique.</p>
+        <div class="cta rv d3">
+            <a href="{{ url_for('courses') }}" class="hp-btn gold">Découvrir nos formations <span class="arr">&rarr;</span></a>
+            <a href="#contact" class="hp-btn ghost">Travailler avec nous</a>
         </div>
-    </section>
-
-    <div class="container about-container">
-        
-        <section class="ceo-section">
-            <div class="ceo-image-container">
-                <img src="{{ url_for('static', filename='images/ceo.jpg') }}" alt="Kadoh Innocent G., fondateur de DataEcon.Ci" class="ceo-image">
-            </div>
-            <div class="ceo-text">
-                <h2>Kadoh Innocent G.</h2>
-                <p class="ceo-title">Fondateur | Data Scientist | Économètre</p>
-                <div class="ceo-bio">
-                    <p>
-                        Doctorant en <strong>Modélisation Statistique, Économique et Financière</strong> à l'<strong>Université Jean Lorougnon Guédé de Daloa</strong>
-                        et titulaire d'un Master 2 obtenu avec la mention Très Bien, je consacre mes travaux à la modélisation des séries financières,
-                        à la volatilité et à l'analyse de données appliquée à l'économie africaine.
-                    </p>
-                    <p>
-                        J'ai fondé DataEcon.Ci à partir d'un constat simple : les méthodes quantitatives existent, mais elles restent difficiles d'accès pour les étudiants,
-                        les chercheurs et les cadres qui en ont besoin au quotidien. L'ambition de la plateforme est de les rendre compréhensibles, praticables et
-                        directement utiles à la décision.
-                    </p>
-                </div>
-                <div class="ceo-message">
-                    <h3>Le mot du fondateur</h3>
-                    <p>"{{ message_semaine }}"</p>
-                </div>
-                <div class="ceo-actions">
-                    <a href="{{ url_for('courses') }}" class="btn-primary">Découvrir nos formations</a>
-                    <a href="#contact" class="btn-secondary">Travailler avec nous</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="story-section">
-            <h2 class="section-title">Qui sommes-nous</h2>
-            <div class="story-text">
-                <p>
-                    <strong>DataEcon.Ci</strong> est une plateforme ivoirienne de formation et d'analyse de données dédiée à l'économétrie, à la statistique appliquée
-                    et à la science des données. Elle réunit en un seul espace des cours interactifs, des laboratoires de pratique, des bases de données
-                    publiques et un environnement de modélisation capable de produire, à partir de vos propres données, un rapport d'analyse complet.
-                </p>
-                <p>
-                    Nous partons d'une conviction : on n'apprend les données qu'en les manipulant. Chaque notion est donc introduite par une explication claire,
-                    illustrée par un schéma, puis mise en application dans un exercice corrigé immédiatement. Les contextes retenus (agriculture, commerce, finance,
-                    indicateurs macroéconomiques) sont ceux que rencontrent les apprenants de Côte d'Ivoire et de l'espace UEMOA.
-                </p>
-            </div>
-        </section>
-
-        <section class="stats-section">
-            <div class="stats-grid">
-                <div class="stat"><b>6</b><span>outils enseignés : Python, R, SQL, Tableau, Power BI et SmartPLS</span></div>
-                <div class="stat"><b>3</b><span>niveaux par outil : Débutant, Intermédiaire et Avancé</span></div>
-                <div class="stat"><b>18</b><span>examens, chacun adossé à une banque de 35 questions</span></div>
-                <div class="stat"><b>70 %</b><span>de bonnes réponses requis pour obtenir le certificat</span></div>
-            </div>
-        </section>
-
-        <section class="mission-section">
-            <h2 class="section-title">Mission, vision et valeurs</h2>
-            <div class="mission-grid">
-                <div class="mission-card">
-                    <h3>Notre mission</h3>
-                    <p>Rendre l'économétrie et la science des données accessibles aux étudiants, aux chercheurs et aux professionnels d'Afrique, afin que leurs décisions reposent sur des faits vérifiés plutôt que sur des intuitions.</p>
-                </div>
-                <div class="mission-card">
-                    <h3>Notre vision</h3>
-                    <p>Devenir la référence francophone de la formation en analyse de données appliquée à l'économie, et contribuer à former, d'ici 2030, plus de 10 000 analystes en Côte d'Ivoire.</p>
-                </div>
-                <div class="mission-card">
-                    <h3>Nos valeurs</h3>
-                    <p><strong>Rigueur</strong> méthodologique, <strong>clarté</strong> de l'explication, <strong>pratique</strong> avant tout et <strong>intégrité</strong> dans le traitement des données qui nous sont confiées.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="activities-section">
-            <h2 class="section-title">Ce que nous proposons</h2>
-            <div class="activities-grid">
-                <div class="activity-card">
-                    <i class="fas fa-laptop-code"></i>
-                    <h3>Formations interactives</h3>
-                    <p>Des cours en R, Python, SQL, Tableau, Power BI et SmartPLS, organisés en trois niveaux. Chaque leçon comprend une explication, un schéma, un exemple de code et un exercice corrigé, avec l'appui d'un assistant pédagogique.</p>
-                </div>
-                <div class="activity-card">
-                    <i class="fas fa-flask"></i>
-                    <h3>Laboratoires de pratique</h3>
-                    <p>Des environnements de travail proches des logiciels professionnels pour s'exercer sans installation : éditeurs de code, studio de visualisation, rapports Power BI avec mesures DAX et modélisation PLS-SEM.</p>
-                </div>
-                <div class="activity-card">
-                    <i class="fas fa-chart-line"></i>
-                    <h3>Modélisation et prévision</h3>
-                    <p>Séries temporelles (AR, MA, ARIMA, SARIMA), volatilité (famille GARCH), données de panel, régressions, classification, machine learning et modèles à équations structurelles, avec tests préliminaires et de robustesse.</p>
-                </div>
-                <div class="activity-card">
-                    <i class="fas fa-database"></i>
-                    <h3>Bibliothèque de données</h3>
-                    <p>Un catalogue de jeux de données publics et un accès aux indicateurs du développement de la Banque mondiale (WDI) pour constituer en quelques clics vos propres bases d'étude.</p>
-                </div>
-                <div class="activity-card">
-                    <i class="fas fa-file-alt"></i>
-                    <h3>Rapports d'analyse</h3>
-                    <p>Un rapport Word structuré (contexte, statistiques descriptives, tests, résultats, graphiques, robustesse), ainsi que les scripts R, Python, Stata et SQL pour reproduire chaque analyse.</p>
-                </div>
-                <div class="activity-card">
-                    <i class="fas fa-briefcase"></i>
-                    <h3>Accompagnement</h3>
-                    <p>Appui aux organisations pour la collecte, le traitement et l'analyse de leurs données, la conception de tableaux de bord et la formation sur mesure de leurs équipes.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="steps-section">
-            <h2 class="section-title">Une pédagogie en quatre étapes</h2>
-            <div class="steps-grid">
-                <div class="step"><span>1</span><h3>Comprendre</h3><p>Une notion à la fois, expliquée simplement, avec un schéma et un exemple concret.</p></div>
-                <div class="step"><span>2</span><h3>Pratiquer</h3><p>Un exercice appliqué, corrigé immédiatement, dans un éditeur ou un laboratoire dédié.</p></div>
-                <div class="step"><span>3</span><h3>Évaluer</h3><p>Un examen par niveau : 30 questions tirées d'une banque de 35, dans un temps limité.</p></div>
-                <div class="step"><span>4</span><h3>Certifier</h3><p>Un certificat nominatif, signé et vérifiable en ligne grâce à son code unique.</p></div>
-            </div>
-        </section>
-
-        <section class="trust-section">
-            <h2 class="section-title">Confidentialité et fiabilité</h2>
-            <div class="trust-grid">
-                <div class="trust-item">
-                    <i class="fas fa-lock"></i>
-                    <h3>Vos données restent les vôtres</h3>
-                    <p>Les bases que vous importez ne sont visibles que de vous. Elles sont supprimées automatiquement après le téléchargement de votre rapport, après une suppression manuelle ou au bout de vingt-quatre heures.</p>
-                </div>
-                <div class="trust-item">
-                    <i class="fas fa-circle-check"></i>
-                    <h3>Des méthodes documentées</h3>
-                    <p>Chaque modèle s'accompagne de ses hypothèses, de ses tests de validité et de ses limites, afin que les résultats puissent être interprétés et défendus.</p>
-                </div>
-                <div class="trust-item">
-                    <i class="fas fa-certificate"></i>
-                    <h3>Une certification crédible</h3>
-                    <p>Deux tentatives par examen, un délai d'attente après deux échecs et un code de vérification public garantissent la valeur de chaque certificat délivré.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="tarifs-section">
-            <h2 class="section-title">Nos Tarifs</h2>
-            <p class="tarifs-subtitle">Choisissez le plan qui correspond à vos ambitions.</p>
-            <div class="tarifs-grid">
-                <div class="tarif-card">
-                    <h3>Gratuit</h3>
-                    <div class="tarif-prix">0 <span>FCFA</span></div>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Accès aux cours de niveau Débutant</li>
-                        <li><i class="fas fa-check"></i> Assistant pédagogique (limité)</li>
-                        <li><i class="fas fa-check"></i> Accès à la bibliothèque de données publiques</li>
-                    </ul>
-                    <a href="{{ url_for('register') }}" class="btn-outline">Commencer</a>
-                </div>
-                <div class="tarif-card">
-                    <h3>Standard</h3>
-                    <div class="tarif-prix">5 000 <span>FCFA / mois</span></div>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Accès à tous les niveaux (Débutant, Intermédiaire)</li>
-                        <li><i class="fas fa-check"></i> Assistant pédagogique complet</li>
-                        <li><i class="fas fa-check"></i> Téléchargement des datasets</li>
-                    </ul>
-                    <a href="{{ url_for('subscription') }}" class="btn-primary">Choisir</a>
-                </div>
-                <div class="tarif-card popular">
-                    <div class="badge-popular">Le plus choisi</div>
-                    <h3>Premium</h3>
-                    <div class="tarif-prix">15 000 <span>FCFA / mois</span></div>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Accès à tous les niveaux (Débutant, Intermédiaire, Avancé)</li>
-                        <li><i class="fas fa-check"></i> Accès à tous les modèles d'économétrie avancée</li>
-                        <li><i class="fas fa-check"></i> Support prioritaire</li>
-                    </ul>
-                    <a href="{{ url_for('subscription') }}" class="btn-primary">Choisir</a>
-                </div>
-                <div class="tarif-card">
-                    <h3>Entreprise</h3>
-                    <div class="tarif-prix">Sur devis</div>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Formations sur mesure pour vos équipes</li>
-                        <li><i class="fas fa-check"></i> Accompagnement à l'analyse de vos données</li>
-                        <li><i class="fas fa-check"></i> Rapports personnalisés</li>
-                    </ul>
-                    <a href="#contact" class="btn-outline">Nous contacter</a>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="contact-section">
-            <h2 class="section-title">Contactez-nous</h2>
-            <p class="contact-text">Une question ? Un projet ? Envie de collaborer ? N'hésitez pas à nous écrire.</p>
-            <div class="contact-card">
-                <i class="fas fa-envelope"></i>
-                <h3>Par Email</h3>
-                <p><a href="mailto:dataeconci@gmail.com">dataeconci@gmail.com</a></p>
-                <p class="contact-note">Réponse sous 24h ouvrées.</p>
-            </div>
-        </section>
-
     </div>
+</section>
+
+<section class="hp-sec">
+    <div class="hp-wrap hp-two">
+        <div class="rv">
+            <p class="hp-eyebrow">Identité</p>
+            <h2>DataEcon.Ci, catalyseur de <mark class="hp-hl">compétences</mark> et de décisions éclairées.</h2>
+            <p><strong>DataEcon.Ci</strong> est une plateforme ivoirienne de formation et d'analyse de données dédiée à l'économétrie, à la statistique appliquée et à la science des données. Elle réunit en un seul espace des cours interactifs, des laboratoires de pratique, des bases de données publiques et un environnement de modélisation capable de produire, à partir de vos propres données, un rapport d'analyse complet.</p>
+            <p>Nous partons d'une conviction : on n'apprend les données qu'en les manipulant. Chaque notion est donc introduite par une explication claire, illustrée par un schéma, puis mise en application dans un exercice corrigé immédiatement. Les contextes retenus (agriculture, commerce, finance, indicateurs macroéconomiques) sont ceux que rencontrent les apprenants de Côte d'Ivoire et de l'espace UEMOA.</p>
+        </div>
+        <div class="rv d2" style="position:relative">
+            {{ photo('apropos.jpg', 'people', 'Apprendre, pratiquer, certifier', 'Notre approche') }}
+            <div class="hp-badge"><b>Certificat vérifiable</b><span>Code unique, contrôle en ligne</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec sky">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">Repères</p>
+        <h2 class="rv d1">La plateforme <mark class="hp-hl">en chiffres</mark>.</h2>
+        <div class="hp-stats">
+            <div class="hp-stat rv"><b data-n="6">0</b><span>outils enseignés : Python, R, SQL, Tableau, Power BI et SmartPLS</span></div>
+            <div class="hp-stat dk rv d1"><b data-n="3">0</b><span>niveaux par outil : Débutant, Intermédiaire et Avancé</span></div>
+            <div class="hp-stat rv d2"><b data-n="18">0</b><span>examens, chacun adossé à une banque de 35 questions</span></div>
+            <div class="hp-stat rv d3"><b data-n="70" data-s=" %">0</b><span>de bonnes réponses requis pour obtenir le certificat</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">Mission, vision et valeurs</p>
+        <h2 class="rv d1">Ce qui nous <mark class="hp-hl">guide</mark>.</h2>
+        <div class="hp-trio rv d2">
+            <div><p class="hp-eyebrow">Mission</p><h3>Rendre la donnée accessible.</h3><p>Rendre l'économétrie et la science des données accessibles aux étudiants, aux chercheurs et aux professionnels d'Afrique, afin que leurs décisions reposent sur des faits vérifiés plutôt que sur des intuitions.</p></div>
+            <div><p class="hp-eyebrow">Vision</p><h3>Une référence francophone.</h3><p>Devenir la référence francophone de la formation en analyse de données appliquée à l'économie, et contribuer à former, d'ici 2030, plus de 10 000 analystes en Côte d'Ivoire.</p></div>
+            <div><p class="hp-eyebrow">Valeurs</p><h3>Rigueur. Clarté. Intégrité.</h3><p><strong>Rigueur</strong> méthodologique, <strong>clarté</strong> de l'explication, <strong>pratique</strong> avant tout et <strong>intégrité</strong> dans le traitement des données qui nous sont confiées.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec sky">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">Découvrez</p>
+        <h2 class="rv d1">DataEcon.Ci <mark class="hp-hl">en images</mark>.</h2>
+        <div class="hp-mosaic rv d2">
+            {{ photo('formation.jpg', 'people', 'Apprendre ensemble, devant l\'écran', 'Formation') }}
+            {{ photo('atelier.jpg', 'scatter', 'Pratiquer sur de vrais jeux de données', 'Atelier') }}
+            {{ photo('equipe.jpg', 'bars', 'Certifier les compétences acquises', 'Certification') }}
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">Départements</p>
+        <h2 class="rv d1">Un écosystème intégré, <mark class="hp-hl">six pôles</mark> d'expertise.</h2>
+        <div class="hp-cards">
+            <div class="hp-card rv"><span class="hp-ico"><i class="fas fa-laptop-code"></i></span><div><h3>Formations interactives</h3><p>Des cours en R, Python, SQL, Excel, Tableau, Power BI et SmartPLS, en trois niveaux. Chaque leçon comprend une explication, un schéma, un exemple de code et un exercice corrigé.</p></div></div>
+            <div class="hp-card rv d1"><span class="hp-ico"><i class="fas fa-flask"></i></span><div><h3>Laboratoires de pratique</h3><p>Des environnements proches des logiciels professionnels pour s'exercer sans installation : éditeurs de code, studio de visualisation, rapports Power BI avec mesures DAX et modélisation PLS-SEM.</p></div></div>
+            <div class="hp-card rv d2"><span class="hp-ico"><i class="fas fa-chart-line"></i></span><div><h3>Modélisation et prévision</h3><p>Séries temporelles (AR, MA, ARIMA, SARIMA), volatilité (famille GARCH), données de panel, régressions, classification, machine learning et modèles à équations structurelles.</p></div></div>
+            <div class="hp-card rv"><span class="hp-ico"><i class="fas fa-database"></i></span><div><h3>Bibliothèque de données</h3><p>Un catalogue de jeux de données publics et un accès aux indicateurs du développement de la Banque mondiale (WDI) pour constituer en quelques clics vos propres bases d'étude.</p></div></div>
+            <div class="hp-card rv d1"><span class="hp-ico"><i class="fas fa-file-lines"></i></span><div><h3>Rapports d'analyse</h3><p>Un rapport Word structuré (contexte, statistiques descriptives, tests, résultats, graphiques, robustesse), ainsi que les scripts R, Python, Stata et SQL pour reproduire chaque analyse.</p></div></div>
+            <div class="hp-card rv d2"><span class="hp-ico"><i class="fas fa-briefcase"></i></span><div><h3>Accompagnement</h3><p>Appui aux organisations pour la collecte, le traitement et l'analyse de leurs données, la conception de tableaux de bord et la formation sur mesure de leurs équipes.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec navy">
+    <div class="hp-wrap on-dark">
+        <p class="hp-eyebrow light rv">Pédagogie</p>
+        <h2 class="rv d1">Quatre étapes, <em class="gold">une compétence</em>.</h2>
+        <div class="hp-steps">
+            <div class="hp-step"><b>1</b><h3>Comprendre</h3><p>Une notion à la fois, expliquée simplement, avec un schéma et un exemple concret.</p></div>
+            <div class="hp-step"><b>2</b><h3>Pratiquer</h3><p>Un exercice appliqué, corrigé immédiatement, dans un éditeur ou un laboratoire dédié.</p></div>
+            <div class="hp-step"><b>3</b><h3>Évaluer</h3><p>Un examen par niveau, tiré d'une banque de questions, dans un temps limité.</p></div>
+            <div class="hp-step"><b>4</b><h3>Certifier</h3><p>Un certificat nominatif, signé et vérifiable en ligne grâce à son code unique.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">Confiance</p>
+        <h2 class="rv d1">Confidentialité et <mark class="hp-hl">fiabilité</mark>.</h2>
+        <div class="hp-eng">
+            <div class="it rv"><span class="n">I</span><h3>Vos données restent les vôtres</h3><p>Les bases que vous importez ne sont visibles que de vous. Elles sont supprimées automatiquement après le téléchargement de votre rapport, après une suppression manuelle ou au bout de vingt-quatre heures.</p></div>
+            <div class="it rv"><span class="n">II</span><h3>Des méthodes documentées</h3><p>Chaque modèle s'accompagne de ses hypothèses, de ses tests de validité et de ses limites, afin que les résultats puissent être interprétés et défendus.</p></div>
+            <div class="it rv"><span class="n">III</span><h3>Une certification crédible</h3><p>Deux tentatives par examen, un délai d'attente après deux échecs et un code de vérification public garantissent la valeur de chaque certificat délivré.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="hp-sec sky">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow rv">Tarifs</p>
+        <h2 class="rv d1">Le plan qui correspond à <mark class="hp-hl">vos ambitions</mark>.</h2>
+        <div class="hp-prices">
+            <div class="hp-price rv">
+                <h3>Gratuit</h3><div class="amt">0 <small>FCFA</small></div>
+                <ul><li>Accès aux cours de niveau Débutant</li><li>Assistant pédagogique (limité)</li><li>Bibliothèque de données publiques</li></ul>
+                <a href="{{ url_for('register') }}" class="hp-btn line">Commencer</a>
+            </div>
+            <div class="hp-price rv d1">
+                <h3>Standard</h3><div class="amt">5 000 <small>FCFA / mois</small></div>
+                <ul><li>Accès aux niveaux Débutant et Intermédiaire</li><li>Assistant pédagogique complet</li><li>Téléchargement des datasets</li></ul>
+                <a href="{{ url_for('subscription') }}" class="hp-btn dark">Choisir</a>
+            </div>
+            <div class="hp-price pop rv d2">
+                <span class="tag">Le plus choisi</span>
+                <h3>Premium</h3><div class="amt">15 000 <small>FCFA / mois</small></div>
+                <ul><li>Tous les niveaux, du Débutant à l'Avancé</li><li>Tous les modèles d'économétrie avancée</li><li>Support prioritaire</li></ul>
+                <a href="{{ url_for('subscription') }}" class="hp-btn gold">Choisir</a>
+            </div>
+            <div class="hp-price rv d3">
+                <h3>Entreprise</h3><div class="amt">Sur devis</div>
+                <ul><li>Formations sur mesure pour vos équipes</li><li>Accompagnement à l'analyse de vos données</li><li>Rapports personnalisés</li></ul>
+                <a href="#contact" class="hp-btn line">Nous contacter</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="hp-sec navy hp-cta">
+    <div class="hp-wrap">
+        <p class="hp-eyebrow light rv">Contact</p>
+        <h2 class="rv d1">Un projet ? Une question ? Écrivons-nous.</h2>
+        <p class="hp-lead rv d2">Une collaboration, une formation sur mesure ou une analyse de vos données : nous vous répondons sous 24 heures ouvrées.</p>
+        <div class="row-btn rv d3">
+            <a href="mailto:dataeconci@gmail.com" class="hp-btn gold">dataeconci@gmail.com <span class="arr">&rarr;</span></a>
+            <a href="{{ url_for('register') }}" class="hp-btn ghost">Créer mon compte</a>
+        </div>
+    </div>
+</section>
+
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js', v=xlv) }}"></script>
 {% endblock %}
