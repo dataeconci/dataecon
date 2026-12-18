@@ -12,7 +12,8 @@
 <section class="hp-hero">
     <div class="ph" style="background-image:url('{{ url_for('static', filename='images/accueil/hero.jpg') }}')"></div>
     <canvas id="hpNet" aria-hidden="true"></canvas>
-    <div class="hp-wrap">
+    <div class="hp-wrap hp-herogrid">
+      <div class="hp-herotxt">
         <p class="hp-eyebrow light rv">DataEcon.Ci</p>
         <h1 class="rv d1">{{ _("Votre passerelle vers la") }} <mark class="hp-hl" style="color:#fff;background:linear-gradient(transparent 62%,rgba(194,161,90,.7) 62%)">{{ _("maîtrise des données") }}</mark> {{ _("et de l'économétrie.") }}</h1>
         <p class="hp-lead rv d2">{{ _("La plateforme de formation, de pratique et de certification qui transforme étudiants, chercheurs et professionnels en analystes capables de décider avec rigueur, en Côte d'Ivoire et en Afrique.") }}</p>
@@ -30,6 +31,8 @@
             <div><b data-n="{{ total_users }}" data-s="+">0</b><span>{{ _("Apprenants") }}</span></div>
             <div><b data-n="{{ total_datasets }}" data-s="+">0</b><span>{{ _("Jeux de données") }}</span></div>
         </div>
+      </div>
+      <div class="hp-herpic rv d2">{{ photo('hero_panel.jpg', 'people', _("Apprendre, pratiquer, certifier"), _("Notre approche"), pos='center 40%') }}</div>
     </div>
     <span class="scroll" aria-hidden="true"></span>
 </section>
@@ -57,9 +60,9 @@
         <h2 class="rv d1">{{ _("DataEcon.Ci en") }} <mark class="hp-hl">{{ _("images") }}</mark>.</h2>
         <p class="hp-lead rv d2">{{ _("Des apprenants, des ateliers et des certificats : la formation à la donnée comme elle se vit.") }}</p>
         <div class="hp-mosaic rv d2">
-            {{ photo('formation.jpg', 'people', _("Apprendre ensemble, devant l'écran"), _("Formation")) }}
-            {{ photo('atelier.jpg', 'scatter', _("Pratiquer sur de vrais jeux de données"), _("Atelier")) }}
-            {{ photo('equipe.jpg', 'line', _("Certifier les compétences acquises"), _("Certification")) }}
+            {{ photo('formation.jpg', 'people', _("Apprendre ensemble, devant l'écran"), _("Formation"), pos='center 78%') }}
+            {{ photo('atelier.jpg', 'scatter', _("Pratiquer sur de vrais jeux de données"), _("Atelier"), pos='center 58%') }}
+            {{ photo('equipe.jpg', 'line', _("Certifier les compétences acquises"), _("Certification"), pos='center 40%') }}
         </div>
     </div>
 </section>

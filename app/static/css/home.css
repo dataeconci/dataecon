@@ -168,3 +168,12 @@
 .rv.in{ opacity:1; transform:none; }
 .rv.d1{ transition-delay:.12s; } .rv.d2{ transition-delay:.24s; } .rv.d3{ transition-delay:.36s; }
 @media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none; } .hp-hero .ph,.scene *,.hp-marq .track{ animation:none !important; } }
+
+/* En-tête à deux colonnes : texte à gauche, grande photo à droite */
+.hp-herogrid{ display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(1.5rem,4vw,4rem); align-items:center; }
+.hp-herogrid .hp-herotxt h1{ max-width:15ch; }
+.hp-herpic .hp-photo{ aspect-ratio:3/4; max-height:600px; width:100%; margin-left:auto; box-shadow:0 30px 70px rgba(0,0,0,.45); outline:1px solid rgba(255,255,255,.25); outline-offset:10px; }
+.hp-hero.small .hp-herpic .hp-photo{ max-height:470px; }
+.hp-herpic .hp-photo .ph{ animation:kb 22s ease-in-out infinite alternate; }
+@media(max-width:900px){ .hp-herogrid{ grid-template-columns:1fr; } .hp-herpic .hp-photo{ aspect-ratio:4/3; max-height:340px; outline-offset:6px; } .hp-hero{ min-height:0; } }
+.hp-two .hp-photo{ min-height:520px; }

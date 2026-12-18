@@ -14,7 +14,8 @@
 <section class="hp-hero small">
     <div class="ph" style="background-image:url('{{ url_for('static', filename='images/accueil/hero_apropos.jpg') }}')"></div>
     <canvas id="hpNet" aria-hidden="true"></canvas>
-    <div class="hp-wrap">
+    <div class="hp-wrap hp-herogrid">
+      <div class="hp-herotxt">
         <p class="hp-eyebrow light rv">À propos</p>
         <h1 class="rv d1">La donnée compréhensible <mark class="hp-hl" style="color:#fff;background:linear-gradient(transparent 62%,rgba(194,161,90,.7) 62%)">pour tous</mark>.</h1>
         <p class="hp-lead rv d2">Former, analyser et décider avec rigueur, en Côte d'Ivoire et en Afrique.</p>
@@ -22,6 +23,8 @@
             <a href="{{ url_for('courses') }}" class="hp-btn gold">Découvrir nos formations <span class="arr">&rarr;</span></a>
             <a href="#contact" class="hp-btn ghost">Travailler avec nous</a>
         </div>
+      </div>
+      <div class="hp-herpic rv d2">{{ photo('hero_apropos_panel.jpg', 'people', 'Pratiquer sur des données réelles', 'Notre approche', pos='center 45%') }}</div>
     </div>
 </section>
 
@@ -34,7 +37,7 @@
             <p>Nous partons d'une conviction : on n'apprend les données qu'en les manipulant. Chaque notion est donc introduite par une explication claire, illustrée par un schéma, puis mise en application dans un exercice corrigé immédiatement. Les contextes retenus (agriculture, commerce, finance, indicateurs macroéconomiques) sont ceux que rencontrent les apprenants de Côte d'Ivoire et de l'espace UEMOA.</p>
         </div>
         <div class="rv d2" style="position:relative">
-            {{ photo('apropos.jpg', 'people', 'Apprendre, pratiquer, certifier', 'Notre approche') }}
+            {{ photo('hero_panel.jpg', 'people', 'Apprendre, pratiquer, certifier', 'Notre approche', pos='center 42%') }}
             <div class="hp-badge"><b>Certificat vérifiable</b><span>Code unique, contrôle en ligne</span></div>
         </div>
     </div>
@@ -70,9 +73,9 @@
         <p class="hp-eyebrow rv">Découvrez</p>
         <h2 class="rv d1">DataEcon.Ci <mark class="hp-hl">en images</mark>.</h2>
         <div class="hp-mosaic rv d2">
-            {{ photo('formation.jpg', 'people', 'Apprendre ensemble, devant l\'écran', 'Formation') }}
-            {{ photo('atelier.jpg', 'scatter', 'Pratiquer sur de vrais jeux de données', 'Atelier') }}
-            {{ photo('equipe.jpg', 'bars', 'Certifier les compétences acquises', 'Certification') }}
+            {{ photo('formation.jpg', 'people', 'Apprendre ensemble, devant l\'écran', 'Formation', pos='center 78%') }}
+            {{ photo('atelier.jpg', 'scatter', 'Pratiquer sur de vrais jeux de données', 'Atelier', pos='center 58%') }}
+            {{ photo('equipe.jpg', 'bars', 'Certifier les compétences acquises', 'Certification', pos='center 40%') }}
         </div>
     </div>
 </section>

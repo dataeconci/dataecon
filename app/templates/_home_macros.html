@@ -25,10 +25,10 @@
 {% endmacro %}
 
 {# Emplacement photo : déposer le fichier dans static/images/accueil/ ; sinon la scène animée reste affichée #}
-{% macro photo(file, kind, cap='', sub='', cls='') %}
+{% macro photo(file, kind, cap='', sub='', cls='', pos='center') %}
 <figure class="hp-photo {{ cls }}" role="img" aria-label="{{ cap or 'Illustration DataEcon.Ci' }}">
   {{ scene(kind) }}
-  <div class="ph" style="background-image:url('{{ url_for('static', filename='images/accueil/' ~ file) }}')"></div>
+  <div class="ph" style="background-image:url('{{ url_for('static', filename='images/accueil/' ~ file) }}');background-position:{{ pos }}"></div>
   <div class="veil"></div>
   {% if cap %}<figcaption>{% if sub %}<small>{{ sub }}</small>{% endif %}{{ cap }}</figcaption>{% endif %}
 </figure>
