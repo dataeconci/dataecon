@@ -1,0 +1,42 @@
+.sm{ --navy:#0b2a4a; --steel:#1f5f99; --gold:#c2a15a; --line:#d9e2ec; --mut:#5b6b7e; background:#f5f8fc; padding-bottom:4rem; }
+.sm-hero{ background:linear-gradient(135deg,#0b2a4a,#123a63 60%,#1f5f99); color:#fff; padding:3.2rem 0 2.6rem; border-bottom:4px solid var(--gold); }
+.sm-hero h1{ font-family:'Noto Serif',Georgia,serif; font-weight:500; font-size:clamp(1.8rem,4vw,2.8rem); margin:0 0 .7rem; }
+.sm-hero p{ color:#d3e0ef; max-width:70ch; margin:0; line-height:1.7; }
+.sm-card{ background:#fff; border:1px solid var(--line); margin-top:1.5rem; }
+.sm-card>header{ padding:1rem 1.4rem; border-bottom:1px solid var(--line); font-family:'Noto Serif',Georgia,serif; font-size:1.2rem; color:var(--navy); border-left:5px solid var(--gold); }
+.sm-card .sm-body{ padding:1.5rem; }
+.sm label.f{ font-weight:600; font-size:.9rem; color:var(--navy); margin-bottom:.35rem; display:block; }
+.sm .hint{ font-size:.8rem; color:var(--mut); margin-top:.25rem; }
+.sm-grid{ width:100%; border-collapse:collapse; text-align:center; min-width:520px; }
+.sm-grid th,.sm-grid td{ border:1px solid var(--line); padding:.55rem .4rem; font-size:.85rem; }
+.sm-grid th{ background:#eaf1f9; color:var(--navy); }
+.sm-grid td label{ display:block; cursor:pointer; margin:0; padding:.35rem 0; }
+.sm-grid td input{ width:1.15rem; height:1.15rem; accent-color:#0b2a4a; cursor:pointer; }
+.sm-grid td:has(input:checked){ background:#f4ead2; }
+.sm-grid small{ display:block; color:var(--mut); font-weight:400; }
+.sm-btn{ background:var(--gold); color:#0b1b2e; border:0; padding:.9rem 1.6rem; font-weight:700; border-radius:2px; text-decoration:none; display:inline-block; cursor:pointer; }
+.sm-btn:hover{ background:#e3c987; color:#0b1b2e; }
+.sm-btn.navy{ background:var(--navy); color:#fff; } .sm-btn.navy:hover{ background:var(--steel); color:#fff; }
+.sm-req{ border:1px solid var(--line); padding:1.2rem 1.3rem; margin-bottom:1rem; background:#fff; }
+.sm-req h3{ font-family:'Noto Serif',Georgia,serif; font-size:1.15rem; color:var(--navy); margin:0 0 .3rem; }
+.sm-meta{ font-size:.85rem; color:var(--mut); }
+.sm-prop{ background:#fbf6e8; border-left:4px solid var(--gold); padding:1rem 1.2rem; margin-top:.9rem; }
+.sm-steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin-top:1.4rem; }
+.sm-steps div{ background:rgba(255,255,255,.1); padding:1rem 1.1rem; border-left:3px solid var(--gold); font-size:.92rem; }
+.sm-steps b{ color:#e3c987; display:block; font-size:1.3rem; font-family:'Noto Serif',Georgia,serif; }
+
+/* Type de demande, engagement de confidentialité */
+.sm-types{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.8rem; margin:.3rem 0 1rem; }
+.sm-type-opt{ display:flex; gap:.7rem; align-items:flex-start; border:1px solid var(--line); padding:.9rem 1rem; cursor:pointer; background:#fff; transition:.2s; margin:0; }
+.sm-type-opt:hover{ border-color:var(--gold); }
+.sm-type-opt.on{ border-color:var(--navy); background:#f4ead2; box-shadow:inset 4px 0 0 var(--gold); }
+.sm-type-opt input{ margin-top:.3rem; accent-color:#0b2a4a; }
+.sm-type-opt b{ display:block; color:var(--navy); font-size:.95rem; margin-bottom:.15rem; }
+.sm-type-opt span{ font-size:.82rem; color:var(--mut); line-height:1.45; }
+.sm-type{ font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--steel); font-weight:700; margin-bottom:.2rem; }
+.sm-conf{ border-top:4px solid var(--gold); }
+.sm-conf-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem 1.6rem; }
+.sm-conf-grid div{ font-size:.9rem; color:var(--mut); line-height:1.55; padding-left:1rem; border-left:3px solid #e3c987; }
+.sm-conf-grid b{ display:block; color:var(--navy); margin-bottom:.15rem; font-size:.95rem; }
+.sm-consent{ display:flex; gap:.7rem; align-items:flex-start; background:#fbf6e8; border-left:4px solid var(--gold); padding:1rem 1.2rem; cursor:pointer; font-size:.9rem; color:#16263a; }
+.sm-consent input{ margin-top:.25rem; width:1.1rem; height:1.1rem; accent-color:#0b2a4a; flex:0 0 auto; }

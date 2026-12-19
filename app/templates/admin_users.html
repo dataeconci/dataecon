@@ -25,7 +25,7 @@
                         <th>Nom d'utilisateur</th>
                         <th>Email</th>
                         <th>Abonnement</th>
-                        <th>Admin</th>
+                        <th>Administrateur du site</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -54,7 +54,7 @@
                             </td>
                             <td>
                                 {% if user.is_admin %}
-                                    <span class="badge bg-danger">Admin</span>
+                                    <span class="badge bg-danger">Administrateur du site</span>
                                 {% else %}
                                     <span class="badge bg-secondary">Utilisateur</span>
                                 {% endif %}
@@ -66,7 +66,7 @@
                                             <button type="submit" class="btn btn-sm {% if user.is_admin %}btn-warning{% else %}btn-outline-success{% endif %}" 
                                                     onclick='return confirm({{ (("Retirer les droits admin à " if user.is_admin else "Donner les droits admin à ") ~ user.username ~ " ?")|tojson }})'>
                                                 <i class="fas {% if user.is_admin %}fa-user-minus{% else %}fa-user-plus{% endif %}"></i>
-                                                {% if user.is_admin %}Retirer Admin{% else %}Donner Admin{% endif %}
+                                                {% if user.is_admin %}Retirer le rôle d'administrateur{% else %}Nommer administrateur du site{% endif %}
                                             </button>
                                         </form>
                                         {% if not user.is_admin %}

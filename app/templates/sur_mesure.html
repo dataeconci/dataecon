@@ -1,0 +1,135 @@
+{% extends "layout.html" %}
+{% block title %}Formation sur mesure - DataEcon.Ci{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/sur_mesure.css', v=xlv) }}">{% endblock %}
+{% block content %}
+<div class="sm">
+  <section class="sm-hero"><div class="container">
+    <h1>Formation et suivi de vos données, en ligne, selon votre temps libre</h1>
+    <p>Dites-nous ce que vous voulez apprendre ou analyser, et quand vous êtes disponible. L'{{ NOM_ADMIN_SITE }} vous propose un créneau en visioconférence, adapté à votre emploi du temps.</p>
+    <div class="sm-steps">
+      <div><b>1</b>Vous décrivez votre besoin et cochez vos disponibilités.</div>
+      <div><b>2</b>L'{{ NOM_ADMIN_SITE }} vous propose une date, une heure et un lien.</div>
+      <div><b>3</b>Vous acceptez le créneau, ou en demandez un autre.</div>
+      <div><b>4</b>La séance a lieu en ligne, en tête-à-tête avec l'{{ NOM_ADMIN_SITE }} ou un formateur.</div>
+    </div>
+  </div></section>
+
+  <div class="container" style="max-width:960px">
+    {% with m = get_flashed_messages(with_categories=true) %}{% for c, t in m %}<div class="alert alert-{{ 'danger' if c == 'danger' else c }} mt-3 mb-0">{{ t }}</div>{% endfor %}{% endwith %}
+
+    <div class="sm-card sm-conf"><header>Notre engagement de confidentialité</header><div class="sm-body">
+      <p class="mb-3">Vos données de recherche, d'entreprise ou d'enquête sont sensibles. Nous les traitons avec le plus grand sérieux.</p>
+      <div class="sm-conf-grid">
+        <div><b>Accès limité</b>Votre demande et vos données ne sont visibles que de vous et de l'{{ NOM_ADMIN_SITE }}. Personne d'autre n'y a accès.</div>
+        <div><b>Aucun partage</b>Elles ne sont jamais transmises à un tiers, ni utilisées pour un autre but que votre accompagnement, ni publiées.</div>
+        <div><b>Rien à déposer ici</b>Ce formulaire ne demande aucun fichier. Vos données sont consultées pendant la séance en ligne, ou échangées par un canal que nous convenons ensemble.</div>
+        <div><b>Données allégées</b>Nous vous conseillons de les anonymiser (sans noms ni numéros) avant toute séance. Nous vous aidons à le faire.</div>
+        <div><b>Suppression à la demande</b>Vous supprimez votre demande à tout moment depuis cette page. Les fichiers reçus sont effacés à la fin du suivi.</div>
+        <div><b>Connexion sécurisée</b>Le site est servi en HTTPS et l'accès à votre espace est protégé par votre mot de passe.</div>
+      </div>
+    </div></div>
+
+    {% if not current_user.is_authenticated %}
+    <div class="sm-card"><header>Connexion requise</header><div class="sm-body">
+      <p>Pour déposer une demande et suivre sa réponse, connectez-vous à votre compte (ou créez-en un gratuitement).</p>
+      <a class="sm-btn" href="{{ url_for('login', next=url_for('sur_mesure')) }}">Se connecter</a>
+      <a class="sm-btn navy ms-2" href="{{ url_for('register') }}">Créer un compte</a>
+    </div></div>
+    {% else %}
+
+    {% if mes %}
+    <div class="sm-card"><header>Mes demandes</header><div class="sm-body">
+      {% for d in mes %}
+      <div class="sm-req">
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+          <div><div class="sm-type">{{ d.type_libelle }}</div><h3>{{ d.sujet }} <span class="sm-meta">- {{ d.niveau }}</span></h3>
+            <div class="sm-meta">Déposée le {{ d.cree_le.strftime('%d/%m/%Y') }} · {{ 'Individuel' if d.format == 'individuel' else 'Petit groupe' }} · séances de {{ d.seance_min }} min, {{ d.par_semaine }} par semaine · {{ d.plateforme }}</div></div>
+          <span class="badge bg-{{ d.badge }} align-self-start">{{ d.libelle }}</span>
+        </div>
+        <div class="sm-meta mt-2">Disponibilités : {{ resume(d.liste_dispos) }}</div>
+        {% if d.statut in ('proposee','confirmee') and d.rdv %}
+        <div class="sm-prop">
+          <b>{{ 'Créneau confirmé' if d.statut == 'confirmee' else 'Créneau proposé' }} :</b> {{ d.rdv.strftime('%d/%m/%Y à %H h %M') }} <span class="sm-meta">(heure d'Abidjan)</span>
+          {% if d.lien %}<br><a href="{{ d.lien }}" target="_blank" rel="noopener noreferrer">Rejoindre la séance en ligne</a>{% endif %}
+          {% if d.reponse %}<br><span class="sm-meta">Message de l'{{ NOM_ADMIN_SITE }} :</span> {{ d.reponse }}{% endif %}
+          {% if d.statut == 'proposee' %}
+          <div class="d-flex gap-2 flex-wrap mt-2">
+            <form method="post" action="{{ url_for('sur_mesure_action', did=d.id, action='accepter') }}"><button class="sm-btn">Accepter ce créneau</button></form>
+            <form method="post" action="{{ url_for('sur_mesure_action', did=d.id, action='autre') }}"><button class="sm-btn navy">Demander un autre créneau</button></form>
+          </div>{% endif %}
+        </div>
+        {% elif d.reponse %}<div class="sm-prop"><span class="sm-meta">Message de l'{{ NOM_ADMIN_SITE }} :</span> {{ d.reponse }}</div>{% endif %}
+        <div class="d-flex gap-2 flex-wrap mt-2">
+        {% if d.statut in ('attente','proposee','confirmee') %}
+        <form method="post" action="{{ url_for('sur_mesure_action', did=d.id, action='annuler') }}" onsubmit="return confirm('Annuler cette demande ?')"><button class="btn btn-sm btn-outline-secondary">Annuler la demande</button></form>{% endif %}
+        <form method="post" action="{{ url_for('sur_mesure_action', did=d.id, action='supprimer') }}" onsubmit="return confirm('Supprimer définitivement cette demande et les informations associées ?')"><button class="btn btn-sm btn-outline-danger">Supprimer mes informations</button></form>
+        </div>
+      </div>
+      {% endfor %}
+    </div></div>
+    {% endif %}
+
+    <div class="sm-card"><header>Nouvelle demande</header><div class="sm-body">
+      <form method="post" autocomplete="off">
+        <label class="f">Que souhaitez-vous ?</label>
+        <div class="sm-types">
+          {% for c, l, t in TYPES %}<label class="sm-type-opt"><input type="radio" name="type_service" value="{{ c }}" {{ 'checked' if (form.get('type_service') or 'formation') == c }}><span><b>{{ l }}</b>{{ t }}</span></label>{% endfor %}
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-md-8"><label class="f"><span id="smLblSujet">Sujet de la formation</span></label>
+            <select class="form-select" name="sujet" id="smSujet">
+              <option value="">Choisir...</option>
+              {% for s in SUJETS %}<option {{ 'selected' if form.get('sujet') == s }}>{{ s }}</option>{% endfor %}
+            </select></div>
+          <div class="col-md-4"><label class="f">Votre niveau</label>
+            <select class="form-select" name="niveau">{% for n in NIVEAUX %}<option {{ 'selected' if form.get('niveau') == n }}>{{ n }}</option>{% endfor %}</select></div>
+          <div class="col-12" id="smAutre" style="display:none"><label class="f">Précisez le sujet</label><input class="form-control" name="sujet_autre" maxlength="100" value="{{ form.get('sujet_autre','') }}"></div>
+          <div class="col-12" id="smDonnees" style="display:none"><label class="f">Vos données et votre projet</label>
+            <textarea class="form-control" name="donnees_desc" rows="3" maxlength="1200" placeholder="Nature des données (enquête, base d'entreprise, séries financières...), taille approximative, logiciel utilisé, étape du projet (collecte, nettoyage, modèle, rédaction...). Ne copiez ici aucune donnée nominative.">{{ form.get('donnees_desc','') }}</textarea>
+            <div class="hint">Décrivez-les sans les transmettre : aucune donnée n'est envoyée par ce formulaire.</div></div>
+          <div class="col-12"><label class="f">Votre objectif</label>
+            <textarea class="form-control" name="objectif" rows="4" maxlength="1200" required placeholder="Ex. : analyser les données de mon enquête de mémoire avec Stata ou R, préparer un entretien d'embauche en data analyse...">{{ form.get('objectif','') }}</textarea></div>
+          <div class="col-md-6"><label class="f">Format</label>
+            <select class="form-select" name="format">{% for c, l in FORMATS %}<option value="{{ c }}" {{ 'selected' if form.get('format') == c }}>{{ l }}</option>{% endfor %}</select></div>
+          <div class="col-md-3"><label class="f">Durée d'une séance</label>
+            <select class="form-select" name="seance">{% for s in SEANCES %}<option value="{{ s }}" {{ 'selected' if form.get('seance')|string == s|string or (not form.get('seance') and s == 90) }}>{{ s }} minutes</option>{% endfor %}</select></div>
+          <div class="col-md-3"><label class="f">Séances par semaine</label>
+            <select class="form-select" name="par_semaine">{% for n in range(1,6) %}<option {{ 'selected' if form.get('par_semaine')|string == n|string }}>{{ n }}</option>{% endfor %}</select></div>
+        </div>
+
+        <label class="f mt-4">Vos disponibilités (heure d'Abidjan)</label>
+        <div class="table-responsive"><table class="sm-grid">
+          <thead><tr><th></th>{% for c, l, h in CRENEAUX %}<th>{{ l }}<small>{{ h }}</small></th>{% endfor %}</tr></thead>
+          <tbody>{% for j, jl in JOURS %}<tr><th style="text-align:left">{{ jl }}</th>
+            {% for c, l, h in CRENEAUX %}<td><label><input type="checkbox" name="dispo" value="{{ j }}-{{ c }}" {{ 'checked' if (j ~ '-' ~ c) in coches }} aria-label="{{ jl }} {{ l }}"></label></td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table></div>
+        <div class="hint">Cochez tous les moments où vous pouvez suivre une séance en ligne. Plus vous cochez de créneaux, plus vite nous trouvons une date.</div>
+
+        <div class="row g-3 mt-2">
+          <div class="col-md-4"><label class="f">Date de début souhaitée</label><input class="form-control" type="date" name="debut" min="{{ aujourdhui }}" value="{{ form.get('debut','') }}"><div class="hint">Facultatif</div></div>
+          <div class="col-md-4"><label class="f">Plateforme préférée</label>
+            <select class="form-select" name="plateforme">{% for p in PLATEFORMES %}<option {{ 'selected' if form.get('plateforme') == p }}>{{ p }}</option>{% endfor %}</select></div>
+          <div class="col-md-4"><label class="f">WhatsApp ou téléphone</label><input class="form-control" name="contact" placeholder="+225 07 00 00 00 00" maxlength="25" required value="{{ form.get('contact','') }}"></div>
+          <div class="col-12"><label class="f">Message complémentaire (facultatif)</label><textarea class="form-control" name="message" rows="2" maxlength="800">{{ form.get('message','') }}</textarea></div>
+        </div>
+        <label class="sm-consent mt-4"><input type="checkbox" name="confidentialite" value="1" required {{ 'checked' if form.get('confidentialite') }}>
+          <span>J'ai lu l'engagement de confidentialité ci-dessus. Je comprends que ma demande n'est visible que de moi et de l'{{ NOM_ADMIN_SITE }}, et que je peux la supprimer à tout moment.</span></label>
+        <p class="hint mt-3">Vous pouvez avoir jusqu'à {{ max_actives }} demandes en cours. Votre numéro n'est visible que de l'{{ NOM_ADMIN_SITE }}.</p>
+        <button class="sm-btn" type="submit">Envoyer ma demande</button>
+      </form>
+    </div></div>
+    {% endif %}
+  </div>
+</div>
+<script>
+(function(){var s=document.getElementById('smSujet'),a=document.getElementById('smAutre');if(!s)return;
+function u(){a.style.display=s.value==='Autre sujet'?'block':'none';}s.addEventListener('change',u);u();
+var radios=document.querySelectorAll('input[name=type_service]'),d=document.getElementById('smDonnees'),l=document.getElementById('smLblSujet');
+function t(){var v='formation';radios.forEach(function(r){if(r.checked)v=r.value;});
+d.style.display=v==='formation'?'none':'block';
+s.required=v!=='analyse';
+l.textContent=v==='analyse'?'Outil utilisé pour vos données (facultatif)':'Sujet de la formation';
+document.querySelectorAll('.sm-type-opt').forEach(function(o){o.classList.toggle('on',o.querySelector('input').checked);});}
+radios.forEach(function(r){r.addEventListener('change',t);});t();})();
+</script>
+{% endblock %}

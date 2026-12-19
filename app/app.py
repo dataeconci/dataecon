@@ -1899,6 +1899,9 @@ def toggle_admin(user_id):
         return redirect(url_for('admin_users'))
     
     user = User.query.get_or_404(user_id)
+    if user.is_admin and (user.username == 'admin' or (user.email or '').lower() == ADMIN_EMAIL):
+        flash("Les droits du compte administrateur principal du site ne peuvent pas être retirés.", 'warning')
+        return redirect(url_for('admin_users'))
     user.is_admin = not user.is_admin
     db.session.commit()
     
@@ -2637,6 +2640,8 @@ init_pro(app, notify=brevo_send_email)
 SecurityEvent = init_security(app, db)
 from atelier import init_atelier
 AtelierCode = init_atelier(app, db)
+from sur_mesure import init_sur_mesure
+FormationDemande = init_sur_mesure(app, db, User, notify=brevo_send_email, admin_email=ADMIN_EMAIL)
 from i18n import init_i18n
 init_i18n(app)
 from contract import init_contract
@@ -2677,8 +2682,8 @@ def init_db():
             admin = User(
                 username='admin',
                 email=ADMIN_EMAIL,
-                first_name='Admin',
-                last_name='DataEcon',
+                first_name='Administrateur',
+                last_name='du site',
                 is_admin=True,
                 email_confirmed=True,
                 email_confirmed_at=datetime.utcnow(),
@@ -2699,6 +2704,34 @@ def init_db():
                 admin.email_confirmed = True
                 db.session.commit()
                 print("Adresse de l'administrateur mise à jour", flush=True)
+
+        # Le compte « admin » reste administrateur du site et s'affiche sous ce nom
+        if admin:
+            changed = False
+            if not admin.is_admin:
+                admin.is_admin = True
+                changed = True
+            if 'admin' in (admin.first_name or '').lower() and (admin.first_name, admin.last_name) != ('Administrateur', 'du site'):
+                admin.first_name, admin.last_name = 'Administrateur', 'du site'
+                changed = True
+            if changed:
+                db.session.commit()
+
+        # Propriétaire du site : tout compte confirmé portant l'adresse ADMIN_EMAIL (ou listé dans la variable
+        # ADMIN_EXTRA_EMAILS, séparée par des virgules) est administrateur, quel que soit son nom d'utilisateur.
+        try:
+            _adresses = {ADMIN_EMAIL} | {e.strip().lower() for e in (os.environ.get('ADMIN_EXTRA_EMAILS') or '').split(',') if e.strip()}
+            _promus = 0
+            for _u in User.query.filter(db.func.lower(User.email).in_(_adresses)).all():
+                if _u.email_confirmed and not _u.is_admin:
+                    _u.is_admin = True
+                    _promus += 1
+                    print("Droits administrateur rétablis pour le compte : %s" % _u.username, flush=True)
+            if _promus:
+                db.session.commit()
+        except Exception as _e:
+            db.session.rollback()
+            print("Rétablissement des droits administrateur impossible : %s" % _e, flush=True)
 
         existing_courses = db.session.execute(db.select(Course)).scalars().all()
         

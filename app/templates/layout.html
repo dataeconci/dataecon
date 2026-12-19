@@ -79,6 +79,11 @@
                             <li><a class="dropdown-item" href="#" id="langOther">{{ _("Autres langues") }}</a></li>
                         </ul>
                     </li>
+                    <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('sur_mesure') }}">
+                                <i class="fas fa-user-clock"></i> {{ _("Formation sur mesure") }}
+                            </a>
+                        </li>
                     {% if atelier_actif %}<li class="nav-item">
                             <a class="nav-link" href="{{ url_for('atelier_r') }}">
                                 <i class="fas fa-chalkboard-teacher"></i> Atelier R et RStudio
@@ -126,7 +131,7 @@
                         {% if current_user.is_admin %}
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" style="color: #c2a15a !important;">
-                                    <i class="fas fa-cog"></i> {{ _("Administration") }}
+                                    <i class="fas fa-cog"></i> {{ _("Administrateur du site") }}{% if sm_en_attente %} <span class="badge bg-danger">{{ sm_en_attente }}</span>{% endif %}
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li>
@@ -151,6 +156,11 @@
                                     </li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
+                                        <a class="dropdown-item" href="{{ url_for('admin_sur_mesure') }}">
+                                            <i class="fas fa-user-clock"></i> {{ _("Demandes de formation") }}{% if sm_en_attente %} <span class="badge bg-danger">{{ sm_en_attente }}</span>{% endif %}
+                                        </a>
+                                    </li>
+                                    <li>
                                         <a class="dropdown-item" href="{{ url_for('admin_candidatures') }}">
                                             <i class="fas fa-file-signature"></i> {{ _("Candidatures reçues") }}
                                         </a>
@@ -171,7 +181,7 @@
                         
                         <li class="nav-item dropdown ms-xl-2">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
-                                <i class="fas fa-user-circle"></i> {{ current_user.username }}
+                                <i class="fas fa-user-circle"></i> {{ NOM_ADMIN_SITE if current_user.is_admin else current_user.username }}
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li>

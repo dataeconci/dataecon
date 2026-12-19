@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block title %}Demande de formation #{{ d.id }} - {{ NOM_ADMIN_SITE }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/sur_mesure.css', v=xlv) }}">{% endblock %}
+{% block content %}
+<div class="sm"><section class="sm-hero"><div class="container"><h1>{{ d.sujet }}</h1><p>Demande n° {{ d.id }} déposée le {{ d.cree_le.strftime('%d/%m/%Y à %H:%M') }} par {{ d.user.first_name }} {{ d.user.last_name }}.</p></div></section>
+<div class="container" style="max-width:960px">
+  {% with m = get_flashed_messages(with_categories=true) %}{% for c, t in m %}<div class="alert alert-{{ 'danger' if c == 'danger' else c }} mt-3 mb-0">{{ t }}</div>{% endfor %}{% endwith %}
+  <div class="sm-card"><header>Demande</header><div class="sm-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Demandeur</dt><dd class="col-sm-9">{{ d.user.first_name }} {{ d.user.last_name }} (@{{ d.user.username }}) - <a href="mailto:{{ d.user.email }}">{{ d.user.email }}</a></dd>
+      <dt class="col-sm-3">WhatsApp / tél.</dt><dd class="col-sm-9">{{ d.contact }}</dd>
+      <dt class="col-sm-3">Type de demande</dt><dd class="col-sm-9">{{ d.type_libelle }}</dd>
+      {% if d.donnees_desc %}<dt class="col-sm-3">Données et projet</dt><dd class="col-sm-9">{{ d.donnees_desc }}</dd>{% endif %}
+      <dt class="col-sm-3">Confidentialité</dt><dd class="col-sm-9">Engagement accepté par le demandeur le {{ d.confid_le.strftime('%d/%m/%Y à %H:%M') if d.confid_le else 'date inconnue (ancienne demande)' }}. Ces informations sont confidentielles : ne les partagez avec personne.</dd>
+      <dt class="col-sm-3">Niveau</dt><dd class="col-sm-9">{{ d.niveau }}</dd>
+      <dt class="col-sm-3">Format</dt><dd class="col-sm-9">{{ FORMATS[d.format] }} - séances de {{ d.seance_min }} min, {{ d.par_semaine }} par semaine</dd>
+      <dt class="col-sm-3">Plateforme</dt><dd class="col-sm-9">{{ d.plateforme }}</dd>
+      <dt class="col-sm-3">Début souhaité</dt><dd class="col-sm-9">{{ d.debut.strftime('%d/%m/%Y') if d.debut else 'Non précisé' }}</dd>
+      <dt class="col-sm-3">Objectif</dt><dd class="col-sm-9">{{ d.objectif }}</dd>
+      {% if d.message %}<dt class="col-sm-3">Message</dt><dd class="col-sm-9">{{ d.message }}</dd>{% endif %}
+    </dl>
+    <div class="table-responsive mt-3"><table class="sm-grid">
+      <thead><tr><th>Disponibilités</th>{% for c, l, h in CRENEAUX %}<th>{{ l }}<small>{{ h }}</small></th>{% endfor %}</tr></thead>
+      <tbody>{% for j, jl in JOURS %}<tr><th style="text-align:left">{{ jl }}</th>{% for c, l, h in CRENEAUX %}<td style="{{ 'background:#f4ead2;font-weight:700' if (j ~ '-' ~ c) in coches }}">{{ 'Oui' if (j ~ '-' ~ c) in coches else '' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+  </div></div>
+
+  <div class="sm-card"><header>Réponse de l'{{ NOM_ADMIN_SITE }}</header><div class="sm-body">
+    <form method="post"><div class="row g-3">
+      <div class="col-md-4"><label class="f">Statut</label><select class="form-select" name="statut">{% for c, l, b in STATUTS %}<option value="{{ c }}" {{ 'selected' if d.statut == c }}>{{ l }}</option>{% endfor %}</select></div>
+      <div class="col-md-4"><label class="f">Date du rendez-vous</label><input class="form-control" type="date" name="rdv_date" value="{{ d.rdv.strftime('%Y-%m-%d') if d.rdv else '' }}"></div>
+      <div class="col-md-4"><label class="f">Heure (Abidjan)</label><input class="form-control" type="time" name="rdv_heure" value="{{ d.rdv.strftime('%H:%M') if d.rdv else '' }}"></div>
+      <div class="col-12"><label class="f">Lien de visioconférence</label><input class="form-control" name="lien" maxlength="300" placeholder="https://meet.google.com/..." value="{{ d.lien or '' }}"></div>
+      <div class="col-12"><label class="f">Message au demandeur</label><textarea class="form-control" name="reponse" rows="3" maxlength="1500">{{ d.reponse or '' }}</textarea>
+        <div class="hint">Le demandeur est averti par e-mail dès que le statut ou le créneau change (sauf retour à « En attente »).</div></div>
+    </div>
+    <div class="mt-3 d-flex gap-2"><button class="sm-btn" type="submit">Enregistrer et prévenir le demandeur</button><a class="sm-btn navy" href="{{ url_for('admin_sur_mesure') }}">Retour à la liste</a></div>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}
